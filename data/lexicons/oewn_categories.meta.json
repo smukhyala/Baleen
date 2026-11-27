@@ -1,0 +1,27 @@
+{
+  "frequency_license": "CC-BY-SA-4.0",
+  "multiword_penalty": 1.5,
+  "n_aliases": 5674,
+  "n_categories": 60,
+  "n_members": 7601,
+  "rule": {
+    "lemma_charset": "[a-z ]",
+    "lemma_length": [
+      3,
+      20
+    ],
+    "max_categories": 60,
+    "max_lemmas": 400,
+    "min_lemmas": 40,
+    "relations": [
+      "hyponym",
+      "instance_hyponym"
+    ],
+    "selection": "closure lemma count desc, synset id; member surfaces disjoint"
+  },
+  "sha256": "b334705d112445b74ebf1ff74be5979070417fa93e3708d115e6fe7a28d08320",
+  "source": "oewn:2024",
+  "source_license": "CC-BY-4.0",
+  "wn_version": "1.1.1",
+  "wordfreq_version": "3.1.1"
+}

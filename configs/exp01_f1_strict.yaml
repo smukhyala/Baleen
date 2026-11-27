@@ -1,0 +1,72 @@
+# Exp-1: static transfer (H2 primary endpoint; null controls). PRE-REGISTERED.
+# Evolution params and pool_diversity_radius were fixed on validation pilots (results/pilot/).
+# root_seed/test_seed are fresh: test_seed 31415926 was never used before pre-registration.
+name: exp01_f1_strict
+root_seed: 20261127
+test_seed: 31415926
+family:
+  name: f1_strict
+  params: {}
+partitions: 6
+n_envs:
+  train: 10
+  val: 5
+  test: 30
+discovery:
+  methods:
+  - name: random_search
+    label: random_uniform
+  - name: random_search
+    params:
+      generator:
+        name: freq_weighted
+        params: {}
+    label: random_freq
+  - name: random_search
+    params:
+      generator:
+        name: uniform
+        params:
+          length_mode: stratified
+    label: random_stratified
+  - name: ngram_cem
+    label: ngram_cem
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+    label: evolution
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      surrogate:
+        name: logreg
+        params: {}
+    label: evolution_surrogate
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      diversity: false
+    label: evolution_nodiv
+  - name: random_unranked
+    label: no_discovery
+  - name: fixed_known
+    label: fixed_known
+  budgets:
+  - 500
+  - 2000
+  - 8000
+  seeds: 5
+reward_model: null
+regime: static
+K:
+- 1
+- 5
+- 20
+pool_diversity_radius: 1
+n_workers: 12
