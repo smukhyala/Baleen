@@ -168,8 +168,16 @@ def build_split_environments(cfg: ExperimentConfig, variant_index: int, partitio
     instance_seeds: dict[str, int] = {}
     categories: dict[str, list[str]] = {}
     counts: list[tuple[Split, int]] = [("train", cfg.n_envs.train), ("val", cfg.n_envs.val), ("test", cfg.n_envs.test)]
+    near_duplicates: set[str] = set()
+    for members in split.dropped_test_members.values():
+        for member in members:
+            near_duplicates.add(member)
+    test_exclusions = frozenset(near_duplicates)
     for split_name, count in counts:
         branch_root = cfg.test_seed if split_name == "test" else cfg.root_seed
+        exclusions: frozenset[str] = frozenset()
+        if split_name == "test":
+            exclusions = test_exclusions
         split_categories = split.categories(split_name)
         if count > 0 and not split_categories:
             raise ValueError(f"split '{split_name}' has no categories for variant {label!r}, partition {partition}")
@@ -184,6 +192,7 @@ def build_split_environments(cfg: ExperimentConfig, variant_index: int, partitio
                 category_ids=chosen,
                 instance_seed=instance_seed,
                 world_seed=world_seed,
+                exclude_members=exclusions,
             )
             built[split_name].append(env)
             instance_seeds[env_id] = instance_seed

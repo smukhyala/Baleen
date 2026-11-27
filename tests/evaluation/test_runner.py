@@ -337,3 +337,21 @@ def test_nan_pool_stats_written_as_nan_not_zero(tmp_path):
     assert set(discovery["queries_metered"].to_list()) == {0}
     assert set(discovery["within_budget"].to_list()) == {True}
     assert discovery["string"].to_list() == ["dab", "eab", "fab"]
+
+
+def test_near_duplicate_test_members_excluded_only_from_test_envs():
+    envs = build_split_environments(_config(), 0, 0)
+    expected: set[str] = set()
+    for members in envs.split.dropped_test_members.values():
+        for member in members:
+            expected.add(member)
+    assert expected, "fixture should produce cross-split near-duplicates"
+    for env in envs.train:
+        assert env.excluded_members == frozenset()
+    for env in envs.val:
+        assert env.excluded_members == frozenset()
+    for env in envs.test:
+        assert env.excluded_members == frozenset(expected)
+        for context in env.contexts():
+            for record in env._answer_pool(context.question_id):
+                assert record.canonical_text not in expected

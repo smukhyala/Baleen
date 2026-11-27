@@ -12,12 +12,12 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from fakes import FakeEnvironment, ListRecorder
 
 from baleen import plugins
 from baleen.core.access import DiscoveryAccess, open_episode
 from baleen.core.registry import DISCOVERY, POLICIES, REWARD_MODELS
 from baleen.core.types import ComponentSpec
+from fakes import FakeEnvironment, ListRecorder
 
 plugins.load_all()
 

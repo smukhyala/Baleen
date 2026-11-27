@@ -1,0 +1,55 @@
+# Exp-2: adaptive deployment (H3, H4, uncertainty/per-arm/context ablations). Exploratory.
+# Same root/test seeds as Exp-1, so pools and test environments are matched across configs.
+name: exp02_f4_latent_hgb
+root_seed: 20261127
+test_seed: 31415926
+family:
+  name: f4_latent
+  params: {}
+partitions: 10
+n_envs:
+  train: 10
+  val: 5
+  test: 10
+discovery:
+  methods:
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+    label: evolution
+  - name: random_search
+    label: random_uniform
+  budgets:
+  - 2000
+  seeds: 3
+reward_model:
+  name: ensemble
+  params:
+    base:
+      name: hgb
+      params: {}
+    n_members: 5
+regime: adaptive
+policies:
+- name: fixed_ranking
+  label: fixed_ranking
+- name: greedy
+  params:
+    online: false
+  label: model_ranking
+- name: greedy
+  label: greedy
+- name: thompson
+  label: thompson
+K:
+- 1
+- 3
+- 5
+- 10
+- 20
+pool_diversity_radius: 1
+n_workers: 12
+family_grid:
+- p_shared: 0.4

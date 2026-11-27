@@ -74,22 +74,26 @@ class FakeFamily(EnvironmentFamily):
         category_ids: Sequence[str],
         instance_seed: int,
         world_seed: int,
+        exclude_members: frozenset[str] = frozenset(),
     ) -> Environment:
         universe = self.universe(world_seed)
         rng = np.random.default_rng(instance_seed)
         pools: dict[str, list[tuple[str, float]]] = {}
         texts: dict[str, str] = {}
         for cid in category_ids:
-            members = sorted(universe[cid])
+            members = []
+            for member in sorted(universe[cid]):
+                if member not in exclude_members:
+                    members.append(member)
             kept = []
             for member in members:
                 if rng.random() < self.hidden_fraction:
                     kept.append((member, float(rng.integers(1, 11))))
-            if not kept:
+            if not kept and members:
                 kept.append((members[0], float(rng.integers(1, 11))))
             pools[cid] = kept
             texts[cid] = f"Name a {cid}"
-        return FakeEnvironment(
+        env = FakeEnvironment(
             env_id=env_id,
             split=split,
             feedback_policy=self.feedback_policy,
@@ -98,6 +102,8 @@ class FakeFamily(EnvironmentFamily):
             pools=pools,
             texts=texts,
         )
+        env.excluded_members = exclude_members
+        return env
 
 
 class FakeDiscovery(DiscoveryMethod):

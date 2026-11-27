@@ -92,8 +92,14 @@ class EnvironmentFamily(ABC):
         category_ids: Sequence[str],
         instance_seed: int,
         world_seed: int,
+        exclude_members: frozenset[str] = frozenset(),
     ) -> Environment:
-        """One environment over ``category_ids`` (one question per category)."""
+        """One environment over ``category_ids`` (one question per category).
+
+        ``exclude_members`` lists normalized member surfaces to drop from the hidden pools
+        before subsampling and reward assignment. The runner uses it to remove test-split
+        members within edit distance 1 of any training member (a leakage defense).
+        """
 
 
 class Generator(ABC):

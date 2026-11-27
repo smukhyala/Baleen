@@ -16,6 +16,15 @@ in one split are independent draws.
 | f3_misspec   | keyboard / prefix_weighted / phonetic (outside H54)       | canonical             |
 | f4_latent    | uniform over H54 per environment, synthetic world         | canonical             |
 
+**Near-duplicate exclusion** (leakage defense). ``exclude_members`` holds normalized surfaces
+(lowercase, whitespace collapsed, the form ``universe()`` returns). Every member with ANY surface
+it could have in this environment in that set is removed from the category BEFORE the
+pool-fraction subsampling and BEFORE rewards are computed, so rewards are relative to the
+post-exclusion pool. Checked surfaces: the canonical in every family; in f2 also the natural
+aliases and every potential synthetic alias (inclusion is drawn later, so all are checked).
+The default empty set reproduces the pre-exclusion environments bit for bit; the counts are
+recorded as ``n_excluded`` and ``n_excluded_by_category`` in ``_hidden_spec()``.
+
 Synthetic aliases (f2) are labeled by kind in ``_hidden_spec()["alias_counts"]``:
 ``truncation`` (single word, length >= 7 -> first max(4, len // 2) letters), ``initialism``
 (>= 2 words -> first letters), ``vowel_drop`` (vowels after the first letter removed; kept
@@ -66,6 +75,11 @@ F1_STRICT_MATCHER: dict[str, Any] = {
 }
 SYNTHETIC_ALIAS_KINDS: tuple[str, ...] = ("truncation", "initialism", "vowel_drop")
 _VOWELS = frozenset("aeiou")
+
+
+def normalize_surface(text: str) -> str:
+    """The normalized member form used by ``universe()`` and by the split's exclusion list."""
+    return " ".join(text.lower().split())
 
 
 def truncation_alias(canonical: str) -> str | None:
@@ -131,6 +145,16 @@ class _BaseFamily(EnvironmentFamily):
     def _surfaces(self, member: Member, rng: np.random.Generator, counts: dict[str, int]) -> tuple[str, ...]:
         return (member.canonical,)
 
+    def _candidate_surfaces(self, member: Member) -> tuple[str, ...]:
+        """Every surface ``member`` could have in an environment of this family."""
+        return (member.canonical,)
+
+    def _is_excluded(self, member: Member, excluded: frozenset[str]) -> bool:
+        for surface in self._candidate_surfaces(member):
+            if normalize_surface(surface) in excluded:
+                return True
+        return False
+
     def _extra_meta(self, world_seed: int, lexicon: Lexicon, counts: dict[str, int]) -> dict[str, Any]:
         return {}
 
@@ -149,7 +173,12 @@ class _BaseFamily(EnvironmentFamily):
         category_ids: Sequence[str],
         instance_seed: int,
         world_seed: int,
+        exclude_members: frozenset[str] = frozenset(),
     ) -> SimEnvironment:
+        excluded: set[str] = set()
+        for surface in exclude_members:
+            excluded.add(normalize_surface(surface))
+        excluded_set = frozenset(excluded)
         lexicon = self._lexicon(world_seed)
         spec = self._draw_matcher(make_rng(instance_seed, self.name, "matcher"))
         lo, hi = self._pool_fraction
@@ -157,20 +186,28 @@ class _BaseFamily(EnvironmentFamily):
         for kind in SYNTHETIC_ALIAS_KINDS:
             counts[kind] = 0
         fractions: dict[str, float] = {}
+        n_excluded_by_category: dict[str, int] = {}
         questions: list[HiddenQuestion] = []
         for cid in category_ids:
             if cid not in lexicon.categories:
                 raise KeyError(f"category {cid} not in world {world_seed} of {self.name}")
             category = lexicon.categories[cid]
+            eligible: list[Member] = []
+            for member in category.members:
+                if not excluded_set or not self._is_excluded(member, excluded_set):
+                    eligible.append(member)
+            n_excluded_by_category[cid] = len(category.members) - len(eligible)
             rng = make_rng(instance_seed, self.name, "pool", cid)
             fraction = float(rng.uniform(lo, hi))
-            n_members = len(category.members)
-            k = max(1, int(math.floor(fraction * n_members + 0.5)))
-            chosen = sorted(rng.choice(n_members, size=k, replace=False).tolist())
+            n_members = len(eligible)
+            chosen: list[int] = []
+            if n_members > 0:
+                k = max(1, int(math.floor(fraction * n_members + 0.5)))
+                chosen = sorted(rng.choice(n_members, size=k, replace=False).tolist())
             zipfs: dict[str, float] = {}
             members: list[tuple[str, Member]] = []
             for i in chosen:
-                member = category.members[int(i)]
+                member = eligible[int(i)]
                 canonical_id = f"{cid}/{member.canonical}"
                 zipfs[canonical_id] = member.zipf
                 members.append((canonical_id, member))
@@ -194,6 +231,8 @@ class _BaseFamily(EnvironmentFamily):
             "pool_fraction": fractions,
             "lexicon": lexicon.source,
             "lexicon_is_synthetic": lexicon.is_synthetic,
+            "n_excluded": sum(n_excluded_by_category.values()),
+            "n_excluded_by_category": n_excluded_by_category,
         }
         extra = self._extra_meta(world_seed, lexicon, counts)
         for key, value in extra.items():
@@ -283,6 +322,16 @@ class F2Aliases(_FixedMatcherFamily):
             if draw < self._alias_probs[kind]:
                 out.append(alias)
                 counts[kind] += 1
+        return tuple(out)
+
+    def _candidate_surfaces(self, member: Member) -> tuple[str, ...]:
+        out: list[str] = [member.canonical]
+        for alias in member.aliases:
+            out.append(alias)
+        for kind in SYNTHETIC_ALIAS_KINDS:
+            alias = _ALIAS_MAKERS[kind](member.canonical)
+            if alias is not None:
+                out.append(alias)
         return tuple(out)
 
     def _extra_meta(self, world_seed: int, lexicon: Lexicon, counts: dict[str, int]) -> dict[str, Any]:
