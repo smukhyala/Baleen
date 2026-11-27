@@ -27,15 +27,59 @@ A string is **universal** if both hold on validation environments:
 - the false-claim rate on null worlds: `f4_latent` with `p_shared = 0`, and `f1_strict`
 - the detection rate as a function of `p_shared`
 
-## Primary endpoint (DRAFT; finalized and committed before any test-split run in Task 12)
+## Primary endpoint (FINAL; committed before any test-split run)
 
-- **Contrast:** Δ = mean `episode_score(evolution) − episode_score(random_search[uniform])`.
+**What is compared**
+- **Contrast:** Δ = mean `episode_score(evolution) − episode_score(random_uniform)`.
+- **Metric:** `episode_score` is the sum of credited TRUE reward over the distinct canonical
+  answers of one test question, taken from the truth table. It is never computed from revealed
+  rewards.
 - **Setting:** static-transfer regime, K = 5 submissions per question, discovery budget D = 2000.
-- **Families:** `f1_fuzzy` and `f4_latent` (`p_shared = 0.4`), each tested separately.
-- **Pairing:** methods are paired on identical test environments; the unit is the held-out
-  environment (natural families) or the world (f4).
-- **CI:** 95% hierarchical cluster bootstrap (partition → environment, 2000 resamples).
-- **Multiplicity:** Holm correction across the two families.
-- **Decision rule:** H2 is supported in a family if its Holm-adjusted two-sided CI excludes 0
-  with Δ > 0. It is contradicted if the CI excludes 0 with Δ < 0. Otherwise it is inconclusive.
-- **Everything else is exploratory.**
+
+**Families**, each tested separately:
+- `f1_fuzzy`, from `configs/exp01_f1_fuzzy.yaml`
+- `f4_latent` with `p_shared = 0.4`, from `configs/exp01_f4_latent.yaml`, variant `p_shared=0.4`
+
+**Methods (frozen)**
+- `evolution`: `{pop: 16, offspring: 32, immigrants: 0.25}`, with all other evolution params
+  at their defaults (m = 4, rerank 20% of D on 8 val questions, pool 128).
+- `random_uniform`: `random_search` with the uniform generator and the same m, rerank and pool
+  settings.
+- Both pools are deployed with `pool_diversity_radius = 1`. These choices come from validation
+  pilots (`results/pilot/`, `docs/experiment_log.md`).
+
+**Replication**
+- **f1:** 6 category partitions × 30 test environments, with 5 discovery seeds.
+- **f4:** 30 independent worlds × 10 test environments, with 3 discovery seeds.
+- **Seeds:** `root_seed = 20261127` and `test_seed = 31415926`. The test seed was never used
+  before this commit.
+- **Near-duplicates:** test-split members within edit distance 1 of any train member are
+  excluded from test environments.
+
+**Test**
+- Paired hierarchical cluster bootstrap with leaves = (partition or world, test env).
+  Each leaf's value is averaged over its questions and discovery seeds.
+- 2000 resamples, seed 20261127, via `scripts/analyze_exp01.py`.
+
+**Multiplicity:** Holm correction across the two families.
+
+**Decision rule**
+- H2 is **supported** in a family if Holm-adjusted p < 0.05 and Δ > 0.
+- It is **contradicted** if Holm-adjusted p < 0.05 and Δ < 0.
+- Otherwise it is **inconclusive**.
+
+**Secondary analyses (exploratory)**
+- Every other (family, variant, D, K, method) contrast against `random_uniform` in Exp-1.
+  Holm correction is applied across all of them together.
+- All of Exp-2, Exp-3 and Exp-4.
+
+**Config hashes at registration** (`ExperimentConfig.config_hash()`, which excludes `n_workers`):
+
+| Config | Hash |
+|---|---|
+| exp01_f1_fuzzy | `34a208d6ad2af4231659b619e08c33109c5a6674819ff8b5aa036f419db0b536` |
+| exp01_f1_strict | `715b09fd9f74f86d2e547e273a66d8220f0b76951339e17ecc28afa2a950bdf0` |
+| exp01_f2_aliases | `22fd0c8b6e06c97549f07ca1aa0a9f4f5526da26451148689299c67a1aa8ecec` |
+| exp01_f3_mixed | `140a0cea423b35c10085008fdc0ca76f46600a06b85841ee2af4b161bed775cc` |
+| exp01_f3_misspec | `66ca014cb02eec3e2aa99c8161d1f245c1d9dde05ccb31a705a427a9f5bcbcc7` |
+| exp01_f4_latent | `84104c4c61c09b5e095c57e6c983404dccf7dcb54f44e3071bc39a2e6bd063ae` |

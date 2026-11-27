@@ -1,0 +1,20 @@
+# Tiny end-to-end run for pipeline checks. Uses the RETIRED development seeds (root 1 / test 1001),
+# never the pre-registered ones, so its outputs carry no evidential weight.
+name: smoke
+root_seed: 1
+test_seed: 1001
+family: {name: f1_fuzzy}
+partitions: 1
+n_envs: {train: 4, val: 2, test: 3}
+discovery:
+  methods:
+    - {name: random_search, label: random_uniform}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25}, label: evolution}
+    - {name: fixed_known, label: fixed_known}
+  budgets: [500]
+  seeds: 1
+reward_model: null
+regime: static
+K: [1, 5]
+pool_diversity_radius: 1
+n_workers: 1
