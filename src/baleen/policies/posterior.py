@@ -2,7 +2,8 @@
 
 Model of the credited reward of arm ``a`` in question ``q`` of one run::
 
-    r(a, q) = mu0(a, q) + phi(a) . w + eps,   w ~ N(0, (noise_std^2 / ridge) I),   eps ~ N(0, noise_std^2)
+    r(a, q) = mu0(a, q) + phi(a) . w + u_a + eps
+    w ~ N(0, (noise_std^2 / ridge) I),   u_a ~ N(0, tau^2) iid per arm,   eps ~ N(0, noise_std^2)
 
 - ``mu0`` / ``sigma0`` is the per-(arm, question) **prior**. With a reward model it is
   ``mean = model.predict(pool_strings, context).expected`` and
@@ -19,8 +20,27 @@ Model of the credited reward of arm ``a`` in question ``q`` of one run::
   64 dims, unit-normalized). It is shared by all questions of one run, updated by rank-1
   precision updates, and reset at ``begin_run``. It learns how this environment deviates from
   the prior (e.g. "length-5 strings ending in -os do better here than predicted").
-- Posterior for an unsubmitted arm: ``mean = mu0 + phi . m`` and
-  ``std = sqrt(sigma0^2 + phi' S phi)``. ``std`` is epistemic only (no observation noise).
+- ``u_a`` (``per_arm_tau = tau``; 0 disables it) is a per-arm residual shared by every
+  question of the run: the hidden matcher is shared, so a string that scored on earlier
+  questions is direct evidence for that same arm later. It resets at ``begin_run``.
+
+The joint posterior over ``(w, u)`` is computed EXACTLY (it equals the augmented regression
+on ``[phi(a), onehot(a)]``) without a 576-dim matrix, by integrating out the independent
+``u_a``. With ``n_a`` observations of arm ``a`` and residual sum ``Y_a``:
+
+- ``w`` has a 64-dim Gaussian posterior: each arm contributes one aggregated observation
+  ``Y_a / n_a`` with weight ``g_a = n_a / (sigma^2 + n_a tau^2)``. Precision
+  ``ridge/sigma^2 I + sum_a g_a phi_a phi_a'``; one new observation changes ``g_a`` by
+  ``sigma^2 / (d_old d_new)`` with ``d = sigma^2 + n tau^2``, a rank-1 update.
+- given ``w``, ``u_a ~ N(s_a (Y_a/n_a - phi_a . w), v_a)`` independently, with shrinkage
+  ``s_a = n_a tau^2 / d_a`` and ``v_a = tau^2 sigma^2 / d_a``.
+
+So for arm ``a``: ``mean = mu0 + (1 - s_a) phi_a . m + tau^2 Y_a / d_a`` and
+``std = sqrt(sigma0^2 + (1 - s_a)^2 phi_a' S phi_a + v_a)``; an arm never tried in this run has
+``s_a = 0``, ``v_a = tau^2``. ``std`` is epistemic only (no observation noise). Thompson draws
+``w ~ N(m, S)`` and then each ``u_a`` from its conditional, which is an exact joint draw. With
+``tau = 0`` every formula reduces to the shared-only model and the code takes the original
+arithmetic path, so the ablation is bitwise identical to the pre-``per_arm_tau`` policies.
 
 Feedback handling (``PosteriorPolicy.observe``):
 
@@ -106,9 +126,17 @@ def empirical_prior(pool: Sequence[PoolEntry], floor: float, scale: float) -> tu
 class ArmPosterior:
     """Prior per (arm, question) plus a run-level Bayesian linear residual model."""
 
-    def __init__(self, arm_features: np.ndarray, noise_std: float = 3.0, ridge: float = 4.0) -> None:
+    def __init__(
+        self,
+        arm_features: np.ndarray,
+        noise_std: float = 3.0,
+        ridge: float = 4.0,
+        per_arm_tau: float = 0.0,
+    ) -> None:
         if noise_std <= 0.0 or ridge <= 0.0:
             raise ValueError("noise_std and ridge must be positive")
+        if per_arm_tau < 0.0:
+            raise ValueError("per_arm_tau must be non-negative")
         self.phi = np.asarray(arm_features, dtype=np.float64)
         if self.phi.ndim != 2:
             raise ValueError("arm_features must be a 2-d array")
@@ -116,6 +144,7 @@ class ArmPosterior:
         self.dim = self.phi.shape[1]
         self.noise_var = float(noise_std) ** 2
         self.ridge = float(ridge)
+        self.tau2 = float(per_arm_tau) ** 2
         self.reset()
 
     def reset(self) -> None:
@@ -124,6 +153,8 @@ class ArmPosterior:
         self.b = np.zeros(self.dim, dtype=np.float64)
         self.prior_mean = np.zeros(self.n_arms, dtype=np.float64)
         self.prior_std = np.zeros(self.n_arms, dtype=np.float64)
+        self.arm_count = np.zeros(self.n_arms, dtype=np.float64)
+        self.arm_residual_sum = np.zeros(self.n_arms, dtype=np.float64)
         self.n_updates = 0
         self._refresh()
 
@@ -132,6 +163,11 @@ class ArmPosterior:
         self.w_mean = cho_solve((self._chol, True), self.b)
         self.w_cov = cho_solve((self._chol, True), np.eye(self.dim))
         self._residual_var = np.sum((self.phi @ self.w_cov) * self.phi, axis=1)
+        # per-arm term: shrinkage s_a, offset s_a * mean residual, conditional variance v_a
+        denom = self.noise_var + self.arm_count * self.tau2
+        self._shrink = self.arm_count * self.tau2 / denom
+        self._arm_offset = self.tau2 * self.arm_residual_sum / denom
+        self._arm_var = self.tau2 * self.noise_var / denom
 
     def set_prior(self, mean: np.ndarray, std: np.ndarray) -> None:
         """Set the per-arm prior for the current question (residual state is kept)."""
@@ -146,16 +182,34 @@ class ArmPosterior:
         """Rank-1 precision update with the residual of one observed reward."""
         x = self.phi[arm]
         residual = float(reward) - float(self.prior_mean[arm])
-        self.precision += np.outer(x, x) / self.noise_var
-        self.b += x * (residual / self.noise_var)
+        if self.tau2 == 0.0:
+            self.precision += np.outer(x, x) / self.noise_var
+            self.b += x * (residual / self.noise_var)
+        else:
+            n_old = self.arm_count[arm]
+            y_old = self.arm_residual_sum[arm]
+            d_old = self.noise_var + n_old * self.tau2
+            d_new = self.noise_var + (n_old + 1.0) * self.tau2
+            self.precision += np.outer(x, x) * (self.noise_var / (d_old * d_new))
+            self.b += x * ((y_old + residual) / d_new - y_old / d_old)
+        self.arm_count[arm] += 1.0
+        self.arm_residual_sum[arm] += residual
         self.n_updates += 1
         self._refresh()
 
     def mean(self) -> np.ndarray:
-        return self.prior_mean + self.phi @ self.w_mean
+        shared = self.phi @ self.w_mean
+        if self.tau2 == 0.0:
+            return self.prior_mean + shared
+        return self.prior_mean + (1.0 - self._shrink) * shared + self._arm_offset
 
     def std(self) -> np.ndarray:
-        return np.sqrt(np.maximum(self.prior_std**2 + self._residual_var, 0.0))
+        if self.tau2 == 0.0:
+            variance = self.prior_std**2 + self._residual_var
+        else:
+            keep = 1.0 - self._shrink
+            variance = self.prior_std**2 + keep * keep * self._residual_var + self._arm_var
+        return np.sqrt(np.maximum(variance, 0.0))
 
     def sample(
         self,
@@ -163,14 +217,22 @@ class ArmPosterior:
         base_mean: np.ndarray | None = None,
         base_std: np.ndarray | None = None,
     ) -> np.ndarray:
-        """One joint posterior draw: base + phi . w~ + base_std * z, with w~ ~ N(m, S)."""
+        """One exact joint posterior draw of every arm's reward.
+
+        ``w~ ~ N(m, S)``; then per arm ``base + (1 - s) phi . w~ + s * mean_residual`` plus
+        independent noise with variance ``base_std^2 + v`` (the per-(arm, question) prior spread
+        and the conditional per-arm residual).
+        """
         mean = self.prior_mean if base_mean is None else np.asarray(base_mean, dtype=np.float64)
         spread = self.prior_std if base_std is None else np.asarray(base_std, dtype=np.float64)
         z_weights = rng.standard_normal(self.dim)
         # precision = L L^T, so w = m + L^{-T} z has covariance precision^{-1}
         w = self.w_mean + solve_triangular(self._chol.T, z_weights, lower=False)
         z_arms = rng.standard_normal(self.n_arms)
-        return mean + self.phi @ w + spread * z_arms
+        if self.tau2 == 0.0:
+            return mean + self.phi @ w + spread * z_arms
+        noise = np.sqrt(spread**2 + self._arm_var)
+        return mean + (1.0 - self._shrink) * (self.phi @ w) + self._arm_offset + noise * z_arms
 
 
 class PosteriorPolicy(PoolPolicy):
@@ -183,6 +245,7 @@ class PosteriorPolicy(PoolPolicy):
     - ``prior_std_floor`` (0.5): added in quadrature to the model's ``expected_std``
     - ``empirical_scale`` (3.0): spread of the no-model empirical prior at n = 0
     - ``online`` (True): ``False`` freezes the residual model (prior-only ranking ablation)
+    - ``per_arm_tau`` (2.0): prior std of the per-arm residual ``u_a``; 0 disables it (ablation)
     """
 
     def __init__(
@@ -192,10 +255,14 @@ class PosteriorPolicy(PoolPolicy):
         prior_std_floor: float = 0.5,
         empirical_scale: float = 3.0,
         online: bool = True,
+        per_arm_tau: float = 2.0,
     ) -> None:
         super().__init__()
         if prior_std_floor < 0.0 or empirical_scale < 0.0:
             raise ValueError("prior_std_floor and empirical_scale must be non-negative")
+        if per_arm_tau < 0.0:
+            raise ValueError("per_arm_tau must be non-negative")
+        self.per_arm_tau = float(per_arm_tau)
         self.noise_std = float(noise_std)
         self.ridge = float(ridge)
         self.prior_std_floor = float(prior_std_floor)
@@ -212,7 +279,12 @@ class PosteriorPolicy(PoolPolicy):
     ) -> None:
         super().begin_run(pool, model, rng)
         arms = self._require_arms()
-        self.posterior = ArmPosterior(arm_features(arms.strings), noise_std=self.noise_std, ridge=self.ridge)
+        self.posterior = ArmPosterior(
+            arm_features(arms.strings),
+            noise_std=self.noise_std,
+            ridge=self.ridge,
+            per_arm_tau=self.per_arm_tau,
+        )
         self._empirical = None
         if model is None:
             self._empirical = empirical_prior(arms.entries, self.prior_std_floor, self.empirical_scale)

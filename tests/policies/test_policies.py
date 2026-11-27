@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Sequence
 
 import numpy as np
@@ -23,6 +24,7 @@ POLICY_SPECS = {
 ADAPTIVE = ["greedy", "eps_greedy", "ucb", "thompson"]
 CTX = Context(env_id="e0", question_id="q0", question_text="Name a fruit")
 CTX2 = Context(env_id="e0", question_id="q1", question_text="Name a color")
+CTX3 = Context(env_id="e0", question_id="q2", question_text="Name a planet")
 
 POOL_STRINGS = [
     "lemon", "mango", "apple", "lemmn", "mauve", "teal", "red", "rad", "mangu", "aple",
@@ -470,3 +472,110 @@ def test_nan_model_predictions_are_filled(label):
         policy.observe(fb(action.string, True, 2.0))
     assert sorted(chosen) == ["good", "nanny", "okay"]
     assert np.all(np.isfinite(policy.posterior.mean()))
+
+
+# ---------------------------------------------------------------- per-arm residual term
+
+# Recorded from the policies BEFORE per_arm_tau existed (same scenario as _golden_run):
+# (blake2b digest of posterior mean/std bytes after every question, submitted strings).
+PRE_PER_ARM_GOLDENS = {
+    ("greedy", "none"): ("313df92872d8bd10", ['lemon', 'lemmn', 'mango', 'apple', 'mangu', 'zzzzz', 'lemon', 'mango', 'lemmn', 'apple', 'mangu', 'mauve', 'lemon', 'lemmn', 'mango', 'apple', 'mangu', 'zzzzz', 'lemon', 'mango', 'lemmn', 'apple', 'mangu', 'mauve']),
+    ("greedy", "fake"): ("de0820dc6eed687b", ['lemons', 'zzzzz', 'teals', 'lemon', 'mango', 'apple', 'lemons', 'mango', 'lemon', 'mangu', 'mauve', 'mavue', 'lemons', 'zzzzz', 'teals', 'lemon', 'mango', 'apple', 'lemons', 'mango', 'lemon', 'mangu', 'mauve', 'mavue']),
+    ("eps_greedy", "none"): ("382de6458ceef766", ['lemon', 'lemmn', 'mango', 'aple', 'apple', 'mauve', 'lemon', 'mango', 'lemmn', 'qqqq', 'rad', 'lemons', 'lemon', 'lemmn', 'teal', 'mango', 'apple', 'mangu', 'lemon', 'mango', 'lemmn', 'apple', 'mangu', 'zzzzz']),
+    ("eps_greedy", "fake"): ("9a36bcfb2c6b9f1a", ['lemons', 'zzzzz', 'teals', 'red', 'lemon', 'mango', 'lemons', 'mango', 'lemon', 'zzzzz', 'red', 'qqqq', 'lemons', 'zzzzz', 'lemmn', 'teals', 'lemon', 'mango', 'lemons', 'mango', 'lemon', 'apple', 'mangu', 'teal']),
+    ("ucb", "none"): ("c1479bcc31613685", ['lemon', 'lemmn', 'mango', 'apple', 'mangu', 'zzzzz', 'lemon', 'mango', 'lemmn', 'mangu', 'mauve', 'mavue', 'lemon', 'lemmn', 'mango', 'apple', 'mangu', 'zzzzz', 'lemon', 'mango', 'lemmn', 'mangu', 'mauve', 'mavue']),
+    ("ucb", "fake"): ("69dacde92d7ce677", ['lemons', 'zzzzz', 'teals', 'lemon', 'mango', 'apple', 'lemons', 'mango', 'lemon', 'mangu', 'teal', 'qqqq', 'lemons', 'zzzzz', 'teals', 'lemon', 'mango', 'apple', 'lemons', 'mango', 'lemon', 'mangu', 'teal', 'qqqq']),
+    ("thompson", "none"): ("153dc4ccddf4ef36", ['apple', 'rad', 'lemon', 'teal', 'zzzzz', 'lemmn', 'mangu', 'qqqq', 'zzzzz', 'rad', 'mauve', 'mavue', 'apple', 'teals', 'mango', 'mangu', 'zzzzz', 'mauve', 'apple', 'red', 'lemmn', 'rad', 'mauve', 'mavue']),
+    ("thompson", "fake"): ("0acd08826620e7d1", ['mangu', 'rad', 'lemons', 'zzzzz', 'lemon', 'lemmn', 'mangu', 'qqqq', 'teals', 'lemons', 'apple', 'mavue', 'apple', 'teals', 'mango', 'mangu', 'teal', 'zzzzz', 'apple', 'rad', 'lemon', 'lemons', 'mauve', 'mavue']),
+}  # fmt: skip
+
+
+def _golden_run(policy: Policy, model: RewardModel | None) -> tuple[str, list[str]]:
+    pool = make_pool(POOL_STRINGS)
+    seq: list[str] = []
+    digest = hashlib.blake2b(digest_size=8)
+    for env_index in range(2):
+        env = FakeEnvironment(env_id=f"g-{env_index}", split="test", salt=f"gs{env_index}")
+        policy.begin_run(pool, model, np.random.default_rng(40 + env_index))
+        for context in env.contexts():
+            handle = open_episode(
+                env, context.question_id, 6, ListRecorder(), np.random.default_rng(50 + env_index), episode_id="g"
+            )
+            policy.begin_question(context, handle.budget_remaining)
+            while not handle.done:
+                action = policy.select()
+                if action.kind == "stop":
+                    break
+                policy.observe(handle.submit(action.string))
+                seq.append(action.string)
+            digest.update(policy.posterior.mean().tobytes())
+            digest.update(policy.posterior.std().tobytes())
+    return digest.hexdigest(), seq
+
+
+@pytest.mark.parametrize("key", sorted(PRE_PER_ARM_GOLDENS))
+def test_per_arm_tau_zero_recovers_previous_behavior_exactly(key):
+    label, model_label = key
+    model = FakeRewardModel() if model_label == "fake" else None
+    policy = build(label, per_arm_tau=0.0)
+    assert _golden_run(policy, model) == PRE_PER_ARM_GOLDENS[key]
+    # and the default (per-arm term on) really is a different policy on the same scenario
+    if label in ("greedy", "ucb"):
+        assert _golden_run(build(label), model)[0] != PRE_PER_ARM_GOLDENS[key][0]
+
+
+def test_arm_that_scored_ranks_above_identical_untried_arm_next_question():
+    # identical arm features (length 5, suffixes "s"/"os") and identical model priors;
+    # the untried twin comes FIRST in the pool, so it wins every tie
+    pool = make_pool(["xyzos", "abcos", "qqqqk"])
+    model = StubModel({"xyzos": 2.0, "abcos": 2.0, "qqqqk": 2.0})
+    for tau, expected_first in ((2.0, "abcos"), (0.0, "xyzos")):
+        policy = build("greedy", per_arm_tau=tau)
+        policy.begin_run(pool, model, np.random.default_rng(0))
+        policy.begin_question(CTX, 3)
+        policy.observe(fb("abcos", True, 9.0))
+        policy.begin_question(CTX2, 3)
+        if tau > 0.0:
+            assert _greedy_mean(policy, "abcos") > _greedy_mean(policy, "xyzos")
+        else:
+            assert _greedy_mean(policy, "abcos") == _greedy_mean(policy, "xyzos")
+        assert policy.select().string == expected_first
+
+
+def test_thompson_samples_the_per_arm_term():
+    pool = make_pool(["xyzos", "abcos"])
+    model = StubModel({"xyzos": 2.0, "abcos": 2.0})
+    counts = {}
+    for tau in (0.0, 2.0):
+        winner_first = 0
+        for seed in range(200):
+            policy = build("thompson", per_arm_tau=tau)
+            policy.begin_run(pool, model, np.random.default_rng(seed))
+            for context in (CTX, CTX2):  # "abcos" scored on two earlier questions
+                policy.begin_question(context, 2)
+                policy.observe(fb("abcos", True, 10.0))
+            policy.begin_question(CTX3, 2)
+            if policy.select().string == "abcos":
+                winner_first += 1
+        counts[tau] = winner_first
+    assert 70 < counts[0.0] < 130  # shared-only: the twins are exchangeable
+    assert counts[2.0] > 150  # the per-arm draw favours the arm that scored
+
+
+@pytest.mark.parametrize("label", ADAPTIVE)
+def test_per_arm_state_resets_and_skips_masked_and_duplicates(label):
+    pool = make_pool(["abcos", "xyzos"])
+    model = StubModel({"abcos": 2.0, "xyzos": 2.0})
+    policy = build(label, per_arm_tau=2.0)
+    policy.begin_run(pool, model, np.random.default_rng(0))
+    policy.begin_question(CTX, 2)
+    policy.observe(fb("abcos", True, None))
+    policy.observe(fb("abcos", True, 0.0, duplicate=True))
+    assert np.all(policy.posterior.arm_count == 0.0)
+    policy.observe(fb("abcos", True, 9.0))
+    assert policy.posterior.arm_count[policy.arms.index["abcos"]] == 1.0
+    policy.begin_run(pool, model, np.random.default_rng(0))
+    policy.begin_question(CTX2, 2)
+    assert np.all(policy.posterior.arm_count == 0.0)
+    assert _greedy_mean(policy, "abcos") == pytest.approx(2.0)
+    assert _greedy_mean(policy, "xyzos") == pytest.approx(2.0)

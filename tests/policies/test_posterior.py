@@ -159,3 +159,80 @@ def test_empirical_prior_nan_falls_back_to_defined_average():
     assert mean[2] == pytest.approx(4.0)
     assert std[2] == pytest.approx(np.sqrt(0.25 + 9.0))
     assert np.all(np.isfinite(mean)) and np.all(np.isfinite(std))
+
+
+# ---------------------------------------------------------------- per-arm residual term
+
+
+def _strings(n: int) -> list[str]:
+    out = []
+    for i in range(n):
+        out.append("x" * (1 + i % 4) + chr(97 + i % 3) + chr(97 + i % 2))
+    return out
+
+
+def test_per_arm_term_matches_augmented_joint_regression():
+    rng = np.random.default_rng(1)
+    strings = _strings(12)  # many arms share features, so the arm term matters
+    phi = arm_features(strings)
+    n_arms = len(strings)
+    noise_std, ridge, tau = 2.0, 3.0, 1.5
+    prior_mean = rng.normal(size=n_arms)
+    prior_std = np.abs(rng.normal(size=n_arms))
+    post = ArmPosterior(phi, noise_std=noise_std, ridge=ridge, per_arm_tau=tau)
+    post.set_prior(prior_mean, prior_std)
+    arms = rng.integers(0, 5, size=25)  # repeated pulls of a few arms, never-tried arms remain
+    rewards = rng.normal(loc=3.0, scale=2.0, size=25)
+    for arm, reward in zip(arms, rewards, strict=True):
+        post.update(int(arm), float(reward))
+
+    # brute force: theta = [w, u] with features [phi(a), onehot(a)]
+    augmented = np.hstack([phi, np.eye(n_arms)])
+    prior_precision = np.diag(np.concatenate([np.full(PHI_DIM, ridge / noise_std**2), np.full(n_arms, 1 / tau**2)]))
+    X = augmented[arms]
+    y = rewards - prior_mean[arms]
+    precision = prior_precision + X.T @ X / noise_std**2
+    cov = np.linalg.inv(precision)
+    theta = cov @ X.T @ y / noise_std**2
+    expected_mean = prior_mean + augmented @ theta
+    expected_var = prior_std**2 + np.sum((augmented @ cov) * augmented, axis=1)
+    assert np.allclose(post.mean(), expected_mean)
+    assert np.allclose(post.std() ** 2, expected_var)
+
+
+def test_per_arm_term_separates_identical_arms():
+    post = ArmPosterior(arm_features(["abcos", "xyzos"]), noise_std=3.0, ridge=4.0, per_arm_tau=2.0)
+    post.set_prior(np.zeros(2), np.full(2, 0.5))
+    initial_std = post.std().copy()
+    assert np.allclose(initial_std, np.sqrt(0.25 + 9.0 / 4.0 + 4.0))  # never tried: v_a = tau^2
+    post.update(0, 8.0)
+    mean = post.mean()
+    assert mean[0] > mean[1] > 0.0  # the tried arm gains more; the twin gains via shared w
+    assert post.std()[0] < post.std()[1] < initial_std[1] + 1e-12
+    shared_only = ArmPosterior(arm_features(["abcos", "xyzos"]), noise_std=3.0, ridge=4.0)
+    shared_only.set_prior(np.zeros(2), np.full(2, 0.5))
+    shared_only.update(0, 8.0)
+    assert shared_only.mean()[0] == shared_only.mean()[1]
+
+
+def test_per_arm_sample_moments_and_reset():
+    post = ArmPosterior(arm_features(["bonos", "tonos", "ab"]), noise_std=1.0, ridge=1.0, per_arm_tau=1.5)
+    post.set_prior(np.zeros(3), np.full(3, 0.3))
+    post.update(0, 5.0)
+    post.update(0, 4.0)
+    rng = np.random.default_rng(9)
+    draws = []
+    for _ in range(6000):
+        draws.append(post.sample(rng))
+    stack = np.vstack(draws)
+    assert np.allclose(stack.mean(axis=0), post.mean(), atol=0.08)
+    assert np.allclose(stack.std(axis=0), post.std(), rtol=0.05)
+    post.reset()
+    post.set_prior(np.zeros(3), np.full(3, 0.3))
+    assert np.all(post.arm_count == 0.0) and np.all(post.arm_residual_sum == 0.0)
+    assert np.allclose(post.mean(), 0.0)
+
+
+def test_per_arm_tau_validated():
+    with pytest.raises(ValueError):
+        ArmPosterior(arm_features(["a"]), per_arm_tau=-1.0)

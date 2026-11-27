@@ -24,8 +24,9 @@ class UCBPolicy(PosteriorPolicy):
         prior_std_floor: float = 0.5,
         empirical_scale: float = 3.0,
         online: bool = True,
+        per_arm_tau: float = 2.0,
     ) -> None:
-        super().__init__(noise_std, ridge, prior_std_floor, empirical_scale, online)
+        super().__init__(noise_std, ridge, prior_std_floor, empirical_scale, online, per_arm_tau)
         if beta < 0.0:
             raise ValueError("beta must be non-negative")
         self.beta = float(beta)
@@ -56,8 +57,9 @@ class ThompsonPolicy(PosteriorPolicy):
         prior_std_floor: float = 0.5,
         empirical_scale: float = 3.0,
         online: bool = True,
+        per_arm_tau: float = 2.0,
     ) -> None:
-        super().__init__(noise_std, ridge, prior_std_floor, empirical_scale, online)
+        super().__init__(noise_std, ridge, prior_std_floor, empirical_scale, online, per_arm_tau)
         self.member_expected: np.ndarray | None = None
 
     def begin_question(self, context: Context, budget: int) -> None:
