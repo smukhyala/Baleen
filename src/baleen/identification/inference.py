@@ -15,7 +15,8 @@ for a new answer is uninformative. Revealed answers are then added to K.
 query, so under h: if h maps x to a known answer, P(that answer) = 1 - pi_new and
 P(new answer) = pi_new; if h rejects x on K, P(reject) = 1 - pi_new and P(new) = pi_new. Each
 row is smoothed as ``(1 - epsilon) * p + epsilon / n_outcomes``. ``predictive`` collapses the
-outcomes to {reject, same_as_anchor, other}.
+outcomes to {reject, same_as_anchor, other}; ``duplicate_probability`` is the posterior mass on
+the known-answer outcomes (x would repeat an answer already revealed in that question).
 
 Scoring against ground truth is done by pure functions that take the truth as an ARGUMENT
 (``score_posterior``, ``score_predictions``); this module never touches hidden state.
@@ -204,6 +205,34 @@ class HypothesisPosterior:
         mixture = probs @ rows
         value = float(_entropy(mixture) - probs @ _entropy(rows, axis=1))
         return max(value, 0.0)
+
+    def duplicate_probability(self, x: str, context_key: str) -> float:
+        """Posterior predictive probability that ``x`` autocorrects to an ALREADY-KNOWN answer.
+
+        With ``K`` the k known answers of ``context_key`` (revealed by the agent's own queries)
+        and ``m_h = 1`` when hypothesis h maps ``x`` to some answer in ``K`` (else 0)::
+
+            P(dup | x) = sum_h p(h) * [ (1 - epsilon) * (1 - pi_new) * m_h + epsilon * k / (k + 2) ]
+
+        This is exactly the mass ``outcome_matrix`` puts on its k known-answer outcomes (the
+        same pi_new / epsilon conventions: an unknown pool member may still catch ``x`` with
+        probability pi_new, and each row is smoothed uniformly over the k + 2 outcomes). It is
+        0 when no answer is known (k = 0) and at most ``(1 - epsilon)(1 - pi_new) + epsilon``.
+
+        A pure function of the posterior and the known answers. Known answers whose text was
+        never revealed cannot be simulated and are ignored. In a submit-only game every known
+        answer is a credited one, so this is the probability that submitting ``x`` scores 0 as
+        a repeat; answers revealed only by non-scoring probe-channel queries are known but not
+        credited, so there it over-states the repeat probability.
+        """
+        known = self.known_answers(context_key)
+        k = len(known)
+        if k == 0:
+            return 0.0
+        mapped = (self.hset.predict(x, known) >= 0).astype(np.float64)
+        per_hypothesis = (1.0 - self.epsilon) * (1.0 - self.pi_new) * mapped + self.epsilon * k / (k + 2)
+        value = float(self.probs @ per_hypothesis)
+        return min(max(value, 0.0), 1.0)
 
 
 def predict_outcomes(
