@@ -1,0 +1,68 @@
+src/baleen/policies/bandits.py
+  s_a4d3a866a2ccfe::t_8f963f8856a235 1-71,73-74,77-89
+  s_a4d3a866a2ccfe::t_59ce70c800181c 72,75-76
+tests/models/test_reward.py
+  s_a4d3a866a2ccfe::t_82d265fe99af9c 1-10,12-355
+  s_a4d3a866a2ccfe::t_7fffae692cf988 11
+  s_a4d3a866a2ccfe::t_4b3f740d1ddec2 367-382
+  s_a4d3a866a2ccfe::t_8e15f585b4392e 356-366
+src/baleen/policies/ranking.py
+  s_a4d3a866a2ccfe::t_2d50413d97f226 1-19
+src/baleen/policies/greedy.py
+  s_a4d3a866a2ccfe::t_77ee4023c56e52 1-49
+tests/policies/test_posterior.py
+  s_a4d3a866a2ccfe::t_919ab7ea1c97bd 8
+  s_a4d3a866a2ccfe::t_4b3f740d1ddec2 136-161
+  s_a4d3a866a2ccfe::t_376b716ac233d5 1-7,9-135
+src/baleen/policies/random_policy.py
+  s_a4d3a866a2ccfe::t_b3744296aa89cf 1-16
+tests/models/test_calibration.py
+  s_a4d3a866a2ccfe::t_a5129d2c11df30 1-62
+tests/policies/test_policies.py
+  s_a4d3a866a2ccfe::t_d3e7c5e8dc17e1 359-363,369
+  s_a4d3a866a2ccfe::t_4b3f740d1ddec2 429-472
+  s_a4d3a866a2ccfe::t_4bfd8452091747 1-12,14-358,364-368,370-428
+  s_a4d3a866a2ccfe::t_919ab7ea1c97bd 13
+tests/models/test_features.py
+  s_a4d3a866a2ccfe::t_b66a7599965d2a 1-146
+src/baleen/policies/posterior.py
+  s_a4d3a866a2ccfe::t_59ce70c800181c 10,12-16,67-86,88-92,95-96,99,103,228,233-235
+  s_a4d3a866a2ccfe::t_89e56de6e34169 1-9,11,17-66,87,93-94,97-98,100-102,104-227,229-232,236-257
+src/baleen/policies/base.py
+  s_a4d3a866a2ccfe::t_fcc49040478892 1-124
+src/baleen/models/reward.py
+  s_a4d3a866a2ccfe::t_10bfc0f35618d0 1-31,33-42,44-100,104,106-135,142-152,154-160,167-358,367,378-404,411-483,485-505,507-514
+  s_a4d3a866a2ccfe::t_acc299e072419b 32,43,101-103,105,136-141,153,161-166,359-366,368-377,405-410,484,506
+src/baleen/models/uncertainty.py
+  s_a4d3a866a2ccfe::t_14f7f8b156feba 1-152
+src/baleen/models/features.py
+  s_a4d3a866a2ccfe::t_ba07ae4181a256 1-253
+src/baleen/policies/__init__.py
+  s_a4d3a866a2ccfe::t_af457a43eabfdd 1-6
+src/baleen/models/__init__.py
+  s_a4d3a866a2ccfe::t_725cf9b8f4d410 1-5
+src/baleen/models/calibration.py
+  s_a4d3a866a2ccfe::t_25ec308d359f8c 1-69
+tests/models/test_uncertainty.py
+  s_a4d3a866a2ccfe::t_ba9c58d6d85c6c 162
+  s_a4d3a866a2ccfe::t_fe0ed0513e8451 1-13,15-161,163-175
+  s_a4d3a866a2ccfe::t_7fffae692cf988 14
+pyproject.toml
+  s_a4d3a866a2ccfe::t_76f01f2479177d 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1344a18b854af47f6c9d1d859c7ac8749c5d6d70",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
