@@ -1,0 +1,27 @@
+src/baleen/plugins.py
+  s_a4d3a866a2ccfe::t_df0fa2941d75c6 1-40
+docs/research_plan.md
+  s_a4d3a866a2ccfe::t_94240e947c5c18 1-63
+docs/hypotheses.md
+  s_a4d3a866a2ccfe::t_090de2fda444bd 1-41
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_82d66f9838c51c 1-9
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_a1dfe6c07cbe57 1-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6bfa24c59373ca6c0e0614a1620af142530e0837",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "unknown"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
