@@ -1,0 +1,14 @@
+.gitignore
+  h_4581467d0ac741 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b70e035c84cd94aedd3142d9f19252cec3024fdf",
+  "prompts": {},
+  "humans": {
+    "h_4581467d0ac741": {
+      "author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
