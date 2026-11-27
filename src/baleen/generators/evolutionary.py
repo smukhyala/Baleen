@@ -5,8 +5,10 @@ Each generation:
 1. Samples m fresh train contexts, shared by the whole generation (common random numbers).
 2. Breeds ``offspring`` distinct children (mutation, or crossover with prob ``crossover``)
    from binary-tournament parents. A fraction ``immigrants`` of the children are instead
-   fresh uniform random strings (default 0.0: off), which lets the search leave regions
-   with no fitness signal. Children never duplicate a population string. With a
+   fresh strings from the init generator (default 0.0: off), which lets the search leave
+   regions with no fitness signal. Children never duplicate a population string; if
+   breeding cannot find enough distinct children, the shortfall is filled from the init
+   generator too. With a
    surrogate, ``prescreen_factor x offspring`` children are bred and only the top
    ``offspring`` by ``predict(strings, None).expected`` are queried, so the query budget
    equals the non-surrogate run's.
@@ -20,7 +22,18 @@ Each generation:
      other, which preserves families of distinct promising strings.
    - ``diversity=False`` (ablation): (mu + lambda) truncation to the ``pop`` fittest.
 
-The initial population is uniform random strings; the known-string baseline is never used.
+The initial population, immigrants and fill-up children come from the init generator.
+By default (``init_generator=None``) that is ``UniformGenerator(min_len, max_len)``, i.e.
+uniform random strings, exactly as before the option existed (pinned bit-for-bit in
+``tests/generators/test_evolution_init.py``). ``init_generator`` may instead name any
+registered input-space generator as a ComponentSpec-like dict, e.g.
+``{"name": "freq_weighted", "params": {}}``. This is an exploratory follow-up to Exp-1:
+does the search add value over the prior? The spec's ``min_len``/``max_len`` default to
+evolution's. Explicit ones must lie within evolution's range, so every init string is a
+valid evolution string. The generator is a fixed prior: its ``update`` hook is never
+called. Mutation and crossover never use it. The known-string baseline can never be the
+init source: ``build_generator`` rejects ``fixed_known`` by name, and
+``check_not_fixed_baseline`` rejects a ``fixed_baseline`` origin at run time.
 """
 
 from __future__ import annotations
@@ -31,10 +44,11 @@ from typing import Any
 import numpy as np
 
 import baleen.generators.random  # noqa: F401  (registers "uniform")
-from baleen.core.interfaces import RewardModel
+from baleen.core.interfaces import Generator, RewardModel
 from baleen.core.registry import DISCOVERY, REWARD_MODELS
 from baleen.core.types import Candidate, ComponentSpec, Context
 from baleen.generators.candidate import DEFAULT_MAX_LEN, DEFAULT_MIN_LEN, check_length_bounds
+from baleen.generators.discovery import build_generator
 from baleen.generators.distance import edit_distance_matrix, edit_families
 from baleen.generators.loop import (
     BudgetedDiscovery,
@@ -65,6 +79,35 @@ class EvolutionTrace:
 
     generations: list[GenerationRecord] = field(default_factory=list)
     surrogate_fits: int = 0
+
+
+def bounded_init_spec(spec: dict[str, Any], min_len: int, max_len: int) -> dict[str, Any]:
+    """A copy of a generator spec whose length bounds lie within ``[min_len, max_len]``.
+
+    Missing (or null) ``params`` and missing ``min_len``/``max_len`` are filled in from the
+    given bounds. Explicit bounds may narrow the range but not leave it (ValueError). The
+    caller's dict is never mutated. The generator must accept ``min_len``/``max_len``
+    (``uniform``, ``freq_weighted`` and ``ngram`` all do).
+    """
+    params: dict[str, Any] = {}
+    given = spec.get("params")
+    if given is not None:
+        for key, value in given.items():
+            params[key] = value
+    if "min_len" not in params:
+        params["min_len"] = min_len
+    if "max_len" not in params:
+        params["max_len"] = max_len
+    if int(params["min_len"]) < min_len or int(params["max_len"]) > max_len:
+        raise ValueError(
+            f"init_generator length bounds [{params['min_len']}, {params['max_len']}] must lie "
+            f"within evolution's [{min_len}, {max_len}]"
+        )
+    out: dict[str, Any] = {}
+    for key, value in spec.items():
+        out[key] = value
+    out["params"] = params
+    return out
 
 
 def _strings(candidates: list[Candidate]) -> list[str]:
@@ -98,6 +141,7 @@ class Evolution(BudgetedDiscovery):
         max_len: int = DEFAULT_MAX_LEN,
         tournament: int = 2,
         immigrants: float = 0.0,
+        init_generator: dict[str, Any] | None = None,
     ) -> None:
         super().__init__(
             m=m, rerank_frac=rerank_frac, n_val_q=n_val_q, pool_size=pool_size, shrink_alpha=shrink_alpha
@@ -128,7 +172,15 @@ class Evolution(BudgetedDiscovery):
         self.max_len = max_len
         self.tournament = tournament
         self.immigrants = immigrants
-        self.init_generator = UniformGenerator(min_len=min_len, max_len=max_len)
+        # Source of the initial population, immigrants and fill-up children (module docstring).
+        # None keeps the original UniformGenerator, constructed exactly as before.
+        self.init_generator_spec: dict[str, Any] | None = None
+        self.init_generator: Generator
+        if init_generator is None:
+            self.init_generator = UniformGenerator(min_len=min_len, max_len=max_len)
+        else:
+            self.init_generator_spec = bounded_init_spec(init_generator, min_len, max_len)
+            self.init_generator = build_generator(self.init_generator_spec)
         self.last_trace = EvolutionTrace()
 
     # --- main loop -------------------------------------------------------------------

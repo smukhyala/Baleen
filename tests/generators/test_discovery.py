@@ -44,6 +44,19 @@ QUERYING = {
     "evolution_surrogate": ComponentSpec(
         name="evolution", params={"surrogate": {"name": SURROGATE_NAME, "params": {}}}
     ),
+    # Exploratory (post Exp-1): evolution seeded from the frequency prior.
+    "evolution_freq_init": ComponentSpec(
+        name="evolution", params={"init_generator": {"name": "freq_weighted", "params": {}}}
+    ),
+    "evolution_freq_init_immigrants": ComponentSpec(
+        name="evolution",
+        params={
+            "pop": 16,
+            "offspring": 32,
+            "immigrants": 0.25,
+            "init_generator": {"name": "freq_weighted", "params": {}},
+        },
+    ),
 }
 
 
