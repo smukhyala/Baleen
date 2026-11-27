@@ -1,0 +1,28 @@
+tests/policies/test_posterior.py
+  s_a4d3a866a2ccfe::t_285beac82e6e8e 162-238
+src/baleen/policies/posterior.py
+  s_a4d3a866a2ccfe::t_0b60ecc68a4969 5-6,23-43,129-135,138-139,147,156-157,166-170,185-196,201-204,207-212,220-225,232-235,248,258,263-265,282-287
+src/baleen/policies/bandits.py
+  s_a4d3a866a2ccfe::t_0b60ecc68a4969 27,29,60,62
+src/baleen/policies/greedy.py
+  s_a4d3a866a2ccfe::t_0b60ecc68a4969 37,39
+tests/policies/test_policies.py
+  s_a4d3a866a2ccfe::t_d4a8c558d65fdc 3,475-553,558-581
+  s_a4d3a866a2ccfe::t_1911421ac4a425 27,554-557
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3567b2e2dba737426967c126755192f89f0808ea",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
