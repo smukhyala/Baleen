@@ -23,6 +23,7 @@ environment fingerprints. Building blocks are public so experiments can compose 
 from __future__ import annotations
 
 import importlib
+import inspect
 import json
 import multiprocessing
 import platform
@@ -48,6 +49,7 @@ from baleen.core.seeding import derive_seed, make_rng, stable_hex
 from baleen.core.truth import QueryTruth
 from baleen.core.types import (
     Candidate,
+    ComponentSpec,
     Context,
     DiscoveryResult,
     Evaluation,
@@ -76,6 +78,7 @@ from baleen.evaluation.metrics import (
     episode_metrics,
     regret_vs,
 )
+from baleen.evaluation.selection import diversify_pool
 from baleen.evaluation.stats import cluster_bootstrap_mean
 
 STATIC_POLICY = "static"
@@ -380,10 +383,28 @@ def training_evaluations(outcome: DiscoveryOutcome, envs: SplitEnvironments) -> 
     return out
 
 
-def fit_reward_model(cfg: ExperimentConfig, envs: SplitEnvironments, outcome: DiscoveryOutcome) -> RewardModel | None:
+def fit_reward_model(
+    cfg: ExperimentConfig,
+    envs: SplitEnvironments,
+    outcome: DiscoveryOutcome,
+    *,
+    seed: int | None = None,
+) -> RewardModel | None:
+    """Fit ``cfg.reward_model`` on train discovery evaluations.
+
+    When ``seed`` is given and the model factory accepts a ``seed`` keyword that the config
+    does not set, a per-unit seed is injected so bootstrap ensembles differ across units.
+    """
     if cfg.reward_model is None:
         return None
-    model: RewardModel = REWARD_MODELS.build(cfg.reward_model)
+    spec = cfg.reward_model
+    if seed is not None and "seed" not in spec.params:
+        factory = REWARD_MODELS.get(spec.name)
+        if "seed" in inspect.signature(factory).parameters:
+            params = dict(spec.params)
+            params["seed"] = seed
+            spec = ComponentSpec(name=spec.name, params=params)
+    model: RewardModel = REWARD_MODELS.build(spec)
     model.fit(training_evaluations(outcome, envs))
     return model
 
@@ -711,8 +732,12 @@ def _discovery_rows(
     outcome: DiscoveryOutcome,
     rank_stats: dict[int, RankStat],
     validation_errors: int,
+    *,
+    deployed: Sequence[PoolEntry] | None = None,
 ) -> list[dict[str, Any]]:
-    pool = outcome.result.pool
+    """Rows in DEPLOYED order (after ``pool_diversity_radius``), so ranks match ``rank_stats``."""
+    discovered = outcome.result.pool
+    pool = list(discovered) if deployed is None else list(deployed)
     evaluations = outcome.result.evaluations
     n_discovery = 0
     n_rerank = 0
@@ -743,7 +768,8 @@ def _discovery_rows(
         "n_discovery_evaluations": n_discovery,
         "n_rerank_evaluations": n_rerank,
         "pool_size": len(pool),
-        "pool_sorted": _pool_is_sorted(pool),
+        "pool_sorted": _pool_is_sorted(discovered),
+        "pool_diversity_radius": cfg.pool_diversity_radius,
         "diversity_mean_edit": spread.mean_edit_distance,
         "diversity_edit1_families": spread.n_edit1_families,
         "validation_errors": validation_errors,
@@ -827,11 +853,13 @@ def execute_unit(task: UnitTask) -> UnitResult:
     recorder = RunRecorder(run_id=cfg.name, unit_id=unit.unit_id)
     recorder.set_metadata(policy_name=f"discovery:{method.display}", policy_version=method.version(), model_checkpoint=None)
     outcome = run_discovery_unit(cfg, envs, method, unit.budget, unit.discovery_seed, recorder=recorder)
-    model = fit_reward_model(cfg, envs, outcome)
+    model = fit_reward_model(
+        cfg, envs, outcome, seed=derive_seed(cfg.root_seed, "reward_model", unit.unit_id)
+    )
     checkpoint = None
     if model is not None:
         checkpoint = model.checkpoint_id()
-    pool = list(outcome.result.pool)
+    pool = diversify_pool(outcome.result.pool, cfg.pool_diversity_radius)
     rows: list[EpisodeRow] = []
     rank_stats: dict[int, RankStat] = {}
     if cfg.regime == "static":
@@ -873,7 +901,7 @@ def execute_unit(task: UnitTask) -> UnitResult:
     return UnitResult(
         unit=unit,
         episode_rows=episode_dicts,
-        discovery_rows=_discovery_rows(cfg, unit, outcome, rank_stats, len(report.issues)),
+        discovery_rows=_discovery_rows(cfg, unit, outcome, rank_stats, len(report.issues), deployed=pool),
         environment_rows=_environment_rows(envs),
         split_manifest=envs.split.manifest(),
         queries_metered=outcome.queries_metered,

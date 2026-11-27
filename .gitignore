@@ -8,3 +8,4 @@ __pycache__/
 results/**/raw/
 data/external/
 *.parquet
+results/pilot/*_episodes.csv
