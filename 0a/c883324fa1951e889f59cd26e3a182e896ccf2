@@ -1,0 +1,33 @@
+tests/generators/test_discovery.py
+  s_a4d3a866a2ccfe::t_2992c6e2077e81 47-59
+tests/generators/test_evolution_init.py
+  s_a4d3a866a2ccfe::t_fb2c96e4e6cce4 172
+  s_a4d3a866a2ccfe::t_c1c45510d31342 138-141,143-151,153-171,173-191,193-211,213-224,226-230
+  s_a4d3a866a2ccfe::t_4fbc05e8acd94e 76-85
+  s_a4d3a866a2ccfe::t_36c34c8a55f856 120
+  s_a4d3a866a2ccfe::t_30e07ddc329736 212
+  s_a4d3a866a2ccfe::t_ee33ff487c5071 192
+  s_a4d3a866a2ccfe::t_aee8dd8573449f 1-75,86-119,121-137,231-324,326,330,334-344,347-462
+  s_a4d3a866a2ccfe::t_26412dbb604759 142
+  s_a4d3a866a2ccfe::t_7618f596a4aabb 152
+  s_a4d3a866a2ccfe::t_2ddd831e072b78 225
+  s_a4d3a866a2ccfe::t_316e271b60ec15 325,327-329,331-333,345-346
+src/baleen/generators/evolutionary.py
+  s_a4d3a866a2ccfe::t_c67627e8c4ae8c 8-11,25-36,47,51,84-112,144,175-183
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0ac883324fa1951e889f59cd26e3a182e896ccf2",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
