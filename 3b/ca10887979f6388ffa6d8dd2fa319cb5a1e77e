@@ -1,0 +1,64 @@
+configs/exp02_f1_fuzzy_nomodel.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-47
+configs/exp02_f1_fuzzy_nocontext.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-54
+configs/exp02_f4_latent_nomodel.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-49
+configs/exp02_f3_mixed_hgb.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-53
+src/baleen/environments/families.py
+  s_a4d3a866a2ccfe::t_08c627aace072e 19-27,80-84,148-157,176,178-181,189,195-199,202-206,210,234-235,327-334
+  s_a4d3a866a2ccfe::t_549f7d495236d8 335-336
+configs/exp02_f4_latent_main.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-69
+configs/exp02_f3_mixed_nomodel.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-47
+configs/exp02_f1_fuzzy_hgb.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-53
+configs/exp02_f3_mixed_main.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-67
+src/baleen/evaluation/runner.py
+  s_a4d3a866a2ccfe::t_5809d4c1a12791 171-175,178-180,195
+configs/exp02_f1_fuzzy_main.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-67
+src/baleen/core/interfaces.py
+  s_a4d3a866a2ccfe::t_5809d4c1a12791 95,97-102
+configs/exp02_f3_mixed_nocontext.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-54
+tests/evaluation/test_runner.py
+  s_a4d3a866a2ccfe::t_81599823fd7bbe 340-357
+configs/exp02_f4_latent_hgb.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-55
+tests/evaluation/runner_plugins.py
+  s_a4d3a866a2ccfe::t_0bfcff913f3e6c 77,84-87,92,96,105-106
+tests/test_taint.py
+  s_a4d3a866a2ccfe::t_0040f61205edcc 20
+tests/environments/test_exclusion.py
+  s_a4d3a866a2ccfe::t_08c627aace072e 14-19,51-62,147,190
+  s_a4d3a866a2ccfe::t_2507b84559dff2 1-13,21-28,37-50,63-146,148-189,191-197,203,209-254
+  s_a4d3a866a2ccfe::t_ff992294b08674 29-36
+  s_a4d3a866a2ccfe::t_245d713fa59644 20,198-202,204-208
+  s_a4d3a866a2ccfe::t_6e72090c6be4c3 255-280
+scripts/run_sysid.py
+  s_a4d3a866a2ccfe::t_47eb86c71915a0 192,206-207,229
+  s_a4d3a866a2ccfe::t_fed1c85e0a3bd0 1-56,58-191,193-205,208-228,230-237
+  s_a4d3a866a2ccfe::t_c691233d48e8bc 57
+configs/exp02_f4_latent_nocontext.yaml
+  s_a4d3a866a2ccfe::t_adaa31823c6d0d 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3bca10887979f6388ffa6d8dd2fa319cb5a1e77e",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
