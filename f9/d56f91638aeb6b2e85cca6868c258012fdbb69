@@ -1,0 +1,61 @@
+src/baleen/generators/fixed_baseline.py
+  s_a4d3a866a2ccfe::t_27b3cd9de0aee0 1-49
+src/baleen/analysis/__init__.py
+  s_a4d3a866a2ccfe::t_1a98154cd124f8 1
+src/baleen/generators/distance.py
+  s_a4d3a866a2ccfe::t_235cae228de4ad 1-67
+src/baleen/generators/ngram.py
+  s_a4d3a866a2ccfe::t_9ad36a52cb0904 1-118
+tests/generators/test_mutations.py
+  s_a4d3a866a2ccfe::t_209f6b79e42773 1-153
+src/baleen/generators/discovery.py
+  s_a4d3a866a2ccfe::t_4bf9dda1c3290f 1-190
+tests/analysis/test_structure.py
+  s_a4d3a866a2ccfe::t_044839c574ba2e 256-278
+  s_a4d3a866a2ccfe::t_9c981c5691e196 1-125,127-255
+  s_a4d3a866a2ccfe::t_264ba973a54602 126
+src/baleen/generators/mutations.py
+  s_a4d3a866a2ccfe::t_323fd442b2f96f 1-203
+src/baleen/generators/random.py
+  s_a4d3a866a2ccfe::t_74a9b85cf6e3e4 1-139
+src/baleen/analysis/structure.py
+  s_a4d3a866a2ccfe::t_9888b1267175dd 103-105
+  s_a4d3a866a2ccfe::t_7fffae692cf988 61-71,163-166,191-192
+  s_a4d3a866a2ccfe::t_0d7db92ea3ae5c 1-30,38-41,43-47,49-60,72-102,109-132,138-150,152-162,167-171,173-190,194-217,225-532
+  s_a4d3a866a2ccfe::t_3f0f9288439ca7 31-37,42,48,106-108,133-137,151,172,193,218-224
+tests/generators/test_discovery.py
+  s_a4d3a866a2ccfe::t_7ea981cbc57823 19-25
+  s_a4d3a866a2ccfe::t_950710b1d14ef6 271,273-274
+  s_a4d3a866a2ccfe::t_13f54a318a3c56 609-656
+  s_a4d3a866a2ccfe::t_2228959c576126 1-18,26-77,80-83,87-104,106-270,272,275-466,470,473-474,476-478,480-483,485-493,497-499,517-528,536-608
+  s_a4d3a866a2ccfe::t_0435491155b583 78-79,84-86,105,467-469,471-472,475,479,484,494-496,500-516,529-535
+  s_a4d3a866a2ccfe::t_c499a5b79fa134 657-663
+src/baleen/generators/evolutionary.py
+  s_a4d3a866a2ccfe::t_c82040753fb144 100,115-116,130,206-210
+  s_a4d3a866a2ccfe::t_7fdfe01316955e 1-6,10-35,37-99,101-114,117-129,131-205,211-272,275-294,296-316
+  s_a4d3a866a2ccfe::t_7ea981cbc57823 7-9,36,273-274,295
+src/baleen/generators/loop.py
+  s_a4d3a866a2ccfe::t_08c4d8b3126e4d 1-460
+src/baleen/generators/__init__.py
+  s_a4d3a866a2ccfe::t_dd39de36352701 1-7
+src/baleen/generators/candidate.py
+  s_a4d3a866a2ccfe::t_06e19e51776591 1-57
+tests/generators/test_generators.py
+  s_a4d3a866a2ccfe::t_78d420f121761e 1-176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f9d56f91638aeb6b2e85cca6868c258012fdbb69",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
