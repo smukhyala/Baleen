@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baleen"
+version = "0.1.0"
+description = "Black-box adversarial language optimization: discovering transferable high-reward strings for unknown fuzzy matchers."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "rapidfuzz>=3.9",
+    "jellyfish>=1.0",
+    "pydantic>=2.7",
+    "polars>=1.0",
+    "matplotlib>=3.9",
+    "pyyaml>=6.0",
+    "wordfreq>=3.1",
+    "wn>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+neural = ["torch>=2.4"]
+
+[project.scripts]
+baleen = "baleen.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baleen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-q --import-mode=importlib"
+markers = [
+    "slow: long-running statistical tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "UP046", "UP047"]
