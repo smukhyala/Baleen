@@ -1,0 +1,124 @@
+src/baleen/matching/matcher.py
+  s_a4d3a866a2ccfe::t_549f76a179c3d3 1-30,32-86,88-99,104-174,176,178-188,190-195,198-199
+  s_a4d3a866a2ccfe::t_d664d1dbfaf092 31,87,100-103,175
+  s_a4d3a866a2ccfe::t_c4dbf6416ba007 177,189,196-197
+tests/matching/test_normalize.py
+  s_a4d3a866a2ccfe::t_fa0fcaebf0b0b3 35-36
+  s_a4d3a866a2ccfe::t_570e76953f5761 1-34,37-82
+tests/identification/test_sysid_trials.py
+  s_a4d3a866a2ccfe::t_944893aa99a93e 13
+  s_a4d3a866a2ccfe::t_506002e64c3c1c 1-12,14-21,23-199
+  s_a4d3a866a2ccfe::t_809485d0f3ada4 22
+src/baleen/environments/base.py
+  s_a4d3a866a2ccfe::t_2a3662e9135d7b 18,138
+  s_a4d3a866a2ccfe::t_2fb1ed9b1dfb07 1-17,19-137,139-141
+tests/identification/test_inference.py
+  s_a4d3a866a2ccfe::t_40f4588ed60952 52,93
+  s_a4d3a866a2ccfe::t_6eb75ce86d5a71 1-51,53-92,94-147
+configs/exp01_f4_latent.yaml
+  s_a4d3a866a2ccfe::t_56fed2cd3fc145 1-9,11-76
+  s_a4d3a866a2ccfe::t_dab1e195ab7e1d 10
+scripts/analyze_exp01.py
+  s_a4d3a866a2ccfe::t_2c47bb008094c5 1-181
+src/baleen/identification/experiment.py
+  s_a4d3a866a2ccfe::t_cb7720435c830d 1-175
+configs/exp01_f1_strict.yaml
+  s_a4d3a866a2ccfe::t_dab1e195ab7e1d 10
+  s_a4d3a866a2ccfe::t_56fed2cd3fc145 1-9,11-72
+src/baleen/identification/__init__.py
+  s_a4d3a866a2ccfe::t_fde32eeb547555 1-6
+src/baleen/identification/hypotheses.py
+  s_a4d3a866a2ccfe::t_105e0fde993ef5 1-123
+src/baleen/identification/inference.py
+  s_a4d3a866a2ccfe::t_e40ffa085527e6 1-319
+src/baleen/matching/frequency.py
+  s_a4d3a866a2ccfe::t_bd5f2a6b82cba4 1-49
+data/lexicons/oewn_categories.meta.json
+  s_a4d3a866a2ccfe::t_8458895041831d 1-27
+src/baleen/matching/distances.py
+  s_a4d3a866a2ccfe::t_4c0676adb42333 1-10,25-26,28-36,38-58,63-64,68-76,79-81,84-89,94-102,109-200,202-210,219-220,222-236,241,256-257,260,264-270,277-279,289-290,294,298-314,322,324,331,337-360,363-369,376-388,397-399,405,411-424,431-436,443-445,452-472
+  s_a4d3a866a2ccfe::t_b1d6b3d85b80c4 11-24,27,37,59-62,65-67,77-78,82-83,90-93,103-108,201,211-218,221,237-240,242-255,258-259,261-263,271-276,280-288,291-293,295-297,315-321,325-327,329-330,332-336,361-362,370-375,389-396,400-404,406-410,425-430,437-442,446-451
+  s_a4d3a866a2ccfe::t_aebd31ed249c0f 323,328
+src/baleen/environments/lexicon.py
+  s_a4d3a866a2ccfe::t_1c205286a05da3 199,203-204
+  s_a4d3a866a2ccfe::t_4a46bd33af285a 1-198,200-202,205-288
+src/baleen/matching/grid.py
+  s_a4d3a866a2ccfe::t_f42d247792ef4f 1-39
+configs/exp01_f2_aliases.yaml
+  s_a4d3a866a2ccfe::t_dab1e195ab7e1d 10
+  s_a4d3a866a2ccfe::t_56fed2cd3fc145 1-9,11-72
+tests/environments/test_families.py
+  s_a4d3a866a2ccfe::t_fa0fcaebf0b0b3 108,110-111
+  s_a4d3a866a2ccfe::t_c1d8ddf7370d7f 1-16,18-107,109,112-231
+  s_a4d3a866a2ccfe::t_809485d0f3ada4 17
+src/baleen/environments/synthetic.py
+  s_a4d3a866a2ccfe::t_627daa728ba4c3 1-158
+src/baleen/environments/rewards.py
+  s_a4d3a866a2ccfe::t_49e480c15053cd 1-41
+tests/environments/test_env_calibration.py
+  s_a4d3a866a2ccfe::t_944893aa99a93e 7
+  s_a4d3a866a2ccfe::t_d6fdb2f3c393b1 1-6,8-34
+src/baleen/environments/__init__.py
+  s_a4d3a866a2ccfe::t_0462dfe17940b4 1-4
+configs/exp01_f1_fuzzy.yaml
+  s_a4d3a866a2ccfe::t_dab1e195ab7e1d 10
+  s_a4d3a866a2ccfe::t_56fed2cd3fc145 1-9,11-72
+scripts/build_lexicon.py
+  s_a4d3a866a2ccfe::t_8199e0d704ea19 1-120
+tests/matching/test_distances.py
+  s_a4d3a866a2ccfe::t_649425f79a93ec 1-10,12-127,142-154
+  s_a4d3a866a2ccfe::t_809485d0f3ada4 11
+  s_a4d3a866a2ccfe::t_d664d1dbfaf092 128-141
+src/baleen/environments/families.py
+  s_a4d3a866a2ccfe::t_f72d62ac7dd65c 1-370
+src/baleen/environments/calibration.py
+  s_a4d3a866a2ccfe::t_7fd91870b5604f 1-57
+src/baleen/matching/normalize.py
+  s_a4d3a866a2ccfe::t_fa0fcaebf0b0b3 13-14,30
+  s_a4d3a866a2ccfe::t_1fc1756be9985c 1-12,15-29,31-93
+data/lexicons/LICENSE.md
+  s_a4d3a866a2ccfe::t_ef49c200a7047f 1-37
+tests/matching/test_matcher.py
+  s_a4d3a866a2ccfe::t_259a58b15061f2 1-62,65-67,72-125,127-133,136-141,145-253
+  s_a4d3a866a2ccfe::t_49cc8fab85e760 63-64,69
+  s_a4d3a866a2ccfe::t_b83f73046d816e 126
+  s_a4d3a866a2ccfe::t_d664d1dbfaf092 134-135,142-144
+  s_a4d3a866a2ccfe::t_fa0fcaebf0b0b3 68,70-71
+tests/matching/test_frequency.py
+  s_a4d3a866a2ccfe::t_b83f73046d816e 1-42
+src/baleen/matching/__init__.py
+  s_a4d3a866a2ccfe::t_809485d0f3ada4 6-12
+  s_a4d3a866a2ccfe::t_6db724d41c7674 1-5,13-14
+src/baleen/identification/probes.py
+  s_a4d3a866a2ccfe::t_13e9004d956a85 1-191
+data/lexicons/oewn_categories.jsonl
+  s_a4d3a866a2ccfe::t_8458895041831d 1-60
+tests/identification/test_probes_hypotheses.py
+  s_a4d3a866a2ccfe::t_b0155568561e7a 1-8,15-112
+  s_a4d3a866a2ccfe::t_809485d0f3ada4 9-14
+tests/environments/test_lexicon.py
+  s_a4d3a866a2ccfe::t_b5d1332ca4e7e6 89-90
+  s_a4d3a866a2ccfe::t_cb7ea62b9bd389 1-88,91-235
+configs/exp01_f3_misspec.yaml
+  s_a4d3a866a2ccfe::t_dab1e195ab7e1d 10
+  s_a4d3a866a2ccfe::t_56fed2cd3fc145 1-9,11-72
+configs/exp01_f3_mixed.yaml
+  s_a4d3a866a2ccfe::t_dab1e195ab7e1d 10
+  s_a4d3a866a2ccfe::t_56fed2cd3fc145 1-9,11-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2c37f0361f539406a2ff09afb56e4e2f1fe6fa09",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
