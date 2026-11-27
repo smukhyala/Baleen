@@ -1,0 +1,175 @@
+"""Experiment configuration (YAML -> pydantic).
+
+Example (``configs/smoke.yaml``)::
+
+    name: smoke
+    root_seed: 1
+    test_seed: 1001
+    family: {name: f1_fuzzy, params: {}}
+    family_grid: [{}]                 # param overrides; one variant each
+    partitions: 1
+    n_envs: {train: 4, val: 2, test: 4}
+    questions_per_env: null           # null = every category of the split
+    discovery:
+      methods:
+        - {name: random_search, params: {generator: uniform}, label: random_uniform}
+        - {name: evolution}
+      budgets: [500]
+      seeds: 2
+    reward_model: {name: ensemble, params: {}}
+    regime: static                    # or adaptive (then policies are required)
+    policies: []
+    K: [1, 5, 20]
+    n_workers: 4
+    taint: false
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+from typing import Any, Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from baleen.core.types import ComponentSpec
+
+
+class _Strict(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class LabeledSpec(_Strict):
+    """A registry ``ComponentSpec`` plus an optional display label (unique within a list)."""
+
+    name: str
+    params: dict[str, Any] = Field(default_factory=dict)
+    label: str | None = None
+
+    @property
+    def display(self) -> str:
+        return self.label if self.label is not None else self.name
+
+    def component(self) -> ComponentSpec:
+        return ComponentSpec(name=self.name, params=dict(self.params))
+
+    def version(self) -> str:
+        """A stable hash of (name, params), recorded as the policy/method version."""
+        payload = json.dumps({"name": self.name, "params": self.params}, sort_keys=True, default=str)
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+class EnvCounts(_Strict):
+    train: int = Field(ge=1)
+    val: int = Field(default=0, ge=0)
+    test: int = Field(ge=1)
+
+
+class DiscoveryConfig(_Strict):
+    methods: list[LabeledSpec] = Field(min_length=1)
+    budgets: list[int] = Field(min_length=1)
+    seeds: int = Field(default=1, ge=1)
+
+    @model_validator(mode="after")
+    def _check(self) -> DiscoveryConfig:
+        labels = []
+        for method in self.methods:
+            labels.append(method.display)
+        _require_unique(labels, "discovery method label")
+        budgets = []
+        for budget in self.budgets:
+            if budget < 0:
+                raise ValueError("discovery budgets must be non-negative")
+            budgets.append(str(budget))
+        _require_unique(budgets, "discovery budget")
+        return self
+
+
+def _require_unique(values: list[str], what: str) -> None:
+    seen: set[str] = set()
+    for value in values:
+        if value in seen:
+            raise ValueError(f"duplicate {what} {value!r}")
+        seen.add(value)
+
+
+def _format_value(value: Any) -> str:
+    if type(value) is str:
+        return value
+    return json.dumps(value, sort_keys=True)
+
+
+class ExperimentConfig(_Strict):
+    name: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
+    root_seed: int
+    test_seed: int
+    family: ComponentSpec
+    family_grid: list[dict[str, Any]] = Field(default_factory=lambda: [{}], min_length=1)
+    partitions: int = Field(default=1, ge=1)
+    n_envs: EnvCounts
+    questions_per_env: int | None = Field(default=None, ge=1)
+    split_fractions: tuple[float, float, float] = (0.7, 0.15, 0.15)
+    discovery: DiscoveryConfig
+    reward_model: ComponentSpec | None = None
+    regime: Literal["static", "adaptive"]
+    policies: list[LabeledSpec] = Field(default_factory=list)
+    K: list[int] = Field(min_length=1)
+    n_workers: int = Field(default=1, ge=1)
+    taint: bool = False
+    load_plugins: bool = True
+    plugin_modules: list[str] = Field(default_factory=list)
+    oracles: bool = True
+    bootstrap_n: int = Field(default=2000, ge=1)
+    report_top_n: int = Field(default=20, ge=0)
+
+    @model_validator(mode="after")
+    def _check(self) -> ExperimentConfig:
+        if self.test_seed == self.root_seed:
+            raise ValueError("test_seed must differ from root_seed (separate master branch)")
+        k_labels = []
+        for k in self.K:
+            if k < 0:
+                raise ValueError("K values must be non-negative")
+            k_labels.append(str(k))
+        _require_unique(k_labels, "K")
+        policy_labels = []
+        for policy in self.policies:
+            policy_labels.append(policy.display)
+        _require_unique(policy_labels, "policy label")
+        if self.regime == "adaptive" and not self.policies:
+            raise ValueError("the adaptive regime needs at least one policy")
+        _require_unique(self.variant_labels(), "family_grid variant")
+        return self
+
+    def variant_labels(self) -> list[str]:
+        labels = []
+        for overrides in self.family_grid:
+            if not overrides:
+                labels.append("base")
+                continue
+            parts = []
+            for key in sorted(overrides):
+                parts.append(f"{key}={_format_value(overrides[key])}")
+            labels.append(",".join(parts))
+        return labels
+
+    def variant_family(self, variant_index: int) -> ComponentSpec:
+        params = dict(self.family.params)
+        for key, value in self.family_grid[variant_index].items():
+            params[key] = value
+        return ComponentSpec(name=self.family.name, params=params)
+
+    def config_hash(self) -> str:
+        """sha256 of every result-relevant field (``n_workers`` excluded)."""
+        payload = json.dumps(self.model_dump(mode="json", exclude={"n_workers"}), sort_keys=True, separators=(",", ":"))
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    @classmethod
+    def from_yaml(cls, path: Path) -> ExperimentConfig:
+        data = yaml.safe_load(Path(path).read_text())
+        return cls.model_validate(data)
+
+    def to_yaml(self, path: Path) -> None:
+        Path(path).write_text(yaml.safe_dump(self.model_dump(mode="json"), sort_keys=False))

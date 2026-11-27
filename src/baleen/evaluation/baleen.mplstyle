@@ -1,0 +1,74 @@
+# Baleen research plot style: minimal, high-end dark (DeepMind / Anthropic-like).
+# Near-black surface, light-gray ink, hairline recessive grid, no top/right spines.
+# Categorical cycle: colorblind-safe dark-mode slots, validated (dataviz validate_palette.js,
+# --mode dark --surface #111110: band, chroma, adjacent CVD >= 8.4, normal >= 19.3, contrast >= 3:1).
+
+figure.facecolor: 111110
+figure.edgecolor: 111110
+figure.figsize: 6.4, 4.0
+figure.dpi: 100
+figure.titlesize: 13
+figure.titleweight: medium
+
+savefig.dpi: 200
+savefig.facecolor: 111110
+savefig.edgecolor: 111110
+savefig.bbox: tight
+savefig.pad_inches: 0.2
+
+font.family: sans-serif
+font.sans-serif: Inter, Helvetica Neue, Helvetica, Arial, DejaVu Sans
+font.size: 10
+
+text.color: f0efec
+
+axes.facecolor: 111110
+axes.edgecolor: 383835
+axes.linewidth: 0.8
+axes.labelcolor: c3c2b7
+axes.labelsize: 10
+axes.labelpad: 6
+axes.titlecolor: f0efec
+axes.titlesize: 12
+axes.titleweight: medium
+axes.titlelocation: left
+axes.titlepad: 12
+axes.spines.top: False
+axes.spines.right: False
+axes.grid: True
+axes.grid.axis: y
+axes.axisbelow: True
+axes.prop_cycle: cycler('color', ['3987e5', 'd95926', '199e70', 'c98500', 'd55181', '0ca30c', '9085e9', 'e66767'])
+
+grid.color: 2c2c2a
+grid.linewidth: 0.6
+grid.linestyle: -
+grid.alpha: 1.0
+
+xtick.color: 383835
+ytick.color: 383835
+xtick.labelcolor: 898781
+ytick.labelcolor: 898781
+xtick.labelsize: 9
+ytick.labelsize: 9
+xtick.major.size: 3
+ytick.major.size: 0
+xtick.major.width: 0.8
+xtick.minor.size: 0
+ytick.minor.size: 0
+
+legend.frameon: False
+legend.fontsize: 9
+legend.labelcolor: c3c2b7
+legend.handlelength: 1.6
+legend.borderaxespad: 0.4
+
+lines.linewidth: 1.6
+lines.markersize: 5
+lines.solid_capstyle: round
+lines.solid_joinstyle: round
+
+patch.edgecolor: 111110
+patch.linewidth: 0
+
+image.interpolation: nearest
