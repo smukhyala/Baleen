@@ -1,16 +1,8 @@
 {
   "script": "scripts/universal_v3_reference.py",
-  "git_sha": "8bd9c5761e41d4573f459dc4e30ece76e3939cf8",
-  "dirty": true,
-  "dirty_paths": [
-    "M src/baleen/analysis/structure.py",
-    "M src/baleen/policies/bandits.py",
-    "M src/baleen/policies/greedy.py",
-    "M src/baleen/policies/posterior.py",
-    "?? configs/h4v2/tune_size_matched_r0.yaml",
-    "?? scripts/h4_valprior.py",
-    "?? scripts/universal_v3_reference.py"
-  ],
+  "git_sha": "5021f06329752d4e4a49a88f96d737e750bb4e3c",
+  "dirty": false,
+  "dirty_paths": [],
   "script_sha256": "2205238e45e0b6e81233460b722488ce3a0d2a9cf4837b1f32ba94a6a19fb2ae",
   "packages": {
     "baleen": "0.1.0",
@@ -76,5 +68,5 @@
   },
   "tuning": "none: every constant was fixed before the first run",
   "workers": 4,
-  "runtime_seconds": 399.5
+  "runtime_seconds": 365.3
 }
