@@ -274,6 +274,28 @@ of `size_matched_r0`, with discovery verified identical across variants.
 - **Shared-4-gram deferral:** no significant change.
 - So radius 1 is kept.
 
+**9. Protocol dry run** (`scripts/dryrun_confirm_v2.py`; `results/dryrun_v2/`; review E2 note 5.3).
+- **What it exercised:** the *exact* confirmatory code path, on a sealed-format pools file whose two
+  lists are both v2 **dev** categories:
+  - `category_pool: all`;
+  - verified pools loading;
+  - seeds derived by the registration rule;
+  - `confirm_*` seed validation;
+  - the f1 extra-family requirement;
+  - the full-grid completeness check;
+  - labelling.
+- **The protocol bug it found:** regenerating the burned list burned the configs' own seeds, which
+  the validator then rejected. This is fixed (`c428b75`).
+- **After the fix:**
+  - Both runs are clean at `c428b75` with 0 validation errors, and their manifests record the
+    pools-file sha256.
+  - All 211 category ids in every split are dev ids.
+  - The analysis is labelled NOT CONFIRMATORY, correctly, since the pools path is not the sealed
+    file. The Holm family has 5 members.
+- **Results** (dev only, 4 seeds): primary +0.187 (p = 0.034); f1 +0.337 (Holm p = 0.001).
+- Like every v2 run, the dry run loaded the full lexicon file, but it built no environment from a
+  confirmatory category.
+
 ## Limitations
 
 - **Scope.** The result is conditional on the fixed dev pool (see Estimand). It does not cover
