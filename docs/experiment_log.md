@@ -93,7 +93,7 @@ run's CSVs, never typed from memory.
   - **16-seed dress rehearsal** (dev only; clean at `1ea7097`) through the pre-registered analysis code. Between-cluster SD is 0.177, against a predicted 0.163–0.191.
   - **Thread-invariance check** (scratch): smoke_adaptive and a surrogate-evolution mini pilot are byte-identical, across episodes, summary and discovery logs, with and without BLAS/OpenMP thread caps.
   - **B4** universal-criterion power: the clean-commit rerun reproduces every CSV byte for byte (`8bd9c57`). The criterion needs a bigram reference; B4 is implementing it.
-  - **f4 diagnostic:** planted morphemes are un-English (session-1 options −2.94 vs −2.63 nats per transition). The session-1 report limitations were updated accordingly. A4 is building f4 v3 with bigram-sampled morphemes.
+  - **f4 diagnostic:** planted morphemes are un-English (session-1 options −2.94 vs −2.63 nats per transition; −2.95 vs −2.64 after the dev-only refit of review E2 3.2). The session-1 report limitations were updated accordingly. A4 is building f4 v3 with bigram-sampled morphemes.
   - **Full suite at `8bd9c57`:** 1,019 tests pass, ruff is clean (clean worktree).
 - **Post-session (19:10–19:40).**
   - **B4 bigram reference** (`5021f06`): nulls pass at C = 80, but detection collapses. The clean rerun is byte-identical, and so is the committed v2 power study rerun on the new code.

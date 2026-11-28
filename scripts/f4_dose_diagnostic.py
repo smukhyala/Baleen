@@ -6,8 +6,8 @@ from unigram frequencies, so they carry un-English letter PAIRS. That makes plan
 harder to hit for strings drawn from an English letter prior.
 
 The test:
-1. Fit an add-one letter-bigram model, with start and end states, to the natural v2 lexicon's
-   canonical strings.
+1. Fit an add-one letter-bigram model, with start and end states, to the canonical strings of
+   the v2 DEV pool only. The sealed confirmatory pool is never read (review E2 3.2).
 2. Score every member of 20 worlds at p_shared 0 and 0.4, with both the redesigned-f4 options
    (``dose_mode=replace``, ``match_lengths``) and the session-1 options (insert), as mean log-probability per transition.
 3. Compare planted vs. unplanted members, and p = 0.4 vs. p = 0 overall.
@@ -21,13 +21,13 @@ import os
 
 os.environ.setdefault("POLARS_MAX_THREADS", "1")
 
-import json  # noqa: E402
 import math  # noqa: E402
 from pathlib import Path  # noqa: E402
 
 import polars as pl  # noqa: E402
 
 from baleen.core.seeding import derive_seed  # noqa: E402
+from baleen.environments.lexicon import load_pooled_lexicon  # noqa: E402
 from baleen.environments.synthetic import sample_synthetic_world  # noqa: E402
 
 LEXICON = Path("data/lexicons/oewn_categories_v2.jsonl")
@@ -53,18 +53,18 @@ def fit_bigram() -> dict[str, dict[str, float]]:
         counts[s] = {}
         for t in targets:
             counts[s][t] = 1.0
-    with LEXICON.open() as handle:
-        for line in handle:
-            record = json.loads(line)
-            for member in record["members"]:
-                word = letters_only(member["canonical"])
-                if not word:
-                    continue
-                prev = "^"
-                for ch in word:
-                    counts[prev][ch] += 1.0
-                    prev = ch
-                counts[prev]["$"] += 1.0
+    # DEV pool only (Agent E2 review 3.2): sealed confirmatory members are never read here.
+    dev = load_pooled_lexicon("dev")
+    for cid in sorted(dev.categories):
+        for member in dev.categories[cid].members:
+            word = letters_only(member.canonical)
+            if not word:
+                continue
+            prev = "^"
+            for ch in word:
+                counts[prev][ch] += 1.0
+                prev = ch
+            counts[prev]["$"] += 1.0
     logp: dict[str, dict[str, float]] = {}
     for s in states:
         total = sum(counts[s].values())

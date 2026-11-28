@@ -149,8 +149,9 @@ with 30 test environments and 4 discovery seeds).
     - The cause is supported (`scripts/f4_dose_diagnostic.py`, `results/pilot_v2/f4_english_likeness.csv`).
       The morphemes are sampled letter by letter from unigram frequencies, so planted members are
       much less English-like.
-      - Under an English letter-bigram model, planted members score −3.04 nats per transition,
-        against −2.63 for unplanted members and −2.64 at p = 0, at matched lengths.
+      - Under an English letter-bigram model, planted members score −3.05 nats per transition,
+        against −2.64 for unplanted members and −2.64 at p = 0, at matched lengths. The model is
+        fitted on the dev pool only.
       - So the dose confounds shared structure with un-English answers. This is an environment
         design flaw, not an agent property.
 

@@ -224,22 +224,23 @@ def test_tampered_pool_file_fails_loudly(tmp_path, pools):
 
 @pytest.mark.parametrize("name", ["f1_fuzzy", "f1_strict", "f2_aliases", "f3_mixed", "f3_misspec"])
 def test_category_pool_filters_universe_and_environments(name, pools):
+    # Agent E2 review 3.2: never build environments (or answer pools) from SEALED confirmatory
+    # categories in tests. Content checks use dev categories; the confirmatory-pool family is
+    # only checked to refuse dev ids.
     dev_family = _family(name, lexicon="v2", category_pool="dev")
     conf_family = _family(name, lexicon="v2", category_pool="confirmatory")
     all_family = _family(name, lexicon="v2")
     assert set(dev_family.universe(0)) == set(pools["dev"])
-    assert set(conf_family.universe(0)) == set(pools["confirmatory"])
-    assert set(all_family.universe(0)) == set(pools["dev"]) | set(pools["confirmatory"])
-    conf_ids = pools["confirmatory"][:3]
-    env = _env(conf_family, conf_ids, seed=1)
+    dev_ids = pools["dev"][:3]
+    env = _env(dev_family, dev_ids, seed=1)
     assert len(env.contexts()) == 3
-    assert env._hidden_spec()["category_pool"] == "confirmatory"
+    assert env._hidden_spec()["category_pool"] == "dev"
     with pytest.raises(KeyError):
-        _env(dev_family, conf_ids, seed=1)
+        _env(dev_family, pools["confirmatory"][:1], seed=1)
     with pytest.raises(KeyError):
         _env(conf_family, pools["dev"][:2], seed=1)
     # The same category gives the same environment content with or without pool filtering.
-    unfiltered = _env(all_family, conf_ids, seed=1)
+    unfiltered = _env(all_family, dev_ids, seed=1)
     for ctx in env.contexts():
         assert env._answer_pool(ctx.question_id) == unfiltered._answer_pool(ctx.question_id)
 
@@ -259,10 +260,10 @@ def test_invalid_natural_options_raise():
 
 
 def test_salted_question_ids_stable_opaque_and_content_preserving(pools):
-    cids = pools["confirmatory"][:5]
-    fuzzy = _family("f1_fuzzy", lexicon="v2", category_pool="confirmatory", salt_question_ids=True)
+    cids = pools["dev"][:5]  # dev categories only (review E2 3.2)
+    fuzzy = _family("f1_fuzzy", lexicon="v2", category_pool="dev", salt_question_ids=True)
     mixed = _family("f3_mixed", lexicon="v2", salt_question_ids=True)
-    plain = _family("f1_fuzzy", lexicon="v2", category_pool="confirmatory")
+    plain = _family("f1_fuzzy", lexicon="v2", category_pool="dev")
     a = _env(fuzzy, cids, seed=1)
     b = _env(fuzzy, cids[::-1], seed=99, split="test")
     c = _env(mixed, cids, seed=7)
