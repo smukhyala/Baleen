@@ -45,7 +45,9 @@ All of this ran on development or validation data only; the sealed confirmatory 
   - But it is **nearly powerless at session-1 sizes**: the true planted f4 morphemes are claimed in only 1 of 30 worlds. With about 6 untouched validation categories per run, no lower bound can clear the threshold.
   - **Power curve** (`c79fa48`, Agent B4): more untouched scoring categories raise detection, **and also raise false claims in structureless worlds**. At C = 80 the redesigned f4 p0 makes claims in 8 of 60 worlds. The single-letter reference cannot absorb English-like letter-pair advantages.
   - Only C = 40 with m = 20 meets both targets.
-  - **Next:** a letter-pair-matched (bigram) reference before any confirmatory use of the criterion.
+  - **Bigram reference tried** (`5021f06`, Agent B4). Nulls pass at C = 80, but detection collapses (0.05 / 0.53). A bigram model fitted to the tested strings reproduces 3–4-letter morphemes, so the threshold rises above their own acceptance.
+  - **Current best:** the unigram reference at **C = 40**, which gives detection 0.93 / 0.83 and every null ≤ 0.05 on new seeds. If universal-string claims are wanted in the v2 confirmatory study, pre-specify 40 of the 228 confirmatory categories as the scoring set and a tested set of m = 20 (or 5).
+  - **Next:** a bigram reference fitted leave-one-out, or on an independent corpus, so it cannot copy the tested strings.
 - **v2 design revision** (`c08b5c5` → `8f2ebfc`):
   - Six dev-only replicates showed the first pilot's +0.56 was an optimistic draw. Size-matched replicates give +0.22.
   - The variance is discovery-seed noise.
