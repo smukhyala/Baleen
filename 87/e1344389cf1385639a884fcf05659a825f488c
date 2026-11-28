@@ -1,0 +1,27 @@
+tests/evaluation/test_runner.py
+  s_a4d3a866a2ccfe::t_7deb965f1803cf 394-419
+src/baleen/evaluation/runner.py
+  s_a4d3a866a2ccfe::t_7deb965f1803cf 63,158-181,188-196
+src/baleen/evaluation/config.py
+  s_a4d3a866a2ccfe::t_7deb965f1803cf 105-111,128-131,158-159
+src/baleen/data/splits.py
+  s_a4d3a866a2ccfe::t_d7561295f310fd 253-329
+tests/data/test_splits.py
+  s_a4d3a866a2ccfe::t_d7561295f310fd 168-206
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "87e1344389cf1385639a884fcf05659a825f488c",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
