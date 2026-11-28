@@ -318,6 +318,14 @@ def secondary() -> None:
             gap_low = by_variant[low][p]["E_fs"] - by_variant[low][p]["random_freq"]
             diffs.append(gap_high - gap_low)
         rows.append({"family": f"f4_redesigned dose ({high} - {low})", "K": K, **describe("(E_fs - random_freq) gap", diffs)})
+    mechanism = f4.group_by(["variant", "method", "K"], maintain_order=True).agg(
+        pl.col("episode_score").mean().alias("score"),
+        pl.col("acceptance_rate").mean().alias("acceptance_rate"),
+        pl.col("n_distinct_answers").mean().alias("distinct_answers"),
+        (pl.col("n_distinct_answers") / pl.col("n_submissions")).mean().alias("distinct_per_submission"),
+        pl.col("oracle_upper").mean().alias("oracle_upper"),
+    ).sort(["K", "method", "variant"])
+    mechanism.with_columns(pl.col(pl.Float64).round(12)).write_csv(OUT / "f4_dose_mechanism.csv")
     out = pl.DataFrame(rows)
     out.write_csv(OUT / "secondary_families.csv")
     with pl.Config(tbl_rows=40, tbl_width_chars=220, tbl_cols=10, fmt_str_lengths=40):

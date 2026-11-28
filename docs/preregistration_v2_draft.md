@@ -141,9 +141,13 @@ with 30 test environments and 4 discovery seeds).
   - The planted dose **lowers** both methods' scores (random_freq −0.69 at K = 5, p = 0.046).
   - The search-vs-prior gap does not move with the dose (+0.13, p = 0.78).
   - The between-cluster SD is 1.2–3.0.
-  - It is unsuitable for confirmatory use. The dose effect probably reflects within-category
-    crowding: shared morphemes make answers collide. That is a property of the environment design,
-    not of the agent.
+  - It is unsuitable for confirmatory use.
+  - **Mechanism** (`results/pilot_v2/f4_dose_mechanism.csv`): it is **not** crowding.
+    - The oracle upper bound is unchanged (47.87 vs 47.76 at K = 5), and so is the duplicate ratio.
+    - **Acceptance** drops instead: E_fs 0.321 → 0.292, random_freq 0.257 → 0.232. Planted answers
+      are harder for English-prior strings to hit at all.
+    - One untested hypothesis: planted morphemes are less English-like in their letter pairs. That
+      would be a property of the environment design, not of the agent.
 
 **7. Dress rehearsal of the proposed design** (`configs/pilot_v2/rehearsal_16seeds.yaml`).
 - **Setup:** 16 partitions × 6 size-matched dev categories, 16 discovery seeds, all 5 arms, new pilot

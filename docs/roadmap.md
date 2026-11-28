@@ -43,7 +43,17 @@ All of this ran on development or validation data only; the sealed confirmatory 
 - **Universal-string criterion v2** (`263758d`, Agent B3):
   - It passes null calibration, with 0 claims on f1_strict and f4 p0 in every evaluation mode.
   - But it is **nearly powerless at session-1 sizes**: the true planted f4 morphemes are claimed in only 1 of 30 worlds. With about 6 untouched validation categories per run, no lower bound can clear the threshold.
-  - **It must not be used for claims until it is scored on a dedicated pool of ≥ 20 untouched categories.** A power curve is in progress (Agent B4).
+  - **Power curve** (`c79fa48`, Agent B4): more untouched scoring categories raise detection, **and also raise false claims in structureless worlds**. At C = 80 the redesigned f4 p0 makes claims in 8 of 60 worlds. The single-letter reference cannot absorb English-like letter-pair advantages.
+  - Only C = 40 with m = 20 meets both targets.
+  - **Next:** a letter-pair-matched (bigram) reference before any confirmatory use of the criterion.
+- **v2 design revision** (`c08b5c5` → `8f2ebfc`):
+  - Six dev-only replicates showed the first pilot's +0.56 was an optimistic draw. Size-matched replicates give +0.22.
+  - The variance is discovery-seed noise.
+  - The draft was redesigned to **38 × 6 (all 228 confirmatory categories) × 16 discovery seeds**. Its power is 0.997 at Δ = 0.15.
+  - A dev-only 16-seed dress rehearsal confirmed the SD model (0.177 observed vs 0.163–0.191 predicted).
+  - The pre-registered analysis code (`baleen.evaluation.confirmatory`) and unrunnable config templates are committed.
+  - **Ready for user sign-off; no confirmatory run has been made.**
+- **Redesigned f4:** the planted dose lowers *acceptance*; it is not crowding (`results/pilot_v2/f4_dose_mechanism.csv`). The f4 world generator needs a rethink before f4 can test planted-structure discovery.
 
 ## Next session, in priority order
 1. **Confirmatory benchmark v2: built (see above); register after user review of the draft.**
