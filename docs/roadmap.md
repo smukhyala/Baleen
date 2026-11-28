@@ -47,7 +47,9 @@ All of this ran on development or validation data only; the sealed confirmatory 
   - Only C = 40 meets both targets: m = 20, with m = 5 at the null boundary. This holds for the *oracle* strings. With strings that discovery actually found, detection is only 0.05–0.25 (`found_summary.csv`).
   - **Bigram reference tried** (`5021f06`, Agent B4). Nulls pass at C = 80, but detection collapses (0.05 / 0.53). A bigram model fitted to the tested strings reproduces 3–4-letter morphemes, so the threshold rises above their own acceptance.
   - **Current best:** the unigram reference at **C = 40**, which gives detection 0.93 / 0.83 and every null ≤ 0.05 on new seeds. If universal-string claims are wanted in the v2 confirmatory study, pre-specify 40 of the 228 confirmatory categories as the scoring set and a tested set of m = 20 (or 5).
-  - **Next:** a bigram reference fitted leave-one-out, or on an independent corpus, so it cannot copy the tested strings.
+  - **Leave-one-out tried** (`ba253b0`, Agent B5). It stops self-copying, but the pooled same-length threshold still leaks: other tested strings' models rebuild the morpheme. C = 80 detection is only 0.15 / 0.60.
+    - A post-hoc leave-length-out variant restores detection but breaks the nulls (13–22%). There appears to be a flexibility trade-off.
+    - **Next:** a reference fitted on an *independent* corpus of discovered strings, never the tested set. Until then, use unigram at C ≤ 40.
 - **v2 design revision** (`c08b5c5` → `8f2ebfc`):
   - Six dev-only replicates showed the first pilot's +0.56 was an optimistic draw. Size-matched replicates give +0.22.
   - The variance is discovery-seed noise.
@@ -76,7 +78,8 @@ All of this ran on development or validation data only; the sealed confirmatory 
           - The truth oracle's best 5 of 20 is about 2.5× higher, but that headroom is question-specific.
           - **Implemented** as the opt-in `deployment_rule: answer_aware` (`29ff171`; documented in CLAUDE.md as the second sanctioned answer-informed path). The online rule reproduces the offline counterfactual **exactly**: 0 mismatches over 320 units at K = 5 and 19,200 questions at K = 20 (`results/answer_aware/online_check.csv`).
           - Using it in a confirmatory study is a user decision (decision 5 in the v2 draft).
-      - Junction-conditioned planting, to remove the remaining confound.
+      - **Junction-conditioned planting** (`98e7eac`, Agent A5, `junction: conditioned`). It cuts the residual confound by about 58% (p = 0.4 all-member shift −0.078 → −0.033 nats per transition). Start/end junctions remain.
+        - **Next:** position weighting by morpheme fit, a design change to the uniform position rule.
 
 ## Next session, in priority order
 1. **Confirmatory benchmark v2: built (see above); register after user review of the draft.**

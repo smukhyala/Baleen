@@ -133,3 +133,6 @@ run's CSVs, never typed from memory.
     - role pins with a registration-commit diff check;
     - the pinned sealed digest.
   - **Dry run v2** (clean at `9922743`) passes end to end, including the relaunch refusal.
+- **Post-session (21:25–22:00).**
+  - **A5:** f4 `junction: conditioned` cuts the residual English-likeness confound by about 58%, but not to zero. Its clean rerun is byte-identical (`6fc94e4`).
+  - **B5:** leave-one-out bigram references for criterion v2 leave C = 80 unusable, because the pooled-threshold leak persists. A clean rerun is in progress.
