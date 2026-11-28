@@ -1,0 +1,4 @@
+split,phase,kind,env_family,n,n_accepted_observed,n_reward_revealed,n_terminal,n_episodes
+test,test,submit,f1_fuzzy,153600,4783,153600,7680,7680
+train,discovery,submit,f1_fuzzy,892928,62423,892928,892928,892928
+val,rerank,submit,f1_fuzzy,131072,12126,131072,131072,131072

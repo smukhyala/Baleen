@@ -9,8 +9,8 @@
 > queried by any method, and no string has been scored on one.** The full disclosure of what has
 > read the sealed pool is in "Sealed-pool disclosure" below.
 >
-> This revision addresses the independent review in `docs/review_postsession.md` (Agent E2: 3
-> blockers, 7 majors).
+> This revision addresses two independent reviews: `docs/review_postsession.md` (Agent E2: 3
+> blockers, 7 majors) and `docs/review_postsession_round2.md` (Agent E3: 4 majors, 7 minors).
 
 ## Question
 
@@ -73,7 +73,12 @@ environments, and the test slices are disjoint draws without replacement from th
 - **The code is frozen:** `baleen.evaluation.confirmatory` and `scripts/analyze_confirm_v2.py`.
   - It refuses dirty, invalid or incomplete runs: it checks the full grid against the run's config.
   - A confirmatory analysis must include exactly the registered secondary family.
-  - A run is labelled CONFIRMATORY only if its config hash is in the registered set.
+  - A run is labelled CONFIRMATORY only if all of these hold:
+    - it is a `confirm_*` run on the sealed pools file, whose digest equals the pinned
+      `SEALED_POOLS_SHA256`;
+    - its config hash equals the registered hash for its role;
+    - its commit differs from the registration commit only in the completion paths.
+  - Its outputs must match the sha256 anchors in its manifest.
 
 ## Secondary analyses (one Holm family of 5, at FWER 0.05)
 
@@ -96,7 +101,9 @@ All secondaries are reported regardless of outcome. The redesigned f4 is **explo
 - **Family:** `f3_mixed` with params `{lexicon: v2, category_pool: all, salt_question_ids: true}`.
 - **Split:** `split_mode: pooled`, using the sealed `data/lexicons/v2_pools.json`.
   - On the run path, `load_verified_pools` checks the id hashes, the lexicon hash and
-    disjointness (`6254e4e`). The run manifest records the pools file's sha256.
+    disjointness (`6254e4e`). It refuses the sealed path if the hash fields are stripped.
+  - The run manifest records the pools file's sha256. The analysis requires it to equal the pinned
+    `SEALED_POOLS_SHA256` (`d1292757…`, from `v2_pools.manifest.json`).
   - Train/val categories come from the **dev** pool (211).
   - The test categories for partition p are a **disjoint** 6-category slice of the
     **confirmatory** pool (228, with no member shared with v1).
@@ -115,47 +122,68 @@ All secondaries are reported regardless of outcome. The redesigned f4 is **explo
   0.345 s per unit on 6 workers, so this is about **35 minutes**. The f1 run adds 38 × 2 × 16 =
   1,216 units.
 
-## Seeds (non-choosable; review E2 2.1)
+## Seeds (non-choosable; review E2 2.1, round-2 N3)
 
 - **Derivation.** In the final pre-registration text, the `root_seed` and `test_seed` fields read
-  **DERIVED**. After that text is committed, the seeds are computed **once** from the sha256 of
-  the committed file, by `scripts/registration_seeds.py`, which calls
-  `baleen.evaluation.registration.registration_seeds`.
-  - Burned or coinciding values are skipped deterministically.
-  - Every re-commit of the text is visible in git history.
+  **DERIVED**. The seeds are computed **once**, by `scripts/registration_seeds.py`, which calls
+  `baleen.evaluation.registration.registration_seeds`. The inputs are:
+  - the sha256 of the **committed blob**, read with `git show <registration sha>:<path>`;
+  - a **public beacon value that does not exist at commit time**: the drand mainnet randomness of
+    the first round whose time is at least 24 h after the registration commit is pushed.
+
+  The user fetches the beacon by hand and records the round number in the completion commit. The
+  text therefore cannot be ground toward a seed before the commit. Burned or coinciding values are
+  skipped deterministically.
 - **Previewing is prohibited.** Nobody may run discovery for candidate seeds on dev before the
   derivation.
-- **Burned seeds.** `data/burned_seeds.txt` lists every seed used so far: 47 seeds, from configs,
-  manifests and script constants. A test fails if any committed config's seeds are missing from it,
-  and `ExperimentConfig` rejects any `confirm_*` config that uses a burned seed.
-- **The f1 run** uses its own derived seeds. The rule is the same, applied to the text plus the
-  suffix "f1".
+- **Burned seeds.** `data/burned_seeds.txt` lists every seed used so far: 51 at the time of
+  writing, from configs, run manifests and script constants.
+  - A test fails if any committed non-`confirm_` config's seeds are missing from it.
+  - `confirm_*` seeds are burned through their run manifests once they have run.
+  - **Launching** any `confirm_*` or sealed-pool run on a burned seed is refused (`check_launch_seeds`
+    in `run_experiment`). A completed confirmatory run therefore cannot be relaunched, while its
+    config still loads for audit.
+- **The f1 run** uses its own seeds, from the same rule with `--suffix f1`.
 
-## Registration and run protocol (review E2 2.2)
+## Registration and run protocol (review E2 2.2, round-2 N4, N7, N9, N10)
 
 1. **Registration commit.** It contains the final text of this document, with the user's decisions
-   and the seed fields reading DERIVED.
-2. **Completion commit.** It may change only the following:
-   - the derived seeds, filled into `configs/confirm_v2_f3.yaml` and `configs/confirm_v2_f1.yaml`,
-     copied from `docs/preregistration_v2_configs/`;
-   - the two configs' hashes, set in `REGISTERED_CONFIG_HASHES`;
-   - `data/burned_seeds.txt`, regenerated. `scripts/burned_seeds.py` skips `confirm_*` configs, whose seeds are burned through their run manifests once they have run. The protocol dry run (`scripts/dryrun_confirm_v2.py`) showed that burning them from the config would invalidate the registered configs.
+   and the seed fields reading DERIVED. Push it.
+2. **Completion commit,** made after the beacon round exists. It may change only:
+   - the two configs: `configs/confirm_v2_f3.yaml` and `configs/confirm_v2_f1.yaml`, copied from
+     `docs/preregistration_v2_configs/`, with the derived seeds filled in;
+   - in `src/baleen/evaluation/confirmatory.py`:
+     - `REGISTERED_ROLES = {"primary": <f3 hash>, "f1_fuzzy": <f1 hash>}`, where each hash comes
+       from `ExperimentConfig.from_yaml(path).config_hash()`;
+     - `REGISTRATION_COMMIT = <registration sha>`;
+   - `data/burned_seeds.txt`, regenerated with `scripts/burned_seeds.py`. Both the drand round
+     number and the beacon value go in the commit message.
 
-   Nothing else in `src/`, `configs/` or `scripts/` may change.
+   These are the `COMPLETION_PATHS`. The analysis refuses a run whose commit differs from the
+   registration commit anywhere else in `src/`, `configs/` or `scripts/`.
 3. **Single execution.** Each confirmatory config runs **once**, from a clean checkout of the
-   completion commit. The manifest must show `dirty: false` and 0 validation errors.
-4. **Crashes and validation errors.** The runner fails closed. On a crash or a validation error,
-   the identical config is rerun from scratch, at most twice. Every attempt is reported. Because
-   outputs are deterministic, a successful rerun must match any partial outputs byte for byte. If
-   it does not, the study is halted and reported as such.
+   completion commit.
+   - The manifest must show `dirty: false` and 0 validation errors.
+   - It records the sha256 of every output, which is the integrity anchor for the gitignored
+     `episodes.csv`.
+   - **Commit the run's manifest immediately, before any analysis.** Every results directory that
+     carries a registered config hash is reported.
+4. **Crashes and validation errors.** The runner fails closed, and a crashed run writes no
+   manifest.
+   - On a crash, the identical config is rerun from scratch, at most twice. Every attempt is
+     reported.
+   - Because outputs are deterministic, a successful rerun must match any partial outputs byte for
+     byte. If it does not, the study is halted and reported as such.
 5. **Amendments.** A code change after the completion commit requires a dated, documented amendment,
    made **before any analysis output is read**.
-6. **Zero-answer test questions** (all members excluded as near-duplicates) are kept as observed,
-   and their count is reported.
-7. **A failed f1 run.** If the f1 run cannot complete, the Holm family keeps its 5 members, with
-   p = 1 for f1, and this is reported.
-8. **Analysis.** `scripts/analyze_confirm_v2.py results/confirm_v2_f3 --extra f1_fuzzy=results/confirm_v2_f1`
-   is run once, and `decision.md` is reported in full.
+6. **Zero-answer test questions** (all members excluded as near-duplicates) are kept as observed.
+   `decision.md` reports their count.
+7. **A failed f1 run.** If the f1 run cannot complete, analyse with
+   `--missing-family f1_fuzzy=<f1 run dir>`. The directory must contain the registered f1 config and
+   no manifest. f1 then enters the Holm family of 5 with p = 1, and this is reported.
+8. **Analysis.** Run `scripts/analyze_confirm_v2.py results/confirm_v2_f3 --extra f1_fuzzy=results/confirm_v2_f1`
+   once, and report `decision.md` in full. The script refuses outputs that differ from the
+   manifest's hashes, and requires the exact registered grid and test contexts.
 
 ## Sealed-pool disclosure (review E2 3.2)
 
@@ -168,6 +196,11 @@ All secondaries are reported regardless of outcome. The redesigned f4 is **explo
     whole lexicon, and two unit tests that built, but never queried, environments on 3–5
     confirmatory categories.
 - **Fixes:** both were switched to the dev pool.
+- **Still reading:** two unit tests construct a `category_pool="confirmatory"` family, which
+  *parses* confirmatory member strings before refusing dev ids. The strings are never used
+  (round-2 N13).
+- **Every v2 run with `category_pool: all`** loads the full lexicon file. That includes the protocol
+  dry runs, which built no confirmatory environment.
 - **What has never happened:** no method has queried a confirmatory environment, and no string has
   been scored on a confirmatory category. The independent scan in review §3.1 found 0 confirmatory
   ids in any committed text, split file or parquet log.
@@ -296,6 +329,16 @@ of `size_matched_r0`, with discovery verified identical across variants.
 - Like every v2 run, the dry run loaded the full lexicon file, but it built no environment from a
   confirmatory category.
 
+**10. Protocol dry run v2** (`confirm_dryrun2_*`). It repeats item 9 with every round-2 fix in
+place.
+- **Setup:** seeds derived with a (stand-in) beacon; both runs clean at `9922743`.
+- **What held:**
+  - Each manifest anchors its 9 outputs by sha256, and the analysis verified them.
+  - The exact test contexts and the full grid were checked, and all split ids are dev ids.
+  - The run is labelled NOT CONFIRMATORY, the Holm family has 5 members, and the zero-answer count
+    is reported (0 of 960).
+  - **Relaunching the completed config is refused** once its seeds are burned.
+
 ## Limitations
 
 - **Scope.** The result is conditional on the fixed dev pool (see Estimand). It does not cover
@@ -324,7 +367,9 @@ of `size_matched_r0`, with discovery verified identical across variants.
      upper bounds of 0.24–0.47 (`results/universal_v2_power/found_summary.csv`).
    - **Null calibration** degrades as C grows: 8/60 false claims at C = 80. So C = 40 passes partly
      for lack of power.
-   - **Scope:** the evidence is synthetic f4 only.
+   - **Scope:** the oracle evidence is synthetic f4 only. In the found-string study, f1_fuzzy made
+     0/20 claims everywhere. The 8/60 figure is from `results/universal_v2_power/oracle_summary.csv`,
+     redesigned f4 p0 at m = 5; the v3 study peaks at 6/60.
    - **If you want it anyway, as exploratory:** freeze m tested strings from dev-only runs before
      registration, and pre-specify a seeded 40-category subset of the 228. That subset is shared
      with the primary.
@@ -342,6 +387,6 @@ Items already done:
 - `split_mode: pooled` (`87e1344`) and verified pools loading (`6254e4e`)
 - the v2 pools (`4c6ccbb`)
 - `seed_scope: partition` (`6b78bba`)
-- the seed procedure (`173159d`)
-- the pre-registered analysis code with completeness checks and registration pins (`f3e4bc0`)
+- the seed procedure (`173159d`; beacon and launch-time check `0c506e6`)
+- the pre-registered analysis code with completeness checks, registration pins and integrity anchors (`f3e4bc0`, `0c506e6`)
 - the dev-only pilots (`d00a00b` → `0a6977c`)
