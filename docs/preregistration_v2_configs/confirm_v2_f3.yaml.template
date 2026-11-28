@@ -1,8 +1,10 @@
-# TEMPLATE for the v2 CONFIRMATORY primary run (docs/preregistration_v2_draft.md). NOT RUNNABLE:
-# the seeds below fail validation on purpose. At registration, after user sign-off:
-#   1. choose fresh root_seed/test_seed, never used before (see the excluded list in the draft);
-#   2. copy to configs/confirm_v2_f3.yaml and commit together with the final pre-registration;
-#   3. run from a clean checkout and analyse with scripts/analyze_confirm_v2.py.
+# TEMPLATE for the v2 CONFIRMATORY primary (f3) run (docs/preregistration_v2_draft.md). NOT RUNNABLE:
+# the seeds below fail validation on purpose. Follow the draft's 'Registration and run protocol':
+#   1. registration commit: the final pre-registration text, with its seed fields reading DERIVED;
+#   2. completion commit: derive the seeds with scripts/registration_seeds.py --commit <registration sha>
+#      --path <prereg> --beacon <drand round value>, copy this template to
+#      configs/confirm_v2_f3.yaml, fill in the seeds, and set REGISTERED_ROLES / REGISTRATION_COMMIT;
+#   3. run once from a clean checkout of the completion commit, then analyse with scripts/analyze_confirm_v2.py.
 name: confirm_v2_f3
 root_seed: SET_AT_REGISTRATION
 test_seed: SET_AT_REGISTRATION

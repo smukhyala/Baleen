@@ -2,14 +2,13 @@
 
 1. **Burned seeds.** ``data/burned_seeds.txt`` lists every seed already used anywhere in the
    project: configs, run manifests, and seed constants in scripts. ``scripts/burned_seeds.py``
-   regenerates it, and a test fails if any committed config's seeds are missing from it. A config
-   whose name starts with ``confirm_`` is rejected at validation if it uses a burned seed
-   (``ExperimentConfig``).
+   regenerates it, and a test fails if any committed config's seeds are missing from it.
+   ``check_launch_seeds`` refuses to LAUNCH a ``confirm_*`` or sealed-pool run on a burned seed.
 2. **A non-choosable rule.** The confirmatory ``root_seed`` and ``test_seed`` are derived from the
-   sha256 of the committed pre-registration text. In that text the seed fields read "DERIVED".
-   If a derived value is burned, or the two coincide, the attempt counter increments
-   deterministically. The text cannot be tuned toward a seed without leaving a trace: each
-   re-commit is in git history.
+   sha256 of the COMMITTED pre-registration blob (in which the seed fields read "DERIVED") plus a
+   public beacon value that does not exist at commit time. Without the beacon, the text could be
+   ground before the commit (round-2 review N3). If a derived value is burned, or the two
+   coincide, the attempt counter increments deterministically.
 """
 
 from __future__ import annotations
@@ -33,9 +32,36 @@ def load_burned_seeds(path: str | Path = BURNED_SEEDS_PATH) -> frozenset[int]:
     return frozenset(out)
 
 
-def registration_seeds(text: bytes, burned: frozenset[int]) -> tuple[int, int, int]:
-    """``(root_seed, test_seed, attempt)`` derived from the pre-registration text's sha256."""
-    base = int(hashlib.sha256(text).hexdigest()[:16], 16)
+SEALED_POOLS_PATH = "data/lexicons/v2_pools.json"
+
+
+def check_launch_seeds(name: str, category_pools: str | None, root_seed: int, test_seed: int, burned: frozenset[int] | None = None) -> None:
+    """Refuse to LAUNCH a confirmatory run on burned seeds (round-2 review N5/N6).
+
+    This is checked when a run starts, not when a config is validated. A completed confirm_ run
+    burns its own seeds through its manifest, so relaunching it is refused (single execution),
+    while its config still loads for audit. It applies to any config named ``confirm_*`` or using
+    the sealed pools file.
+    """
+    if not (name.startswith("confirm_") or category_pools == SEALED_POOLS_PATH):
+        return
+    if burned is None:
+        burned = load_burned_seeds()
+    if root_seed in burned or test_seed in burned:
+        raise ValueError(f"refusing to launch {name}: it uses a burned seed (data/burned_seeds.txt; review E2 2.1)")
+
+
+def registration_seeds(text: bytes, burned: frozenset[int], beacon: str) -> tuple[int, int, int]:
+    """``(root_seed, test_seed, attempt)`` from the committed text's sha256 AND a public beacon value.
+
+    ``beacon`` is public randomness that does not exist when the text is committed (round-2 review
+    N3). For example, the drand mainnet randomness of the first round at least 24 h after the
+    registration commit is pushed. Grinding the text before the commit therefore cannot choose the
+    seeds.
+    """
+    if not beacon:
+        raise ValueError("a public beacon value is required (round-2 review N3)")
+    base = int(hashlib.sha256(text + b"\n--beacon--\n" + beacon.encode()).hexdigest()[:16], 16)
     attempt = 0
     while True:
         root = derive_seed(base, "registration", "root_seed", attempt)

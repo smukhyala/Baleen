@@ -1,32 +1,34 @@
-"""Print the confirmatory seeds derived from a committed pre-registration file (review E2 2.1).
+"""Print the confirmatory seeds from the COMMITTED pre-registration and a public beacon (review E2 2.1, round-2 N3).
 
-    python scripts/registration_seeds.py docs/preregistration_v2.md            # primary (f3) run
-    python scripts/registration_seeds.py docs/preregistration_v2.md --suffix f1  # f1 secondary run
+    python scripts/registration_seeds.py --commit <registration sha> --path docs/preregistration_v2.md --beacon <value>
+    python scripts/registration_seeds.py ... --suffix f1     # the f1 secondary run
 
-Run this ONCE, after the final pre-registration (with seed fields reading "DERIVED") is
-committed. Then fill in the seeds in the confirm_ configs, commit them, and run. The derivation
-lives in baleen.evaluation.registration.registration_seeds.
+The beacon is public randomness that does not exist at commit time. Use the drand mainnet
+randomness of the first round at least 24 h after the registration commit is pushed; the user
+fetches it manually and records the round in the completion commit. The text is read from the
+committed blob (``git show <sha>:<path>``), never from the working tree. Run this once, then fill
+in the seeds in the confirm_ configs. The derivation is
+``baleen.evaluation.registration.registration_seeds``.
 """
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
+import argparse
+import subprocess
 
 from baleen.evaluation.registration import load_burned_seeds, registration_seeds
 
 
 def main() -> None:
-    args = sys.argv[1:]
-    suffix = b""
-    if len(args) == 3 and args[1] == "--suffix":
-        suffix = args[2].encode()
-        args = args[:1]
-    if len(args) != 1:
-        raise SystemExit("usage: registration_seeds.py <preregistration.md> [--suffix f1]")
-    text = Path(args[0]).read_bytes() + suffix
-    root, test, attempt = registration_seeds(text, load_burned_seeds())
-    print(f"root_seed: {root}\ntest_seed: {test}\n# attempt {attempt}; derived from sha256 of {args[0]} + suffix {suffix.decode()!r}")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--commit", required=True)
+    parser.add_argument("--path", required=True)
+    parser.add_argument("--beacon", required=True)
+    parser.add_argument("--suffix", default="")
+    args = parser.parse_args()
+    text = subprocess.run(["git", "show", f"{args.commit}:{args.path}"], check=True, capture_output=True).stdout
+    root, test, attempt = registration_seeds(text + args.suffix.encode(), load_burned_seeds(), args.beacon)
+    print(f"root_seed: {root}\ntest_seed: {test}\n# attempt {attempt}; {args.commit[:12]}:{args.path} + suffix {args.suffix!r} + beacon")
 
 
 if __name__ == "__main__":

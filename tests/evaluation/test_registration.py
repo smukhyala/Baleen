@@ -31,29 +31,39 @@ def _confirm_config(root: int, test: int) -> dict:
     return raw
 
 
-def test_confirm_config_with_a_burned_seed_is_rejected():
+def test_launching_a_confirm_or_sealed_pool_run_on_a_burned_seed_is_refused():
+    """Round-2 review N5/N6: the check runs at launch, keyed on the name OR the sealed pools path."""
+    from baleen.evaluation.registration import SEALED_POOLS_PATH, check_launch_seeds
+
+    burned = load_burned_seeds()
     with pytest.raises(ValueError, match="burned"):
-        ExperimentConfig.model_validate(_confirm_config(20261127, 987654321))
+        check_launch_seeds("confirm_v2_f3", SEALED_POOLS_PATH, 20261127, 987654321, burned)
     with pytest.raises(ValueError, match="burned"):
-        ExperimentConfig.model_validate(_confirm_config(987654321, 777240))
-    ExperimentConfig.model_validate(_confirm_config(987654321, 987654322))
+        check_launch_seeds("any_name", SEALED_POOLS_PATH, 987654321, 777240, burned)
+    check_launch_seeds("confirm_v2_f3", SEALED_POOLS_PATH, 987654321, 987654322, burned)
+    check_launch_seeds("pilot_reuse", "results/pilot_v2/pools/x.json", 20261127, 31415926, burned)
+    # Configs themselves always validate (the check is at launch, not at load).
+    ExperimentConfig.model_validate(_confirm_config(20261127, 31415926))
 
 
-def test_non_confirm_configs_may_reuse_seeds():
-    raw = _confirm_config(20261127, 31415926)
-    raw["name"] = "pilot_reuse"
-    ExperimentConfig.model_validate(raw)
+def test_every_committed_config_loads():
+    """Round-2 review N6: a completed confirm_ run's config must still load for audit."""
+    for path in sorted((REPO_ROOT / "configs").rglob("*.yaml")):
+        ExperimentConfig.from_yaml(path)
 
 
-def test_registration_seeds_are_deterministic_fresh_and_distinct():
+def test_registration_seeds_need_a_beacon_and_are_deterministic_fresh_and_distinct():
     burned = load_burned_seeds()
     text = b"# Pre-registration v2\nroot_seed: DERIVED\ntest_seed: DERIVED\n"
-    a = registration_seeds(text, burned)
-    assert a == registration_seeds(text, burned)
+    with pytest.raises(ValueError, match="beacon"):
+        registration_seeds(text, burned, "")
+    a = registration_seeds(text, burned, "beacon-1")
+    assert a == registration_seeds(text, burned, "beacon-1")
     root, test, _attempt = a
     assert root not in burned and test not in burned and root != test
-    assert registration_seeds(text + b" ", burned)[:2] != (root, test)
-    forced = registration_seeds(text, burned | {root})
+    assert registration_seeds(text, burned, "beacon-2")[:2] != (root, test)
+    assert registration_seeds(text + b" ", burned, "beacon-1")[:2] != (root, test)
+    forced = registration_seeds(text, burned | {root}, "beacon-1")
     assert forced[2] >= 1 and forced[0] != root
 
 
@@ -61,19 +71,3 @@ def test_template_seeds_remain_placeholders():
     for path in sorted(Path(REPO_ROOT / "docs/preregistration_v2_configs").glob("*.template")):
         raw = yaml.safe_load(path.read_text())
         assert raw["root_seed"] == "SET_AT_REGISTRATION" and raw["test_seed"] == "SET_AT_REGISTRATION"
-
-
-def test_regenerating_the_burned_list_never_invalidates_an_unrun_confirm_config():
-    """Found by the protocol dry run: burning a confirm_ config's own seeds made it fail validation.
-
-    A confirm_ config whose run has no manifest yet must still validate after the burned list
-    is regenerated.
-    """
-    ran = set()
-    for manifest in (REPO_ROOT / "results").rglob("manifest.json"):
-        ran.add(manifest.parent.name)
-    for path in sorted((REPO_ROOT / "configs").rglob("*.yaml")):
-        config = yaml.safe_load(path.read_text())
-        name = str(config.get("name", ""))
-        if name.startswith("confirm_") and name not in ran:
-            ExperimentConfig.from_yaml(path)

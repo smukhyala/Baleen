@@ -69,7 +69,7 @@ from baleen.data.store import (
     truth_frame,
 )
 from baleen.data.validation import validate
-from baleen.environments.lexicon import file_sha256, load_category_pools
+from baleen.environments.lexicon import V2_POOLS_PATH, file_sha256, load_category_pools
 from baleen.evaluation import oracle
 from baleen.evaluation.config import ExperimentConfig, LabeledSpec
 from baleen.evaluation.metrics import (
@@ -79,6 +79,7 @@ from baleen.evaluation.metrics import (
     episode_metrics,
     regret_vs,
 )
+from baleen.evaluation.registration import check_launch_seeds
 from baleen.evaluation.selection import answer_aware_order, diversify_pool
 from baleen.evaluation.stats import cluster_bootstrap_mean
 
@@ -177,7 +178,10 @@ def load_verified_pools(path: str | Path) -> dict[str, Any]:
     - Any pools file must also have disjoint ``dev`` and ``confirmatory`` lists.
     """
     body = json.loads(Path(str(path)).read_text())
-    if "dev_sha256" in body and "confirmatory_sha256" in body and "lexicon_sha256" in body:
+    sealed_keys = "dev_sha256" in body and "confirmatory_sha256" in body and "lexicon_sha256" in body
+    if Path(str(path)).resolve() == V2_POOLS_PATH.resolve() and not sealed_keys:
+        raise ValueError(f"{path} is the sealed pools path but lacks its hash fields (round-2 review N8)")
+    if sealed_keys:
         load_category_pools(path)
     if set(body["dev"]) & set(body["confirmatory"]):
         raise ValueError(f"{path}: dev and confirmatory pools overlap")
@@ -1294,6 +1298,31 @@ class RunManifest(BaseModel):
     splits: list[dict[str, Any]]
     outputs: list[str]
     category_pools_sha256: str | None = None  # sha256 of the pools file actually read (review 5.1)
+    # sha256 of every output file (except the manifest itself): the integrity anchor for analysis
+    # of gitignored outputs such as episodes.csv (round-2 review N2).
+    output_sha256: dict[str, str] = {}
+
+
+HASHED_OUTPUTS = (
+    "config.yaml",
+    "episodes.csv",
+    "summary.csv",
+    "discovery.csv",
+    "environments.csv",
+    "splits.json",
+    "observations_summary.csv",
+    "raw/observations.parquet",
+    "raw/truth.parquet",
+)
+
+
+def _output_digests(out: Path) -> dict[str, str]:
+    digests: dict[str, str] = {}
+    for name in HASHED_OUTPUTS:
+        path = out / name
+        if path.exists():
+            digests[name] = file_sha256(path)
+    return digests
 
 
 def _now() -> str:
@@ -1321,6 +1350,7 @@ def run_experiment(
     overwrite: bool = False,
 ) -> RunManifest:
     """Run every unit of ``cfg`` and write results under ``out_dir`` (default ``results/<name>``)."""
+    check_launch_seeds(cfg.name, cfg.category_pools, cfg.root_seed, cfg.test_seed)
     if n_workers is not None:
         cfg = cfg.model_copy(update={"n_workers": n_workers})
     out = Path(out_dir) if out_dir is not None else Path("results") / cfg.name
@@ -1467,6 +1497,7 @@ def run_experiment(
             "raw/observations.parquet",
             "raw/truth.parquet",
         ],
+        output_sha256=_output_digests(out),
     )
     (out / "manifest.json").write_text(manifest.model_dump_json(indent=2) + "\n")
     return manifest

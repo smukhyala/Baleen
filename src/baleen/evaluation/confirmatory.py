@@ -36,23 +36,50 @@ import polars as pl
 
 from baleen.evaluation.stats import cluster_bootstrap_test, cluster_level_test, holm
 
-# Registration pins (Agent E2 review 4.3). EMPTY until the user signs off: at registration, set
-# these to the config hashes of the committed confirmatory configs. Only a run whose manifest
-# hash is listed here, and which uses the sealed pools file, is labelled CONFIRMATORY.
-REGISTERED_CONFIG_HASHES: frozenset[str] = frozenset()
+# Registration pins (E2 review 4.3; round-2 review N5, N7, N8). These are EMPTY until the completion
+# commit (see the protocol in docs/preregistration_v2_draft.md), which sets:
+# - REGISTERED_ROLES: the config hash for each role;
+# - REGISTRATION_COMMIT: the sha of the registration commit.
+# A run is CONFIRMATORY only if all of these hold:
+# - its name starts with "confirm_";
+# - it uses the sealed pools file, and that file's recorded digest equals SEALED_POOLS_SHA256;
+# - its manifest config hash equals the registered hash for its role.
+REGISTERED_ROLES: dict[str, str] = {}
+REGISTRATION_COMMIT = ""
 SEALED_POOLS_PATH = "data/lexicons/v2_pools.json"
+SEALED_POOLS_SHA256 = "d12927578398b0f3e5ec0a677d9a5a3c0424e5ad06041c0662c349c5cf67430e"
+PRIMARY_ROLE = "primary"
 # The registered secondary family set (review 4.2): a confirmatory analysis must include exactly these.
 REGISTERED_EXTRA_FAMILIES: tuple[str, ...] = ("f1_fuzzy",)
+# Paths that the completion commit may change relative to the registration commit (round-2 N7).
+COMPLETION_PATHS: frozenset[str] = frozenset({
+    "configs/confirm_v2_f3.yaml",
+    "configs/confirm_v2_f1.yaml",
+    "src/baleen/evaluation/confirmatory.py",
+})
 
 
-
-def run_status(name: str, category_pools: str | None, config_hash: str | None, registered: frozenset[str] = REGISTERED_CONFIG_HASHES) -> str:
+def run_status(
+    name: str,
+    category_pools: str | None,
+    config_hash: str | None,
+    *,
+    pools_sha256: str | None = None,
+    role: str = PRIMARY_ROLE,
+    registered: dict[str, str] | None = None,
+) -> str:
     """``rehearsal`` for pilot runs; ``confirmatory`` only for a registered sealed-pool run; else ``unregistered``."""
+    if registered is None:
+        registered = REGISTERED_ROLES
     if name.startswith("pilot_"):
         return "rehearsal"
-    if category_pools == SEALED_POOLS_PATH and config_hash in registered:
-        return "confirmatory"
-    return "unregistered"
+    if not name.startswith("confirm_"):
+        return "unregistered"
+    if category_pools != SEALED_POOLS_PATH or pools_sha256 != SEALED_POOLS_SHA256:
+        return "unregistered"
+    if config_hash is None or registered.get(role) != config_hash:
+        return "unregistered"
+    return "confirmatory"
 
 
 ALPHA = 0.05
@@ -91,10 +118,14 @@ class GridSpec:
     seeds: int
     budgets: tuple[int, ...]
     ks: tuple[int, ...]
+    # The exact (partition, env_id, question_id) test contexts of the run, taken from its hashed
+    # environments.csv (round-2 review N1). None skips this check.
+    contexts: frozenset[tuple[int, str, str]] | None = None
+    experiment: str | None = None
 
 
 KEY = ("partition", "env_id", "question_id", "method", "discovery_seed", "D", "K")
-SINGLE_VALUED = ("variant", "regime", "policy")
+SINGLE_VALUED = ("experiment", "variant", "regime", "policy")
 
 
 def _sorted_unique(df: pl.DataFrame, column: str) -> list:
@@ -121,6 +152,13 @@ def check_complete(df: pl.DataFrame, expected: GridSpec | None = None) -> None:
     for column in SINGLE_VALUED:
         if column in df.columns and df[column].n_unique() > 1:
             raise ValueError(f"mixed run: {df[column].n_unique()} distinct values of {column}")
+    if "unit_id" in df.columns and "variant" in df.columns:
+        expected_unit = pl.concat_str(
+            [pl.col("variant"), pl.lit("|p"), pl.col("partition").cast(pl.Utf8), pl.lit("|"), pl.col("method"), pl.lit("|D"), pl.col("D").cast(pl.Utf8), pl.lit("|s"), pl.col("discovery_seed").cast(pl.Utf8)]
+        )
+        relabelled = df.filter(pl.col("unit_id") != expected_unit).height
+        if relabelled > 0:
+            raise ValueError(f"corrupt run: {relabelled} rows whose unit_id disagrees with their (variant, partition, method, D, seed)")
     partitions = _sorted_unique(df, "partition")
     if partitions != list(range(len(partitions))):
         raise ValueError(f"incomplete run: partitions are not contiguous from 0 ({partitions[:5]}...)")
@@ -145,6 +183,16 @@ def check_complete(df: pl.DataFrame, expected: GridSpec | None = None) -> None:
             raise ValueError(f"incomplete run: budgets {_sorted_unique(df, 'D')}, registered {sorted(expected.budgets)}")
         if _sorted_unique(df, "K") != sorted(expected.ks):
             raise ValueError(f"incomplete run: K values {_sorted_unique(df, 'K')}, registered {sorted(expected.ks)}")
+        if expected.experiment is not None and "experiment" in df.columns and _sorted_unique(df, "experiment") != [expected.experiment]:
+            raise ValueError(f"mixed run: experiment {_sorted_unique(df, 'experiment')}, expected {expected.experiment}")
+        if expected.contexts is not None:
+            observed = set()
+            for row in df.select(["partition", "env_id", "question_id"]).unique().iter_rows():
+                observed.add((int(row[0]), str(row[1]), str(row[2])))
+            missing = expected.contexts - observed
+            extra = observed - expected.contexts
+            if missing or extra:
+                raise ValueError(f"incomplete run: {len(missing)} registered test contexts missing and {len(extra)} unexpected contexts present")
 
 
 @dataclass(frozen=True)
@@ -239,6 +287,7 @@ def analyze(
     extra_families: dict[str, pl.DataFrame] | None = None,
     expected: GridSpec | None = None,
     expected_extra: dict[str, GridSpec] | None = None,
+    missing_families: tuple[str, ...] = (),
 ) -> ConfirmatoryReport:
     """The full pre-registered analysis of one primary-family run (plus optional extra families).
 
@@ -262,6 +311,9 @@ def analyze(
         for family in sorted(extra_families):
             result = evaluate_contrast(extra_families[family], PRIMARY, K=PRIMARY_K, D=PRIMARY_D, seed=seed, n_boot=n_boot)
             secondary_results.append(replace(result, name=f"{family}: {result.name}"))
+    for family in sorted(missing_families):
+        # Protocol step 7: a registered secondary run that failed enters the Holm family with p = 1.
+        secondary_results.append(ContrastResult(f"{family}: {PRIMARY.name} (RUN FAILED; p = 1 by protocol)", PRIMARY_K, PRIMARY_D, math.nan, 1.0, 1.0, math.nan, math.nan, math.nan, 0, 0))
     pvals = []
     for result in secondary_results:
         pvals.append(1.0 if math.isnan(result.t_p) else result.t_p)

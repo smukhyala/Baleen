@@ -55,7 +55,12 @@ def main() -> None:
     out.write_csv(OUT / "online_check.csv")
     with pl.Config(fmt_str_lengths=70, tbl_width_chars=120):
         print(out)
-    if k5_mismatch or k20_mismatch or joined.height == 0:
+    n_units_offline = offline.height
+    n_units_online = online_k5.height
+    n_k20_online = online.filter(pl.col("K") == 20).height
+    n_k20_original = original.filter(pl.col("K") == 20).height
+    complete = joined.height == n_units_offline == n_units_online and k20.height == n_k20_online == n_k20_original
+    if k5_mismatch or k20_mismatch or joined.height == 0 or not complete:
         raise SystemExit("online/offline check FAILED")
     print("online answer-aware rule reproduces the offline counterfactual exactly")
 

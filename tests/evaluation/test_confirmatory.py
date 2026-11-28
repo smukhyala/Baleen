@@ -187,10 +187,56 @@ def test_incomplete_or_corrupt_runs_are_refused(case):
 
 
 def test_run_status_labels():
-    from baleen.evaluation.confirmatory import SEALED_POOLS_PATH, run_status
+    """Round-2 review N5/N7/N8: confirm_ prefix, pinned sealed-pools digest, role-specific hash."""
+    from baleen.evaluation.confirmatory import SEALED_POOLS_PATH, SEALED_POOLS_SHA256, run_status
 
-    assert run_status("pilot_v2_x", SEALED_POOLS_PATH, "abc", frozenset({"abc"})) == "rehearsal"
-    assert run_status("confirm_v2_f3", SEALED_POOLS_PATH, "abc", frozenset({"abc"})) == "confirmatory"
-    assert run_status("confirm_v2_f3", SEALED_POOLS_PATH, "abc", frozenset()) == "unregistered"
-    assert run_status("confirm_v2_f3", "results/pilot_v2/pools/x.json", "abc", frozenset({"abc"})) == "unregistered"
-    assert run_status("h4v2_size_matched_r1", None, "abc") == "unregistered"
+    reg = {"primary": "h3", "f1_fuzzy": "h1"}
+    ok = {"pools_sha256": SEALED_POOLS_SHA256, "registered": reg}
+    assert run_status("pilot_v2_x", SEALED_POOLS_PATH, "h3", **ok) == "rehearsal"
+    assert run_status("confirm_v2_f3", SEALED_POOLS_PATH, "h3", role="primary", **ok) == "confirmatory"
+    assert run_status("confirm_v2_f1", SEALED_POOLS_PATH, "h1", role="f1_fuzzy", **ok) == "confirmatory"
+    assert run_status("confirm_v2_f1", SEALED_POOLS_PATH, "h1", role="primary", **ok) == "unregistered"  # wrong role
+    assert run_status("other_name", SEALED_POOLS_PATH, "h3", role="primary", **ok) == "unregistered"  # no confirm_ prefix
+    assert run_status("confirm_v2_f3", SEALED_POOLS_PATH, "h3", pools_sha256="edited", registered=reg) == "unregistered"
+    assert run_status("confirm_v2_f3", "results/pilot_v2/pools/x.json", "h3", **ok) == "unregistered"
+    assert run_status("confirm_v2_f3", SEALED_POOLS_PATH, "h3", pools_sha256=SEALED_POOLS_SHA256) == "unregistered"  # nothing registered yet
+
+
+def _contexts(df: pl.DataFrame) -> frozenset:
+    out = set()
+    for row in df.select(["partition", "env_id", "question_id"]).unique().iter_rows():
+        out.add((int(row[0]), str(row[1]), str(row[2])))
+    return frozenset(out)
+
+
+@pytest.mark.parametrize("case", ["deleted_questions", "foreign_context", "relabelled_arms", "mixed_experiment"])
+def test_round2_tampering_cases_are_refused(case):
+    """Round-2 review N1: deletions of whole questions, foreign contexts and relabelled arms."""
+    df = _episodes({"E_fs": 0.5}).with_columns(
+        pl.lit("exp").alias("experiment"),
+        pl.lit("base").alias("variant"),
+    )
+    df = df.with_columns(
+        pl.concat_str([pl.col("variant"), pl.lit("|p"), pl.col("partition").cast(pl.Utf8), pl.lit("|"), pl.col("method"), pl.lit("|D"), pl.col("D").cast(pl.Utf8), pl.lit("|s"), pl.col("discovery_seed").cast(pl.Utf8)]).alias("unit_id")
+    )
+    grid = GridSpec(partitions=20, test_envs=3, arms=ARMS, seeds=2, budgets=(2000, 8000), ks=(5, 20), contexts=_contexts(df), experiment="exp")
+    analyze(df, seed=1, n_boot=50, expected=grid)  # the untampered run passes
+    if case == "deleted_questions":
+        broken = df.filter(~((pl.col("partition") < 7) & (pl.col("question_id") == "q1")))
+    elif case == "foreign_context":
+        broken = df.with_columns(pl.when(pl.col("partition") == 0).then(pl.col("question_id") + "x").otherwise(pl.col("question_id")).alias("question_id"))
+    elif case == "relabelled_arms":
+        broken = df.with_columns(pl.when(pl.col("method") == "E_fs").then(pl.lit("random_freq")).when(pl.col("method") == "random_freq").then(pl.lit("E_fs")).otherwise(pl.col("method")).alias("method"))
+    else:
+        broken = df.with_columns(pl.when(pl.col("partition") == 3).then(pl.lit("other")).otherwise(pl.col("experiment")).alias("experiment"))
+    with pytest.raises(ValueError):
+        analyze(broken, seed=1, n_boot=50, expected=grid)
+
+
+def test_missing_family_enters_holm_with_p_one():
+    """Round-2 review N4: protocol step 7 (a failed f1 run counts as p = 1)."""
+    df = _episodes({"E_fs": 0.3})
+    report = analyze(df, seed=1, n_boot=100, missing_families=("f1_fuzzy",))
+    assert len(report.secondary) == 5
+    last, p_holm = report.secondary[-1]
+    assert "RUN FAILED" in last.name and last.t_p == 1.0 and p_holm == 1.0

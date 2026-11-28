@@ -454,3 +454,23 @@ def test_pooled_split_verifies_sealed_pools_and_refuses_overlap(tmp_path):
     path2.write_text(json.dumps(overlapping))
     with pytest.raises(ValueError):
         load_verified_pools(path2)
+
+
+
+def test_sealed_pools_path_without_hash_fields_is_refused(tmp_path, monkeypatch):
+    """Round-2 review N8: the sealed path must carry its hash fields (no stripped copy)."""
+    import json
+
+    import pytest
+
+    from baleen.environments import lexicon
+    from baleen.evaluation import runner
+
+    stripped = json.loads(lexicon.V2_POOLS_PATH.read_text())
+    for key in ("dev_sha256", "confirmatory_sha256", "lexicon_sha256"):
+        stripped.pop(key)
+    fake = tmp_path / "v2_pools.json"
+    fake.write_text(json.dumps(stripped))
+    monkeypatch.setattr(runner, "V2_POOLS_PATH", fake)
+    with pytest.raises(ValueError, match="hash fields"):
+        runner.load_verified_pools(fake)

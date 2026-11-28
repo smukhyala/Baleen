@@ -37,6 +37,11 @@ CONFIGS = Path("configs/dryrun_v2")
 SOURCE_POOLS = Path("results/pilot_v2/pools/size_matched_r1.json")
 TEMPLATES = Path("docs/preregistration_v2_configs")
 TEXT = OUT / "dryrun_prereg.txt"
+# A fixed stand-in for the public beacon (the real registration uses a drand round).
+DRYRUN_BEACON = "dry-run beacon (not a real drand round)"
+# Version 2 of the dry run exercises the round-2 fixes. The v1 dry-run outputs, confirm_dryrun_*,
+# stay committed for the record, and their seeds are burned.
+PREFIX = "confirm_dryrun2"
 
 
 def make() -> None:
@@ -63,11 +68,11 @@ def make() -> None:
     TEXT.write_text("DRY RUN of the v2 registration protocol (dev categories only; not a pre-registration).\nroot_seed: DERIVED\ntest_seed: DERIVED\n")
     burned = load_burned_seeds()
     text = TEXT.read_bytes()
-    seeds = {"f3": registration_seeds(text, burned), "f1": registration_seeds(text + b"f1", burned)}
+    seeds = {"f3": registration_seeds(text, burned, DRYRUN_BEACON), "f1": registration_seeds(text + b"f1", burned, DRYRUN_BEACON)}
     for family, template in (("f3", "confirm_v2_f3.yaml.template"), ("f1", "confirm_v2_f1.yaml.template")):
         raw = yaml.safe_load((TEMPLATES / template).read_text())
         root, test, attempt = seeds[family]
-        raw["name"] = f"confirm_dryrun_{family}"
+        raw["name"] = f"{PREFIX}_{family}"
         raw["root_seed"] = root
         raw["test_seed"] = test
         raw["category_pools"] = pools_path.as_posix()
@@ -75,7 +80,7 @@ def make() -> None:
         raw["discovery"]["seeds"] = 4
         ExperimentConfig.model_validate(raw)
         header = f"# DRY RUN (dev categories only) of the registered {family} config; seeds derived from {TEXT} (attempt {attempt}).\n"
-        (CONFIGS / f"confirm_dryrun_{family}.yaml").write_text(header + yaml.safe_dump(raw, sort_keys=False))
+        (CONFIGS / f"{PREFIX}_{family}.yaml").write_text(header + yaml.safe_dump(raw, sort_keys=False))
         print(family, "partitions", raw["partitions"], "seeds", root, test)
 
 
@@ -84,7 +89,7 @@ def verify() -> None:
     sealed_dev = set(sealed["dev"])
     problems = 0
     for family in ("f3", "f1"):
-        splits = json.loads((OUT / f"confirm_dryrun_{family}" / "splits.json").read_text())
+        splits = json.loads((OUT / f"{PREFIX}_{family}" / "splits.json").read_text())
         ids: set[str] = set()
         for entry in splits:
             for cid in entry["split"]["assignment"]:
@@ -92,11 +97,12 @@ def verify() -> None:
         outside = ids - sealed_dev
         print(f"{family}: {len(ids)} category ids across all splits; {len(outside)} outside the v2 DEV pool")
         problems += len(outside)
-    decision = (OUT / "confirm_dryrun_f3" / "analysis" / "decision.md").read_text()
+    decision = (OUT / f"{PREFIX}_f3" / "analysis" / "decision.md").read_text()
     labelled = "NOT CONFIRMATORY" in decision
     family_of_5 = "one family of 5" in decision
-    print(f"decision.md labelled NOT CONFIRMATORY: {labelled}; Holm family of 5 (f1 included): {family_of_5}")
-    if problems or not labelled or not family_of_5:
+    anchored = "outputs match the manifest's sha256 anchors" in decision
+    print(f"decision.md labelled NOT CONFIRMATORY: {labelled}; Holm family of 5 (f1 included): {family_of_5}; integrity anchored: {anchored}")
+    if problems or not labelled or not family_of_5 or not anchored:
         raise SystemExit("dry-run verification FAILED")
     print("dry-run verification passed")
 
