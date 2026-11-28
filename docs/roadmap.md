@@ -58,5 +58,5 @@ Session-1 evidence is in `docs/results/session1.md`; the independent audit is in
 - **Salt `question_id`.** It currently equals the WordNet synset id. Agent code cannot use it, because WordNet imports are banned, but salting removes the channel. This changes RNG draws, so it waits for benchmark v2.
 - **Exclude near-duplicates against validation as well as train** (`against=("train", "val")`).
 - **Run a masked-reward experiment variant** (`reward_reveal: random`) so the masked code paths are exercised outside unit tests.
-- **Extend `tests/test_determinism.py`** to the adaptive regime with an ensemble model, and to f4.
+- ~~Extend the determinism test to the adaptive regime with an ensemble model on f4.~~ Done (`248d737`).
 - **Speed up HGB ensembles,** which are slow under multiprocessing, before using them at scale.

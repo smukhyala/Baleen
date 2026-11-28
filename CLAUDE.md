@@ -43,6 +43,9 @@ high-scoring answers) using only black-box feedback.
 - Masked rewards are `None`, never imputed as 0. Evaluation metrics use the truth table.
 - Tables are CSV; large raw logs Parquet (gitignored). Plots use `src/baleen/evaluation/baleen.mplstyle`.
 - Tests: pytest, TDD. Tests import shared fakes via `from fakes import ...` (`tests/fakes.py`).
+- Run configs with HGB-ensemble reward models with `--workers 4`. Each HGB fit uses 4 OpenMP threads, so 12 workers oversubscribe a 14-core machine (load ~80; session 1).
+- The runner records git state when a run STARTS. Never edit `src/`, `configs/` or `scripts/` in a checkout that is launching runs. Use a separate worktree, and commit before the next run starts.
+- The session-1 test split (`test_seed 31415926` plus the categories from `root_seed 20261127`) is burned for confirmatory use. See `docs/hypotheses.md`.
 
 ## Multi-agent ownership (session 1)
 
