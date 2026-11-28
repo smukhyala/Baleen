@@ -53,7 +53,9 @@ All of this ran on development or validation data only; the sealed confirmatory 
   - A dev-only 16-seed dress rehearsal confirmed the SD model (0.177 observed vs 0.163–0.191 predicted).
   - The pre-registered analysis code (`baleen.evaluation.confirmatory`) and unrunnable config templates are committed.
   - **Ready for user sign-off; no confirmatory run has been made.**
-- **Redesigned f4:** the planted dose lowers *acceptance*; it is not crowding (`results/pilot_v2/f4_dose_mechanism.csv`). The f4 world generator needs a rethink before f4 can test planted-structure discovery.
+- **Redesigned f4:** the planted dose lowers *acceptance*; it is not crowding (`results/pilot_v2/f4_dose_mechanism.csv`).
+  - **Cause:** morphemes are sampled from unigram letter frequencies, so planted answers have un-English letter pairs. They score −3.04 vs −2.63 nats per transition (`results/pilot_v2/f4_english_likeness.csv`).
+  - **Fix (f4 v3, Agent A):** sample morphemes from the base language's bigram model, so the dose varies only shared structure. Then re-check that acceptance and English-likeness are flat across doses before using f4 to test planted-structure discovery.
 
 ## Next session, in priority order
 1. **Confirmatory benchmark v2: built (see above); register after user review of the draft.**
