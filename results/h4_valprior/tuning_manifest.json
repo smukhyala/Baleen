@@ -7,17 +7,9 @@
     20
   ],
   "git_at_start": {
-    "dirty": true,
-    "dirty_paths": [
-      "M src/baleen/analysis/structure.py",
-      "M src/baleen/policies/bandits.py",
-      "M src/baleen/policies/greedy.py",
-      "M src/baleen/policies/posterior.py",
-      "?? configs/h4v2/tune_size_matched_r0.yaml",
-      "?? scripts/h4_valprior.py",
-      "?? scripts/universal_v2_power.py"
-    ],
-    "sha": "c08b5c5b013c2a15b6cca4d4df615506d4eebaff"
+    "dirty": false,
+    "dirty_paths": [],
+    "sha": "a95f0000fff3a129ca3890c5582a2550b7ed42b2"
   },
   "grid_fixed": {
     "greedy": {},
@@ -119,7 +111,7 @@
   },
   "primary_rule": "tuned greedy/ucb/thompson x {raw, rank} minus fixed_ranking at K=5 on pooled held-out size_matched_r1+r2 (32 (replicate, partition) clusters), cluster_level_test t-test p, Holm over the 6 tests",
   "python": "3.12.13",
-  "runtime_s": 2233.5,
+  "runtime_s": 1935.5,
   "script": "scripts/h4_valprior.py tune",
   "selected": {
     "greedy_rank_tuned": "greedy|empirical_mean=pool_rank|ridge=16|noise_std=3|per_arm_tau=0.25",
