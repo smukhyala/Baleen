@@ -101,3 +101,16 @@ A string is **universal** if both hold on validation environments:
      - `fixed_known` contrasts at K > 3 were removed, because those comparisons are not equal-budget.
   3. **Universal-string criterion.** The implementation uses one-sided Clopper–Pearson with Bonferroni across strings, not the Wilson bound stated above. It failed its null controls and is not used for claims.
   4. **Exp-4 was rerun in a single pass with all discovery seeds.** The universal-string criterion was additionally applied on held-out test categories, because validation categories had been used for reranking.
+
+## Post-session exploratory follow-ups (dev pool or validation only; no test split used)
+
+These are exploratory. None of them changes a session-1 decision.
+
+- **H4** (adaptive vs fixed ranking).
+  - With tuned priors (`results/tuning/`), the Thompson and UCB artifacts disappear. With a validation prior aligned to the deployed pool order (`results/h4_valprior/`), tuned adaptive policies are +0.06 to +0.09 per question at K = 5 on held-out dev replicates, with best Holm p = 0.12.
+  - Status: **inconclusive**. Not contradicted.
+- **Universal-string criterion.**
+  - v2 (`results/universal_v2/`) passes null calibration but has little power at session-1 sizes.
+  - With the unigram reference it meets both targets only at C = 40 untouched categories (`results/universal_v2_power/`, `results/universal_v3_reference/`). A bigram reference fitted to the tested strings loses detection.
+  - Not yet usable for confirmatory claims beyond that configuration.
+- **H2-successor** (search vs frequency prior). A draft confirmatory design, with power and analysis code, is in `docs/preregistration_v2_draft.md`. It is **not registered**.
