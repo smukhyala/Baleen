@@ -95,3 +95,8 @@ run's CSVs, never typed from memory.
   - **B4** universal-criterion power: the clean-commit rerun reproduces every CSV byte for byte (`8bd9c57`). The criterion needs a bigram reference; B4 is implementing it.
   - **f4 diagnostic:** planted morphemes are un-English (session-1 options −2.94 vs −2.63 nats per transition). The session-1 report limitations were updated accordingly. A4 is building f4 v3 with bigram-sampled morphemes.
   - **Full suite at `8bd9c57`:** 1,019 tests pass, ruff is clean (clean worktree).
+- **Post-session (19:10–19:40).**
+  - **B4 bigram reference** (`5021f06`): nulls pass at C = 80, but detection collapses. The clean rerun is byte-identical, and so is the committed v2 power study rerun on the new code.
+  - **C3 H4 with a validation prior** (`d741986`): inconclusive. The clean-commit rerun of the held-out runs and analysis is byte-identical, after a sort-before-aggregate fix to the held-out means (`a95f000`). A full tuning rerun is in progress.
+  - **A4 f4 v3** (`74da441`): `morpheme_source: bigram` halves the English-likeness confound. The clean rerun of the check is byte-identical. In the clean worktree, 367 tests pass and 1 is skipped (the raw OEWN download is absent there).
+  - **f4 v3 dose pilot** (`configs/pilot_v2_secondary/f4_v3_dose.yaml`) is running, with paired doses and a same-bank containment control.
