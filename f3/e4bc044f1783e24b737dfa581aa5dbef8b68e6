@@ -1,0 +1,43 @@
+docs/review_postsession.md
+  s_a4d3a866a2ccfe::t_ce8adcc194abc9 302,328,500
+  s_a4d3a866a2ccfe::t_03eeb7feef96b7 1-16,19-24,26-27,33-207,209-256,260-276,334-341,343-432,434-439,441-463,505-542,549-551
+  s_a4d3a866a2ccfe::t_7e0b74d0d7f6cc 310
+  s_a4d3a866a2ccfe::t_8f37e7ac38a7bc 257-259
+  s_a4d3a866a2ccfe::t_c4a19624c7b703 208
+  s_a4d3a866a2ccfe::t_c9492535a5ede6 342
+  s_a4d3a866a2ccfe::t_0537f2eb84f252 543-548,552-583
+  s_a4d3a866a2ccfe::t_48010eebfaa68b 440
+  s_a4d3a866a2ccfe::t_09ae24840a1a76 464-499,501-504
+  s_a4d3a866a2ccfe::t_6078c4b0b537c6 17-18,25,28-32
+  s_a4d3a866a2ccfe::t_62d41e96a71afc 433
+  s_a4d3a866a2ccfe::t_9e9fc3639bcbd7 277-291,295-301,303-309,311-327,329-333
+  s_a4d3a866a2ccfe::t_01ff9801fab63c 292-294
+scripts/analyze_confirm_v2.py
+  s_a4d3a866a2ccfe::t_155617aebd174c 37,58
+  s_a4d3a866a2ccfe::t_4f4f085133c7e2 9-16,32-36,38-57,97-103,105,108-115,117-119,121-128,144
+tests/evaluation/test_confirmatory.py
+  s_a4d3a866a2ccfe::t_a5a38d8c65f600 27-33,44,150-186
+  s_a4d3a866a2ccfe::t_155617aebd174c 187-196
+  s_a4d3a866a2ccfe::t_532f34b179619b 15
+src/baleen/evaluation/confirmatory.py
+  s_a4d3a866a2ccfe::t_4f4f085133c7e2 39-46,84-149,234-254
+  s_a4d3a866a2ccfe::t_155617aebd174c 47-57
+results/pilot_v2/rehearsal_16seeds/analysis/decision.md
+  s_a4d3a866a2ccfe::t_4f4f085133c7e2 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f3e4bc044f1783e24b737dfa581aa5dbef8b68e6",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
