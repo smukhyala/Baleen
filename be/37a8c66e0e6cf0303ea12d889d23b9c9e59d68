@@ -1,0 +1,23 @@
+configs/pilot_v2_secondary/f4_redesigned.yaml
+  s_a4d3a866a2ccfe::t_9c602513978b5d 1-28
+configs/pilot_v2_secondary/f1_fuzzy_size_matched.yaml
+  s_a4d3a866a2ccfe::t_9c602513978b5d 1-26
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_b8a91be112f735 43-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be37a8c66e0e6cf0303ea12d889d23b9c9e59d68",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
