@@ -1,0 +1,21 @@
+configs/smoke_adaptive.yaml
+  s_a4d3a866a2ccfe::t_0d426af3bc12c9 1-21
+tests/test_determinism.py
+  s_a4d3a866a2ccfe::t_f23fdbed01d858 10-12,16-17,32-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "248d7377e346e4c5146af6f5b985a86d87ef42ed",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
