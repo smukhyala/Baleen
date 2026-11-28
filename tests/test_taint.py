@@ -72,6 +72,14 @@ DISCOVERY_SPECS = {
     "evolution_surrogate": ComponentSpec(
         name="evolution", params={**SMALL_EVO, "surrogate": {"name": "logreg", "params": {}}}
     ),
+    # The v2 primary arms (review E2 6.2): frequency-seeded evolution, with and without a surrogate.
+    "evolution_freqinit": ComponentSpec(
+        name="evolution", params={**SMALL_EVO, "init_generator": {"name": "freq_weighted", "params": {}}}
+    ),
+    "evolution_freqinit_surrogate": ComponentSpec(
+        name="evolution",
+        params={**SMALL_EVO, "init_generator": {"name": "freq_weighted", "params": {}}, "surrogate": {"name": "logreg", "params": {}}},
+    ),
     "random_unranked": ComponentSpec(name="random_unranked", params={}),
     "fixed_known": ComponentSpec(name="fixed_known", params={}),
 }
@@ -83,6 +91,9 @@ POLICY_SPECS = {
     "eps_greedy": ComponentSpec(name="eps_greedy", params={"eps": 0.2}),
     "ucb": ComponentSpec(name="ucb", params={"beta": 1.0}),
     "thompson": ComponentSpec(name="thompson"),
+    # Post-session policy option (review E2 6.2).
+    "greedy_pool_rank": ComponentSpec(name="greedy", params={"empirical_mean": "pool_rank"}),
+    "thompson_pool_rank": ComponentSpec(name="thompson", params={"empirical_mean": "pool_rank"}),
 }
 
 
