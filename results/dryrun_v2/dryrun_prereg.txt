@@ -1,0 +1,3 @@
+DRY RUN of the v2 registration protocol (dev categories only; not a pre-registration).
+root_seed: DERIVED
+test_seed: DERIVED
