@@ -49,6 +49,7 @@ N_PSEUDO = PARTITIONS * PER_PARTITION
 REPLICATES = {"random": 3, "size_matched": 3}
 ALPHA = 0.05
 PLAN_CLUSTERS = 25
+DESIGN_TEST_ENVS = 10
 
 ARMS = """    - {name: random_search, params: {generator: {name: freq_weighted, params: {}}}, label: random_freq}
     - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25}, label: E_uu}
@@ -386,7 +387,8 @@ def design() -> None:
         r1 and r2 with 2 seeds each);
       - a rounded-down 0.15;
       - a pessimistic 0.10.
-    - per-(partition, seed) variance of the contrast, measured within partitions in the wide run.
+    - per-(partition, seed) variance of the contrast, measured within partitions in the wide run
+      on its first 10 test environments, which is the design's cluster size (review E2 1.1).
       The between-partition component was about 0 there, so we add an assumed floor
       (SD 0 or 0.10).
     - a conservative alternative that ignores seed scaling: the largest observed 4-seed
@@ -395,6 +397,9 @@ def design() -> None:
     A cluster mean over s seeds then has SD sqrt(within / s + floor^2).
     """
     wide = pl.read_csv(OUT / "size_matched_r0_wide" / "episodes.csv", infer_schema_length=20000).filter((pl.col("K") == 5) & (pl.col("D") == 8000))
+    # The design has 10 test environments per partition. Measure the seed variance at that
+    # cluster size (review E2 1.1); the wide run has 30.
+    wide = wide.with_columns(pl.col("env_id").str.split("-").list.last().cast(pl.Int64).alias("env_index")).filter(pl.col("env_index") < DESIGN_TEST_ENVS)
     per = wide.group_by(["partition", "discovery_seed", "method"], maintain_order=True).agg(pl.col("episode_score").mean()).sort(["partition", "discovery_seed", "method"])
     table = per.pivot(on="method", index=["partition", "discovery_seed"], values="episode_score").sort(["partition", "discovery_seed"])
     table = table.with_columns((pl.col("E_fs") - pl.col("random_freq")).alias("d"))
@@ -470,7 +475,7 @@ def rehearsal() -> None:
 def main() -> None:
     commands = {"make": make, "analyze": analyze, "secondary": secondary, "variance": variance, "design": design, "rehearsal": rehearsal}
     if len(sys.argv) < 2 or sys.argv[1] not in commands:
-        raise SystemExit("usage: pilot_v2.py make|analyze|secondary|variance")
+        raise SystemExit("usage: pilot_v2.py make|analyze|secondary|variance|design|rehearsal")
     commands[sys.argv[1]]()
 
 

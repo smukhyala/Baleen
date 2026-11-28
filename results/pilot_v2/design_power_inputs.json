@@ -1,7 +1,7 @@
 {
   "conservative_4seed_sd": 0.256673339052,
-  "pooled_size_matched_effect": 0.15768229166666667,
+  "pooled_size_matched_effect": 0.16888020833333334,
   "pooled_weight_seeds": 8,
-  "r0_4seed_effect": 0.1317708333333333,
-  "within_partition_seed_variance": 0.4244653420781893
+  "r0_4seed_effect": 0.15416666666666667,
+  "within_partition_seed_variance": 0.548191550925926
 }
