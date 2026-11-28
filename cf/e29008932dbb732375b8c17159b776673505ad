@@ -1,0 +1,29 @@
+scripts/dryrun_confirm_v2.py
+  s_a4d3a866a2ccfe::t_94b8c942232603 1-112
+results/dryrun_v2/pools_sealed_format.json
+  s_a4d3a866a2ccfe::t_afaa2ff1dc84a3 1-222
+configs/dryrun_v2/confirm_dryrun_f3.yaml
+  s_a4d3a866a2ccfe::t_afaa2ff1dc84a3 1-76
+configs/dryrun_v2/confirm_dryrun_f1.yaml
+  s_a4d3a866a2ccfe::t_afaa2ff1dc84a3 1-51
+data/burned_seeds.txt
+  s_a4d3a866a2ccfe::t_afaa2ff1dc84a3 49-52
+results/dryrun_v2/dryrun_prereg.txt
+  s_a4d3a866a2ccfe::t_afaa2ff1dc84a3 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cfe29008932dbb732375b8c17159b776673505ad",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
