@@ -1,0 +1,21 @@
+scripts/analyze_exploratory.py
+  s_a4d3a866a2ccfe::t_1d87698e7baf17 142-147
+scripts/make_report.py
+  s_a4d3a866a2ccfe::t_96485b205da0b8 158-167,614-615
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ace0a4fca8d9d56240548e9024327053f36753a1",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
