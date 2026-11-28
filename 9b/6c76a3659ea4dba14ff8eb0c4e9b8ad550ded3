@@ -1,0 +1,47 @@
+src/baleen/identification/hypotheses.py
+  s_a4d3a866a2ccfe::t_a513b936b65ee5 52
+  s_a4d3a866a2ccfe::t_33f8f1884f79f3 89-110
+tests/policies/test_sysid_policy.py
+  s_a4d3a866a2ccfe::t_23c2edd1a21663 5
+  s_a4d3a866a2ccfe::t_b8bb3f26b2b3bf 485-511,517-525,533-540,544-560,567-575
+  s_a4d3a866a2ccfe::t_447419e75652e8 512-516,526-532,541-543,561-566
+src/baleen/policies/sysid.py
+  s_a4d3a866a2ccfe::t_9f19b4b398ab84 105-107
+  s_a4d3a866a2ccfe::t_447419e75652e8 246-248
+  s_a4d3a866a2ccfe::t_cdbe51eba7260a 140-142
+  s_a4d3a866a2ccfe::t_b65dbba224471b 78-84
+  s_a4d3a866a2ccfe::t_668b2c92e18ebe 56-62
+  s_a4d3a866a2ccfe::t_128df68ed465d1 119-121,125-127
+  s_a4d3a866a2ccfe::t_2d839490679ca6 213
+  s_a4d3a866a2ccfe::t_86bd6818182f8e 243-245,249
+  s_a4d3a866a2ccfe::t_c4bcf29bb50811 262
+tests/identification/test_duplicate_probability.py
+  s_a4d3a866a2ccfe::t_b07eab76d8b064 11
+  s_a4d3a866a2ccfe::t_447419e75652e8 236-247
+  s_a4d3a866a2ccfe::t_ed94ab55945473 163-235,248-296
+src/baleen/matching/matcher.py
+  s_a4d3a866a2ccfe::t_2c0359378ede92 167-176
+src/baleen/identification/inference.py
+  s_a4d3a866a2ccfe::t_07733184081c86 38-39,46-64
+  s_a4d3a866a2ccfe::t_6294b644def2c8 236-243,249-267,269-270,275-282
+  s_a4d3a866a2ccfe::t_9735e977744a1e 40-45
+src/baleen/matching/distances.py
+  s_a4d3a866a2ccfe::t_32911b760355fe 238-257
+  s_a4d3a866a2ccfe::t_4dbdd232831848 411-414
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9b6c76a3659ea4dba14ff8eb0c4e9b8ad550ded3",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
