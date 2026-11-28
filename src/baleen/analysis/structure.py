@@ -862,3 +862,41 @@ def universal_claim_test_v2(
         if universal:
             out.append(s)
     return out
+
+
+# --- v2 power helpers (Agent B4; additive, the v2 criterion above is unchanged) -----------
+
+
+def min_accepted_for_claim(n: int, threshold: float, level: float) -> int | None:
+    """Smallest ``k`` in ``0..n`` whose Clopper-Pearson lower bound at ``level`` exceeds ``threshold``.
+
+    This is the v2 decision rule for one string with ``n`` observed categories and a fixed
+    threshold: the string is claimed iff ``k >= min_accepted_for_claim(n, threshold, level)``.
+    Returns ``None`` when even ``k = n`` cannot be claimed (the design has no power at all).
+    The lower bound increases with ``k``, so the search stops at the first success.
+    """
+    if n < 0:
+        raise ValueError(f"n must be >= 0, got {n}")
+    if not 0.0 < level < 1.0:
+        raise ValueError(f"level must be in (0, 1), got {level}")
+    for k in range(n + 1):
+        if clopper_pearson_lower(k, n, level) > threshold:
+            return k
+    return None
+
+
+def universal_v2_power(p: float, n: int, threshold: float, level: float) -> float:
+    """Exact probability that one string is claimed by the v2 rule, for a FIXED threshold.
+
+    The string's per-category outcomes are i.i.d. Bernoulli(``p``) over ``n`` independent
+    categories (the v2 model), and it is claimed iff ``k >= min_accepted_for_claim``. So the
+    power is ``P(Binomial(n, p) >= k_min)``, or 0 when no ``k`` can be claimed. ``level`` is the
+    per-string test level (``alpha / m`` under Bonferroni). The threshold's own sampling noise
+    (the reference quantile) is ignored, as in the v2 guarantee.
+    """
+    if not 0.0 <= p <= 1.0:
+        raise ValueError(f"p must be in [0, 1], got {p}")
+    k_min = min_accepted_for_claim(n, threshold, level)
+    if k_min is None:
+        return 0.0
+    return float(stats.binom.sf(k_min - 1, n, p))

@@ -1,0 +1,286 @@
+oracle f4r partition 1 done
+oracle f4r partition 3 done
+oracle f4r partition 2 done
+oracle f4r partition 0 done
+oracle f4r partition 6 done
+oracle f4r partition 5 done
+oracle f4r partition 7 done
+oracle f4r partition 4 done
+oracle f4r partition 9 done
+oracle f4r partition 8 done
+oracle f4r partition 11 done
+oracle f4r partition 10 done
+oracle f4r partition 12 done
+oracle f4r partition 13 done
+oracle f4r partition 14 done
+oracle f4r partition 15 done
+oracle f4r partition 16 done
+oracle f4r partition 17 done
+oracle f4r partition 18 done
+oracle f4r partition 19 done
+oracle f4r partition 20 done
+oracle f4r partition 22 done
+oracle f4r partition 23 done
+oracle f4r partition 21 done
+oracle f4r partition 24 done
+oracle f4r partition 27 done
+oracle f4r partition 26 done
+oracle f4r partition 25 done
+oracle f4r partition 28 done
+oracle f4r partition 29 done
+oracle f4r partition 30 done
+oracle f4r partition 31 done
+oracle f4r partition 32 done
+oracle f4r partition 33 done
+oracle f4r partition 34 done
+oracle f4r partition 35 done
+oracle f4r partition 36 done
+oracle f4r partition 37 done
+oracle f4r partition 38 done
+oracle f4r partition 39 done
+oracle f4r partition 40 done
+oracle f4r partition 41 done
+oracle f4r partition 42 done
+oracle f4r partition 43 done
+oracle f4r partition 44 done
+oracle f4r partition 45 done
+oracle f4r partition 46 done
+oracle f4r partition 47 done
+oracle f4r partition 48 done
+oracle f4r partition 49 done
+oracle f4r partition 50 done
+oracle f4r partition 51 done
+oracle f4r partition 52 done
+oracle f4r partition 53 done
+oracle f4r partition 54 done
+oracle f4r partition 55 done
+oracle f4r partition 56 done
+oracle f4r partition 57 done
+oracle f4r partition 58 done
+oracle f4r partition 59 done
+oracle f4v1 partition 0 done
+oracle f4v1 partition 1 done
+oracle f4v1 partition 3 done
+oracle f4v1 partition 2 done
+oracle f4v1 partition 5 done
+oracle f4v1 partition 4 done
+oracle f4v1 partition 6 done
+oracle f4v1 partition 7 done
+oracle f4v1 partition 10 done
+oracle f4v1 partition 8 done
+oracle f4v1 partition 9 done
+oracle f4v1 partition 11 done
+oracle f4v1 partition 12 done
+oracle f4v1 partition 13 done
+oracle f4v1 partition 14 done
+oracle f4v1 partition 15 done
+oracle f4v1 partition 16 done
+oracle f4v1 partition 18 done
+oracle f4v1 partition 19 done
+oracle f4v1 partition 17 done
+oracle f4v1 partition 20 done
+oracle f4v1 partition 22 done
+oracle f4v1 partition 21 done
+oracle f4v1 partition 23 done
+oracle f4v1 partition 24 done
+oracle f4v1 partition 26 done
+oracle f4v1 partition 27 done
+oracle f4v1 partition 25 done
+oracle f4v1 partition 28 done
+oracle f4v1 partition 29 done
+oracle f4v1 partition 31 done
+oracle f4v1 partition 30 done
+oracle f4v1 partition 32 done
+oracle f4v1 partition 33 done
+oracle f4v1 partition 35 done
+oracle f4v1 partition 34 done
+oracle f4v1 partition 36 done
+oracle f4v1 partition 37 done
+oracle f4v1 partition 38 done
+oracle f4v1 partition 39 done
+oracle f4v1 partition 40 done
+oracle f4v1 partition 41 done
+oracle f4v1 partition 42 done
+oracle f4v1 partition 43 done
+oracle f4v1 partition 44 done
+oracle f4v1 partition 45 done
+oracle f4v1 partition 46 done
+oracle f4v1 partition 47 done
+oracle f4v1 partition 48 done
+oracle f4v1 partition 49 done
+oracle f4v1 partition 50 done
+oracle f4v1 partition 51 done
+oracle f4v1 partition 52 done
+oracle f4v1 partition 53 done
+oracle f4v1 partition 54 done
+oracle f4v1 partition 55 done
+oracle f4v1 partition 56 done
+oracle f4v1 partition 57 done
+oracle nat partition 0 done
+oracle f4v1 partition 58 done
+oracle f4v1 partition 59 done
+oracle nat partition 1 done
+oracle nat partition 2 done
+oracle nat partition 3 done
+oracle nat partition 4 done
+oracle nat partition 5 done
+oracle nat partition 6 done
+oracle nat partition 7 done
+oracle nat partition 8 done
+oracle nat partition 9 done
+oracle nat partition 10 done
+oracle nat partition 11 done
+oracle nat partition 13 done
+oracle nat partition 12 done
+oracle nat partition 14 done
+oracle nat partition 15 done
+oracle nat partition 16 done
+oracle nat partition 17 done
+oracle nat partition 18 done
+oracle nat partition 19 done
+oracle nat partition 20 done
+oracle nat partition 21 done
+oracle nat partition 22 done
+oracle nat partition 23 done
+oracle nat partition 24 done
+oracle nat partition 25 done
+oracle nat partition 26 done
+oracle nat partition 27 done
+oracle nat partition 28 done
+oracle nat partition 29 done
+oracle nat partition 30 done
+oracle nat partition 31 done
+oracle nat partition 32 done
+oracle nat partition 33 done
+oracle nat partition 34 done
+oracle nat partition 35 done
+oracle nat partition 36 done
+oracle nat partition 37 done
+oracle nat partition 38 done
+oracle nat partition 39 done
+oracle nat partition 40 done
+oracle nat partition 41 done
+oracle nat partition 42 done
+oracle nat partition 43 done
+oracle nat partition 44 done
+oracle nat partition 45 done
+oracle nat partition 46 done
+oracle nat partition 47 done
+oracle nat partition 48 done
+oracle nat partition 49 done
+oracle nat partition 50 done
+oracle nat partition 51 done
+oracle nat partition 52 done
+oracle nat partition 53 done
+oracle nat partition 54 done
+oracle nat partition 55 done
+oracle nat partition 56 done
+oracle nat partition 57 done
+oracle nat partition 58 done
+oracle nat partition 59 done
+shape: (50, 11)
+┌───────────────┬─────┬─────┬──────────────┬───┬───────────┬────────────────┬─────────────────┬──────────────────────┐
+│ setting       ┆ C   ┆ m   ┆ n_replicates ┆ … ┆ wilson_hi ┆ mean_threshold ┆ mean_focus_rate ┆ share_claim_possible │
+│ ---           ┆ --- ┆ --- ┆ ---          ┆   ┆ ---       ┆ ---            ┆ ---             ┆ ---                  │
+│ str           ┆ i64 ┆ i64 ┆ i64          ┆   ┆ f64       ┆ f64            ┆ f64             ┆ f64                  │
+╞═══════════════╪═════╪═════╪══════════════╪═══╪═══════════╪════════════════╪═════════════════╪══════════════════════╡
+│ f4r_p04       ┆ 6   ┆ 5   ┆ 60           ┆ … ┆ 0.299198  ┆ 0.227778       ┆ 0.287407        ┆ 1.0                  │
+│ f4r_p04       ┆ 6   ┆ 20  ┆ 60           ┆ … ┆ 0.088551  ┆ 0.241111       ┆ 0.292402        ┆ 1.0                  │
+│ f4r_p04       ┆ 12  ┆ 5   ┆ 60           ┆ … ┆ 0.459431  ┆ 0.184444       ┆ 0.283148        ┆ 1.0                  │
+│ f4r_p04       ┆ 12  ┆ 20  ┆ 60           ┆ … ┆ 0.317818  ┆ 0.195069       ┆ 0.286892        ┆ 1.0                  │
+│ f4r_p04       ┆ 20  ┆ 5   ┆ 60           ┆ … ┆ 0.743791  ┆ 0.162333       ┆ 0.281444        ┆ 1.0                  │
+│ f4r_p04       ┆ 20  ┆ 20  ┆ 60           ┆ … ┆ 0.542719  ┆ 0.180583       ┆ 0.285971        ┆ 1.0                  │
+│ f4r_p04       ┆ 40  ┆ 5   ┆ 60           ┆ … ┆ 0.930859  ┆ 0.1485         ┆ 0.278361        ┆ 1.0                  │
+│ f4r_p04       ┆ 40  ┆ 20  ┆ 60           ┆ … ┆ 0.942323  ┆ 0.163688       ┆ 0.285246        ┆ 1.0                  │
+│ f4r_p04       ┆ 80  ┆ 5   ┆ 60           ┆ … ┆ 0.98285   ┆ 0.144875       ┆ 0.279861        ┆ 1.0                  │
+│ f4r_p04       ┆ 80  ┆ 20  ┆ 60           ┆ … ┆ 1.0       ┆ 0.159156       ┆ 0.285799        ┆ 1.0                  │
+│ f4r_p0        ┆ 6   ┆ 5   ┆ 60           ┆ … ┆ 0.060172  ┆ 0.241111       ┆ 0.059444        ┆ 1.0                  │
+│ f4r_p0        ┆ 6   ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.257222       ┆ 0.063546        ┆ 1.0                  │
+│ f4r_p0        ┆ 12  ┆ 5   ┆ 60           ┆ … ┆ 0.060172  ┆ 0.186944       ┆ 0.064352        ┆ 1.0                  │
+│ f4r_p0        ┆ 12  ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.218889       ┆ 0.066122        ┆ 1.0                  │
+│ f4r_p0        ┆ 20  ┆ 5   ┆ 60           ┆ … ┆ 0.113638  ┆ 0.168667       ┆ 0.063389        ┆ 1.0                  │
+│ f4r_p0        ┆ 20  ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.197792       ┆ 0.066328        ┆ 1.0                  │
+│ f4r_p0        ┆ 40  ┆ 5   ┆ 60           ┆ … ┆ 0.137005  ┆ 0.152833       ┆ 0.064806        ┆ 1.0                  │
+│ f4r_p0        ┆ 40  ┆ 20  ┆ 60           ┆ … ┆ 0.088551  ┆ 0.177813       ┆ 0.067708        ┆ 1.0                  │
+│ f4r_p0        ┆ 80  ┆ 5   ┆ 60           ┆ … ┆ 0.241652  ┆ 0.145083       ┆ 0.068792        ┆ 1.0                  │
+│ f4r_p0        ┆ 80  ┆ 20  ┆ 60           ┆ … ┆ 0.113638  ┆ 0.174115       ┆ 0.070206        ┆ 1.0                  │
+│ f4v1_p04      ┆ 6   ┆ 5   ┆ 60           ┆ … ┆ 0.241652  ┆ 0.271667       ┆ 0.339074        ┆ 1.0                  │
+│ f4v1_p04      ┆ 6   ┆ 20  ┆ 60           ┆ … ┆ 0.113638  ┆ 0.268611       ┆ 0.337128        ┆ 1.0                  │
+│ f4v1_p04      ┆ 12  ┆ 5   ┆ 60           ┆ … ┆ 0.407673  ┆ 0.224722       ┆ 0.354537        ┆ 1.0                  │
+│ f4v1_p04      ┆ 12  ┆ 20  ┆ 60           ┆ … ┆ 0.390087  ┆ 0.224236       ┆ 0.354031        ┆ 1.0                  │
+│ f4v1_p04      ┆ 20  ┆ 5   ┆ 60           ┆ … ┆ 0.729117  ┆ 0.209833       ┆ 0.366333        ┆ 1.0                  │
+│ f4v1_p04      ┆ 20  ┆ 20  ┆ 60           ┆ … ┆ 0.714305  ┆ 0.213333       ┆ 0.366076        ┆ 1.0                  │
+│ f4v1_p04      ┆ 40  ┆ 5   ┆ 60           ┆ … ┆ 0.98285   ┆ 0.1895         ┆ 0.369611        ┆ 1.0                  │
+│ f4v1_p04      ┆ 40  ┆ 20  ┆ 60           ┆ … ┆ 0.997052  ┆ 0.196604       ┆ 0.368475        ┆ 1.0                  │
+│ f4v1_p04      ┆ 80  ┆ 5   ┆ 60           ┆ … ┆ 1.0       ┆ 0.185          ┆ 0.370889        ┆ 1.0                  │
+│ f4v1_p04      ┆ 80  ┆ 20  ┆ 60           ┆ … ┆ 1.0       ┆ 0.190437       ┆ 0.370223        ┆ 1.0                  │
+│ f4v1_p0       ┆ 6   ┆ 5   ┆ 60           ┆ … ┆ 0.060172  ┆ 0.264444       ┆ 0.076667        ┆ 1.0                  │
+│ f4v1_p0       ┆ 6   ┆ 20  ┆ 60           ┆ … ┆ 0.088551  ┆ 0.266806       ┆ 0.07904         ┆ 1.0                  │
+│ f4v1_p0       ┆ 12  ┆ 5   ┆ 60           ┆ … ┆ 0.060172  ┆ 0.210833       ┆ 0.070833        ┆ 1.0                  │
+│ f4v1_p0       ┆ 12  ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.220486       ┆ 0.074994        ┆ 1.0                  │
+│ f4v1_p0       ┆ 20  ┆ 5   ┆ 60           ┆ … ┆ 0.088551  ┆ 0.199333       ┆ 0.072667        ┆ 1.0                  │
+│ f4v1_p0       ┆ 20  ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.211042       ┆ 0.077042        ┆ 1.0                  │
+│ f4v1_p0       ┆ 40  ┆ 5   ┆ 60           ┆ … ┆ 0.137005  ┆ 0.184083       ┆ 0.072222        ┆ 1.0                  │
+│ f4v1_p0       ┆ 40  ┆ 20  ┆ 60           ┆ … ┆ 0.113638  ┆ 0.193083       ┆ 0.0739          ┆ 1.0                  │
+│ f4v1_p0       ┆ 80  ┆ 5   ┆ 60           ┆ … ┆ 0.180689  ┆ 0.176875       ┆ 0.077056        ┆ 1.0                  │
+│ f4v1_p0       ┆ 80  ┆ 20  ┆ 60           ┆ … ┆ 0.180689  ┆ 0.186375       ┆ 0.076571        ┆ 1.0                  │
+│ nat_f1_strict ┆ 6   ┆ 5   ┆ 60           ┆ … ┆ 0.060172  ┆ 0.166667       ┆ NaN             ┆ 1.0                  │
+│ nat_f1_strict ┆ 6   ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.166667       ┆ NaN             ┆ 1.0                  │
+│ nat_f1_strict ┆ 12  ┆ 5   ┆ 60           ┆ … ┆ 0.060172  ┆ 0.083333       ┆ NaN             ┆ 1.0                  │
+│ nat_f1_strict ┆ 12  ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.083333       ┆ NaN             ┆ 1.0                  │
+│ nat_f1_strict ┆ 20  ┆ 5   ┆ 60           ┆ … ┆ 0.060172  ┆ 0.05           ┆ NaN             ┆ 1.0                  │
+│ nat_f1_strict ┆ 20  ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.05           ┆ NaN             ┆ 1.0                  │
+│ nat_f1_strict ┆ 40  ┆ 5   ┆ 60           ┆ … ┆ 0.060172  ┆ 0.025          ┆ NaN             ┆ 1.0                  │
+│ nat_f1_strict ┆ 40  ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.025          ┆ NaN             ┆ 1.0                  │
+│ nat_f1_strict ┆ 80  ┆ 5   ┆ 60           ┆ … ┆ 0.060172  ┆ 0.0125         ┆ NaN             ┆ 1.0                  │
+│ nat_f1_strict ┆ 80  ┆ 20  ┆ 60           ┆ … ┆ 0.060172  ┆ 0.0125         ┆ NaN             ┆ 1.0                  │
+└───────────────┴─────┴─────┴──────────────┴───┴───────────┴────────────────┴─────────────────┴──────────────────────┘runtime 530.9 s
+
+shape: (40, 5)
+┌───────────────┬─────┬──────────┬──────────────────────┬─────────────────────────┐
+│ setting       ┆ m   ┆ C_target ┆ mean_p_detect_plugin ┆ mean_p_any_claim_plugin │
+│ ---           ┆ --- ┆ ---      ┆ ---                  ┆ ---                     │
+│ str           ┆ i64 ┆ i64      ┆ f64                  ┆ f64                     │
+╞═══════════════╪═════╪══════════╪══════════════════════╪═════════════════════════╡
+│ f4r_p04       ┆ 5   ┆ 80       ┆ 0.967245             ┆ 0.967245                │
+│ f4r_p04       ┆ 5   ┆ 120      ┆ 0.978773             ┆ 0.978773                │
+│ f4r_p04       ┆ 5   ┆ 160      ┆ 0.984159             ┆ 0.984159                │
+│ f4r_p04       ┆ 5   ┆ 225      ┆ 0.991658             ┆ 0.991658                │
+│ f4r_p04       ┆ 20  ┆ 80       ┆ 0.992946             ┆ 0.994162                │
+│ f4r_p04       ┆ 20  ┆ 120      ┆ 0.999254             ┆ 0.999497                │
+│ f4r_p04       ┆ 20  ┆ 160      ┆ 0.999949             ┆ 0.999968                │
+│ f4r_p04       ┆ 20  ┆ 225      ┆ 0.999999             ┆ 1.0                     │
+│ f4r_p0        ┆ 5   ┆ 80       ┆ null                 ┆ 0.137354                │
+│ f4r_p0        ┆ 5   ┆ 120      ┆ null                 ┆ 0.174067                │
+│ f4r_p0        ┆ 5   ┆ 160      ┆ null                 ┆ 0.192926                │
+│ f4r_p0        ┆ 5   ┆ 225      ┆ null                 ┆ 0.21897                 │
+│ f4r_p0        ┆ 20  ┆ 80       ┆ null                 ┆ 0.106164                │
+│ f4r_p0        ┆ 20  ┆ 120      ┆ null                 ┆ 0.154711                │
+│ f4r_p0        ┆ 20  ┆ 160      ┆ null                 ┆ 0.203826                │
+│ f4r_p0        ┆ 20  ┆ 225      ┆ null                 ┆ 0.268181                │
+│ f4v1_p04      ┆ 5   ┆ 80       ┆ 0.998163             ┆ 0.998163                │
+│ f4v1_p04      ┆ 5   ┆ 120      ┆ 0.999651             ┆ 0.999651                │
+│ f4v1_p04      ┆ 5   ┆ 160      ┆ 0.999963             ┆ 0.999963                │
+│ f4v1_p04      ┆ 5   ┆ 225      ┆ 0.999999             ┆ 0.999999                │
+│ f4v1_p04      ┆ 20  ┆ 80       ┆ 0.999588             ┆ 0.999632                │
+│ f4v1_p04      ┆ 20  ┆ 120      ┆ 0.999992             ┆ 0.999992                │
+│ f4v1_p04      ┆ 20  ┆ 160      ┆ 1.0                  ┆ 1.0                     │
+│ f4v1_p04      ┆ 20  ┆ 225      ┆ 1.0                  ┆ 1.0                     │
+│ f4v1_p0       ┆ 5   ┆ 80       ┆ null                 ┆ 0.103749                │
+│ f4v1_p0       ┆ 5   ┆ 120      ┆ null                 ┆ 0.129077                │
+│ f4v1_p0       ┆ 5   ┆ 160      ┆ null                 ┆ 0.147147                │
+│ f4v1_p0       ┆ 5   ┆ 225      ┆ null                 ┆ 0.163015                │
+│ f4v1_p0       ┆ 20  ┆ 80       ┆ null                 ┆ 0.164892                │
+│ f4v1_p0       ┆ 20  ┆ 120      ┆ null                 ┆ 0.229893                │
+│ f4v1_p0       ┆ 20  ┆ 160      ┆ null                 ┆ 0.284399                │
+│ f4v1_p0       ┆ 20  ┆ 225      ┆ null                 ┆ 0.336941                │
+│ nat_f1_strict ┆ 5   ┆ 80       ┆ null                 ┆ 0.001399                │
+│ nat_f1_strict ┆ 5   ┆ 120      ┆ null                 ┆ 0.002042                │
+│ nat_f1_strict ┆ 5   ┆ 160      ┆ null                 ┆ 0.002499                │
+│ nat_f1_strict ┆ 5   ┆ 225      ┆ null                 ┆ 0.00469                 │
+│ nat_f1_strict ┆ 20  ┆ 80       ┆ null                 ┆ 0.000286                │
+│ nat_f1_strict ┆ 20  ┆ 120      ┆ null                 ┆ 0.000456                │
+│ nat_f1_strict ┆ 20  ┆ 160      ┆ null                 ┆ 0.000546                │
+│ nat_f1_strict ┆ 20  ┆ 225      ┆ null                 ┆ 0.001275                │
+└───────────────┴─────┴──────────┴──────────────────────┴─────────────────────────┘
+EXIT 0

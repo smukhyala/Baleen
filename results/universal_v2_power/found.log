@@ -1,0 +1,129 @@
+found f4r partition 3 done
+found f4r partition 1 done
+found f4r partition 2 done
+found f4r partition 0 done
+found f4r partition 5 done
+found f4r partition 4 done
+found f4r partition 6 done
+found f4r partition 7 done
+found f4r partition 8 done
+found f4r partition 9 done
+found f4r partition 10 done
+found f4r partition 11 done
+found f4r partition 12 done
+found f4r partition 13 done
+found f4r partition 14 done
+found f4r partition 15 done
+found f4r partition 17 done
+found f4r partition 16 done
+found f4r partition 18 done
+found f4r partition 19 done
+found nat partition 0 done
+found nat partition 1 done
+found nat partition 2 done
+found nat partition 3 done
+found nat partition 5 done
+found nat partition 4 done
+found nat partition 6 done
+found nat partition 7 done
+found nat partition 9 done
+found nat partition 8 done
+found nat partition 10 done
+found nat partition 11 done
+found nat partition 12 done
+found nat partition 13 done
+found nat partition 14 done
+found nat partition 15 done
+found nat partition 16 done
+found nat partition 17 done
+found nat partition 18 done
+found nat partition 19 done
+shape: (80, 12)
+┌───────────┬─────────────┬─────┬─────┬───┬───────────┬────────────────┬─────────────────┬──────────────────────┐
+│ setting   ┆ method      ┆ C   ┆ m   ┆ … ┆ wilson_hi ┆ mean_threshold ┆ mean_focus_rate ┆ share_claim_possible │
+│ ---       ┆ ---         ┆ --- ┆ --- ┆   ┆ ---       ┆ ---            ┆ ---             ┆ ---                  │
+│ str       ┆ str         ┆ i64 ┆ i64 ┆   ┆ f64       ┆ f64            ┆ f64             ┆ f64                  │
+╞═══════════╪═════════════╪═════╪═════╪═══╪═══════════╪════════════════╪═════════════════╪══════════════════════╡
+│ f4r_p04   ┆ E_fs        ┆ 6   ┆ 5   ┆ … ┆ 0.161125  ┆ 0.325          ┆ 0.221667        ┆ 0.9                  │
+│ f4r_p04   ┆ E_fs        ┆ 6   ┆ 20  ┆ … ┆ 0.161125  ┆ 0.3325         ┆ 0.158333        ┆ 1.0                  │
+│ f4r_p04   ┆ E_fs        ┆ 12  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.271667       ┆ 0.21            ┆ 1.0                  │
+│ f4r_p04   ┆ E_fs        ┆ 12  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.285833       ┆ 0.157083        ┆ 1.0                  │
+│ f4r_p04   ┆ E_fs        ┆ 20  ┆ 5   ┆ … ┆ 0.301034  ┆ 0.2555         ┆ 0.206           ┆ 1.0                  │
+│ f4r_p04   ┆ E_fs        ┆ 20  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.26925        ┆ 0.158375        ┆ 1.0                  │
+│ f4r_p04   ┆ E_fs        ┆ 40  ┆ 5   ┆ … ┆ 0.468701  ┆ 0.22825        ┆ 0.19575         ┆ 1.0                  │
+│ f4r_p04   ┆ E_fs        ┆ 40  ┆ 20  ┆ … ┆ 0.301034  ┆ 0.241875       ┆ 0.151313        ┆ 1.0                  │
+│ f4r_p04   ┆ E_fs        ┆ 80  ┆ 5   ┆ … ┆ 0.518973  ┆ 0.22825        ┆ 0.200375        ┆ 1.0                  │
+│ f4r_p04   ┆ E_fs        ┆ 80  ┆ 20  ┆ … ┆ 0.416017  ┆ 0.234281       ┆ 0.153281        ┆ 1.0                  │
+│ f4r_p04   ┆ random_freq ┆ 6   ┆ 5   ┆ … ┆ 0.161125  ┆ 0.296667       ┆ 0.176667        ┆ 0.95                 │
+│ f4r_p04   ┆ random_freq ┆ 6   ┆ 20  ┆ … ┆ 0.161125  ┆ 0.329583       ┆ 0.135417        ┆ 1.0                  │
+│ f4r_p04   ┆ random_freq ┆ 12  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.265833       ┆ 0.164167        ┆ 1.0                  │
+│ f4r_p04   ┆ random_freq ┆ 12  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.272708       ┆ 0.127708        ┆ 1.0                  │
+│ f4r_p04   ┆ random_freq ┆ 20  ┆ 5   ┆ … ┆ 0.301034  ┆ 0.245          ┆ 0.1635          ┆ 1.0                  │
+│ f4r_p04   ┆ random_freq ┆ 20  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.253375       ┆ 0.12625         ┆ 1.0                  │
+│ f4r_p04   ┆ random_freq ┆ 40  ┆ 5   ┆ … ┆ 0.360419  ┆ 0.22225        ┆ 0.15625         ┆ 1.0                  │
+│ f4r_p04   ┆ random_freq ┆ 40  ┆ 20  ┆ … ┆ 0.236131  ┆ 0.229937       ┆ 0.117625        ┆ 1.0                  │
+│ f4r_p04   ┆ random_freq ┆ 80  ┆ 5   ┆ … ┆ 0.416017  ┆ 0.2105         ┆ 0.156375        ┆ 1.0                  │
+│ f4r_p04   ┆ random_freq ┆ 80  ┆ 20  ┆ … ┆ 0.236131  ┆ 0.223937       ┆ 0.121188        ┆ 1.0                  │
+│ f4r_p0    ┆ E_fs        ┆ 6   ┆ 5   ┆ … ┆ 0.161125  ┆ 0.366667       ┆ 0.183333        ┆ 0.95                 │
+│ f4r_p0    ┆ E_fs        ┆ 6   ┆ 20  ┆ … ┆ 0.161125  ┆ 0.376667       ┆ 0.1825          ┆ 0.9                  │
+│ f4r_p0    ┆ E_fs        ┆ 12  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.313333       ┆ 0.204167        ┆ 1.0                  │
+│ f4r_p0    ┆ E_fs        ┆ 12  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.326667       ┆ 0.19125         ┆ 1.0                  │
+│ f4r_p0    ┆ E_fs        ┆ 20  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.2875         ┆ 0.203           ┆ 1.0                  │
+│ f4r_p0    ┆ E_fs        ┆ 20  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.30725        ┆ 0.183           ┆ 1.0                  │
+│ f4r_p0    ┆ E_fs        ┆ 40  ┆ 5   ┆ … ┆ 0.236131  ┆ 0.26025        ┆ 0.1925          ┆ 1.0                  │
+│ f4r_p0    ┆ E_fs        ┆ 40  ┆ 20  ┆ … ┆ 0.236131  ┆ 0.272187       ┆ 0.173875        ┆ 1.0                  │
+│ f4r_p0    ┆ E_fs        ┆ 80  ┆ 5   ┆ … ┆ 0.236131  ┆ 0.248125       ┆ 0.19675         ┆ 1.0                  │
+│ f4r_p0    ┆ E_fs        ┆ 80  ┆ 20  ┆ … ┆ 0.416017  ┆ 0.2648125      ┆ 0.1745625       ┆ 1.0                  │
+│ f4r_p0    ┆ random_freq ┆ 6   ┆ 5   ┆ … ┆ 0.161125  ┆ 0.34           ┆ 0.205           ┆ 0.95                 │
+│ f4r_p0    ┆ random_freq ┆ 6   ┆ 20  ┆ … ┆ 0.161125  ┆ 0.35625        ┆ 0.157917        ┆ 1.0                  │
+│ f4r_p0    ┆ random_freq ┆ 12  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.288333       ┆ 0.184167        ┆ 1.0                  │
+│ f4r_p0    ┆ random_freq ┆ 12  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.307083       ┆ 0.146667        ┆ 1.0                  │
+│ f4r_p0    ┆ random_freq ┆ 20  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.262          ┆ 0.169           ┆ 1.0                  │
+│ f4r_p0    ┆ random_freq ┆ 20  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.281875       ┆ 0.14225         ┆ 1.0                  │
+│ f4r_p0    ┆ random_freq ┆ 40  ┆ 5   ┆ … ┆ 0.301034  ┆ 0.2355         ┆ 0.166           ┆ 1.0                  │
+│ f4r_p0    ┆ random_freq ┆ 40  ┆ 20  ┆ … ┆ 0.236131  ┆ 0.262375       ┆ 0.1358125       ┆ 1.0                  │
+│ f4r_p0    ┆ random_freq ┆ 80  ┆ 5   ┆ … ┆ 0.468701  ┆ 0.226125       ┆ 0.1685          ┆ 1.0                  │
+│ f4r_p0    ┆ random_freq ┆ 80  ┆ 20  ┆ … ┆ 0.360419  ┆ 0.255094       ┆ 0.141062        ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 6   ┆ 5   ┆ … ┆ 0.161125  ┆ 0.17           ┆ 0.026667        ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 6   ┆ 20  ┆ … ┆ 0.161125  ┆ 0.17375        ┆ 0.02375         ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 12  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.0925         ┆ 0.036667        ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 12  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.089167       ┆ 0.027917        ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 20  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.0665         ┆ 0.0315          ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 20  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.069125       ┆ 0.024           ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 40  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.0475         ┆ 0.0285          ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 40  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.055813       ┆ 0.023812        ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 80  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.04           ┆ 0.0315          ┆ 1.0                  │
+│ f1_fuzzy  ┆ E_fs        ┆ 80  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.048688       ┆ 0.025625        ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 6   ┆ 5   ┆ … ┆ 0.161125  ┆ 0.17           ┆ 0.023333        ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 6   ┆ 20  ┆ … ┆ 0.161125  ┆ 0.1675         ┆ 0.02            ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 12  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.09           ┆ 0.023333        ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 12  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.090625       ┆ 0.022292        ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 20  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.0695         ┆ 0.0225          ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 20  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.074          ┆ 0.02275         ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 40  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.05525        ┆ 0.0235          ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 40  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.058813       ┆ 0.022625        ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 80  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.0465         ┆ 0.02625         ┆ 1.0                  │
+│ f1_fuzzy  ┆ random_freq ┆ 80  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.0499375      ┆ 0.0226875       ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 6   ┆ 5   ┆ … ┆ 0.161125  ┆ 0.166667       ┆ 0.0             ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 6   ┆ 20  ┆ … ┆ 0.161125  ┆ 0.166667       ┆ 0.0             ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 12  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.083333       ┆ 0.0             ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 12  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.083333       ┆ 0.0             ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 20  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.05           ┆ 0.0005          ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 20  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.05           ┆ 0.000125        ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 40  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.025          ┆ 0.0005          ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 40  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.025          ┆ 0.0003125       ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 80  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.012625       ┆ 0.000625        ┆ 1.0                  │
+│ f1_strict ┆ E_fs        ┆ 80  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.0125         ┆ 0.000406        ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 6   ┆ 5   ┆ … ┆ 0.161125  ┆ 0.166667       ┆ 0.0             ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 6   ┆ 20  ┆ … ┆ 0.161125  ┆ 0.166667       ┆ 0.0             ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 12  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.083333       ┆ 0.0             ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 12  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.083333       ┆ 0.0             ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 20  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.05           ┆ 0.0             ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 20  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.05           ┆ 0.000125        ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 40  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.025          ┆ 0.00025         ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 40  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.025          ┆ 0.0001875       ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 80  ┆ 5   ┆ … ┆ 0.161125  ┆ 0.01275        ┆ 0.00025         ┆ 1.0                  │
+│ f1_strict ┆ random_freq ┆ 80  ┆ 20  ┆ … ┆ 0.161125  ┆ 0.0125         ┆ 0.0003125       ┆ 1.0                  │
+└───────────┴─────────────┴─────┴─────┴───┴───────────┴────────────────┴─────────────────┴──────────────────────┘runtime 222.2 s
+
+EXIT 0
