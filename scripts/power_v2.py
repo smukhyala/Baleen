@@ -58,8 +58,45 @@ def required_n(effect: float, sd: float) -> int | None:
     return None
 
 
+def pilot(path: str) -> None:
+    """Re-estimate effect and between-cluster SD on the dev-only pilot's INDEPENDENT partitions."""
+    df = pl.read_csv(path, infer_schema_length=20000)
+    rows = []
+    for K in (5, 20):
+        sub = df.filter((pl.col("D") == 8000) & (pl.col("K") == K) & pl.col("method").is_in(["E_fs", "random_freq", "E_uu"]))
+        leaves = sub.group_by(["partition", "env_id", "method"], maintain_order=True).agg(pl.col("episode_score").mean()).sort(["partition", "env_id", "method"])
+        wide = leaves.pivot(on="method", index=["partition", "env_id"], values="episode_score").sort(["partition", "env_id"])
+        for a, b in (("E_fs", "random_freq"), ("E_uu", "random_freq"), ("E_fs", "E_uu")):
+            per = wide.with_columns((pl.col(a) - pl.col(b)).alias("d")).group_by("partition", maintain_order=True).agg(pl.col("d").mean()).sort("partition")
+            diffs = per["d"].to_list()
+            n_obs = len(diffs)
+            mean = sum(diffs) / n_obs
+            sd = math.sqrt(sum((d - mean) ** 2 for d in diffs) / (n_obs - 1))
+            t = stats.ttest_1samp(diffs, 0.0)
+            planning = abs(mean) / 2
+            rows.append({
+                "K": K,
+                "contrast": f"{a} - {b}",
+                "clusters": n_obs,
+                "pilot_effect": mean,
+                "pilot_t_p": float(t.pvalue),
+                "between_cluster_sd": sd,
+                "clusters_for_80pct_at_half_effect": required_n(planning, sd) if planning > 0 else None,
+                "clusters_for_80pct_at_half_effect_sd_x1.5": required_n(planning, sd * 1.5) if planning > 0 else None,
+            })
+    out = pl.DataFrame(rows)
+    out.write_csv(OUT / "power_v2_pilot.csv")
+    with pl.Config(tbl_width_chars=200, tbl_cols=10):
+        print(out)
+
+
 def main() -> None:
+    import sys
+
     OUT.mkdir(parents=True, exist_ok=True)
+    if len(sys.argv) > 2 and sys.argv[1] == "--pilot":
+        pilot(sys.argv[2])
+        return
     rows = []
     for family, path, variants in (
         ("f3_mixed", "results/exp01b_f3_mixed/episodes.csv", ["base"]),

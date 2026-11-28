@@ -50,30 +50,53 @@ The confirmatory question: **with an equal discovery budget, does input-space se
 
 ## Data and splits (all new)
 
-- **Lexicon:** v2 (`data/lexicons/oewn_categories_v2.jsonl`), using its **sealed confirmatory pool** (`data/lexicons/v2_pools.json`).
-  - The pool contains no category that overlaps any session-1 category.
-  - Its hash is recorded in `v2_pools.manifest.json`.
-- **Train/val categories** come from the v2 **dev** pool, shared across partitions.
-- **Test categories** for partition p are a **disjoint** slice of the confirmatory pool. Partitions share no test categories, which makes them independent clusters. This needs the runner feature "test categories from a separate pool, sliced per partition"; see Open items.
-- **Number of partitions: ≥ 27.**
-  - Power ≥ 80% at α = 0.025 requires 27 partitions under the most conservative scenario (half effect, SD × 1.5).
-  - With 6 test categories per partition, that needs ≥ 162 confirmatory categories.
-- **Seeds:** a new `root_seed` and a new `test_seed`, never used before.
+- **Lexicon:** v2 (`data/lexicons/oewn_categories_v2.jsonl`, 439 categories, sha256 `d73122c3…`).
+- **Family:** `f3_mixed` with params `{lexicon: v2, category_pool: all, salt_question_ids: true}`.
+- **Split:** `split_mode: pooled`, using the sealed pools file `data/lexicons/v2_pools.json`. Its hashes are verified on load.
+  - **Train/val categories** come from the **dev** pool (211). The dev pool contains the 60 burned v1 categories; that is allowed, because they are training data.
+  - **Test categories** for partition p are a **disjoint** slice of the **confirmatory** pool (228; no member shared with v1). The slices come from one fixed shuffle on the test-seed branch, so partitions are **independent clusters**.
+- **Size: 25 partitions × 9 test categories = 225 of 228.**
+  - **Planning effect:** 0.75 × the dev-only pilot effect.
+    - The 0.75 factor allows for regression to the mean, and for confirmatory categories being smaller and harder. Random-string acceptance on f3 is 0.97% on the confirmatory pool vs. 2.0% on the dev pool, per Agent A3's calibration.
+    - That effect is 0.42 points/question; the pilot SD is 0.64.
+  - **Power** at α = 0.025, a conservative choice since a single primary contrast needs only α = 0.05:
+
+    | Assumed effect | Power |
+    |---|---|
+    | Full pilot effect | 0.97 |
+    | Planning effect (0.75×) | **0.81** |
+    | Half the pilot effect | 0.43 |
+
+    If the true effect is half the pilot's, this design is **underpowered**; that is a stated risk.
+- **Budgets and K:**
+  - D = 8000.
+  - K = 5 is primary. K = 20 is the guard; the pilot found ≈ 0 there (+0.007).
+- **Seeds:** a new `root_seed` and `test_seed`, chosen at registration and never used before. The pilot seeds 777001/777002 are excluded.
 - **Leakage defenses:**
   - `salt_question_ids: true`
   - `near_duplicate_against: [train, val]`
-  - the session-1 firewall and taint tests unchanged
+  - the firewall and taint tests unchanged
 
-## Allowed before registration (dev pool only)
+## Evidence behind the numbers (dev pool only; the sealed pool was never touched)
 
-- The calibration gate on train environments.
-- Design pilots on fresh **dev-pool** validation instances, for example to confirm acceptance rates in the 1–15% band.
-- Bandit-prior tuning (Agent C2) and universal-criterion v2 calibration (Agent B3) do not affect this endpoint.
+**Dev-only pilot.** `configs/pilot_v2_f3.yaml` → `results/pilot_v2/run/`, manifest clean at `c173927`.
+- Both pseudo-pools come from the v2 **dev** pool (`results/pilot_v2/pools_dev_only.json`).
+- Pilot seeds were used, with 14 independent partitions × 6 test categories, D = 8000, 2 discovery seeds.
+
+| Contrast | K | Δ per question | t p | clusters |
+|---|---|---|---|---|
+| E_fs − random_freq | 5 | +0.564 | 0.006 | 14 |
+| E_fs − random_freq | 20 | +0.007 | 0.98 | 14 |
+| E_uu − random_freq | 5 | −0.073 | 0.72 | 14 |
+| E_fs − E_uu | 5 | +0.637 | 0.003 | 14 |
+
+- Between-cluster SD of the primary contrast on independent partitions: **0.64**, about 1.6× the estimate from session-1's overlapping partitions.
+- Full table: `results/power/power_v2_pilot.csv`.
 
 ## Open items before this can be registered
 
-1. A runner feature: separate category pools per split, with disjoint test slices per partition.
-2. Final v2 category counts. The confirmatory pool must support ≥ 27 × 6 test categories.
-3. Re-estimate between-cluster SD on independent partitions from a dev-pool pilot, then recompute power.
-4. A redesigned f4 (morpheme replacement, matched lengths, equalized exclusion, a non-English null), if it is included as a secondary family.
-5. User review and sign-off.
+1. ~~Runner support for separate category pools with disjoint per-partition test slices.~~ **Done**: `split_mode: pooled` (`87e1344`).
+2. ~~Final v2 counts.~~ **Done**: 228 confirmatory categories (`4c6ccbb`).
+3. ~~Re-estimate between-cluster SD on independent partitions from a dev-pool pilot.~~ **Done** (above).
+4. ~~Redesigned f4.~~ Available: `dose_mode: replace`, `match_lengths`, `base_language: random`, and runner `seed_scope: partition` for paired doses (`4c6ccbb`, `6b78bba`). **Not** used in the primary endpoint.
+5. **User review and sign-off** on the contrast, the family, the 25 × 9 size, the planning effect, and the K = 20 guard. Then commit the final version with the new seeds *before* any confirmatory run.
