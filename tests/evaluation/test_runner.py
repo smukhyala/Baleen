@@ -355,3 +355,26 @@ def test_near_duplicate_test_members_excluded_only_from_test_envs():
         for context in env.contexts():
             for record in env._answer_pool(context.question_id):
                 assert record.canonical_text not in expected
+
+
+def test_training_evaluations_respect_phases_and_splits():
+    from dataclasses import replace
+
+    from baleen.evaluation.runner import LeakageError, training_evaluations
+
+    cfg = _config()
+    envs = build_split_environments(cfg, 0, 0)
+    outcome = run_discovery_unit(cfg, envs, cfg.discovery.methods[0], 40, 0)
+    train_ids = {env.env_id for env in envs.train}
+    val_ids = {env.env_id for env in envs.val}
+    default = training_evaluations(outcome, envs)
+    assert default and all(e.phase == "discovery" and e.env_id in train_ids for e in default)
+    both = training_evaluations(outcome, envs, ("discovery", "rerank"))
+    reranked = [e for e in both if e.phase == "rerank"]
+    assert reranked and all(e.env_id in val_ids for e in reranked)
+    assert len(both) == len(default) + len(reranked)
+    # Any evaluation that claims a test environment must abort model fitting.
+    poisoned = replace(outcome.result.evaluations[0], env_id=envs.test[0].env_id)
+    bad_result = replace(outcome.result, evaluations=[poisoned, *outcome.result.evaluations])
+    with pytest.raises(LeakageError):
+        training_evaluations(replace(outcome, result=bad_result), envs, ("discovery", "rerank"))

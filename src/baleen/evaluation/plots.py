@@ -134,7 +134,19 @@ def _line_band_plot(
         if has_legend:
             ax.legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=legend_columns, borderaxespad=0.3)
             if len(groups) <= DIRECT_LABEL_MAX:
+                y_low, y_high = ax.get_ylim()
+                min_gap = 0.04 * (y_high - y_low)
+                placed: list[float] = []
                 for name, end_x, end_y in endpoints:
+                    if not np.isfinite(end_y):
+                        continue
+                    crowded = False
+                    for other in placed:
+                        if abs(other - end_y) < min_gap:
+                            crowded = True
+                    if crowded:
+                        continue  # the legend still names this series; skip an overlapping label
+                    placed.append(end_y)
                     if np.isfinite(end_y):
                         ax.annotate(
                             name,

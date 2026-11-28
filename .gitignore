@@ -9,3 +9,4 @@ results/**/raw/
 data/external/
 *.parquet
 results/pilot/*_episodes.csv
+.claude/

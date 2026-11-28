@@ -377,17 +377,32 @@ def run_discovery_unit(
     return DiscoveryOutcome(result=result, queries_metered=access.used, discovery_answers=frozenset(answers))
 
 
-def training_evaluations(outcome: DiscoveryOutcome, envs: SplitEnvironments) -> list[Evaluation]:
-    """The unit's ``phase == "discovery"`` evaluations; raises if any is off the train split."""
-    train_ids = set()
+def training_evaluations(
+    outcome: DiscoveryOutcome,
+    envs: SplitEnvironments,
+    phases: Sequence[str] = ("discovery",),
+) -> list[Evaluation]:
+    """The unit's evaluations in ``phases``; raises on any split violation.
+
+    ``discovery`` evaluations must come from TRAIN environments and ``rerank`` evaluations from
+    VALIDATION environments. Nothing from a test environment can ever enter model fitting.
+    """
+    allowed_ids: dict[str, set[str]] = {"discovery": set(), "rerank": set()}
     for env in envs.train:
-        train_ids.add(env.env_id)
+        allowed_ids["discovery"].add(env.env_id)
+    for env in envs.val:
+        allowed_ids["rerank"].add(env.env_id)
+    test_ids = set()
+    for env in envs.test:
+        test_ids.add(env.env_id)
     out = []
     for evaluation in outcome.result.evaluations:
-        if evaluation.phase != "discovery":
+        if evaluation.env_id in test_ids:
+            raise LeakageError(f"evaluation on test environment {evaluation.env_id} reached model fitting")
+        if evaluation.phase not in phases:
             continue
-        if evaluation.env_id not in train_ids:
-            raise LeakageError(f"discovery evaluation on non-train environment {evaluation.env_id}")
+        if evaluation.phase not in allowed_ids or evaluation.env_id not in allowed_ids[evaluation.phase]:
+            raise LeakageError(f"{evaluation.phase} evaluation on wrong-split environment {evaluation.env_id}")
         out.append(evaluation)
     return out
 
@@ -414,7 +429,7 @@ def fit_reward_model(
             params["seed"] = seed
             spec = ComponentSpec(name=spec.name, params=params)
     model: RewardModel = REWARD_MODELS.build(spec)
-    model.fit(training_evaluations(outcome, envs))
+    model.fit(training_evaluations(outcome, envs, cfg.reward_model_phases))
     return model
 
 

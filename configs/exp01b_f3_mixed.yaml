@@ -1,0 +1,67 @@
+# Exp-1b (EXPLORATORY, post hoc): evolution seeded with the frequency prior vs random_freq.
+# Same seeds as Exp-1 so shared methods reproduce Exp-1 pools exactly.
+name: exp01b_f3_mixed
+root_seed: 20261127
+test_seed: 31415926
+family:
+  name: f3_mixed
+  params: {}
+partitions: 6
+n_envs:
+  train: 10
+  val: 5
+  test: 30
+discovery:
+  methods:
+  - name: random_search
+    label: random_uniform
+  - name: random_search
+    params:
+      generator: &id001
+        name: freq_weighted
+        params: {}
+    label: random_freq
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+    label: evolution
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      surrogate:
+        name: logreg
+        params: {}
+    label: evolution_surrogate
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      init_generator: *id001
+    label: evolution_freqinit
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      init_generator: *id001
+      surrogate:
+        name: logreg
+        params: {}
+    label: evolution_freqinit_surrogate
+  budgets:
+  - 2000
+  - 8000
+  seeds: 5
+reward_model: null
+regime: static
+K:
+- 1
+- 5
+- 20
+pool_diversity_radius: 1
+n_workers: 12

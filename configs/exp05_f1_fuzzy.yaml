@@ -1,0 +1,76 @@
+# Exp-5 (EXPLORATORY, stretch): does system identification improve decisions (H5)?
+# sysid_dedup skips strings the matcher posterior predicts would autocorrect to an already-credited answer;
+# probes optionally sharpen the posterior. Equal K per question for every arm. f1 has a FIXED matcher (control).
+name: exp05_f1_fuzzy
+root_seed: 20261127
+test_seed: 31415926
+family:
+  name: f1_fuzzy
+  params: {}
+partitions: 6
+n_envs:
+  train: 10
+  val: 5
+  test: 20
+discovery:
+  methods:
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+    label: evolution
+  budgets:
+  - 2000
+  seeds: 3
+reward_model: null
+regime: adaptive
+policies:
+- name: fixed_ranking
+  label: fixed_ranking
+- name: sysid_dedup
+  params:
+    base: &id001
+      name: fixed_ranking
+      params: {}
+    probes: 0
+  label: dedup
+- name: sysid_dedup
+  params:
+    base: *id001
+    probes: 3
+    probe_strategy: eig
+  label: dedup_eig3
+- name: sysid_dedup
+  params:
+    base: *id001
+    probes: 3
+    probe_strategy: random
+  label: dedup_random3
+- name: sysid_dedup
+  params:
+    base: *id001
+    probes: 0
+    pi_new_mode: distance
+  label: dedup_distance
+- name: greedy
+  label: greedy
+- name: sysid_dedup
+  params:
+    base: &id002
+      name: greedy
+      params: {}
+    probes: 0
+  label: greedy_dedup
+- name: sysid_dedup
+  params:
+    base: *id002
+    probes: 3
+    probe_strategy: eig
+  label: greedy_dedup_eig3
+K:
+- 5
+- 10
+- 20
+pool_diversity_radius: 1
+n_workers: 12

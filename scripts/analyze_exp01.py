@@ -13,9 +13,11 @@ Primary endpoint (docs/hypotheses.md):
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import polars as pl
+from scipy import stats as scipy_stats
 
 from baleen.evaluation.plots import reward_vs_budget
 from baleen.evaluation.stats import cluster_bootstrap_test, holm
@@ -36,6 +38,9 @@ FAMILY_DIRS: list[tuple[str, str]] = [
 ]
 PRIMARY = [("f1_fuzzy", "base"), ("f4_latent", "p_shared=0.4")]
 BASELINE = "random_uniform"
+# Secondary baselines: the pre-registered uniform one, plus the strongest observed baseline
+# (frequency-weighted random search), added after seeing Exp-1 results and labeled as such.
+BASELINES = ["random_uniform", "random_freq"]
 MAIN_METHODS = ["random_uniform", "random_freq", "ngram_cem", "evolution", "evolution_surrogate", "no_discovery", "fixed_known"]
 ABLATION_METHODS = ["random_uniform", "random_stratified", "evolution", "evolution_nodiv", "evolution_surrogate"]
 
@@ -52,6 +57,15 @@ def contrast(episodes: pl.DataFrame, variant: str, D: int, K: int, a: str, b: st
         (pl.col("variant") == variant) & (pl.col("D") == D) & (pl.col("K") == K) & (pl.col("regime") == "static")
     )
     result = cluster_bootstrap_test(subset, metric, a, b, n=N_BOOT, seed=SEED)
+    # The bootstrap p-value cannot go below ~1/N_BOOT, which makes Holm over hundreds of
+    # exploratory contrasts vacuous. p_normal uses the bootstrap standard error instead,
+    # estimated from the 95% percentile interval, under a normal approximation.
+    se = (result.hi - result.lo) / (2 * 1.959964) if result.n_leaves > 0 else math.nan
+    p_normal = math.nan
+    if se == se and se > 0:
+        p_normal = float(2 * scipy_stats.norm.sf(abs(result.mean) / se))
+    elif se == 0 and result.n_leaves > 0:
+        p_normal = 1.0 if result.mean == 0 else 0.0
     return {
         "variant": variant,
         "D": D,
@@ -63,6 +77,8 @@ def contrast(episodes: pl.DataFrame, variant: str, D: int, K: int, a: str, b: st
         "lo": result.lo,
         "hi": result.hi,
         "p": result.p_value,
+        "se": se,
+        "p_normal": p_normal,
         "n_leaves": result.n_leaves,
         "n_clusters": result.n_clusters,
     }
@@ -87,7 +103,7 @@ def primary_endpoint() -> pl.DataFrame:
         elif adjusted[i] < 0.05 and rows[i]["diff"] < 0:
             decision = "contradicted"
         rows[i]["decision"] = decision
-    return pl.DataFrame(rows).select(["family", "variant", "D", "K", "a", "b", "diff", "lo", "hi", "p", "p_holm", "decision", "n_leaves", "n_clusters"])
+    return pl.DataFrame(rows).select(["family", "variant", "D", "K", "a", "b", "diff", "lo", "hi", "p", "p_holm", "p_normal", "decision", "n_leaves", "n_clusters"])
 
 
 def secondary_contrasts() -> pl.DataFrame:
@@ -100,18 +116,20 @@ def secondary_contrasts() -> pl.DataFrame:
         for variant in episodes["variant"].unique().sort().to_list():
             for D in sorted(episodes["D"].unique().to_list()):
                 for K in sorted(episodes["K"].unique().to_list()):
-                    for method in methods:
-                        if method == BASELINE:
-                            continue
-                        if (family, variant) in PRIMARY and D == 2000 and K == 5 and method == "evolution":
-                            continue  # the primary endpoint is reported separately
-                        row = contrast(episodes, variant, D, K, method, BASELINE)
-                        row["family"] = family
-                        rows.append(row)
+                    for baseline in BASELINES:
+                        for method in methods:
+                            if method == baseline or (baseline != BASELINE and method == BASELINE):
+                                continue
+                            if baseline == BASELINE and (family, variant) in PRIMARY and D == 2000 and K == 5 and method == "evolution":
+                                continue  # the primary endpoint is reported separately
+                            row = contrast(episodes, variant, D, K, method, baseline)
+                            row["family"] = family
+                            rows.append(row)
     df = pl.DataFrame(rows)
     adjusted = holm(df["p"].fill_nan(1.0).to_list())
-    return df.with_columns(pl.Series("p_holm", adjusted)).select(
-        ["family", "variant", "D", "K", "a", "b", "diff", "lo", "hi", "p", "p_holm", "n_leaves", "n_clusters"]
+    adjusted_normal = holm(df["p_normal"].fill_nan(1.0).to_list())
+    return df.with_columns(pl.Series("p_holm", adjusted), pl.Series("p_holm_normal", adjusted_normal)).select(
+        ["family", "variant", "D", "K", "a", "b", "diff", "lo", "hi", "se", "p", "p_holm", "p_normal", "p_holm_normal", "n_leaves", "n_clusters"]
     )
 
 

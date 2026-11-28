@@ -113,6 +113,7 @@ class ExperimentConfig(_Strict):
     split_fractions: tuple[float, float, float] = (0.7, 0.15, 0.15)
     discovery: DiscoveryConfig
     reward_model: ComponentSpec | None = None
+    reward_model_phases: list[Literal["discovery", "rerank"]] = Field(default_factory=lambda: ["discovery"], min_length=1)
     regime: Literal["static", "adaptive"]
     policies: list[LabeledSpec] = Field(default_factory=list)
     K: list[int] = Field(min_length=1)

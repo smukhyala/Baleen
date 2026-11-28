@@ -25,6 +25,7 @@ COMPONENT_MODULES: tuple[str, ...] = (
     "baleen.policies.ranking",
     "baleen.policies.greedy",
     "baleen.policies.bandits",
+    "baleen.policies.sysid",
 )
 
 _LOADED = False
