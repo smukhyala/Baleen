@@ -1,0 +1,61 @@
+configs/exp01b_f4_latent.yaml
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-70
+configs/exp01b_f3_mixed.yaml
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-67
+scripts/make_report.py
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-386
+src/baleen/evaluation/config.py
+  s_a4d3a866a2ccfe::t_e4ffec953620fe 116
+.gitignore
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 12
+configs/exp05_f4_latent.yaml
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-78
+configs/exp02b_f1_fuzzy.yaml
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-56
+configs/exp02b_f3_mixed.yaml
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-56
+configs/exp01b_f1_fuzzy.yaml
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-67
+scripts/analyze_exp03.py
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-114
+src/baleen/evaluation/runner.py
+  s_a4d3a866a2ccfe::t_e4ffec953620fe 380-390,392-397,400-402,404-405,432
+scripts/run_structure_analysis.py
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-256
+configs/exp05_f1_fuzzy.yaml
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-76
+src/baleen/evaluation/plots.py
+  s_a4d3a866a2ccfe::t_e4ffec953620fe 137-139,141-149
+src/baleen/plugins.py
+  s_a4d3a866a2ccfe::t_e4ffec953620fe 28
+scripts/diagnose_shrinkage.py
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-114
+configs/exp02b_f4_latent.yaml
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-58
+scripts/universal_on_test.py
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-88
+scripts/analyze_exp01.py
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 16,20,41-43,60-68,80-81,106,119-127,130-132
+tests/evaluation/test_runner.py
+  s_a4d3a866a2ccfe::t_f5e0db2499e603 358-380
+configs/exp05_f3_mixed.yaml
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-76
+scripts/analyze_exp02.py
+  s_a4d3a866a2ccfe::t_7e1f082a8a88c2 1-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "00a3ba780034b3f69894293706e7799a995ab5c7",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
