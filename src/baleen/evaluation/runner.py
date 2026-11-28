@@ -1106,6 +1106,9 @@ def summarize_episodes(episodes: pl.DataFrame, *, experiment: str, root_seed: in
                 row[f"{metric}_hi"] = result.hi
             rows.append(row)
     frame = pl.DataFrame(rows, schema=_summary_schema())
+    # Polars' parallel group-by can change floating-point summation order between runs, which
+    # perturbs the last bit of leaf means. Round aggregated floats so summaries are byte-stable.
+    frame = frame.with_columns(pl.col(pl.Float64).round(12))
     return frame.sort(["variant_index", "method_index", "D", "policy", "K"], maintain_order=True)
 
 
