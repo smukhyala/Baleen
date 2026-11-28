@@ -35,3 +35,23 @@ run's CSVs, never typed from memory.
     1. **Evolution configuration.** The planned default (pop = 64, offspring = 64) was the weakest evolution variant in every setting. With m = 4 it re-queries all elites every generation, so D = 2000 allows only about 3 offspring generations. The pre-registered evolution is `pop = 16, offspring = 32, immigrants = 0.25`: the best or near-best evolution variant on average across the four settings at K = 5.
     2. **Pool deployment order.** Every method uses `pool_diversity_radius = 1`: keep the pool order, but defer strings within 1 edit of an earlier pick. It helped evolution at K = 5 and was neutral for random search and n-gram CEM. Radius 2 hurt at K = 20.
   - At K = 5 the pilot shows no clear winner between evolution and random search, and n-gram CEM was often best. The primary H2 test is therefore genuinely open.
+- **Pre-registration** committed at `15dcf19` (14:44:26 PST). It fixes the primary endpoint, the configs and their hashes, and the fresh test seed 31415926.
+- **Exp-1 (static transfer, confirmatory):** `make exp01`, 6 configs, 14:44–15:23 PST.
+  - Every manifest shows `dirty=false` at `15dcf19`, with 0 validation errors and 0 duplicate observation ids.
+  - Primary endpoint: H2 is **supported** in both families under the registered rule.
+  - Frequency-weighted random search (`random_freq`) is the best method in every non-null setting. See `docs/results/session1.md` §1–2.
+- **Exp-2 (adaptive, exploratory):** 9 of 12 configs ran 15:24–16:06.
+  - The three HGB-ensemble configs were **stopped at 16:26**. With 12 workers × 4 OpenMP threads plus concurrent runs, load average reached about 80 on 14 cores.
+  - The partial `exp02_f1_fuzzy_hgb` directory was overwritten, and the HGB configs were rerun with `--workers 4` from a later commit.
+- **Exp-3 (system ID):** ran 15:31 at `15dcf19`.
+  - **Rerun at 16:31** from `fb85fe0` after review fixes: equivalence classes now come from the union of revealed answers across strategies, and every environment records its true matcher.
+  - The rerun supersedes the first run, which was overwritten in place. Conclusions are unchanged.
+- **Exp-4 (structure):**
+  - The first run crashed in its H1 stage and was completed with `--h1-only` (review M8).
+  - **Rerun in a single pass with all discovery seeds** from `fb85fe0`, with Wilson intervals, Holm on the density tests, lineage-aware enrichment, test-category claims, and the f4 planted-structure reference.
+- **Independent review (Agent E)** at 16:05: `docs/review_session1.md`. No critical defects and no leakage found; ten major findings on interpretation and reproducibility.
+  - Fixes: commits `f0f504b`, `65f1f19`, `fb85fe0`, `789714a` and `7e19f28`.
+  - Deferred, with reasons, to the roadmap: question-id salting, val-side near-duplicate exclusion, and a universal-criterion redesign.
+- **Exploratory, post hoc:**
+  - Exp-5 (H5, sysid dedup), Exp-1b (frequency-seeded evolution) and Exp-2b (model fit on train + val) ran from integration commits `b970acb`/`d32a47d` with 6 workers.
+  - **All use the now-burned test split.**

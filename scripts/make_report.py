@@ -113,15 +113,16 @@ def headline(lines: list[str]) -> None:
             out.append(f"**The strict-matcher null control behaves:** on f1_strict every method is within {num(float(null['diff'].abs().max()))} points per question of uniform random search (K = 5, D = 2000).")
     attrib = read(ANALYSIS / "exp01_shrinkage_attribution.csv")
     if attrib is not None:
-        r_sel = first(attrib, setting="f1_fuzzy", method="evolution", env_set="fresh_val")
-        r_test = first(attrib, setting="f1_fuzzy", method="evolution", env_set="test_no_exclusion")
+        r_rr = first(attrib, setting="f1_fuzzy", method="random_freq", env_set="rerank_contexts")
+        r_sel = first(attrib, setting="f1_fuzzy", method="random_freq", env_set="fresh_val")
+        r_test = first(attrib, setting="f1_fuzzy", method="random_freq", env_set="test_no_exclusion")
         c_val = first(attrib, setting="f1_fuzzy", method="unselected_uniform", env_set="fresh_val")
         c_test = first(attrib, setting="f1_fuzzy", method="unselected_uniform", env_set="test_no_exclusion")
-        if r_sel and r_test and c_val and c_test:
+        if r_rr and r_sel and r_test and c_val and c_test:
             out.append(
-                f"**Transfer to unseen categories is partial.** In f1, evolution's top strings earn {num(r_sel['mean_raw_reward'], 3)} per question on fresh instances of the categories they were selected on, "
-                f"but {num(r_test['mean_raw_reward'], 3)} on held-out categories, while unselected random strings show no such gap ({num(c_val['mean_raw_reward'], 3)} vs {num(c_test['mean_raw_reward'], 3)}). "
-                "Most of the drop is category-level selection bias, not a harder test set."
+                f"**Selection inflates apparent reward twice.** In f1, `random_freq`'s top strings earn {num(r_rr['mean_raw_reward'])} per question on the 8 validation queries they were selected on. "
+                f"On fresh instances of the same categories they earn {num(r_sel['mean_raw_reward'])} (winner's curse), and on held-out categories {num(r_test['mean_raw_reward'])} (category-level selection). "
+                f"Unselected random strings show no category gap ({num(c_val['mean_raw_reward'], 3)} vs {num(c_test['mean_raw_reward'], 3)}), so the test categories are not intrinsically harder."
             )
     e2 = read(ANALYSIS / "exp02_contrasts.csv")
     if e2 is not None:
