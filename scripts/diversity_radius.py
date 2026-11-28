@@ -1,4 +1,4 @@
-"""Does a wider deployment-diversity radius turn found structure into reward? (exploratory)
+"""Do wider or substring-aware deployment-diversity rules turn found structure into reward? (exploratory)
 
 ``pool_diversity_radius`` reorders the deployed pool after discovery. Strings within that edit
 distance of an already-picked string are pushed to the end. Seeds do not depend on the config
@@ -10,8 +10,9 @@ Settings:
 - f3_mixed v2 (dev pool), ``size_matched_r0``: E_fs − random_freq at K = 5 and 20.
 - f4 v3 dose pilot: E_fs − random_freq at p_shared 0 and 0.4, plus its dose change.
 
-For each setting it reports each radius's contrast and that radius minus radius 1, paired by
-partition.
+For each setting it reports each rule's contrast and that rule minus radius 1, paired by
+partition. The rules are radius 0/1/2/3, and radius 1 plus shared-n-gram deferral
+(``pool_diversity_ngram`` 3 or 4).
 
 Output: results/pilot_v2_radius/radius_contrasts.csv and discovery_identity.csv
 """
@@ -31,19 +32,24 @@ from scipy import stats  # noqa: E402
 OUT = Path("results/pilot_v2_radius")
 SETTINGS = {
     "f3_size_matched_r0": {
-        1: Path("results/pilot_v2/size_matched_r0"),
-        0: OUT / "size_matched_r0_rad0",
-        2: OUT / "size_matched_r0_rad2",
-        3: OUT / "size_matched_r0_rad3",
+        "radius1": Path("results/pilot_v2/size_matched_r0"),
+        "radius0": OUT / "size_matched_r0_rad0",
+        "radius2": OUT / "size_matched_r0_rad2",
+        "radius3": OUT / "size_matched_r0_rad3",
+        "radius1+ngram3": OUT / "size_matched_r0_ng3",
+        "radius1+ngram4": OUT / "size_matched_r0_ng4",
     },
     "f4_v3_dose": {
-        1: Path("results/pilot_v2_secondary/f4_v3_dose"),
-        0: OUT / "f4_v3_dose_rad0",
-        2: OUT / "f4_v3_dose_rad2",
-        3: OUT / "f4_v3_dose_rad3",
+        "radius1": Path("results/pilot_v2_secondary/f4_v3_dose"),
+        "radius0": OUT / "f4_v3_dose_rad0",
+        "radius2": OUT / "f4_v3_dose_rad2",
+        "radius3": OUT / "f4_v3_dose_rad3",
+        "radius1+ngram3": OUT / "f4_v3_dose_ng3",
+        "radius1+ngram4": OUT / "f4_v3_dose_ng4",
     },
 }
-RADII = (0, 1, 2, 3)
+RULES = ("radius0", "radius1", "radius2", "radius3", "radius1+ngram3", "radius1+ngram4")
+BASE = "radius1"
 
 
 def describe(values: list[float]) -> dict[str, float | int | None]:
@@ -105,32 +111,34 @@ def main() -> None:
     rows = []
     identity = []
     for setting, paths in SETTINGS.items():
-        for radius in (0, 2, 3):
-            identity.append({"setting": setting, "radius": radius, "discovery_identical_to_radius_1": discovery_identical(paths[1], paths[radius])})
+        for rule in RULES:
+            if rule == BASE:
+                continue
+            identity.append({"setting": setting, "deployment": rule, "discovery_identical_to_radius1": discovery_identical(paths[BASE], paths[rule])})
         for K in (5, 20):
-            by_radius = {}
-            for radius in RADII:
-                by_radius[radius] = gaps(paths[radius], K)
-            variants = sorted({variant for variant, _p in by_radius[1]})
-            partitions = sorted({p for _v, p in by_radius[1]})
+            by_rule = {}
+            for rule in RULES:
+                by_rule[rule] = gaps(paths[rule], K)
+            variants = sorted({variant for variant, _p in by_rule[BASE]})
+            partitions = sorted({p for _v, p in by_rule[BASE]})
             for variant in variants:
-                for radius in RADII:
+                for rule in RULES:
                     values = []
                     for p in partitions:
-                        values.append(by_radius[radius][(variant, p)])
-                    rows.append({"setting": setting, "variant": variant, "K": K, "radius": radius, "quantity": "E_fs - random_freq", **describe(values)})
-                    if radius != 1:
+                        values.append(by_rule[rule][(variant, p)])
+                    rows.append({"setting": setting, "variant": variant, "K": K, "deployment": rule, "quantity": "E_fs - random_freq", **describe(values)})
+                    if rule != BASE:
                         diffs = []
                         for p in partitions:
-                            diffs.append(by_radius[radius][(variant, p)] - by_radius[1][(variant, p)])
-                        rows.append({"setting": setting, "variant": variant, "K": K, "radius": radius, "quantity": "gap change vs radius 1", **describe(diffs)})
+                            diffs.append(by_rule[rule][(variant, p)] - by_rule[BASE][(variant, p)])
+                        rows.append({"setting": setting, "variant": variant, "K": K, "deployment": rule, "quantity": "gap change vs radius1", **describe(diffs)})
             if len(variants) == 2:
                 low, high = variants[0], variants[1]
-                for radius in RADII:
+                for rule in RULES:
                     values = []
                     for p in partitions:
-                        values.append(by_radius[radius][(high, p)] - by_radius[radius][(low, p)])
-                    rows.append({"setting": setting, "variant": f"{high} - {low}", "K": K, "radius": radius, "quantity": "gap dose change", **describe(values)})
+                        values.append(by_rule[rule][(high, p)] - by_rule[rule][(low, p)])
+                    rows.append({"setting": setting, "variant": f"{high} - {low}", "K": K, "deployment": rule, "quantity": "gap dose change", **describe(values)})
     out = pl.DataFrame(rows)
     out.write_csv(OUT / "radius_contrasts.csv")
     pl.DataFrame(identity).write_csv(OUT / "discovery_identity.csv")
