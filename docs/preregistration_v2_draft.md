@@ -139,7 +139,7 @@ All secondaries are reported regardless of outcome. The redesigned f4 is **explo
    - the derived seeds, filled into `configs/confirm_v2_f3.yaml` and `configs/confirm_v2_f1.yaml`,
      copied from `docs/preregistration_v2_configs/`;
    - the two configs' hashes, set in `REGISTERED_CONFIG_HASHES`;
-   - `data/burned_seeds.txt`, regenerated.
+   - `data/burned_seeds.txt`, regenerated. `scripts/burned_seeds.py` skips `confirm_*` configs, whose seeds are burned through their run manifests once they have run. The protocol dry run (`scripts/dryrun_confirm_v2.py`) showed that burning them from the config would invalidate the registered configs.
 
    Nothing else in `src/`, `configs/` or `scripts/` may change.
 3. **Single execution.** Each confirmatory config runs **once**, from a clean checkout of the

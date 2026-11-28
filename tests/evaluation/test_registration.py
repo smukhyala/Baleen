@@ -16,6 +16,8 @@ def test_every_committed_config_seed_is_burned():
     missing = []
     for path in sorted((REPO_ROOT / "configs").rglob("*.yaml")):
         config = yaml.safe_load(path.read_text())
+        if str(config.get("name", "")).startswith("confirm_"):
+            continue  # burned via their run manifests once run (see scripts/burned_seeds.py)
         for key in ("root_seed", "test_seed"):
             if key in config and int(config[key]) not in burned:
                 missing.append(f"{path.name}:{key}={config[key]}")
@@ -59,3 +61,19 @@ def test_template_seeds_remain_placeholders():
     for path in sorted(Path(REPO_ROOT / "docs/preregistration_v2_configs").glob("*.template")):
         raw = yaml.safe_load(path.read_text())
         assert raw["root_seed"] == "SET_AT_REGISTRATION" and raw["test_seed"] == "SET_AT_REGISTRATION"
+
+
+def test_regenerating_the_burned_list_never_invalidates_an_unrun_confirm_config():
+    """Found by the protocol dry run: burning a confirm_ config's own seeds made it fail validation.
+
+    A confirm_ config whose run has no manifest yet must still validate after the burned list
+    is regenerated.
+    """
+    ran = set()
+    for manifest in (REPO_ROOT / "results").rglob("manifest.json"):
+        ran.add(manifest.parent.name)
+    for path in sorted((REPO_ROOT / "configs").rglob("*.yaml")):
+        config = yaml.safe_load(path.read_text())
+        name = str(config.get("name", ""))
+        if name.startswith("confirm_") and name not in ran:
+            ExperimentConfig.from_yaml(path)

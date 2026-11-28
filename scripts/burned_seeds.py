@@ -1,7 +1,8 @@
 """Regenerate data/burned_seeds.txt: every seed used so far (Agent E2 review 2.1).
 
 Sources:
-- ``root_seed`` / ``test_seed`` of every config under ``configs/``;
+- ``root_seed`` / ``test_seed`` of every config under ``configs/``, except ``confirm_*`` configs,
+  whose seeds are burned through their run manifests once they have run;
 - the seeds recorded in every run manifest under ``results/``;
 - seed constants in scripts. These are listed explicitly below, because a scan cannot tell a
   seed literal from any other number.
@@ -44,6 +45,11 @@ def main() -> None:
     sources: dict[int, set[str]] = {}
     for path in sorted(Path("configs").rglob("*.yaml")):
         config = yaml.safe_load(path.read_text())
+        if str(config.get("name", "")).startswith("confirm_"):
+            # A confirm_ config's own seeds are burned through its run manifest once it has run;
+            # burning them from the config would make the validator reject the registered config
+            # itself (found by the protocol dry run, scripts/dryrun_confirm_v2.py).
+            continue
         for key in ("root_seed", "test_seed"):
             if key in config:
                 sources.setdefault(int(config[key]), set()).add(path.as_posix())
