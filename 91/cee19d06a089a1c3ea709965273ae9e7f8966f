@@ -1,0 +1,23 @@
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_5e9dfec457c320 70-75
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_60406661fa4c05 22-44,46,61
+results/logs/pilot_v2.log
+  s_a4d3a866a2ccfe::t_c7da570ad23ad9 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "91cee19d06a089a1c3ea709965273ae9e7f8966f",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
