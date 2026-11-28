@@ -1,0 +1,43 @@
+scripts/answer_aware_online_check.py
+  s_a4d3a866a2ccfe::t_bd171d5cfbc5fc 1-64
+results/pilot_v2_radius/size_matched_r0_aware/splits.json
+  s_a4d3a866a2ccfe::t_d009f8f95adaff 1-8423
+results/pilot_v2_radius/size_matched_r0_aware/observations_summary.csv
+  s_a4d3a866a2ccfe::t_d009f8f95adaff 1-4
+results/pilot_v2_radius/size_matched_r0_aware/config.yaml
+  s_a4d3a866a2ccfe::t_d009f8f95adaff 1-94
+results/pilot_v2_radius/size_matched_r0_aware/environments.csv
+  s_a4d3a866a2ccfe::t_d009f8f95adaff 1-401
+results/answer_aware/online_check.csv
+  s_a4d3a866a2ccfe::t_d009f8f95adaff 1-6
+results/answer_aware/size_matched_r0_summary.csv
+  s_a4d3a866a2ccfe::t_d009f8f95adaff 1-51
+results/pilot_v2_radius/size_matched_r0_aware/manifest.json
+  s_a4d3a866a2ccfe::t_d009f8f95adaff 1-209
+results/pilot_v2_radius/size_matched_r0_aware/summary.csv
+  s_a4d3a866a2ccfe::t_d009f8f95adaff 1-21
+results/answer_aware/size_matched_r0_units.csv
+  s_a4d3a866a2ccfe::t_d009f8f95adaff 1-321
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_a1d88daabae6ab 120-124
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_9f6134deb3aaa9 76-77
+results/logs/pilot_v2_radius_size_matched_r0_aware.log
+  s_a4d3a866a2ccfe::t_c77b3e859816a4 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "52e238a85ce13d21ca2cd150e7b47b46100fe25e",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
