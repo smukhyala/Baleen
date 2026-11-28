@@ -1,0 +1,21 @@
+CLAUDE.md
+  s_a4d3a866a2ccfe::t_8c4df27918b179 46-48
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_78ee0e67c5a932 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2e17ca3a4036654275b1555e6a08133c4575bfea",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
