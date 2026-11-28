@@ -1,0 +1,31 @@
+# TEMPLATE for the v2 CONFIRMATORY primary run (docs/preregistration_v2_draft.md). NOT RUNNABLE:
+# the seeds below fail validation on purpose. At registration, after user sign-off:
+#   1. choose fresh root_seed/test_seed, never used before (see the excluded list in the draft);
+#   2. copy to configs/confirm_v2_f3.yaml and commit together with the final pre-registration;
+#   3. run from a clean checkout and analyse with scripts/analyze_confirm_v2.py.
+name: confirm_v2_f3
+root_seed: SET_AT_REGISTRATION
+test_seed: SET_AT_REGISTRATION
+family:
+  name: f3_mixed
+  params: {lexicon: v2, category_pool: all, salt_question_ids: true}
+partitions: 38
+n_envs: {train: 10, val: 5, test: 10}
+split_mode: pooled
+category_pools: data/lexicons/v2_pools.json
+test_categories_per_partition: 6
+near_duplicate_against: [train, val]
+discovery:
+  methods:
+    - {name: random_search, params: {generator: {name: freq_weighted, params: {}}}, label: random_freq}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25}, label: E_uu}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, surrogate: {name: logreg, params: {}}}, label: E_us}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, init_generator: {name: freq_weighted, params: {}}}, label: E_fu}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, init_generator: {name: freq_weighted, params: {}}, surrogate: {name: logreg, params: {}}}, label: E_fs}
+  budgets: [2000, 8000]
+  seeds: 16
+reward_model: null
+regime: static
+K: [5, 20]
+pool_diversity_radius: 1
+n_workers: 6
