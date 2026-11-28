@@ -49,3 +49,25 @@ make analysis report
 ```
 
 Every result directory carries a `manifest.json` with the git SHA, a dirty flag, the config hash, seeds and package versions.
+
+## Benchmark v2 and the draft confirmatory study
+
+Post-session work gets a v2 benchmark ready for a confirmatory test. It never touches the sealed pool.
+
+- **Lexicon v2:** 439 categories, split into sealed **dev** (211) and **confirmatory** (228) pools in `data/lexicons/v2_pools.json`. The pools are hash-verified on load.
+- **Pilots:** all of them use the dev pool only.
+  ```bash
+  python scripts/pilot_v2.py make
+  # then: baleen run configs/pilot_v2/<replicate>.yaml --out results/pilot_v2/<replicate>
+  python scripts/pilot_v2.py analyze
+  python scripts/pilot_v2.py secondary
+  python scripts/pilot_v2.py variance
+  python scripts/pilot_v2.py design
+  ```
+- **DRAFT pre-registration:** `docs/preregistration_v2_draft.md`. It is **not registered**; it needs user sign-off.
+- **Config templates:** `docs/preregistration_v2_configs/`. They are unrunnable until fresh seeds are filled in at registration.
+- **Pre-registered analysis,** written and tested before any confirmatory data exists:
+  ```bash
+  python scripts/analyze_confirm_v2.py results/<run> [--extra f1_fuzzy=results/<f1 run>]
+  ```
+  It refuses dirty or invalid runs, and labels `pilot_` runs as rehearsals.
