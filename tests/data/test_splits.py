@@ -165,3 +165,42 @@ def test_empty_split_raises():
     universe = {"a": frozenset({"x"}), "b": frozenset({"x"})}
     with pytest.raises(ValueError):
         component_category_split(universe, seed=0)
+
+
+def _pool(prefix: str, n: int) -> dict[str, frozenset[str]]:
+    out = {}
+    for i in range(n):
+        out[f"{prefix}{i:03d}"] = frozenset({f"{prefix}word{i}a", f"{prefix}word{i}b"})
+    return out
+
+
+def test_pooled_split_disjoint_test_slices_and_dev_only_train():
+    from baleen.data.splits import pooled_category_split
+
+    dev = _pool("d", 20)
+    conf = _pool("c", 30)
+    seen_test: set[str] = set()
+    for p in range(5):
+        split = pooled_category_split(dev, conf, partition=p, test_per_partition=6, seed=100 + p, slice_seed=9)
+        test = set(split.categories("test"))
+        assert len(test) == 6 and test <= set(conf)
+        assert test.isdisjoint(seen_test)
+        seen_test |= test
+        assert set(split.categories("train")) | set(split.categories("val")) <= set(dev)
+        assert split.categories("train") and split.categories("val")
+
+
+def test_pooled_split_raises_when_pool_too_small_and_reports_near_duplicates():
+    import pytest
+
+    from baleen.data.splits import pooled_category_split
+
+    dev = {"d1": frozenset({"crane"}), "d2": frozenset({"heron"}), "d3": frozenset({"otter"})}
+    conf = {"c1": frozenset({"crake", "zebra"}), "c2": frozenset({"mango"})}
+    with pytest.raises(ValueError):
+        pooled_category_split(dev, conf, partition=1, test_per_partition=2, seed=1, slice_seed=1)
+    split = pooled_category_split(dev, conf, partition=0, test_per_partition=2, seed=1, slice_seed=1, train_val_fractions=(0.67, 0.33))
+    flat = set()
+    for members in split.dropped_test_members.values():
+        flat.update(members)
+    assert ("crake" in flat) == (split.assignment["d1"] in ("train", "val"))

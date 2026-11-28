@@ -60,7 +60,7 @@ from baleen.core.types import (
     Split,
 )
 from baleen.data.recorder import RunRecorder
-from baleen.data.splits import SplitAssignment, component_category_split
+from baleen.data.splits import SplitAssignment, component_category_split, pooled_category_split
 from baleen.data.store import (
     OBSERVATION_SCHEMA,
     TRUTH_SCHEMA,
@@ -155,18 +155,45 @@ def _choose_categories(pool: Sequence[str], k: int | None, rng: np.random.Genera
     return sorted(out)
 
 
+def _pooled_split(cfg: ExperimentConfig, universe: dict[str, frozenset[str]], label: str, partition: int) -> SplitAssignment:
+    """Dev-pool train/val plus a disjoint confirmatory-pool test slice for this partition."""
+    pools = json.loads(Path(str(cfg.category_pools)).read_text())
+    dev: dict[str, frozenset[str]] = {}
+    for cid in pools["dev"]:
+        if cid in universe:
+            dev[cid] = universe[cid]
+    confirmatory: dict[str, frozenset[str]] = {}
+    for cid in pools["confirmatory"]:
+        if cid in universe:
+            confirmatory[cid] = universe[cid]
+    fractions = cfg.split_fractions
+    return pooled_category_split(
+        dev,
+        confirmatory,
+        partition=partition,
+        test_per_partition=int(cfg.test_categories_per_partition or 0),
+        train_val_fractions=(fractions[0], fractions[1]),
+        seed=derive_seed(cfg.root_seed, "split", label, partition),
+        slice_seed=derive_seed(cfg.test_seed, "test_slices", label),
+        against=tuple(cfg.near_duplicate_against),
+    )
+
+
 def build_split_environments(cfg: ExperimentConfig, variant_index: int, partition: int) -> SplitEnvironments:
     """Universe -> component category split -> independent environment instances per split."""
     label = cfg.variant_labels()[variant_index]
     family: EnvironmentFamily = FAMILIES.build(cfg.variant_family(variant_index))
     world_seed = derive_seed(cfg.root_seed, "world", label, partition)
     universe = family.universe(world_seed)
-    split = component_category_split(
-        universe,
-        cfg.split_fractions,
-        seed=derive_seed(cfg.root_seed, "split", label, partition),
-        against=tuple(cfg.near_duplicate_against),
-    )
+    if cfg.split_mode == "pooled":
+        split = _pooled_split(cfg, universe, label, partition)
+    else:
+        split = component_category_split(
+            universe,
+            cfg.split_fractions,
+            seed=derive_seed(cfg.root_seed, "split", label, partition),
+            against=tuple(cfg.near_duplicate_against),
+        )
     built: dict[str, list[Environment]] = {"train": [], "val": [], "test": []}
     instance_seeds: dict[str, int] = {}
     categories: dict[str, list[str]] = {}

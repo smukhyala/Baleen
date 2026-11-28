@@ -102,7 +102,13 @@ def _format_value(value: Any) -> str:
 
 
 # Fields added after pre-registration (commit 15dcf19) whose DEFAULT value is result-neutral.
-_HASH_NEUTRAL_DEFAULTS: dict[str, Any] = {"reward_model_phases": ["discovery"], "near_duplicate_against": ["train"]}
+_HASH_NEUTRAL_DEFAULTS: dict[str, Any] = {
+    "reward_model_phases": ["discovery"],
+    "near_duplicate_against": ["train"],
+    "split_mode": "components",
+    "category_pools": None,
+    "test_categories_per_partition": None,
+}
 
 
 class ExperimentConfig(_Strict):
@@ -119,6 +125,10 @@ class ExperimentConfig(_Strict):
     reward_model: ComponentSpec | None = None
     reward_model_phases: list[Literal["discovery", "rerank"]] = Field(default_factory=lambda: ["discovery"], min_length=1)
     near_duplicate_against: list[Literal["train", "val"]] = Field(default_factory=lambda: ["train"], min_length=1)
+    # "pooled": train/val from the dev pool, test = disjoint per-partition slices of a sealed pool
+    split_mode: Literal["components", "pooled"] = "components"
+    category_pools: str | None = None  # JSON with "dev" and "confirmatory" category-id lists
+    test_categories_per_partition: int | None = Field(default=None, ge=1)
     regime: Literal["static", "adaptive"]
     policies: list[LabeledSpec] = Field(default_factory=list)
     K: list[int] = Field(min_length=1)
@@ -145,6 +155,8 @@ class ExperimentConfig(_Strict):
         for policy in self.policies:
             policy_labels.append(policy.display)
         _require_unique(policy_labels, "policy label")
+        if self.split_mode == "pooled" and (self.category_pools is None or self.test_categories_per_partition is None):
+            raise ValueError("split_mode 'pooled' needs category_pools and test_categories_per_partition")
         if self.regime == "adaptive" and not self.policies:
             raise ValueError("the adaptive regime needs at least one policy")
         _require_unique(self.variant_labels(), "family_grid variant")

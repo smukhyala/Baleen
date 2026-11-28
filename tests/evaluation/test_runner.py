@@ -391,3 +391,29 @@ def test_near_duplicate_exclusion_against_val_is_opt_in():
         dropped_both.update(members)
     assert dropped_default <= dropped_both
     assert default.split.categories("test") == both.split.categories("test")
+
+
+def test_pooled_split_mode_gives_independent_test_partitions(tmp_path):
+    import json as _json
+
+    from baleen.core.registry import FAMILIES
+    from baleen.core.types import ComponentSpec
+
+    family = FAMILIES.build(ComponentSpec(name="test.fake_family", params={"n_categories": 14}))
+    ids = sorted(family.universe(0))
+    pools = tmp_path / "pools.json"
+    pools.write_text(_json.dumps({"dev": ids[:8], "confirmatory": ids[8:]}))
+    cfg = _config(split_mode="pooled", category_pools=str(pools), test_categories_per_partition=3, near_duplicate_against=["train", "val"])
+    seen: set[str] = set()
+    for p in range(2):
+        envs = build_split_environments(cfg, 0, p)
+        test = set(envs.split.categories("test"))
+        assert test <= set(ids[8:]) and len(test) == 3
+        assert test.isdisjoint(seen)
+        seen |= test
+        assert set(envs.split.categories("train")) | set(envs.split.categories("val")) <= set(ids[:8])
+
+
+def test_pooled_split_mode_requires_pools():
+    with pytest.raises(ValueError):
+        _config(split_mode="pooled")

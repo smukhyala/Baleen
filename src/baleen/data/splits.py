@@ -250,3 +250,80 @@ def component_category_split(
         dropped_test_members=body["dropped_test_members"],
         sha256=_sha256(body),
     )
+
+
+def pooled_category_split(
+    dev: Mapping[str, frozenset[str]],
+    confirmatory: Mapping[str, frozenset[str]],
+    *,
+    partition: int,
+    test_per_partition: int,
+    train_val_fractions: tuple[float, float] = (0.8, 0.2),
+    seed: int,
+    slice_seed: int,
+    against: tuple[Split, ...] = ("train", "val"),
+) -> SplitAssignment:
+    """Train/val from a DEV pool; test = a disjoint per-partition slice of a sealed pool.
+
+    The confirmatory pool is shuffled once with ``slice_seed`` (the same for every partition),
+    and partition ``p`` takes items ``[p * k, (p + 1) * k)``. Different partitions therefore
+    have DISJOINT test categories, i.e. independent clusters. Train and val are a component split
+    of the dev pool, seeded per partition. Test members within edit distance 1 of any member of
+    the ``against`` splits are reported in ``dropped_test_members``.
+    """
+    total = train_val_fractions[0] + train_val_fractions[1]
+    if total <= 0:
+        raise ValueError("train/val fractions must be positive")
+    dev_split = component_category_split(
+        dev,
+        (train_val_fractions[0] / total, train_val_fractions[1] / total, 0.0),
+        seed=seed,
+        against=("train",),
+    )
+    pool = sorted(confirmatory)
+    rng = make_rng(slice_seed, "pooled_category_split")
+    order = rng.permutation(len(pool))
+    start = partition * test_per_partition
+    stop = start + test_per_partition
+    if test_per_partition < 1 or stop > len(pool):
+        raise ValueError(f"confirmatory pool of {len(pool)} cannot supply partition {partition} with {test_per_partition} categories")
+    test_ids = []
+    for index in order[start:stop]:
+        test_ids.append(pool[int(index)])
+
+    assignment: dict[str, Split] = {}
+    for cid, split in dev_split.assignment.items():
+        assignment[cid] = split
+    for cid in test_ids:
+        assignment[cid] = "test"
+    components = [list(c) for c in dev_split.components]
+    for cid in sorted(test_ids):
+        components.append([cid])
+
+    reference: list[str] = []
+    for cid in sorted(dev):
+        if assignment[cid] in against:
+            for surface in sorted(dev[cid]):
+                reference.append(normalize_member(surface))
+    index = _EditOneIndex(reference)
+    dropped: dict[str, list[str]] = {}
+    for cid in sorted(test_ids):
+        near = set()
+        for surface in confirmatory[cid]:
+            member = normalize_member(surface)
+            if member != "" and index.near(member):
+                near.add(member)
+        if near:
+            dropped[cid] = sorted(near)
+
+    fractions = (float(train_val_fractions[0] / total), float(train_val_fractions[1] / total), 0.0)
+    body = _manifest_body(seed, fractions, assignment, components, dropped)
+    body["pooled"] = {"partition": partition, "test_per_partition": test_per_partition, "slice_seed": slice_seed}
+    return SplitAssignment(
+        seed=seed,
+        fractions=fractions,
+        assignment=body["assignment"],
+        components=components,
+        dropped_test_members=body["dropped_test_members"],
+        sha256=_sha256(body),
+    )
