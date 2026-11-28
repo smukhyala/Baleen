@@ -103,7 +103,7 @@ size_matched_r1,ucb_default,1,0.217708,160
 size_matched_r1,thompson_default,1,0.203125,160
 size_matched_r1,greedy_default_rank,1,0.255208,160
 size_matched_r1,ucb_default_rank,1,0.233333,160
-size_matched_r1,thompson_default_rank,1,0.182812,160
+size_matched_r1,thompson_default_rank,1,0.182813,160
 size_matched_r1,greedy_c2,1,0.198958,160
 size_matched_r1,ucb_c2,1,0.201563,160
 size_matched_r1,thompson_c2,1,0.236979,160
@@ -139,7 +139,7 @@ size_matched_r1,val_frozen_rank,5,1.013021,160
 size_matched_r1,greedy_default,5,0.993750,160
 size_matched_r1,ucb_default,5,0.923958,160
 size_matched_r1,thompson_default,5,0.833333,160
-size_matched_r1,greedy_default_rank,5,0.998438,160
+size_matched_r1,greedy_default_rank,5,0.998437,160
 size_matched_r1,ucb_default_rank,5,0.857812,160
 size_matched_r1,thompson_default_rank,5,0.803125,160
 size_matched_r1,greedy_c2,5,1.071875,160
@@ -179,7 +179,7 @@ size_matched_r1,ucb_default,20,2.571354,160
 size_matched_r1,thompson_default,20,2.403646,160
 size_matched_r1,greedy_default_rank,20,2.755729,160
 size_matched_r1,ucb_default_rank,20,2.640625,160
-size_matched_r1,thompson_default_rank,20,2.435938,160
+size_matched_r1,thompson_default_rank,20,2.435937,160
 size_matched_r1,greedy_c2,20,2.581771,160
 size_matched_r1,ucb_c2,20,2.578646,160
 size_matched_r1,thompson_c2,20,2.569271,160
@@ -411,7 +411,7 @@ random_r1,thompson_default_rank,3,1.181771,160
 random_r1,greedy_c2,3,1.281250,160
 random_r1,ucb_c2,3,1.270312,160
 random_r1,thompson_c2,3,1.305208,160
-random_r1,greedy_raw_tuned,3,1.310938,160
+random_r1,greedy_raw_tuned,3,1.310937,160
 random_r1,ucb_raw_tuned,3,1.285937,160
 random_r1,thompson_raw_tuned,3,1.318229,160
 random_r1,greedy_rank_tuned,3,1.348958,160
@@ -508,7 +508,7 @@ random_r2,ucb_c2,3,1.440625,160
 random_r2,thompson_c2,3,1.250000,160
 random_r2,greedy_raw_tuned,3,1.389063,160
 random_r2,ucb_raw_tuned,3,1.430729,160
-random_r2,thompson_raw_tuned,3,1.401563,160
+random_r2,thompson_raw_tuned,3,1.401562,160
 random_r2,greedy_rank_tuned,3,1.482813,160
 random_r2,ucb_rank_tuned,3,1.422396,160
 random_r2,thompson_rank_tuned,3,1.437500,160

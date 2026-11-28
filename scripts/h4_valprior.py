@@ -638,7 +638,9 @@ def cmd_analyze(args: argparse.Namespace) -> None:
     for scope, frame in scopes:
         for K in K_VALUES:
             at_k = frame.filter(pl.col("K") == K)
-            leaves = at_k.group_by(["cluster", "env_id", "policy"]).agg(pl.col("episode_score").mean())
+            # Fix the summation order (keys AND value) so means are byte-stable across runs.
+            ordered = at_k.select(["cluster", "env_id", "policy", "episode_score"]).sort(["cluster", "env_id", "policy", "episode_score"])
+            leaves = ordered.group_by(["cluster", "env_id", "policy"], maintain_order=True).agg(pl.col("episode_score").mean())
             for policy in policies:
                 values = leaves.filter(pl.col("policy") == policy)["episode_score"]
                 mean_rows.append(
