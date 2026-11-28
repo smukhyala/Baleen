@@ -1,0 +1,32 @@
+src/baleen/evaluation/runner.py
+  s_a4d3a866a2ccfe::t_9d54411176c2d7 510,1153,1158
+Makefile
+  s_a4d3a866a2ccfe::t_06bcb9e47d87cd 3,5-11,28-33,35,37,39,41,43,45,47,50-51,53,55-68
+tests/core/test_access.py
+  s_a4d3a866a2ccfe::t_bc23e6dc9fdcef 170
+src/baleen/core/access.py
+  s_a4d3a866a2ccfe::t_bc23e6dc9fdcef 57-61,63,65
+tests/test_firewall.py
+  s_a4d3a866a2ccfe::t_bc23e6dc9fdcef 23-33,87-104,154-175
+  s_a4d3a866a2ccfe::t_ca2395b76f5dfa 176-177
+src/baleen/identification/inference.py
+  s_a4d3a866a2ccfe::t_7f91eb7b576a4e 315-321
+tests/evaluation/test_runner.py
+  s_a4d3a866a2ccfe::t_9d54411176c2d7 303
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "65f1f19adb088d27c7f86eb9c96e4555c0e56517",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
