@@ -74,14 +74,31 @@ def gaps(path: Path, K: int) -> dict[tuple[str, int], float]:
     return out
 
 
-POOL_COLUMNS = ["unit_id", "queries_metered", "n_evaluations", "pool_size", "string", "origin", "cid", "n_train", "train_mean", "n_val", "val_mean", "selection_score"]
+UNIT_COLUMNS = ["unit_id", "queries_metered", "n_evaluations", "n_discovery_evaluations", "n_rerank_evaluations", "pool_size"]
+STRING_COLUMNS = ["unit_id", "cid", "string", "origin", "n_train", "train_mean", "n_val", "val_mean", "selection_score"]
 
 
 def discovery_identical(a: Path, b: Path) -> bool:
-    """Same discovered pools: contents and statistics. ``rank`` is post-diversification, so excluded."""
-    left = pl.read_csv(a / "discovery.csv", infer_schema_length=20000).select(POOL_COLUMNS).sort(["unit_id", "cid"])
-    right = pl.read_csv(b / "discovery.csv", infer_schema_length=20000).select(POOL_COLUMNS).sort(["unit_id", "cid"])
-    return left.equals(right)
+    """Same discovery: unit-level pool facts, and identical statistics for every shared string.
+
+    ``discovery.csv`` stores only the top deployed entries per unit, AFTER diversification, so
+    the stored string sets legitimately differ between radii. This compares:
+    - per-unit query counts and pool sizes (all units);
+    - per-string discovery statistics on the (unit, cid) pairs that both runs stored.
+    """
+    left = pl.read_csv(a / "discovery.csv", infer_schema_length=20000)
+    right = pl.read_csv(b / "discovery.csv", infer_schema_length=20000)
+    left_units = left.select(UNIT_COLUMNS).unique().sort("unit_id")
+    right_units = right.select(UNIT_COLUMNS).unique().sort("unit_id")
+    if not left_units.equals(right_units):
+        return False
+    shared = left.select(STRING_COLUMNS).join(right.select(STRING_COLUMNS), on=["unit_id", "cid"], how="inner", suffix="_b")
+    if shared.height == 0:
+        return False
+    for column in STRING_COLUMNS[2:]:
+        if not shared[column].equals(shared[f"{column}_b"]):
+            return False
+    return True
 
 
 def main() -> None:

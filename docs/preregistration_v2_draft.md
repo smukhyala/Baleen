@@ -172,6 +172,12 @@ with 30 test environments and 4 discovery seeds).
 - **The planning effect stays at 0.15.** This pseudo-pool overlaps the earlier size-matched
   replicates. Raising the plan after a favourable draw is the error that the first pilot exposed.
 
+**8. Deployment diversity radius** (`scripts/diversity_radius.py`, `results/pilot_v2_radius/`).
+- **Design:** paired variants of `size_matched_r0`. Discovery is verified identical across radii, so only the deployment order differs.
+- **Keeping `pool_diversity_radius = 1` is supported:**
+  - Radius 0 (no reordering) lowers the primary contrast at K = 20 (−0.34, p = 0.017) and on the synthetic f4 v3 runs.
+  - Radius 2 or 3 does not raise it (K = 5: +0.01, p = 0.63; −0.01, p = 0.87).
+
 ## Limitations
 
 - **Partitions are not fully independent.**

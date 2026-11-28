@@ -63,6 +63,8 @@ All of this ran on development or validation data only; the sealed confirmatory 
     - **But there is no reward gain.** The score-gap dose change is +0.28 at K = 5 (p = 0.15). Morpheme hits collide on the same answers: the distinct-answer share of accepted submissions falls from 0.83 to 0.78.
     - **Next:**
       - Answer-diversity-aware deployment, e.g. predicting answer collisions from the agent's own discovery logs. This is a concrete lever for H5.
+        - **Edit-distance diversity is not enough** (`results/pilot_v2_radius/`, paired, discovery identical). Radius 0 is much worse than 1 (f4 v3 p = 0.4: −0.73 at K = 5, p = 7e-5), but radius 2 or 3 adds nothing significant.
+        - Morpheme-sharing strings can be more than 3 edits apart. Next, try substring-aware diversity, e.g. no two deployed strings sharing a 3-gram.
       - Junction-conditioned planting, to remove the remaining confound.
 
 ## Next session, in priority order

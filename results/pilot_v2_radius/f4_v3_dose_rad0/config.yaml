@@ -1,0 +1,74 @@
+name: pilot_v2_f4_v3_dose_rad0
+root_seed: 777330
+test_seed: 777430
+family:
+  name: f4_latent
+  params:
+    dose_mode: replace
+    match_lengths: true
+    morpheme_source: bigram
+family_grid:
+- p_shared: 0.0
+- p_shared: 0.4
+partitions: 20
+n_envs:
+  train: 10
+  val: 5
+  test: 10
+questions_per_env: null
+split_fractions:
+- 0.7
+- 0.15
+- 0.15
+discovery:
+  methods:
+  - name: random_search
+    params:
+      generator:
+        name: freq_weighted
+        params: {}
+    label: random_freq
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+    label: E_uu
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      init_generator:
+        name: freq_weighted
+        params: {}
+      surrogate:
+        name: logreg
+        params: {}
+    label: E_fs
+  budgets:
+  - 8000
+  seeds: 4
+reward_model: null
+reward_model_phases:
+- discovery
+near_duplicate_against:
+- train
+- val
+split_mode: components
+seed_scope: partition
+category_pools: null
+test_categories_per_partition: null
+regime: static
+policies: []
+K:
+- 5
+- 20
+n_workers: 5
+taint: false
+load_plugins: true
+plugin_modules: []
+pool_diversity_radius: 0
+oracles: true
+bootstrap_n: 2000
+report_top_n: 20
