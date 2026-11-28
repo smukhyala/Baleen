@@ -52,3 +52,34 @@ def test_ngram_below_two_is_rejected():
 
     with pytest.raises(ValueError):
         diversify_pool(make_pool(["abc"]), 1, ngram=1)
+
+
+def test_answer_aware_order_defers_strings_whose_validation_answers_are_covered():
+    from baleen.evaluation.selection import answer_aware_order
+
+    pool = make_pool(["aaaa", "bbbb", "cccc", "dddd"])
+    # (context, input_string, accepted, answer_id, reward): "bbbb" hits the same answer as
+    # "aaaa" on both contexts; "cccc" hits a new answer on one context.
+    feedback = [
+        ("e/q1", "aaaa", True, "A1", 5.0), ("e/q2", "aaaa", True, "A2", 5.0),
+        ("e/q1", "bbbb", True, "A1", 5.0), ("e/q2", "bbbb", True, "A2", 4.0),
+        ("e/q1", "cccc", True, "C1", 3.0), ("e/q2", "cccc", False, None, 0.0),
+        ("e/q1", "dddd", False, None, 0.0),
+    ]
+    out = answer_aware_order(pool, feedback, top=4)
+    assert _strings(out) == ["aaaa", "cccc", "bbbb", "dddd"]
+
+
+def test_answer_aware_order_only_reorders_the_top_and_skips_masked_rewards():
+    from baleen.evaluation.selection import answer_aware_order
+
+    pool = make_pool(["aaaa", "bbbb", "cccc", "dddd", "eeee"])
+    feedback = [
+        ("e/q1", "aaaa", True, "A1", 1.0),
+        ("e/q1", "bbbb", True, "B1", None),  # masked reward: ignored, never imputed
+        ("e/q1", "cccc", True, "C1", 2.0),
+        ("e/q1", "eeee", True, "E1", 9.0),  # outside the top 3: never moved forward
+    ]
+    out = answer_aware_order(pool, feedback, top=3)
+    assert _strings(out) == ["cccc", "aaaa", "bbbb", "dddd", "eeee"]
+    assert sorted(_strings(out)) == sorted(_strings(pool))

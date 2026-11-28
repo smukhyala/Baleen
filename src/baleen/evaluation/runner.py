@@ -79,7 +79,7 @@ from baleen.evaluation.metrics import (
     episode_metrics,
     regret_vs,
 )
-from baleen.evaluation.selection import diversify_pool
+from baleen.evaluation.selection import answer_aware_order, diversify_pool
 from baleen.evaluation.stats import cluster_bootstrap_mean
 
 STATIC_POLICY = "static"
@@ -382,6 +382,8 @@ class _Capture:
     def __init__(self, inner: Recorder | None) -> None:
         self.inner = inner
         self.queries: list[TruthQuery] = []
+        # Agent-observable rerank feedback (opaque answer ids), for deployment_rule: answer_aware.
+        self.rerank_feedback: list[tuple[str, str, bool, str | None, float | None]] = []
 
     def record(self, context: Context, feedback: Feedback, truth: QueryTruth, meta: QueryMeta) -> None:
         canonical_id = None
@@ -390,6 +392,8 @@ class _Capture:
             canonical_id = truth.match.canonical_id
             raw_reward = float(truth.match.raw_reward)
         self.queries.append(TruthQuery(kind=meta.kind, canonical_id=canonical_id, raw_reward=raw_reward))
+        if meta.phase == "rerank":
+            self.rerank_feedback.append((f"{meta.env_id}/{context.question_id}", feedback.input_string, bool(feedback.accepted), feedback.answer_id, feedback.reward))
         if self.inner is not None:
             self.inner.record(context, feedback, truth, meta)
 
@@ -402,6 +406,7 @@ class DiscoveryOutcome:
     result: DiscoveryResult
     queries_metered: int
     discovery_answers: frozenset[str]
+    rerank_feedback: tuple[tuple[str, str, bool, str | None, float | None], ...] = ()
 
 
 def run_discovery_unit(
@@ -433,7 +438,7 @@ def run_discovery_unit(
     for query in capture.queries:
         if query.canonical_id is not None:
             answers.add(query.canonical_id)
-    return DiscoveryOutcome(result=result, queries_metered=access.used, discovery_answers=frozenset(answers))
+    return DiscoveryOutcome(result=result, queries_metered=access.used, discovery_answers=frozenset(answers), rerank_feedback=tuple(capture.rerank_feedback))
 
 
 def training_evaluations(
@@ -943,6 +948,11 @@ def execute_unit(task: UnitTask) -> UnitResult:
     if model is not None:
         checkpoint = model.checkpoint_id()
     pool = diversify_pool(outcome.result.pool, cfg.pool_diversity_radius, ngram=cfg.pool_diversity_ngram)
+    if cfg.deployment_rule == "answer_aware":
+        top = 0
+        for k in cfg.K:
+            top = max(top, k)
+        pool = answer_aware_order(pool, outcome.rerank_feedback, top=top)
     rows: list[EpisodeRow] = []
     rank_stats: dict[int, RankStat] = {}
     if cfg.regime == "static":

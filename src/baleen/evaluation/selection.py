@@ -60,3 +60,46 @@ def diversify_pool(pool: Sequence[PoolEntry], radius: int, ngram: int | None = N
             chosen.append(entry)
             chosen_grams |= grams
     return chosen + deferred
+
+
+RerankFeedback = tuple[str, str, bool, str | None, float | None]  # (context, string, accepted, answer_id, reward)
+
+
+def answer_aware_order(pool: Sequence[PoolEntry], rerank_feedback: Sequence[RerankFeedback], top: int) -> list[PoolEntry]:
+    """Greedily reorder the first ``top`` deployed entries to avoid validation answer collisions.
+
+    This is an ANSWER-INFORMED deployment rule, documented in CLAUDE.md. It uses only feedback the
+    agent observed while reranking on validation, the same rerank contexts for every candidate:
+    whether each string was accepted, its OPAQUE answer id, and the revealed reward. It chooses
+    which pool string to submit next and never generates a string.
+
+    At each step it picks the entry whose summed validation reward over answers not yet covered
+    in that context is largest. Ties go to the earlier deployed entry. Masked rewards are skipped,
+    never imputed. Entries after ``top`` keep their order. This is exactly the offline rule of
+    ``scripts/answer_aware_selection.py``.
+    """
+    records: dict[str, list[tuple[str, str, float]]] = {}
+    for context, string, accepted, answer_id, reward in rerank_feedback:
+        if not accepted or answer_id is None or reward is None:
+            continue
+        records.setdefault(string, []).append((context, answer_id, float(reward)))
+    head = list(pool[:top])
+    tail = list(pool[top:])
+    covered: dict[str, set[str]] = {}
+    ordered: list[PoolEntry] = []
+    while head:
+        best_index = 0
+        best_gain = -1.0
+        for index, entry in enumerate(head):
+            gain = 0.0
+            for context, answer_id, reward in records.get(entry.candidate.string, []):
+                if answer_id not in covered.get(context, set()):
+                    gain += reward
+            if gain > best_gain:
+                best_index = index
+                best_gain = gain
+        chosen = head.pop(best_index)
+        ordered.append(chosen)
+        for context, answer_id, _reward in records.get(chosen.candidate.string, []):
+            covered.setdefault(context, set()).add(answer_id)
+    return ordered + tail

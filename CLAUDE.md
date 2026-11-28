@@ -34,7 +34,9 @@ high-scoring answers) using only black-box feedback.
 - **Offline answer-aware selection analysis** (`scripts/answer_aware_selection.py`) is analysis code, not agent code.
   - It simulates choosing K deployed strings using opaque *validation* answer ids, which the real game also reveals. It uses them to pick among pool strings, never to generate one.
   - It reads test truth only to evaluate.
-  - If it becomes a policy, document it here like `sysid_dedup`.
+  - It is now implemented as the opt-in deployment rule `deployment_rule: answer_aware` (`evaluation/selection.py::answer_aware_order`, runner capture of rerank feedback). This is the **second sanctioned answer-informed path**.
+    - It uses only agent-observed *validation* feedback: whether each string was accepted, its opaque answer id, and the revealed reward. It reorders the deployed top-K_max and never generates a string.
+    - Default `order` is unchanged and hash-neutral.
 
 ## Conventions
 

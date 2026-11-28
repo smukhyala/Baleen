@@ -110,6 +110,7 @@ _HASH_NEUTRAL_DEFAULTS: dict[str, Any] = {
     "test_categories_per_partition": None,
     "seed_scope": "variant",
     "pool_diversity_ngram": None,
+    "deployment_rule": "order",
 }
 
 
@@ -141,6 +142,7 @@ class ExperimentConfig(_Strict):
     plugin_modules: list[str] = Field(default_factory=list)
     pool_diversity_radius: int = Field(default=0, ge=0)
     pool_diversity_ngram: int | None = Field(default=None, ge=2)
+    deployment_rule: Literal["order", "answer_aware"] = "order"
     oracles: bool = True
     bootstrap_n: int = Field(default=2000, ge=1)
     report_top_n: int = Field(default=20, ge=0)
