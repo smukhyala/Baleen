@@ -1,0 +1,3 @@
+role,contrast,K,D,mean,t_p,p_holm,signflip_p,boot_lo,boot_hi,clusters,clusters_positive
+primary,E_fs - random_freq,5,8000,0.303645833333,0.011424295432,,0.013580322266,0.054153645833,0.541171875,16,12
+guard (K=20),E_fs - random_freq,20,8000,0.135416666667,0.605996620282,,0.609893798828,-0.480260416667,0.641705729167,16,10
