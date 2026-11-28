@@ -1,0 +1,28 @@
+# DEV-POOL-ONLY pilot for the v2 confirmatory design (docs/preregistration_v2_draft.md, open item 3):
+# estimates the between-cluster SD of the primary contrast on INDEPENDENT partitions.
+# Both "pools" come from the v2 DEV pool (results/pilot_v2/pools_dev_only.json); the sealed
+# confirmatory pool is never touched. Pilot-only seeds (never to be reused for the confirmatory run).
+name: pilot_v2_f3
+root_seed: 777001
+test_seed: 777002
+family:
+  name: f3_mixed
+  params: {lexicon: v2, category_pool: dev, salt_question_ids: true}
+partitions: 14
+n_envs: {train: 10, val: 5, test: 10}
+split_mode: pooled
+category_pools: results/pilot_v2/pools_dev_only.json
+test_categories_per_partition: 6
+near_duplicate_against: [train, val]
+discovery:
+  methods:
+    - {name: random_search, params: {generator: {name: freq_weighted, params: {}}}, label: random_freq}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, init_generator: {name: freq_weighted, params: {}}, surrogate: {name: logreg, params: {}}}, label: E_fs}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25}, label: E_uu}
+  budgets: [8000]
+  seeds: 2
+reward_model: null
+regime: static
+K: [5, 20]
+pool_diversity_radius: 1
+n_workers: 8
