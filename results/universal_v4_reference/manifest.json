@@ -1,11 +1,8 @@
 {
   "script": "scripts/universal_v4_reference.py",
-  "git_sha": "98e7eaca16acbc699419d46e03d9e6c7996044f3",
-  "dirty": true,
-  "dirty_paths": [
-    "M src/baleen/analysis/structure.py",
-    "?? scripts/universal_v4_reference.py"
-  ],
+  "git_sha": "ba253b05d6989ac707f6bb59e4581040a32750e4",
+  "dirty": false,
+  "dirty_paths": [],
   "script_sha256": "20d7112bf20b00825824c17071bc4b7b7774e11a7f237648bda9af92416a02b8",
   "structure_py_sha256": "8b309f493268a122e910509bd5e77b14bffccc4c77a4ffcf657fa80ddac63711",
   "packages": {
@@ -84,5 +81,5 @@
   },
   "tuning": "none: every constant was fixed before the first run",
   "workers": 4,
-  "runtime_seconds": 573.5
+  "runtime_seconds": 588.1
 }
