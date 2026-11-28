@@ -3,21 +3,9 @@
   "config_hash": "997fc02cee8301558b51605fd0b9ab9b14d89eda74db4a9ad7cb1f33c6368871",
   "git": {
     "available": true,
-    "sha": "8bd9c5761e41d4573f459dc4e30ece76e3939cf8",
-    "dirty": true,
-    "dirty_paths": [
-      "M src/baleen/analysis/structure.py",
-      "M src/baleen/policies/bandits.py",
-      "M src/baleen/policies/greedy.py",
-      "M src/baleen/policies/posterior.py",
-      "?? configs/h4v2/heldout_random_r1.yaml",
-      "?? configs/h4v2/heldout_random_r2.yaml",
-      "?? configs/h4v2/heldout_size_matched_r1.yaml",
-      "?? configs/h4v2/heldout_size_matched_r2.yaml",
-      "?? configs/h4v2/tune_size_matched_r0.yaml",
-      "?? scripts/h4_valprior.py",
-      "?? scripts/universal_v3_reference.py"
-    ]
+    "sha": "a95f0000fff3a129ca3890c5582a2550b7ed42b2",
+    "dirty": false,
+    "dirty_paths": []
   },
   "packages": {
     "baleen": "0.1.0",
@@ -46,8 +34,8 @@
   "n_units": 32,
   "n_workers": 4,
   "n_observations": 1678720,
-  "started_at": "2026-11-28T03:05:42.113825+00:00",
-  "finished_at": "2026-11-28T03:07:43.844448+00:00",
+  "started_at": "2026-11-28T04:10:07.138055+00:00",
+  "finished_at": "2026-11-28T04:12:14.493047+00:00",
   "validation": {
     "errors": 0,
     "units_with_errors": 0,
