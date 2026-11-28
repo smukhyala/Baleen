@@ -57,7 +57,13 @@ All of this ran on development or validation data only; the sealed confirmatory 
   - **Ready for user sign-off; no confirmatory run has been made.**
 - **Redesigned f4:** the planted dose lowers *acceptance*; it is not crowding (`results/pilot_v2/f4_dose_mechanism.csv`).
   - **Cause:** morphemes are sampled from unigram letter frequencies, so planted answers have un-English letter pairs. They score −3.04 vs −2.63 nats per transition (`results/pilot_v2/f4_english_likeness.csv`).
-  - **Fix (f4 v3, Agent A):** sample morphemes from the base language's bigram model, so the dose varies only shared structure. Then re-check that acceptance and English-likeness are flat across doses before using f4 to test planted-structure discovery.
+  - **f4 v3** (`74da441`, Agent A4): `morpheme_source: bigram` halves the English-likeness confound. The remainder comes from the splice junctions.
+  - **Dose pilot on f4 v3** (`3355b43`, synthetic, exploratory): **search now finds the planted structure.**
+    - E_fs's top-5 strings contain a planted morpheme 34.8% of the time at p = 0.4, against 1.5% with the same bank at p = 0. Relative to random_freq, the containment dose change is +0.24, p = 8.5e-7, 20/20 partitions.
+    - **But there is no reward gain.** The score-gap dose change is +0.28 at K = 5 (p = 0.15). Morpheme hits collide on the same answers: the distinct-answer share of accepted submissions falls from 0.83 to 0.78.
+    - **Next:**
+      - Answer-diversity-aware deployment, e.g. predicting answer collisions from the agent's own discovery logs. This is a concrete lever for H5.
+      - Junction-conditioned planting, to remove the remaining confound.
 
 ## Next session, in priority order
 1. **Confirmatory benchmark v2: built (see above); register after user review of the draft.**

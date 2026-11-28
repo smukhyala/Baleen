@@ -113,4 +113,8 @@ These are exploratory. None of them changes a session-1 decision.
   - v2 (`results/universal_v2/`) passes null calibration but has little power at session-1 sizes.
   - With the unigram reference it meets both targets only at C = 40 untouched categories (`results/universal_v2_power/`, `results/universal_v3_reference/`). A bigram reference fitted to the tested strings loses detection.
   - Not yet usable for confirmatory claims beyond that configuration.
+- **H1** (planted-structure discovery), on f4 v3 with English-like morphemes.
+  - Discovered pools are strongly enriched for planted morphemes relative to a same-bank chance control and to random_freq (`results/pilot_v2_secondary/f4_v3_dose_containment.csv`).
+  - Enrichment does not raise held-out reward, because hits collide on the same answers.
+  - Status: **structure is found but not converted into reward.** This is synthetic evidence only.
 - **H2-successor** (search vs frequency prior). A draft confirmatory design, with power and analysis code, is in `docs/preregistration_v2_draft.md`. It is **not registered**.
