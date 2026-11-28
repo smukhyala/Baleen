@@ -1,0 +1,8 @@
+{
+  "script": "power_v2.py",
+  "git_sha": "80bede0603672f6dd09afc826fcea6f8f28e52fd",
+  "dirty": false,
+  "alpha": 0.025,
+  "target_power": 0.8,
+  "contrast": "evolution_freqinit_surrogate - random_freq, D=8000, K=5"
+}
