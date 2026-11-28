@@ -657,6 +657,7 @@ def _reference_items(
     rng: np.random.Generator | None,
     per_string: int,
     pseudocount: float,
+    reference_model: str = "unigram",
 ) -> list[tuple[str, CategoryOutcomes]]:
     """Reference observations as (string, outcomes) pairs; generated ones count per draw."""
     items: list[tuple[str, CategoryOutcomes]] = []
@@ -668,7 +669,7 @@ def _reference_items(
         return items
     if outcome_fn is None or rng is None:
         raise ValueError("without a caller-supplied reference, pass outcome_fn and rng to score a frequency-matched one")
-    strings = frequency_matched_reference(sorted(found), rng, per_string, pseudocount)
+    strings = _REFERENCE_SAMPLERS[reference_model](sorted(found), rng, per_string, pseudocount)
     distinct = _unique(strings)
     scored = outcome_fn(distinct)
     for s in strings:
@@ -709,6 +710,7 @@ def universal_claim_table_v2(
     share_cut: float = 0.5,
     per_string: int = 20,
     pseudocount: float = 0.5,
+    reference_model: str = "unigram",
 ) -> pl.DataFrame:
     """Per-string details of the v2 universal-string criterion (review M5).
 
@@ -725,6 +727,11 @@ def universal_claim_table_v2(
     strings' own letter distribution. ``outcome_fn`` (with ``rng``) scores them on the same
     categories and instances. Pass ``reference`` instead to supply your own (then ``outcome_fn``
     and ``rng`` are ignored). Reference strings use the same per-category rule.
+    ``reference_model="bigram"`` (opt-in; the default ``"unigram"`` is the behaviour above,
+    unchanged) draws the generated reference from ``bigram_matched_reference`` instead: a smoothed
+    letter-bigram Markov model with start/end states fitted to the found strings, sampled at
+    exactly each found string's length. It also absorbs letter-PAIR advantages (e.g. English
+    bigrams), not only single-letter frequencies.
 
     **Threshold.** For a string of length L, ``ref_threshold`` is the ``ref_quantile`` quantile
     (``method="higher"``, an observed rate) of the per-category rates ``k/n`` of the reference
@@ -766,6 +773,8 @@ def universal_claim_table_v2(
         raise ValueError(f"ref_quantile must be in (0, 1], got {ref_quantile}")
     if min_threshold is not None and not 0.0 < min_threshold <= 1.0:
         raise ValueError(f"min_threshold must be in (0, 1] (a positive floor), got {min_threshold}")
+    if reference_model not in REFERENCE_MODELS:
+        raise ValueError(f"reference_model must be one of {REFERENCE_MODELS}, got {reference_model!r}")
 
     n_categories = _observed_categories(found, share_cut)
     if min_threshold is not None:
@@ -776,7 +785,7 @@ def universal_claim_table_v2(
         floor = 1.0
 
     ref_rates: dict[int, list[float]] = {}
-    for s, per_category in _reference_items(found, reference, outcome_fn, rng, per_string, pseudocount):
+    for s, per_category in _reference_items(found, reference, outcome_fn, rng, per_string, pseudocount, reference_model):
         k, n, _share = _category_counts(per_category, share_cut)
         if n > 0:
             ref_rates.setdefault(len(s), []).append(k / n)
@@ -839,6 +848,7 @@ def universal_claim_test_v2(
     share_cut: float = 0.5,
     per_string: int = 20,
     pseudocount: float = 0.5,
+    reference_model: str = "unigram",
 ) -> list[str]:
     """Strings meeting the v2 criterion (``universal_claim_table_v2``), best lower bound first.
 
@@ -856,6 +866,7 @@ def universal_claim_test_v2(
         share_cut=share_cut,
         per_string=per_string,
         pseudocount=pseudocount,
+        reference_model=reference_model,
     )
     out = []
     for s, universal in zip(table["string"].to_list(), table["universal"].to_list(), strict=True):
@@ -900,3 +911,131 @@ def universal_v2_power(p: float, n: int, threshold: float, level: float) -> floa
     if k_min is None:
         return 0.0
     return float(stats.binom.sf(k_min - 1, n, p))
+
+
+# --- bigram-matched reference (Agent B4; opt-in ``reference_model="bigram"``) --------------
+
+_BIGRAM_START = len(ALPHABET)  # row index of the start state
+_BIGRAM_END = len(ALPHABET)  # column index of the end state
+
+
+def bigram_transitions(strings: Sequence[str], pseudocount: float = 0.5, prior_strength: float = 1.0) -> np.ndarray:
+    """Smoothed letter-bigram Markov model of ``strings`` with start and end states.
+
+    Shape ``(27, 27)``. Rows are the 26 letters of ``ALPHABET`` then START; columns are the 26
+    letters then END. Each string contributes START -> first letter, every adjacent pair, and
+    last letter -> END.
+
+    Smoothing backs off to the strings' own unigram model, so a pair never observed falls back
+    to single-letter frequencies instead of to uniform letters:
+    - backoff ``b`` over the 27 next symbols: every letter occurrence plus one END per string,
+      each symbol given ``pseudocount`` (default 0.5, as in ``letter_distribution``);
+    - letter row x: ``P(y | x) = (n(x, y) + prior_strength * b(y)) / (n(x) + prior_strength)``;
+    - START row: the same over letters only (``b`` restricted to letters and renormalized), so
+      START -> END is 0 (the empty string is impossible).
+    ``prior_strength = 0`` gives the maximum-likelihood chain; a row never visited then stays
+    all zero (it is unreachable).
+    """
+    if pseudocount < 0.0:
+        raise ValueError(f"pseudocount must be >= 0, got {pseudocount}")
+    if prior_strength < 0.0:
+        raise ValueError(f"prior_strength must be >= 0, got {prior_strength}")
+    index: dict[str, int] = {}
+    for i, letter in enumerate(ALPHABET):
+        index[letter] = i
+    size = len(ALPHABET) + 1
+    counts = np.zeros((size, size))
+    symbols = np.full(size, float(pseudocount))  # backoff counts: 26 letters then END
+    for s in strings:
+        if len(s) == 0:
+            raise ValueError("empty strings have no bigram structure")
+        previous = _BIGRAM_START
+        for ch in s:
+            if ch not in index:
+                raise ValueError(f"letter {ch!r} of {s!r} is outside {ALPHABET}")
+            counts[previous, index[ch]] += 1.0
+            symbols[index[ch]] += 1.0
+            previous = index[ch]
+        counts[previous, _BIGRAM_END] += 1.0
+        symbols[_BIGRAM_END] += 1.0
+    if float(symbols[: len(ALPHABET)].sum()) <= 0.0:
+        raise ValueError("no strings and pseudocount 0: the bigram model is undefined")
+    backoff = symbols / float(symbols.sum())
+    start_backoff = np.zeros(size)
+    start_backoff[: len(ALPHABET)] = symbols[: len(ALPHABET)] / float(symbols[: len(ALPHABET)].sum())
+    out = np.zeros((size, size))
+    for row in range(size):
+        prior = start_backoff if row == _BIGRAM_START else backoff
+        smoothed = counts[row] + prior_strength * prior
+        total = float(smoothed.sum())
+        if total > 0.0:
+            out[row] = smoothed / total
+    return out
+
+
+def _backward_weights(transitions: np.ndarray, length: int) -> list[np.ndarray]:
+    """``weights[i][x]`` is proportional to P(the walk ends exactly after position ``length - 1`` | letter x at i)."""
+    letters = transitions[: len(ALPHABET), : len(ALPHABET)]
+    weights: list[np.ndarray] = [np.zeros(len(ALPHABET))] * length
+    last = transitions[: len(ALPHABET), _BIGRAM_END].copy()
+    weights[length - 1] = last
+    for i in range(length - 2, -1, -1):
+        step = letters @ weights[i + 1]
+        total = float(step.sum())
+        if total > 0.0:
+            step = step / total  # rescaled against underflow; only proportions matter
+        weights[i] = step
+    return weights
+
+
+def bigram_matched_reference(
+    strings: Sequence[str],
+    rng: np.random.Generator,
+    per_string: int = 20,
+    pseudocount: float = 0.5,
+    prior_strength: float = 1.0,
+) -> list[str]:
+    """Length-matched reference strings from the bigram model of ``strings`` themselves.
+
+    The bigram analogue of ``frequency_matched_reference``: the model is
+    ``bigram_transitions(strings, pseudocount, prior_strength)`` (pairs smoothed toward the
+    strings' own unigram model; the v2 criterion uses the defaults 0.5 and 1.0), and for each input string (in sorted order)
+    ``per_string`` strings of exactly its length are drawn from that Markov chain conditioned on
+    ending at that length (exact backward conditioning, so first letters, letter pairs and last
+    letters all follow the fitted model). Duplicates are kept: each draw is one reference
+    observation. Against this reference, an advantage carried by single letters OR adjacent
+    letter pairs is not evidence of universality.
+    """
+    if rng is None:
+        raise ValueError("pass an explicit rng (all randomness must be seeded)")
+    if per_string < 1:
+        raise ValueError(f"per_string must be >= 1, got {per_string}")
+    transitions = bigram_transitions(strings, pseudocount, prior_strength)
+    weights_by_length: dict[int, list[np.ndarray]] = {}
+    out: list[str] = []
+    for s in sorted(strings):
+        length = len(s)
+        if length not in weights_by_length:
+            weights_by_length[length] = _backward_weights(transitions, length)
+        weights = weights_by_length[length]
+        for _ in range(per_string):
+            chars = []
+            previous = _BIGRAM_START
+            for position in range(length):
+                probs = transitions[previous, : len(ALPHABET)] * weights[position]
+                total = float(probs.sum())
+                if total <= 0.0:
+                    raise ValueError(f"the bigram model cannot produce a string of length {length}")
+                pick = int(rng.choice(len(ALPHABET), p=probs / total))
+                chars.append(ALPHABET[pick])
+                previous = pick
+            out.append("".join(chars))
+    return out
+
+
+_REFERENCE_SAMPLERS: dict[str, Callable[..., list[str]]] = {
+    "unigram": frequency_matched_reference,
+    "bigram": bigram_matched_reference,
+}
+REFERENCE_MODELS: tuple[str, ...] = ("unigram", "bigram")
+"""Generated-reference models of the v2 criterion; ``"unigram"`` is the default."""
