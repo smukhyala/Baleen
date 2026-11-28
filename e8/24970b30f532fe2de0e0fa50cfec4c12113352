@@ -1,0 +1,28 @@
+scripts/analyze_exploratory.py
+  s_a4d3a866a2ccfe::t_b384d51a6e8bd3 117-132,141-148
+scripts/make_report.py
+  s_a4d3a866a2ccfe::t_effbfdfac3a8e7 178,180-181
+  s_a4d3a866a2ccfe::t_08bc73ba1dd38e 113-116,133-134,136-137,150,157-162,164-166,170-174,176-177,179,182-191,223,506-529,574-597,614-615,619-631,646,650-653,657,664-665,670-673,693,697,716-730,785-786
+CLAUDE.md
+  s_a4d3a866a2ccfe::t_a56cb257eba723 33
+docs/architecture.md
+  s_a4d3a866a2ccfe::t_afeedf419fbbeb 50-53
+src/baleen/evaluation/stats.py
+  s_a4d3a866a2ccfe::t_0c27e8e55997e1 200-203
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e824970b30f532fe2de0e0fa50cfec4c12113352",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
