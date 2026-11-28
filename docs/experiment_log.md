@@ -122,3 +122,14 @@ run's CSVs, never typed from memory.
     - It found a protocol bug: regenerating the burned list burned the confirm_ configs' own seeds. This is fixed (`c428b75`).
     - After the fix it passes end to end: all split ids are dev ids, the run is labelled NOT CONFIRMATORY, and the Holm family has 5 members (`94cfdbc`).
   - **Answer-aware deployment** implemented as an opt-in rule (`29ff171`). The online run (clean at `29ff171`) reproduces the offline counterfactual exactly.
+- **Post-session (21:00–21:25): round-2 review and fixes.**
+  - **Agent E3 round-2 review** (`docs/review_postsession_round2.md`): 4 new majors (N1–N4) and 7 minors.
+  - **All fixed** (`0c506e6`, `4398fcd`, plus the test commit):
+    - output sha256 anchors;
+    - exact test contexts;
+    - beacon-mixed seeds read from the committed blob;
+    - `--missing-family`;
+    - the launch-time seed check;
+    - role pins with a registration-commit diff check;
+    - the pinned sealed digest.
+  - **Dry run v2** (clean at `9922743`) passes end to end, including the relaunch refusal.

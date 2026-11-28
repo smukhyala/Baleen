@@ -127,3 +127,24 @@ Two more majors remain:
 - protocol step 7 cannot be executed with the frozen code (N4).
 
 Each fix is small and needs no new data and no access to the sealed pool. I recommend fixing N1–N4 and N5–N9 in one commit and re-running the dry run. The user can then sign off on the five decisions and the registration can proceed.
+
+---
+
+## Supervisor triage (added after the review; the reviewer's text above is unchanged)
+
+| Finding | Resolution |
+|---|---|
+| N1 question/env/run identity | **Fixed** (`0c506e6`). `GridSpec.contexts` holds the exact (partition, env, question) set from the hashed `environments.csv`. `experiment` is single-valued and must equal the config name, and `unit_id` must agree with (variant, partition, method, D, seed). Tests cover deleted questions, foreign contexts, relabelled arms and mixed experiments. |
+| N2 no integrity anchor | **Fixed** (`0c506e6`). Manifests record `output_sha256` for 9 outputs. `load_run` refuses mismatches, and a confirmatory run must carry the anchors. The protocol now requires committing the manifest before any analysis. Tested in `test_analyze_confirm_script.py`. |
+| N3 grindable seeds | **Fixed** (`0c506e6`). `registration_seeds` requires a public beacon value (the drand round ≥ 24 h after the push). The CLI reads the committed blob with `git show`. The wording is corrected. |
+| N4 step 7 not executable | **Fixed** (`0c506e6`). `--missing-family f1_fuzzy=<dir>`, for a confirmatory run only, requires the registered config and no manifest, and enters Holm with p = 1. Tested. |
+| N5 name vs hash keys | **Fixed**. CONFIRMATORY requires the `confirm_` prefix. The launch-time seed check covers `confirm_*` **or** sealed-pool configs. |
+| N6 self-invalidation via manifests | **Fixed**. The burned-seed check moved from config validation to launch (`run_experiment`), so every committed config loads (tested), and relaunching a completed run is refused (shown in dry run v2). |
+| N7 roles / commit tie | **Fixed**. `REGISTERED_ROLES` (role → hash), `REGISTRATION_COMMIT` and a `COMPLETION_PATHS` `git diff` check. The protocol reports every directory that carries a registered hash. |
+| N8 unpinned sealed digest | **Fixed**. `SEALED_POOLS_SHA256` is pinned and required for CONFIRMATORY. A stripped sealed file is refused on the run path (tested). |
+| N9 template headers | **Fixed**; the headers follow the protocol. |
+| N10 stale/unsourced text | **Fixed** (`4398fcd`): 51 → current seed count, the 8/60 source, f1 0/20 scope, zero-answer count in `decision.md`, and the hash command in protocol step 2. |
+| N11 online-check joins | **Fixed**; the check requires complete joins. |
+| N13 disclosure wording | **Fixed**: "parses, never uses". |
+| N14 script untested | **Fixed**: `tests/evaluation/test_analyze_confirm_script.py`. |
+| Re-verification | **Dry run v2** (`confirm_dryrun2_*`, clean at `9922743`) exercises every fix end to end and passes, including the relaunch refusal. |
