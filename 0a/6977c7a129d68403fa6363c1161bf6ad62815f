@@ -1,0 +1,81 @@
+results/pilot_v2_radius/radius_contrasts.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-79
+results/pilot_v2_radius/f4_v3_dose_ng4/observations_summary.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-4
+results/pilot_v2_radius/f4_v3_dose_ng3/summary.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-13
+results/pilot_v2_radius/size_matched_r0_ng3/summary.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-21
+results/pilot_v2_radius/f4_v3_dose_ng4/manifest.json
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-426
+results/pilot_v2_radius/size_matched_r0_ng3/observations_summary.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-4
+results/pilot_v2_radius/size_matched_r0_ng4/environments.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-401
+results/pilot_v2_radius/f4_v3_dose_ng3/config.yaml
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-75
+results/pilot_v2_radius/f4_v3_dose_ng4/environments.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-1001
+results/pilot_v2_radius/f4_v3_dose_ng3/splits.json
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-16168
+results/pilot_v2_radius/size_matched_r0_ng3/splits.json
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-8423
+results/pilot_v2_radius/size_matched_r0_ng3/manifest.json
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-208
+results/pilot_v2_radius/discovery_identity.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-11
+results/pilot_v2_radius/f4_v3_dose_ng4/config.yaml
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-75
+results/pilot_v2_radius/size_matched_r0_ng4/config.yaml
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-93
+results/pilot_v2_radius/size_matched_r0_ng4/manifest.json
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-208
+results/pilot_v2_radius/size_matched_r0_ng4/observations_summary.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-4
+results/pilot_v2_radius/size_matched_r0_ng4/summary.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-21
+results/pilot_v2_radius/size_matched_r0_ng4/splits.json
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-8423
+results/pilot_v2_radius/f4_v3_dose_ng3/observations_summary.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-4
+results/pilot_v2_radius/size_matched_r0_ng3/environments.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-401
+results/pilot_v2_radius/f4_v3_dose_ng3/manifest.json
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-426
+results/pilot_v2_radius/f4_v3_dose_ng4/splits.json
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-16168
+results/pilot_v2_radius/size_matched_r0_ng3/config.yaml
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-93
+results/pilot_v2_radius/f4_v3_dose_ng4/summary.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-13
+results/pilot_v2_radius/f4_v3_dose_ng3/environments.csv
+  s_a4d3a866a2ccfe::t_8cebb191c99775 1-1001
+docs/preregistration_v2_draft.md
+  s_a4d3a866a2ccfe::t_0ced7d1fd4161e 180
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_724f4c6511ed13 67-69
+results/logs/pilot_v2_radius_f4_v3_dose_ng3.log
+  s_a4d3a866a2ccfe::t_737d218f092998 1-2
+results/logs/pilot_v2_radius_f4_v3_dose_ng4.log
+  s_a4d3a866a2ccfe::t_f252f277bac848 1-2
+results/logs/pilot_v2_radius_size_matched_r0_ng3.log
+  s_a4d3a866a2ccfe::t_f02cbd42793a22 1-2
+results/logs/pilot_v2_radius_size_matched_r0_ng4.log
+  s_a4d3a866a2ccfe::t_56f799be9f9373 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0a6977c7a129d68403fa6363c1161bf6ad62815f",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
