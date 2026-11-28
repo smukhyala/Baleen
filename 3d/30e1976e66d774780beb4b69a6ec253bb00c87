@@ -1,0 +1,34 @@
+tests/environments/test_benchmark_v2.py
+  s_a4d3a866a2ccfe::t_7bfb140e055e16 227-229,234-235,237,239,243,263-264,266
+scripts/f4_dose_diagnostic.py
+  s_a4d3a866a2ccfe::t_268422a9f446c3 61-67
+  s_a4d3a866a2ccfe::t_7bfb140e055e16 9-10,30,56-60
+results/pilot_v2/f4_english_likeness.csv
+  s_a4d3a866a2ccfe::t_b673965f968d91 2-11
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_06457e4b40685b 96
+docs/preregistration_v2_draft.md
+  s_a4d3a866a2ccfe::t_1c889cefa8929a 152-154
+docs/results/session1.md
+  s_a4d3a866a2ccfe::t_332eb2d93fa0b2 934
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_76d68f57201713 59
+scripts/make_report.py
+  s_a4d3a866a2ccfe::t_0ce53016063acb 695
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3d30e1976e66d774780beb4b69a6ec253bb00c87",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
