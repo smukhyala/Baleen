@@ -132,8 +132,9 @@ def main() -> None:
     for row in rerank.iter_rows(named=True):
         unit = val_by_unit.setdefault(row["unit_id"], {})
         context = f"{row['env_id']}/{row['question_id']}"
-        reward = 0.0 if row["reward"] is None else float(row["reward"])
-        unit.setdefault(row["input_string"], []).append((context, bool(row["accepted"]), row["answer_id"], reward))
+        if row["reward"] is None:
+            continue  # masked rewards are skipped, never imputed (CLAUDE.md; review E2 6.3)
+        unit.setdefault(row["input_string"], []).append((context, bool(row["accepted"]), row["answer_id"], float(row["reward"])))
 
     questions: dict[str, dict[tuple[str, str], list[tuple[str, str | None, float]]]] = {}
     for row in test.iter_rows(named=True):
@@ -180,6 +181,7 @@ def main() -> None:
             "unit_id": unit_id,
             "variant": meta["variant"],
             "method": meta["method"],
+            "D": int(meta["D"]),
             "partition": int(meta["partition"]),
             "discovery_seed": int(meta["discovery_seed"]),
             "deployed_with_val_records": coverage,
@@ -190,19 +192,19 @@ def main() -> None:
     units.with_columns(pl.col(pl.Float64).round(12)).write_csv(OUT / f"{label}_units.csv")
 
     summary = []
-    for (variant, method), group in units.sort(["variant", "method", "partition", "discovery_seed"]).group_by(["variant", "method"], maintain_order=True):
+    for (variant, method, budget), group in units.sort(["variant", "method", "D", "partition", "discovery_seed"]).group_by(["variant", "method", "D"], maintain_order=True):
         per_partition = group.group_by("partition", maintain_order=True).agg(
             pl.col("score_baseline").mean(), pl.col("score_valsum").mean(), pl.col("score_aware").mean(), pl.col("score_oracle").mean()
         ).sort("partition")
         base_level = per_partition["score_baseline"].mean()
         for name, a, b in (("aware - baseline", "score_aware", "score_baseline"), ("valsum - baseline", "score_valsum", "score_baseline"), ("aware - valsum", "score_aware", "score_valsum"), ("oracle - baseline", "score_oracle", "score_baseline")):
             diffs = (per_partition[a] - per_partition[b]).to_list()
-            summary.append({"variant": variant, "method": method, "contrast": name, "baseline_level": round(float(base_level), 12), **describe(diffs)})
-        summary.append({"variant": variant, "method": method, "contrast": "share of units where aware changed the picks", "baseline_level": None, "clusters": group.height, "effect": round(float(group["aware_changed_picks"].mean()), 12), "sd": None, "t_p": None, "clusters_positive": None})
+            summary.append({"variant": variant, "method": method, "D": budget, "contrast": name, "baseline_level": round(float(base_level), 12), **describe(diffs)})
+        summary.append({"variant": variant, "method": method, "D": budget, "contrast": "share of units where aware changed the picks", "baseline_level": None, "clusters": group.height, "effect": round(float(group["aware_changed_picks"].mean()), 12), "sd": None, "t_p": None, "clusters_positive": None})
     out = pl.DataFrame(summary).with_columns(pl.lit(checked).alias("baseline_questions_checked"), pl.lit(mismatches).alias("baseline_mismatches"))
     out.write_csv(OUT / f"{label}_summary.csv")
     with pl.Config(tbl_rows=80, tbl_width_chars=200, fmt_str_lengths=50):
-        print(out.select(["variant", "method", "contrast", "baseline_level", "effect", "t_p", "clusters_positive"]))
+        print(out.select(["variant", "method", "D", "contrast", "baseline_level", "effect", "t_p", "clusters_positive"]))
     print(f"baseline reproduction: {checked} test questions checked, {mismatches} mismatches")
 
 

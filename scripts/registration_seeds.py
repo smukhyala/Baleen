@@ -1,6 +1,7 @@
 """Print the confirmatory seeds derived from a committed pre-registration file (review E2 2.1).
 
-    python scripts/registration_seeds.py docs/preregistration_v2.md
+    python scripts/registration_seeds.py docs/preregistration_v2.md            # primary (f3) run
+    python scripts/registration_seeds.py docs/preregistration_v2.md --suffix f1  # f1 secondary run
 
 Run this ONCE, after the final pre-registration (with seed fields reading "DERIVED") is
 committed. Then fill in the seeds in the confirm_ configs, commit them, and run. The derivation
@@ -16,11 +17,16 @@ from baleen.evaluation.registration import load_burned_seeds, registration_seeds
 
 
 def main() -> None:
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: registration_seeds.py <preregistration.md>")
-    text = Path(sys.argv[1]).read_bytes()
+    args = sys.argv[1:]
+    suffix = b""
+    if len(args) == 3 and args[1] == "--suffix":
+        suffix = args[2].encode()
+        args = args[:1]
+    if len(args) != 1:
+        raise SystemExit("usage: registration_seeds.py <preregistration.md> [--suffix f1]")
+    text = Path(args[0]).read_bytes() + suffix
     root, test, attempt = registration_seeds(text, load_burned_seeds())
-    print(f"root_seed: {root}\ntest_seed: {test}\n# attempt {attempt}; derived from sha256 of {sys.argv[1]}")
+    print(f"root_seed: {root}\ntest_seed: {test}\n# attempt {attempt}; derived from sha256 of {args[0]} + suffix {suffix.decode()!r}")
 
 
 if __name__ == "__main__":

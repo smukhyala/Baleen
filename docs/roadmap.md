@@ -39,44 +39,46 @@ All of this ran on development or validation data only; the sealed confirmatory 
 - **Dev-only pilot on independent partitions** (`d00a00b`):
   - E_fs − random_freq = +0.56 per question at K = 5 (t p = 0.006, 14 partitions), and ≈ 0 at K = 20.
   - Between-cluster SD is 0.64.
-  - The DRAFT confirmatory design follows from this: `docs/preregistration_v2_draft.md`, 25 × 9 partitions, power 0.81 at 0.75× the pilot effect. **It awaits user sign-off.**
+  - *Superseded:* the first draft design (25 × 9) was replaced after the replicates below.
 - **Universal-string criterion v2** (`263758d`, Agent B3):
   - It passes null calibration, with 0 claims on f1_strict and f4 p0 in every evaluation mode.
   - But it is **nearly powerless at session-1 sizes**: the true planted f4 morphemes are claimed in only 1 of 30 worlds. With about 6 untouched validation categories per run, no lower bound can clear the threshold.
   - **Power curve** (`c79fa48`, Agent B4): more untouched scoring categories raise detection, **and also raise false claims in structureless worlds**. At C = 80 the redesigned f4 p0 makes claims in 8 of 60 worlds. The single-letter reference cannot absorb English-like letter-pair advantages.
-  - Only C = 40 with m = 20 meets both targets.
+  - Only C = 40 meets both targets: m = 20, with m = 5 at the null boundary. This holds for the *oracle* strings. With strings that discovery actually found, detection is only 0.05–0.25 (`found_summary.csv`).
   - **Bigram reference tried** (`5021f06`, Agent B4). Nulls pass at C = 80, but detection collapses (0.05 / 0.53). A bigram model fitted to the tested strings reproduces 3–4-letter morphemes, so the threshold rises above their own acceptance.
   - **Current best:** the unigram reference at **C = 40**, which gives detection 0.93 / 0.83 and every null ≤ 0.05 on new seeds. If universal-string claims are wanted in the v2 confirmatory study, pre-specify 40 of the 228 confirmatory categories as the scoring set and a tested set of m = 20 (or 5).
   - **Next:** a bigram reference fitted leave-one-out, or on an independent corpus, so it cannot copy the tested strings.
 - **v2 design revision** (`c08b5c5` → `8f2ebfc`):
   - Six dev-only replicates showed the first pilot's +0.56 was an optimistic draw. Size-matched replicates give +0.22.
   - The variance is discovery-seed noise.
-  - The draft was redesigned to **38 × 6 (all 228 confirmatory categories) × 16 discovery seeds**. Its power is 0.997 at Δ = 0.15.
-  - A dev-only 16-seed dress rehearsal confirmed the SD model (0.177 observed vs 0.163–0.191 predicted).
+  - The draft was redesigned to **38 × 6 (all 228 confirmatory categories) × 16 discovery seeds**. Power is 0.99 at Δ = 0.15 and 0.81 at Δ = 0.10, corrected to the design's 10 test environments (review E2 1.1).
+  - A dev-only 16-seed dress rehearsal is consistent with the SD model: 0.177 observed, against a corrected 0.185–0.210 predicted. It is a weak test, since the 16-cluster CI is about 0.13–0.28.
   - The pre-registered analysis code (`baleen.evaluation.confirmatory`) and unrunnable config templates are committed.
+  - The independent review (`docs/review_postsession.md`) found 3 blockers and 7 majors. All were addressed: the seed rule, the run protocol, completeness checks, registration pins, pools verification, the power correction and the sealing disclosure.
   - **Ready for user sign-off; no confirmatory run has been made.**
 - **Redesigned f4:** the planted dose lowers *acceptance*; it is not crowding (`results/pilot_v2/f4_dose_mechanism.csv`).
   - **Cause:** morphemes are sampled from unigram letter frequencies, so planted answers have un-English letter pairs. They score −3.05 vs −2.64 nats per transition (`results/pilot_v2/f4_english_likeness.csv`).
   - **f4 v3** (`74da441`, Agent A4): `morpheme_source: bigram` halves the English-likeness confound. The remainder comes from the splice junctions.
   - **Dose pilot on f4 v3** (`3355b43`, synthetic, exploratory): **search now finds the planted structure.**
     - E_fs's top-5 strings contain a planted morpheme 34.8% of the time at p = 0.4, against 1.5% with the same bank at p = 0. Relative to random_freq, the containment dose change is +0.24, p = 8.5e-7, 20/20 partitions.
-    - **But there is no reward gain.** The score-gap dose change is +0.28 at K = 5 (p = 0.15). Morpheme hits collide on the same answers: the distinct-answer share of accepted submissions falls from 0.83 to 0.78.
+    - **But there is no reward gain.** The score-gap dose change is +0.28 at K = 5 (p = 0.15). That is consistent with morpheme hits colliding on the same answers: the distinct-answer share of accepted submissions falls from 0.83 to 0.78. Answer-aware recovery is about the same at p = 0 and p = 0.4, though, so the collision loss does not depend on the dose.
     - **Next:**
       - Answer-diversity-aware deployment, e.g. predicting answer collisions from the agent's own discovery logs. This is a concrete lever for H5.
         - **Edit-distance diversity is not enough** (`results/pilot_v2_radius/`, paired, discovery identical). Radius 0 is much worse than 1 (f4 v3 p = 0.4: −0.73 at K = 5, p = 7e-5), but radius 2 or 3 adds nothing significant.
         - Morpheme-sharing strings can be more than 3 edits apart.
         - **Substring-aware diversity is no better** (`pool_diversity_ngram`, `d8121f5`). Shared-3-gram deferral *hurts* in the planted world (f4 v3 p = 0.4, K = 5: −0.31, p = 0.008), because it pushes the best, morpheme-bearing strings out of the top 5. Shared-4-gram deferral changes nothing significant.
-        - **Conclusion:** input-space diversity heuristics cannot fix collisions that happen in answer space. The remaining levers need answer-level information: the adaptive regime's revealed answers (`sysid_dedup`), or a model of P(same answer | string pair).
+        - **Conclusion:** the input-space diversity heuristics tried did not reliably help against collisions in answer space. One exception: shared-3-gram deferral raised the f3 K = 20 gap by +0.32 (p = 0.045, uncorrected). The remaining levers need answer-level information: the adaptive regime's revealed answers (`sysid_dedup`), or a model of P(same answer | string pair).
         - **Answer-aware static selection works, modestly** (`scripts/answer_aware_selection.py`, `results/answer_aware/`). This is an offline counterfactual, exact on 182,400 test questions: the baseline reproduces the runner with 0 mismatches.
           - It greedily picks K = 5 of the deployed top 20, discounting validation answers already covered.
-          - Results: E_fs gains +0.053 per question on f3 dev (p = 0.005, about 5%) and +0.36 on f4 v3 (p ≤ 0.03). random_freq gains about 0 on f3, and the reranking-only control is exactly 0.
+          - **f3 dev:** E_fs gains +0.053 per question pooled over D (p = 0.005). At the primary D = 8000 it is **+0.048 (p = 0.085)**. random_freq gains about 0, and the reranking-only control is exactly 0.
+          - **f4 v3:** E_fs gains +0.36 (p ≤ 0.03).
           - The truth oracle's best 5 of 20 is about 2.5× higher, but that headroom is question-specific.
           - **Next:** implement it as a deployment rule, then test it on the dev pool. It needs a documented answer-informed path.
       - Junction-conditioned planting, to remove the remaining confound.
 
 ## Next session, in priority order
 1. **Confirmatory benchmark v2: built (see above); register after user review of the draft.**
-   - **A larger category bank** (for example a deeper WordNet traversal, or a second licensed source). Hold out a disjoint set of categories that no pilot, development run or test has touched, for ≥ 20 disjoint test partitions.
+   - *Done in v2 (above):* the larger category bank, sealed pools and burned-seed handling. The items below are the session-1 plan, kept for the record.
    - **A new test seed.** Declare the session-1 test split burned (done in `docs/hypotheses.md`).
    - **Redesigned f4:**
      - morphemes *replace* characters rather than being inserted;
@@ -93,7 +95,7 @@ All of this ran on development or validation data only; the sealed confirmatory 
 3. **Adaptive deployment, done fairly.** Priors are tuned (`results/tuning/`). The validation-prior test has also run (`d741986`, Agent C3, dev only) and is **inconclusive**:
    - With the prior aligned to the deployed pool order (`empirical_mean: pool_rank`), tuned adaptive policies are +0.06 to +0.09 per question vs `fixed_ranking` at K = 5 on held-out replicates (best Holm p = 0.12).
    - The raw prior's losses at large K were an ordering artifact. Diversity reordering moves near-duplicates, so the raw prior and `fixed_ranking` disagree.
-   - `random_pool` is only 0.12 below `fixed_ranking`, so the ranking itself carries little signal.
+   - On **size-matched** pools, `random_pool` is only 0.12 below `fixed_ranking`, so the ranking carries little signal there. On **random** pools (larger test categories), `random_pool` is −0.28 (p = 0.002), and the rank-aligned tuned policies are within ±0.05 of `fixed_ranking` (all n.s.). Tuned *model-prior* Thompson remains −0.65 (Holm p = 0.0004; C2).
    - Remaining ideas:
      - Use longer deployment runs; there are 6 questions per test environment now.
      - Use richer online features than length and suffix, so per-environment matcher learning has something to work with.

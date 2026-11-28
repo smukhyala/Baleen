@@ -107,7 +107,7 @@ A string is **universal** if both hold on validation environments:
 These are exploratory. None of them changes a session-1 decision.
 
 - **H4** (adaptive vs fixed ranking).
-  - With tuned priors (`results/tuning/`), the Thompson and UCB artifacts disappear. With a validation prior aligned to the deployed pool order (`results/h4_valprior/`), tuned adaptive policies are +0.06 to +0.09 per question at K = 5 on held-out dev replicates, with best Holm p = 0.12.
+  - With tuned priors (`results/tuning/`), the Thompson and UCB artifacts disappear. With a validation prior aligned to the deployed pool order (`results/h4_valprior/`), tuned adaptive policies are +0.06 to +0.09 per question at K = 5 on held-out size-matched dev replicates, with best Holm p = 0.12. On random pools they are within ±0.05, all n.s.
   - Status: **inconclusive**. Not contradicted.
 - **Universal-string criterion.**
   - v2 (`results/universal_v2/`) passes null calibration but has little power at session-1 sizes.
@@ -115,6 +115,6 @@ These are exploratory. None of them changes a session-1 decision.
   - Not yet usable for confirmatory claims beyond that configuration.
 - **H1** (planted-structure discovery), on f4 v3 with English-like morphemes.
   - Discovered pools are strongly enriched for planted morphemes relative to a same-bank chance control and to random_freq (`results/pilot_v2_secondary/f4_v3_dose_containment.csv`).
-  - Enrichment does not raise held-out reward, because hits collide on the same answers.
+  - Enrichment does not raise held-out reward. That is consistent with hits colliding on the same answers, but answer-aware recovery does not depend on the dose.
   - Status: **structure is found but not converted into reward.** This is synthetic evidence only.
 - **H2-successor** (search vs frequency prior). A draft confirmatory design, with power and analysis code, is in `docs/preregistration_v2_draft.md`. It is **not registered**.
