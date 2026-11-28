@@ -73,3 +73,19 @@ run's CSVs, never typed from memory.
   - Runner gained pooled splits and `seed_scope`.
   - Dev-only v2 pilot (`configs/pilot_v2_f3.yaml`, pilot seeds 777001/777002, clean at `c173927`): 84 units, 0 validation errors.
   - DRAFT v2 pre-registration written. It is **not registered**, and no confirmatory run was made.
+- **Post-session (18:15–18:45): v2 design revision, dev pool only.**
+  - **Six f3 pilot replicates** (`scripts/pilot_v2.py`; `configs/pilot_v2/{random,size_matched}_r{0,1,2}.yaml`; clean at `ec87925`; 0 validation errors).
+    - They show the first pilot's +0.56 was an optimistic draw: the replicate means are +0.23 and +0.22.
+    - `size_matched` pseudo-pools match the confirmatory pool's member counts (mean 22.1 vs 22.2), using counts only.
+  - **Secondary pilots** (`configs/pilot_v2_secondary/`; clean at `be37a8c`/`b4dc203`):
+    - f1_fuzzy v2: 3 replicates.
+    - Redesigned f4: the dose lowers scores; not usable for confirmatory work.
+  - **Variance decomposition** (`size_matched_r0_wide`; clean at `c08b5c5`):
+    - It reproduces r0 exactly: 7,680 rows, 0 mismatches.
+    - The variance is discovery-seed noise, and the draft was redesigned to 38 × 6 with 16 seeds.
+  - **Pre-registered analysis code:** `baleen.evaluation.confirmatory` plus `scripts/analyze_confirm_v2.py`, tested, and committed before any confirmatory data exists. Unrunnable config templates are in `docs/preregistration_v2_configs/`.
+  - **Ops incident:** killing a run with `pkill` on its parent left 6 orphaned spawn workers running, and load reached about 139. They were killed, and the rehearsal restarted with BLAS/OpenMP thread caps. Only 1 thread per worker was ever active, so the caps are a precaution. **Lesson: kill the whole process tree.**
+  - **Agents:**
+    - C3: H4 with a validation prior.
+    - B4: universal-criterion v2 power.
+    - Both are running on dev data only.
