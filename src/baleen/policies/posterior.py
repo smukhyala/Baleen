@@ -15,6 +15,12 @@ Model of the credited reward of arm ``a`` in question ``q`` of one run::
   gets the average of the defined arms' prior means (0.0 if none is defined) and the widest
   prior std ``sqrt(floor^2 + scale^2)`` (n = 0). Non-finite model predictions are filled the
   same way, so NaN never reaches the residual model or an argmax.
+- ``empirical_mean`` (no-model prior only): ``"raw"`` (default) uses each arm's own statistic as
+  above. ``"pool_rank"`` keeps the multiset of those means but reassigns them in POOL order (arm
+  ``i`` gets the ``i``-th largest), so the prior is non-increasing in the deployed static ranking
+  (which can differ from the raw ``val_mean`` order, e.g. after near-duplicate diversification)
+  while keeping the validation reward scale. Each arm keeps its own prior std. Frozen greedy
+  (``online = False``) then submits exactly the ``fixed_ranking`` order.
 - ``w`` is a Bayesian linear regression on residuals ``(observed reward - mu0)`` over
   low-dimensional arm features ``phi`` (bias, length one-hot, hashed suffixes of length 1-2;
   64 dims, unit-normalized). It is shared by all questions of one run, updated by rank-1
@@ -121,6 +127,19 @@ def empirical_prior(pool: Sequence[PoolEntry], floor: float, scale: float) -> tu
             n = entry.n_train
         std[i] = np.sqrt(floor**2 + scale**2 / (max(n, 0) + 1))
     return fill_undefined(mean, std, float(np.sqrt(floor**2 + scale**2)))
+
+
+EMPIRICAL_MEANS: tuple[str, ...] = ("raw", "pool_rank")
+
+
+def pool_rank_prior(mean: np.ndarray, std: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Reassign ``mean`` in pool order: arm ``i`` gets the ``i``-th largest value (ties stable).
+
+    The result is non-increasing in pool order; ``std`` is returned unchanged (per arm).
+    """
+    mean_array = np.asarray(mean, dtype=np.float64)
+    order = np.argsort(-mean_array, kind="stable")
+    return mean_array[order].copy(), np.asarray(std, dtype=np.float64).copy()
 
 
 class ArmPosterior:
@@ -246,6 +265,7 @@ class PosteriorPolicy(PoolPolicy):
     - ``empirical_scale`` (3.0): spread of the no-model empirical prior at n = 0
     - ``online`` (True): ``False`` freezes the residual model (prior-only ranking ablation)
     - ``per_arm_tau`` (2.0): prior std of the per-arm residual ``u_a``; 0 disables it (ablation)
+    - ``empirical_mean`` (``"raw"``): no-model prior means, ``"raw"`` or ``"pool_rank"`` (see module doc)
     """
 
     def __init__(
@@ -256,12 +276,16 @@ class PosteriorPolicy(PoolPolicy):
         empirical_scale: float = 3.0,
         online: bool = True,
         per_arm_tau: float = 2.0,
+        empirical_mean: str = "raw",
     ) -> None:
         super().__init__()
         if prior_std_floor < 0.0 or empirical_scale < 0.0:
             raise ValueError("prior_std_floor and empirical_scale must be non-negative")
         if per_arm_tau < 0.0:
             raise ValueError("per_arm_tau must be non-negative")
+        if empirical_mean not in EMPIRICAL_MEANS:
+            raise ValueError(f"empirical_mean must be one of {EMPIRICAL_MEANS}, got {empirical_mean!r}")
+        self.empirical_mean = str(empirical_mean)
         self.per_arm_tau = float(per_arm_tau)
         self.noise_std = float(noise_std)
         self.ridge = float(ridge)
@@ -288,6 +312,8 @@ class PosteriorPolicy(PoolPolicy):
         self._empirical = None
         if model is None:
             self._empirical = empirical_prior(arms.entries, self.prior_std_floor, self.empirical_scale)
+            if self.empirical_mean == "pool_rank":
+                self._empirical = pool_rank_prior(self._empirical[0], self._empirical[1])
 
     def begin_question(self, context: Context, budget: int) -> None:
         super().begin_question(context, budget)

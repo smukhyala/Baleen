@@ -1,0 +1,137 @@
+{
+  "K": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "git_at_start": {
+    "dirty": true,
+    "dirty_paths": [
+      "M src/baleen/analysis/structure.py",
+      "M src/baleen/policies/bandits.py",
+      "M src/baleen/policies/greedy.py",
+      "M src/baleen/policies/posterior.py",
+      "?? configs/h4v2/tune_size_matched_r0.yaml",
+      "?? scripts/h4_valprior.py",
+      "?? scripts/universal_v2_power.py"
+    ],
+    "sha": "c08b5c5b013c2a15b6cca4d4df615506d4eebaff"
+  },
+  "grid_fixed": {
+    "greedy": {},
+    "thompson": {
+      "prior_std_floor": 0.0
+    },
+    "ucb": {
+      "prior_std_floor": 0.0
+    }
+  },
+  "grids": {
+    "greedy": {
+      "noise_std": [
+        0.25,
+        0.5,
+        1.0,
+        3.0
+      ],
+      "per_arm_tau": [
+        0.0,
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ],
+      "ridge": [
+        1.0,
+        4.0,
+        16.0
+      ]
+    },
+    "thompson": {
+      "empirical_scale": [
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        3.0
+      ],
+      "noise_std": [
+        0.25,
+        0.5,
+        1.0,
+        3.0
+      ],
+      "per_arm_tau": [
+        0.0,
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    "ucb": {
+      "beta": [
+        0.1,
+        0.3,
+        1.0
+      ],
+      "empirical_scale": [
+        0.25,
+        1.0,
+        3.0
+      ],
+      "noise_std": [
+        0.25,
+        0.5,
+        1.0,
+        3.0
+      ],
+      "per_arm_tau": [
+        0.0,
+        0.5,
+        1.0,
+        2.0
+      ]
+    }
+  },
+  "heldout_configs": [
+    "configs/h4v2/heldout_size_matched_r1.yaml",
+    "configs/h4v2/heldout_size_matched_r2.yaml",
+    "configs/h4v2/heldout_random_r1.yaml",
+    "configs/h4v2/heldout_random_r2.yaml"
+  ],
+  "n_configs": 581,
+  "n_units": 32,
+  "packages": {
+    "baleen": "0.1.0",
+    "jellyfish": "1.3.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "polars": "2.2.0",
+    "pydantic": "2.14.4",
+    "pyyaml": "6.0.4",
+    "rapidfuzz": "3.14.6",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "wn": "1.1.1",
+    "wordfreq": "3.1.1"
+  },
+  "primary_rule": "tuned greedy/ucb/thompson x {raw, rank} minus fixed_ranking at K=5 on pooled held-out size_matched_r1+r2 (32 (replicate, partition) clusters), cluster_level_test t-test p, Holm over the 6 tests",
+  "python": "3.12.13",
+  "runtime_s": 2233.5,
+  "script": "scripts/h4_valprior.py tune",
+  "selected": {
+    "greedy_rank_tuned": "greedy|empirical_mean=pool_rank|ridge=16|noise_std=3|per_arm_tau=0.25",
+    "greedy_raw_tuned": "greedy|empirical_mean=raw|ridge=4|noise_std=3|per_arm_tau=0.5",
+    "thompson_rank_tuned": "thompson|empirical_mean=pool_rank|noise_std=0.5|per_arm_tau=0|empirical_scale=1|prior_std_floor=0",
+    "thompson_raw_tuned": "thompson|empirical_mean=raw|noise_std=1|per_arm_tau=0|empirical_scale=1|prior_std_floor=0",
+    "ucb_rank_tuned": "ucb|empirical_mean=pool_rank|noise_std=3|per_arm_tau=0|empirical_scale=3|beta=1|prior_std_floor=0",
+    "ucb_raw_tuned": "ucb|empirical_mean=raw|noise_std=1|per_arm_tau=0|empirical_scale=3|beta=0.3|prior_std_floor=0"
+  },
+  "selection_rule": "per (policy, empirical_mean), argmax over the one-stage grid of the mean K=5 episode score on the tuning replicate size_matched_r0 (mean over all test episodes); ties -> earlier config in grid order",
+  "smoke": false,
+  "tuning_config": "configs/h4v2/tune_size_matched_r0.yaml",
+  "tuning_config_hash": "426df4161188088dae4b6e064082bfb5e099ac7946c60b3bdd6fdc2e1c05bf2d",
+  "workers": 4
+}

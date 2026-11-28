@@ -1,0 +1,42 @@
+tuning: 581 configs x 5 K x 32 units, 4 workers
+  unit 1/32 done
+  unit 2/32 done
+  unit 3/32 done
+  unit 4/32 done
+  unit 5/32 done
+  unit 6/32 done
+  unit 7/32 done
+  unit 8/32 done
+  unit 9/32 done
+  unit 10/32 done
+  unit 11/32 done
+  unit 12/32 done
+  unit 13/32 done
+  unit 14/32 done
+  unit 15/32 done
+  unit 16/32 done
+  unit 17/32 done
+  unit 18/32 done
+  unit 19/32 done
+  unit 20/32 done
+  unit 21/32 done
+  unit 22/32 done
+  unit 23/32 done
+  unit 24/32 done
+  unit 25/32 done
+  unit 26/32 done
+  unit 27/32 done
+  unit 28/32 done
+  unit 29/32 done
+  unit 30/32 done
+  unit 31/32 done
+  unit 32/32 done
+selected greedy_rank_tuned: greedy|empirical_mean=pool_rank|ridge=16|noise_std=3|per_arm_tau=0.25 K5 1.2260 (diff vs fixed -0.0203)
+selected greedy_raw_tuned: greedy|empirical_mean=raw|ridge=4|noise_std=3|per_arm_tau=0.5 K5 1.1891 (diff vs fixed -0.0573)
+selected thompson_rank_tuned: thompson|empirical_mean=pool_rank|noise_std=0.5|per_arm_tau=0|empirical_scale=1|prior_std_floor=0 K5 1.2849 (diff vs fixed +0.0385)
+selected thompson_raw_tuned: thompson|empirical_mean=raw|noise_std=1|per_arm_tau=0|empirical_scale=1|prior_std_floor=0 K5 1.2391 (diff vs fixed -0.0073)
+selected ucb_rank_tuned: ucb|empirical_mean=pool_rank|noise_std=3|per_arm_tau=0|empirical_scale=3|beta=1|prior_std_floor=0 K5 1.2031 (diff vs fixed -0.0432)
+selected ucb_raw_tuned: ucb|empirical_mean=raw|noise_std=1|per_arm_tau=0|empirical_scale=3|beta=0.3|prior_std_floor=0 K5 1.1854 (diff vs fixed -0.0609)
+tuning done in 2234s -> results/h4_valprior
+.venv/bin/python scripts/h4_valprior.py tune --workers 4  8427.52s user 14.46s system 377% cpu 37:14.73 total
+tune exit=0

@@ -1,0 +1,11 @@
+replicate,K,status,max_abs_diff,n
+size_matched_r1,5,identical,0.000000,1920
+size_matched_r1,20,identical,0.000000,1920
+size_matched_r2,5,identical,0.000000,1920
+size_matched_r2,20,identical,0.000000,1920
+random_r1,5,identical,0.000000,1920
+random_r1,20,identical,0.000000,1920
+random_r2,5,identical,0.000000,1920
+random_r2,20,identical,0.000000,1920
+size_matched_r0,5,identical (env means),0.000000,320
+size_matched_r0,20,identical (env means),0.000000,320

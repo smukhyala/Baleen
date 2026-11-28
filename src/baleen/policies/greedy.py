@@ -35,8 +35,11 @@ class EpsGreedyPolicy(PosteriorPolicy):
         empirical_scale: float = 3.0,
         online: bool = True,
         per_arm_tau: float = 2.0,
+        empirical_mean: str = "raw",
     ) -> None:
-        super().__init__(noise_std, ridge, prior_std_floor, empirical_scale, online, per_arm_tau)
+        super().__init__(
+            noise_std, ridge, prior_std_floor, empirical_scale, online, per_arm_tau, empirical_mean=empirical_mean
+        )
         if eps < 0.0 or eps > 1.0:
             raise ValueError("eps must be in [0, 1]")
         self.eps = float(eps)

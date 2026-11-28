@@ -1,0 +1,115 @@
+shape: (90, 10)
+┌─────────────────────┬───────────────────────┬─────┬───────────────┬──────────┬────────────┬────────────┬───────────────────┬──────────────────┬─────────────────────────┐
+│ scope               ┆ policy                ┆ K   ┆ diff_vs_fixed ┆ t_p      ┆ signflip_p ┆ n_clusters ┆ n_clusters_better ┆ holm_t_p_primary ┆ holm_t_p_within_scope_K │
+│ ---                 ┆ ---                   ┆ --- ┆ ---           ┆ ---      ┆ ---        ┆ ---        ┆ ---               ┆ ---              ┆ ---                     │
+│ str                 ┆ str                   ┆ i64 ┆ f64           ┆ f64      ┆ f64        ┆ i64        ┆ i64               ┆ f64              ┆ f64                     │
+╞═════════════════════╪═══════════════════════╪═════╪═══════════════╪══════════╪════════════╪════════════╪═══════════════════╪══════════════════╪═════════════════════════╡
+│ pooled_size_matched ┆ greedy_c2             ┆ 1   ┆ 0.006771      ┆ 0.771339 ┆ 0.777982   ┆ 32         ┆ 15                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default        ┆ 1   ┆ 0.021094      ┆ 0.47515  ┆ 0.479685   ┆ 32         ┆ 17                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default_rank   ┆ 1   ┆ 0.008854      ┆ 0.76479  ┆ 0.769082   ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_rank_tuned     ┆ 1   ┆ 0.005469      ┆ 0.697482 ┆ 0.712503   ┆ 32         ┆ 12                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_raw_tuned      ┆ 1   ┆ 0.024479      ┆ 0.368586 ┆ 0.376526   ┆ 32         ┆ 15                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ random_pool           ┆ 1   ┆ -0.039844     ┆ 0.195031 ┆ 0.200448   ┆ 32         ┆ 12                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_c2           ┆ 1   ┆ 0.025521      ┆ 0.335467 ┆ 0.346007   ┆ 32         ┆ 15                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_default      ┆ 1   ┆ 0.005208      ┆ 0.847453 ┆ 0.854331   ┆ 32         ┆ 13                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_default_rank ┆ 1   ┆ -0.013542     ┆ 0.614648 ┆ 0.629584   ┆ 32         ┆ 13                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_rank_tuned   ┆ 1   ┆ 0.007813      ┆ 0.776686 ┆ 0.787842   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_raw_tuned    ┆ 1   ┆ 0.020833      ┆ 0.43639  ┆ 0.444876   ┆ 32         ┆ 15                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_c2                ┆ 1   ┆ 0.007292      ┆ 0.754983 ┆ 0.762442   ┆ 32         ┆ 15                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default           ┆ 1   ┆ 0.001562      ┆ 0.955537 ┆ 0.96251    ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default_rank      ┆ 1   ┆ 0.004167      ┆ 0.886659 ┆ 0.890751   ┆ 32         ┆ 17                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_rank_tuned        ┆ 1   ┆ 0.017969      ┆ 0.504416 ┆ 0.516485   ┆ 32         ┆ 18                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_raw_tuned         ┆ 1   ┆ 0.004427      ┆ 0.851309 ┆ 0.859191   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ val_frozen            ┆ 1   ┆ 0.0           ┆ 1.0      ┆ 1.0        ┆ 32         ┆ 0                 ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ val_frozen_rank       ┆ 1   ┆ 0.0           ┆ 1.0      ┆ 1.0        ┆ 32         ┆ 0                 ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_c2             ┆ 3   ┆ 0.070573      ┆ 0.13726  ┆ 0.139419   ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default        ┆ 3   ┆ 0.025         ┆ 0.517159 ┆ 0.524425   ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default_rank   ┆ 3   ┆ 0.050781      ┆ 0.221658 ┆ 0.229438   ┆ 32         ┆ 19                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_rank_tuned     ┆ 3   ┆ 0.061979      ┆ 0.053463 ┆ 0.053329   ┆ 32         ┆ 16                ┆ null             ┆ 0.908865                │
+│ pooled_size_matched ┆ greedy_raw_tuned      ┆ 3   ┆ 0.084635      ┆ 0.064395 ┆ 0.062639   ┆ 32         ┆ 20                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ random_pool           ┆ 3   ┆ -0.046094     ┆ 0.339994 ┆ 0.344757   ┆ 32         ┆ 15                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_c2           ┆ 3   ┆ 0.002865      ┆ 0.946295 ┆ 0.95195    ┆ 32         ┆ 17                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_default      ┆ 3   ┆ -0.039062     ┆ 0.415575 ┆ 0.423226   ┆ 32         ┆ 17                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_default_rank ┆ 3   ┆ -0.031771     ┆ 0.517326 ┆ 0.527335   ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_rank_tuned   ┆ 3   ┆ 0.052083      ┆ 0.187315 ┆ 0.192448   ┆ 32         ┆ 18                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_raw_tuned    ┆ 3   ┆ 0.020312      ┆ 0.66436  ┆ 0.672973   ┆ 32         ┆ 17                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_c2                ┆ 3   ┆ 0.06875       ┆ 0.14086  ┆ 0.142789   ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default           ┆ 3   ┆ 0.0375        ┆ 0.481966 ┆ 0.507035   ┆ 32         ┆ 18                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default_rank      ┆ 3   ┆ 0.026823      ┆ 0.576754 ┆ 0.584094   ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_rank_tuned        ┆ 3   ┆ 0.080208      ┆ 0.04618  ┆ 0.0461     ┆ 32         ┆ 18                ┆ null             ┆ 0.831248                │
+│ pooled_size_matched ┆ ucb_raw_tuned         ┆ 3   ┆ 0.064583      ┆ 0.157578 ┆ 0.161138   ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ val_frozen            ┆ 3   ┆ -0.002344     ┆ 0.890177 ┆ 0.906121   ┆ 32         ┆ 3                 ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ val_frozen_rank       ┆ 3   ┆ 0.0           ┆ 1.0      ┆ 1.0        ┆ 32         ┆ 0                 ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_c2             ┆ 5   ┆ 0.052865      ┆ 0.269169 ┆ 0.273947   ┆ 32         ┆ 19                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default        ┆ 5   ┆ 0.002865      ┆ 0.937469 ┆ 0.943391   ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default_rank   ┆ 5   ┆ 0.001823      ┆ 0.963238 ┆ 0.96909    ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_rank_tuned     ┆ 5   ┆ 0.08151       ┆ 0.019952 ┆ 0.018      ┆ 32         ┆ 19                ┆ 0.119709         ┆ 0.359127                │
+│ pooled_size_matched ┆ greedy_raw_tuned      ┆ 5   ┆ 0.044271      ┆ 0.327254 ┆ 0.336567   ┆ 32         ┆ 16                ┆ 0.981762         ┆ 1.0                     │
+│ pooled_size_matched ┆ random_pool           ┆ 5   ┆ -0.120833     ┆ 0.043494 ┆ 0.0437     ┆ 32         ┆ 12                ┆ null             ┆ 0.739395                │
+│ pooled_size_matched ┆ thompson_c2           ┆ 5   ┆ -0.016146     ┆ 0.761836 ┆ 0.763152   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_default      ┆ 5   ┆ -0.04974      ┆ 0.374735 ┆ 0.374016   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_default_rank ┆ 5   ┆ -0.079427     ┆ 0.153826 ┆ 0.153008   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_rank_tuned   ┆ 5   ┆ 0.059635      ┆ 0.208353 ┆ 0.210278   ┆ 32         ┆ 16                ┆ 0.833411         ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_raw_tuned    ┆ 5   ┆ 0.009375      ┆ 0.853539 ┆ 0.858601   ┆ 32         ┆ 17                ┆ 0.981762         ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_c2                ┆ 5   ┆ 0.052344      ┆ 0.274278 ┆ 0.279027   ┆ 32         ┆ 19                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default           ┆ 5   ┆ -0.041406     ┆ 0.375769 ┆ 0.377836   ┆ 32         ┆ 13                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default_rank      ┆ 5   ┆ -0.066927     ┆ 0.167795 ┆ 0.169878   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_rank_tuned        ┆ 5   ┆ 0.086979      ┆ 0.087219 ┆ 0.086959   ┆ 32         ┆ 19                ┆ 0.436095         ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_raw_tuned         ┆ 5   ┆ 0.04349       ┆ 0.335315 ┆ 0.340747   ┆ 32         ┆ 19                ┆ 0.981762         ┆ 1.0                     │
+│ pooled_size_matched ┆ val_frozen            ┆ 5   ┆ -0.015365     ┆ 0.555519 ┆ 0.566684   ┆ 32         ┆ 8                 ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ val_frozen_rank       ┆ 5   ┆ 0.0           ┆ 1.0      ┆ 1.0        ┆ 32         ┆ 0                 ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_c2             ┆ 10  ┆ -0.035677     ┆ 0.565915 ┆ 0.573854   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default        ┆ 10  ┆ -0.053125     ┆ 0.403692 ┆ 0.417176   ┆ 32         ┆ 10                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default_rank   ┆ 10  ┆ 0.014323      ┆ 0.725611 ┆ 0.734233   ┆ 32         ┆ 17                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_rank_tuned     ┆ 10  ┆ 0.072917      ┆ 0.079944 ┆ 0.081199   ┆ 32         ┆ 21                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_raw_tuned      ┆ 10  ┆ -0.053125     ┆ 0.419204 ┆ 0.427606   ┆ 32         ┆ 15                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ random_pool           ┆ 10  ┆ -0.144271     ┆ 0.083923 ┆ 0.085619   ┆ 32         ┆ 11                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_c2           ┆ 10  ┆ -0.080208     ┆ 0.141839 ┆ 0.146679   ┆ 32         ┆ 12                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_default      ┆ 10  ┆ -0.145573     ┆ 0.026057 ┆ 0.02291    ┆ 32         ┆ 11                ┆ null             ┆ 0.442965                │
+│ pooled_size_matched ┆ thompson_default_rank ┆ 10  ┆ -0.15625      ┆ 0.039495 ┆ 0.03762    ┆ 32         ┆ 10                ┆ null             ┆ 0.631926                │
+│ pooled_size_matched ┆ thompson_rank_tuned   ┆ 10  ┆ 0.046094      ┆ 0.307312 ┆ 0.314167   ┆ 32         ┆ 22                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_raw_tuned    ┆ 10  ┆ -0.047396     ┆ 0.382434 ┆ 0.388816   ┆ 32         ┆ 16                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_c2                ┆ 10  ┆ -0.035677     ┆ 0.565915 ┆ 0.573854   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default           ┆ 10  ┆ -0.096354     ┆ 0.1836   ┆ 0.187518   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default_rank      ┆ 10  ┆ -0.008333     ┆ 0.911185 ┆ 0.913611   ┆ 32         ┆ 15                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_rank_tuned        ┆ 10  ┆ 0.059115      ┆ 0.255112 ┆ 0.260987   ┆ 32         ┆ 19                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_raw_tuned         ┆ 10  ┆ -0.038281     ┆ 0.522361 ┆ 0.531345   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ val_frozen            ┆ 10  ┆ -0.136719     ┆ 0.011514 ┆ 0.00514    ┆ 32         ┆ 12                ┆ null             ┆ 0.207249                │
+│ pooled_size_matched ┆ val_frozen_rank       ┆ 10  ┆ 0.0           ┆ 1.0      ┆ 1.0        ┆ 32         ┆ 0                 ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_c2             ┆ 20  ┆ -0.144531     ┆ 0.079256 ┆ 0.080869   ┆ 32         ┆ 13                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default        ┆ 20  ┆ -0.130208     ┆ 0.132615 ┆ 0.136299   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_default_rank   ┆ 20  ┆ 0.073698      ┆ 0.096974 ┆ 0.097979   ┆ 32         ┆ 20                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_rank_tuned     ┆ 20  ┆ 0.017188      ┆ 0.682461 ┆ 0.692393   ┆ 32         ┆ 19                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ greedy_raw_tuned      ┆ 20  ┆ -0.145573     ┆ 0.073868 ┆ 0.075059   ┆ 32         ┆ 13                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ random_pool           ┆ 20  ┆ -0.322135     ┆ 0.004481 ┆ 0.00428    ┆ 32         ┆ 9                 ┆ null             ┆ 0.080667                │
+│ pooled_size_matched ┆ thompson_c2           ┆ 20  ┆ -0.136458     ┆ 0.160946 ┆ 0.163018   ┆ 32         ┆ 12                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_default      ┆ 20  ┆ -0.220573     ┆ 0.07204  ┆ 0.074059   ┆ 32         ┆ 11                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_default_rank ┆ 20  ┆ -0.207552     ┆ 0.080101 ┆ 0.080959   ┆ 32         ┆ 10                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_rank_tuned   ┆ 20  ┆ 0.004427      ┆ 0.944157 ┆ 0.947471   ┆ 32         ┆ 18                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ thompson_raw_tuned    ┆ 20  ┆ -0.107292     ┆ 0.25054  ┆ 0.260977   ┆ 32         ┆ 10                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_c2                ┆ 20  ┆ -0.145573     ┆ 0.076166 ┆ 0.077469   ┆ 32         ┆ 13                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default           ┆ 20  ┆ -0.15625      ┆ 0.128449 ┆ 0.130989   ┆ 32         ┆ 14                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_default_rank      ┆ 20  ┆ -0.010938     ┆ 0.904258 ┆ 0.907771   ┆ 32         ┆ 18                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_rank_tuned        ┆ 20  ┆ 0.047396      ┆ 0.499552 ┆ 0.504945   ┆ 32         ┆ 18                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ ucb_raw_tuned         ┆ 20  ┆ -0.144271     ┆ 0.087222 ┆ 0.089279   ┆ 32         ┆ 12                ┆ null             ┆ 1.0                     │
+│ pooled_size_matched ┆ val_frozen            ┆ 20  ┆ -0.186198     ┆ 0.019892 ┆ 0.01649    ┆ 32         ┆ 11                ┆ null             ┆ 0.33817                 │
+│ pooled_size_matched ┆ val_frozen_rank       ┆ 20  ┆ 0.0           ┆ 1.0      ┆ 1.0        ┆ 32         ┆ 0                 ┆ null             ┆ 1.0                     │
+└─────────────────────┴───────────────────────┴─────┴───────────────┴──────────┴────────────┴────────────┴───────────────────┴──────────────────┴─────────────────────────┘
+shape: (10, 5)
+┌─────────────────┬─────┬───────────────────────┬──────────────┬──────┐
+│ replicate       ┆ K   ┆ status                ┆ max_abs_diff ┆ n    │
+│ ---             ┆ --- ┆ ---                   ┆ ---          ┆ ---  │
+│ str             ┆ i64 ┆ str                   ┆ f64          ┆ i64  │
+╞═════════════════╪═════╪═══════════════════════╪══════════════╪══════╡
+│ size_matched_r1 ┆ 5   ┆ identical             ┆ 0.0          ┆ 1920 │
+│ size_matched_r1 ┆ 20  ┆ identical             ┆ 0.0          ┆ 1920 │
+│ size_matched_r2 ┆ 5   ┆ identical             ┆ 0.0          ┆ 1920 │
+│ size_matched_r2 ┆ 20  ┆ identical             ┆ 0.0          ┆ 1920 │
+│ random_r1       ┆ 5   ┆ identical             ┆ 0.0          ┆ 1920 │
+│ random_r1       ┆ 20  ┆ identical             ┆ 0.0          ┆ 1920 │
+│ random_r2       ┆ 5   ┆ identical             ┆ 0.0          ┆ 1920 │
+│ random_r2       ┆ 20  ┆ identical             ┆ 0.0          ┆ 1920 │
+│ size_matched_r0 ┆ 5   ┆ identical (env means) ┆ 0.0          ┆ 320  │
+│ size_matched_r0 ┆ 20  ┆ identical (env means) ┆ 0.0          ┆ 320  │
+└─────────────────┴─────┴───────────────────────┴──────────────┴──────┘
+.venv/bin/python scripts/h4_valprior.py analyze  24.91s user 0.60s system 99% cpu 25.528 total

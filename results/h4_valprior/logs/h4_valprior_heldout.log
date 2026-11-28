@@ -1,0 +1,6 @@
+size_matched_r1 exit=0 19:07:43
+size_matched_r2 exit=0 19:09:43
+random_r1 exit=0 19:11:30
+random_r2 exit=0 19:13:13
+( for r in size_matched_r1 size_matched_r2 random_r1 random_r2; do;  -m  run )  1712.67s user 52.46s system 390% cpu 7:32.43 total
+all done
