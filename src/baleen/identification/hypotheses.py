@@ -49,6 +49,7 @@ class HypothesisSet:
         self._prior_fn = prior_fn
         self._indices: dict[tuple[str, ...], list[SurfaceIndex]] = {}
         self._predictions: dict[tuple[str, tuple[str, ...]], np.ndarray] = {}
+        self._details: dict[tuple[str, tuple[str, ...]], tuple[np.ndarray, np.ndarray]] = {}
 
     @property
     def size(self) -> int:
@@ -84,6 +85,28 @@ class HypothesisSet:
                     out[h] = result.surface_index
         self._predictions[key] = out
         return out
+
+    def predict_detail(self, x: str, known: tuple[str, ...]) -> tuple[np.ndarray, np.ndarray]:
+        """Per hypothesis: ``predict``'s known-answer index, plus the match's bound ratio.
+
+        The ratio is ``d / tau`` of the winning match (``Matcher.bound_ratio``, in ``[0, 1]``)
+        and 0 where the hypothesis rejects ``x``. Separately cached; ``predict`` is unchanged.
+        """
+        key = (x, known)
+        cached = self._details.get(key)
+        if cached is not None:
+            return cached
+        out = np.full(self.size, -1, dtype=np.int64)
+        ratio = np.zeros(self.size, dtype=np.float64)
+        if known:
+            indices = self._index(known)
+            for h, matcher in enumerate(self._matchers):
+                result = matcher.match(x, indices[h])
+                if result is not None:
+                    out[h] = result.surface_index
+                    ratio[h] = matcher.bound_ratio(x, result)
+        self._details[key] = (out, ratio)
+        return out, ratio
 
 
 def equivalence_classes(

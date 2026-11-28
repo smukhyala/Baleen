@@ -164,6 +164,16 @@ class Matcher:
             index_priors.append(float(priors[i]))
         return SurfaceIndex(positions, normalized_surfaces, prepared_surfaces, index_keys, index_priors)
 
+    def bound_ratio(self, text: str, result: MatchResult) -> float:
+        """How much of the acceptance bound the match ``result`` of ``text`` used, in ``[0, 1]``.
+
+        ``d / tau`` on the prepared strings that ``match`` compared (see ``Metric.bound_ratio``):
+        0 for an exact match after normalization, 1 for a match exactly on the threshold.
+        """
+        query = self._metric.prepare(self._normalize(text))
+        surface = self._metric.prepare(result.surface)
+        return self._metric.bound_ratio(result.raw, query, surface, self.spec.threshold)
+
     def match(self, text: str, index: SurfaceIndex) -> MatchResult | None:
         """The winning surface for ``text``, or ``None`` when it is rejected."""
         normalized = self._normalize(text)

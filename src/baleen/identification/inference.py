@@ -15,7 +15,8 @@ for a new answer is uninformative. Revealed answers are then added to K.
 query, so under h: if h maps x to a known answer, P(that answer) = 1 - pi_new and
 P(new answer) = pi_new; if h rejects x on K, P(reject) = 1 - pi_new and P(new) = pi_new. Each
 row is smoothed as ``(1 - epsilon) * p + epsilon / n_outcomes``. ``predictive`` collapses the
-outcomes to {reject, same_as_anchor, other}.
+outcomes to {reject, same_as_anchor, other}; ``duplicate_probability`` is the posterior mass on
+the known-answer outcomes (x would repeat an answer already revealed in that question).
 
 Scoring against ground truth is done by pure functions that take the truth as an ARGUMENT
 (``score_posterior``, ``score_predictions``); this module never touches hidden state.
@@ -33,6 +34,33 @@ from baleen.matching.matcher import MatcherSpec
 
 OUTCOMES: tuple[str, str, str] = ("reject", "same_as_anchor", "other")
 FACTORS: tuple[str, ...] = ("metric", "normalizers", "threshold", "collision")
+
+# pi_new modes of ``duplicate_probability`` (only; predictive / EIG always use the constant).
+PI_NEW_MODES: tuple[str, ...] = ("constant", "distance")
+# "distance" defaults, chosen on VALIDATION ONLY: 20 fresh val-category f3_mixed instances of the
+# pre-registered split; minimum log-loss of P(dup) over every unsubmitted pool string after each
+# newly credited answer along fixed_ranking / greedy trajectories (167,693 strings). The surface is
+# flat for pi0 in [0, 0.03] at gamma ~ 0.25 (pi0 is weakly identified: exact repeats are rare).
+DISTANCE_PI0 = 0.01
+DISTANCE_GAMMA = 0.25
+
+
+def distance_pi_new(ratio: np.ndarray | float, pi0: float, gamma: float) -> np.ndarray:
+    """``pi_new(r) = 1 - (1 - pi0) * exp(-gamma * r)`` for bound ratios ``r = d / tau`` in [0, 1].
+
+    The probability that an UNREVEALED pool answer catches ``x`` although hypothesis h maps it
+    to a known answer at cost d with threshold tau. Reading: unrevealed answers fall within the
+    used fraction r of the threshold at rate gamma (so none does with prob. ``exp(-gamma r)``),
+    and pi0 covers distance-independent ways (ties, frequency-weighted collisions). Monotone
+    non-decreasing in r (strictly when gamma > 0), equal to pi0 at r = 0, and bounded in
+    ``[pi0, 1 - (1 - pi0) exp(-gamma)]``, a subset of ``[pi0, 1)``. gamma = 0 is the constant pi0.
+    """
+    if not 0.0 <= pi0 < 1.0:
+        raise ValueError("pi0 must be in [0, 1)")
+    if gamma < 0.0 or not np.isfinite(gamma):
+        raise ValueError("gamma must be finite and non-negative")
+    r = np.clip(np.asarray(ratio, dtype=np.float64), 0.0, 1.0)
+    return 1.0 - (1.0 - pi0) * np.exp(-gamma * r)
 
 
 def _logsumexp(values: np.ndarray) -> float:
@@ -204,6 +232,56 @@ class HypothesisPosterior:
         mixture = probs @ rows
         value = float(_entropy(mixture) - probs @ _entropy(rows, axis=1))
         return max(value, 0.0)
+
+    def duplicate_probability(
+        self,
+        x: str,
+        context_key: str,
+        pi_new_mode: str = "constant",
+        pi0: float = DISTANCE_PI0,
+        gamma: float = DISTANCE_GAMMA,
+    ) -> float:
+        """Posterior predictive probability that ``x`` autocorrects to an ALREADY-KNOWN answer.
+
+        With ``K`` the k known answers of ``context_key`` (revealed by the agent's own queries)
+        and ``m_h = 1`` when hypothesis h maps ``x`` to some answer in ``K`` (else 0)::
+
+            P(dup | x) = sum_h p(h) * [ (1 - epsilon) * (1 - pi_h) * m_h + epsilon * k / (k + 2) ]
+
+        ``pi_h`` is the probability that an unrevealed pool answer catches ``x`` instead:
+
+        - ``pi_new_mode="constant"`` (default): ``pi_h = self.pi_new`` for every h. This is
+          exactly the mass ``outcome_matrix`` puts on its k known-answer outcomes (the same
+          pi_new / epsilon conventions as the predictive and EIG, which never change); pi0 and
+          gamma are ignored.
+        - ``pi_new_mode="distance"``: ``pi_h = distance_pi_new(r_h, pi0, gamma)`` with ``r_h`` the
+          fraction ``d / tau`` of h's acceptance bound that h's match of ``x`` to its known answer
+          uses (``HypothesisSet.predict_detail``). An exact repeat after normalization (r = 0)
+          keeps pi0; a match on the threshold (r = 1) is likely beaten by an unrevealed answer.
+
+        It is 0 when no answer is known (k = 0) and at most ``(1 - epsilon)(1 - min pi_h) +
+        epsilon``. A pure function of the posterior and the known answers. Known answers whose
+        text was never revealed cannot be simulated and are ignored. In a submit-only game every
+        known answer is a credited one, so this is the probability that submitting ``x`` scores
+        0 as a repeat; answers revealed only by non-scoring probe-channel queries are known but
+        not credited, so there it over-states the repeat probability.
+        """
+        if pi_new_mode not in PI_NEW_MODES:
+            raise ValueError(f"unknown pi_new_mode '{pi_new_mode}'. Known: {list(PI_NEW_MODES)}")
+        known = self.known_answers(context_key)
+        k = len(known)
+        if k == 0:
+            return 0.0
+        if pi_new_mode == "constant":
+            mapped = (self.hset.predict(x, known) >= 0).astype(np.float64)
+            per_hypothesis = (1.0 - self.epsilon) * (1.0 - self.pi_new) * mapped + self.epsilon * k / (k + 2)
+        else:
+            pred, ratio = self.hset.predict_detail(x, known)
+            mapped = (pred >= 0).astype(np.float64)
+            keep = 1.0 - distance_pi_new(ratio, pi0, gamma)
+            per_hypothesis = (1.0 - self.epsilon) * keep * mapped + self.epsilon * k / (k + 2)
+        value = float(self.probs @ per_hypothesis)
+        return min(max(value, 0.0), 1.0)
 
 
 def predict_outcomes(
