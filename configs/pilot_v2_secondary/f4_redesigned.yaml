@@ -1,0 +1,28 @@
+# Synthetic secondary-family pilot (redesigned f4) for docs/preregistration_v2_draft.md.
+# Paired doses: seed_scope partition shares worlds, splits and instances across p_shared.
+# replace + match_lengths keep answer lengths and the near-duplicate exclusion comparable
+# across doses (Agent A3). Pilot-only seeds, excluded from the confirmatory run.
+name: pilot_v2_f4_redesigned
+root_seed: 777320
+test_seed: 777420
+family:
+  name: f4_latent
+  params: {dose_mode: replace, match_lengths: true}
+family_grid:
+  - {p_shared: 0.0}
+  - {p_shared: 0.4}
+seed_scope: partition
+partitions: 20
+n_envs: {train: 10, val: 5, test: 10}
+near_duplicate_against: [train, val]
+discovery:
+  methods:
+    - {name: random_search, params: {generator: {name: freq_weighted, params: {}}}, label: random_freq}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, init_generator: {name: freq_weighted, params: {}}, surrogate: {name: logreg, params: {}}}, label: E_fs}
+  budgets: [8000]
+  seeds: 2
+reward_model: null
+regime: static
+K: [5, 20]
+pool_diversity_radius: 1
+n_workers: 6

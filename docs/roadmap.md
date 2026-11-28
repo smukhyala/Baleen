@@ -40,7 +40,10 @@ All of this ran on development or validation data only; the sealed confirmatory 
   - E_fs − random_freq = +0.56 per question at K = 5 (t p = 0.006, 14 partitions), and ≈ 0 at K = 20.
   - Between-cluster SD is 0.64.
   - The DRAFT confirmatory design follows from this: `docs/preregistration_v2_draft.md`, 25 × 9 partitions, power 0.81 at 0.75× the pilot effect. **It awaits user sign-off.**
-- **Universal-string criterion v2** (Agent B3): see its calibration in `results/universal_v2/` once committed.
+- **Universal-string criterion v2** (`263758d`, Agent B3):
+  - It passes null calibration, with 0 claims on f1_strict and f4 p0 in every evaluation mode.
+  - But it is **nearly powerless at session-1 sizes**: the true planted f4 morphemes are claimed in only 1 of 30 worlds. With about 6 untouched validation categories per run, no lower bound can clear the threshold.
+  - **It must not be used for claims until it is scored on a dedicated pool of ≥ 20 untouched categories.** A power curve is in progress (Agent B4).
 
 ## Next session, in priority order
 1. **Confirmatory benchmark v2: built (see above); register after user review of the draft.**
