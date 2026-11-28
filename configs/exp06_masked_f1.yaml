@@ -1,0 +1,26 @@
+# Exp-6 (EXPLORATORY, review m9): exercise masked-reward code paths end to end.
+# Identical to Exp-1 f1_fuzzy except each submission's reward is revealed with probability 0.5
+# (accept/answer still revealed). Discovery fitness and the surrogate must exclude masked rewards
+# (never impute 0); evaluation uses the truth table. Compare against exp01_f1_fuzzy (same seeds).
+name: exp06_masked_f1
+root_seed: 20261127
+test_seed: 31415926
+family:
+  name: f1_fuzzy
+  params:
+    feedback: {reward_reveal: random, reward_reveal_prob: 0.5}
+partitions: 6
+n_envs: {train: 10, val: 5, test: 30}
+discovery:
+  methods:
+    - {name: random_search, label: random_uniform}
+    - {name: random_search, params: {generator: {name: freq_weighted, params: {}}}, label: random_freq}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25}, label: evolution}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, surrogate: {name: logreg, params: {}}}, label: evolution_surrogate}
+  budgets: [2000]
+  seeds: 5
+reward_model: null
+regime: static
+K: [1, 5, 20]
+pool_diversity_radius: 1
+n_workers: 6
