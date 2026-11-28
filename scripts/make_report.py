@@ -334,7 +334,11 @@ def section_exp04(lines: list[str]) -> None:
 
 
 def section_extra(lines: list[str]) -> None:
-    for name, title in (("exp05_h5_summary.md", "## 7. Exp-5: does system identification improve decisions? (H5, exploratory)\n"), ("exp01b_summary.md", "## 8. Exp-1b: evolution seeded with the frequency prior (exploratory)\n")):
+    for name, title in (
+        ("exp02b_summary.md", "## 7. Exp-2b: adaptive deployment with fair model information (exploratory)\n"),
+        ("exp05_h5_summary.md", "## 8. Exp-5: does system identification improve decisions? (H5, exploratory)\n"),
+        ("exp01b_summary.md", "## 9. Exp-1b: evolution seeded with the frequency prior (exploratory)\n"),
+    ):
         path = ANALYSIS / name
         if path.exists():
             lines.append(title)
