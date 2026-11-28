@@ -1,0 +1,16 @@
+measure,K,quantity,clusters,effect,sd,t_p,clusters_positive,bank_shared_across_doses
+top5 morpheme containment,,random_freq level at p_shared=0.0,20,0.0125,0.027505980211,0.056336641447,4,true
+top5 morpheme containment,,E_uu level at p_shared=0.0,20,0.005,0.015389675281,0.16254999903,2,true
+top5 morpheme containment,,E_fs level at p_shared=0.0,20,0.015,0.028562028529,0.02981502463,5,true
+top5 morpheme containment,,random_freq level at p_shared=0.4,20,0.105,0.085686085587,0.000027516008,17,true
+top5 morpheme containment,,E_uu level at p_shared=0.4,20,0.1625,0.133648202776,0.000030202301,16,true
+top5 morpheme containment,,E_fs level at p_shared=0.4,20,0.3475,0.191582742877,1.36311e-7,20,true
+top5 morpheme containment,,random_freq: dose effect (p_shared=0.4 - p_shared=0.0),20,0.0925,0.081555599375,0.000067667213,15,true
+top5 morpheme containment,,E_uu: dose effect (p_shared=0.4 - p_shared=0.0),20,0.1575,0.131063463936,0.000034704723,16,true
+top5 morpheme containment,,E_fs: dose effect (p_shared=0.4 - p_shared=0.0),20,0.3325,0.187276182204,1.87366e-7,20,true
+top5 morpheme containment,,E_uu - random_freq at p_shared=0.0,20,-0.0075,0.029357147431,0.267433053379,1,true
+top5 morpheme containment,,E_uu - random_freq at p_shared=0.4,20,0.0575,0.142602686916,0.08723226273,10,true
+top5 morpheme containment,,E_uu - random_freq: dose change,20,0.065,0.134848843252,0.044141832765,10,true
+top5 morpheme containment,,E_fs - random_freq at p_shared=0.0,20,0.0025,0.037957732726,0.771533896743,4,true
+top5 morpheme containment,,E_fs - random_freq at p_shared=0.4,20,0.2425,0.155829697865,1.243683e-6,19,true
+top5 morpheme containment,,E_fs - random_freq: dose change,20,0.24,0.150087693664,8.50214e-7,20,true

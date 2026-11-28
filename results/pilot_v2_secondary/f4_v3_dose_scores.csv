@@ -1,0 +1,19 @@
+measure,K,quantity,clusters,effect,sd,t_p,clusters_positive
+episode_score,5,random_freq: dose effect (p_shared=0.4 - p_shared=0.0),20,-0.419791666667,0.930545722541,0.057994602385,7
+episode_score,5,E_uu: dose effect (p_shared=0.4 - p_shared=0.0),20,-0.090208333333,0.980012489291,0.68520127995,9
+episode_score,5,E_fs: dose effect (p_shared=0.4 - p_shared=0.0),20,-0.136458333333,1.074377518504,0.576677988591,9
+episode_score,5,E_uu - random_freq at p_shared=0.0,20,-0.426041666667,0.766564012721,0.022413253167,6
+episode_score,5,E_uu - random_freq at p_shared=0.4,20,-0.096458333333,1.00513418393,0.672625570445,10
+episode_score,5,E_uu - random_freq: dose change,20,0.329583333333,1.281066364675,0.264189252204,11
+episode_score,5,E_fs - random_freq at p_shared=0.0,20,0.70625,0.768339969336,0.000594975574,18
+episode_score,5,E_fs - random_freq at p_shared=0.4,20,0.989583333333,0.9403737631,0.000153769059,19
+episode_score,5,E_fs - random_freq: dose change,20,0.283333333333,0.854262403706,0.154400545036,12
+episode_score,20,random_freq: dose effect (p_shared=0.4 - p_shared=0.0),20,-0.940416666667,1.828513950601,0.032949292017,6
+episode_score,20,E_uu: dose effect (p_shared=0.4 - p_shared=0.0),20,-0.95875,1.840496323777,0.031007459187,8
+episode_score,20,E_fs: dose effect (p_shared=0.4 - p_shared=0.0),20,-1.753125,2.453524465092,0.004762084482,3
+episode_score,20,E_uu - random_freq at p_shared=0.0,20,-2.357083333333,1.952959264898,0.000032970945,3
+episode_score,20,E_uu - random_freq at p_shared=0.4,20,-2.375416666667,2.386449739909,0.000273751223,3
+episode_score,20,E_uu - random_freq: dose change,20,-0.018333333333,2.363973866505,0.972694482618,11
+episode_score,20,E_fs - random_freq at p_shared=0.0,20,0.413125,2.166518751277,0.4044068532,11
+episode_score,20,E_fs - random_freq at p_shared=0.4,20,-0.399583333333,2.77852954374,0.527817968178,10
+episode_score,20,E_fs - random_freq: dose change,20,-0.812708333333,2.61792225819,0.181100319484,8
