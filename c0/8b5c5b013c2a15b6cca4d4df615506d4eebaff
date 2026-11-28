@@ -1,0 +1,123 @@
+results/pilot_v2/size_matched_r2/manifest.json
+  s_a4d3a866a2ccfe::t_c1184b8912a3ae 1-208
+results/pilot_v2/size_matched_r2/summary.csv
+  s_a4d3a866a2ccfe::t_c1184b8912a3ae 1-21
+results/logs/pilot_v2_size_matched_r2.log
+  s_a4d3a866a2ccfe::t_c1184b8912a3ae 1-2
+results/pilot_v2/random_r0/config.yaml
+  s_a4d3a866a2ccfe::t_c1184b8912a3ae 1-92
+results/pilot_v2/size_matched_r2/environments.csv
+  s_a4d3a866a2ccfe::t_c1184b8912a3ae 1-401
+results/pilot_v2/replicates_summary.csv
+  s_a4d3a866a2ccfe::t_c532d721f2e403 1-49
+results/pilot_v2/size_matched_r2/splits.json
+  s_a4d3a866a2ccfe::t_c1184b8912a3ae 1-8449
+results/pilot_v2/replicates.csv
+  s_a4d3a866a2ccfe::t_c532d721f2e403 1-145
+results/pilot_v2/size_matched_r2/observations_summary.csv
+  s_a4d3a866a2ccfe::t_c1184b8912a3ae 1-4
+configs/pilot_v2/size_matched_r0_wide.yaml
+  s_a4d3a866a2ccfe::t_39f22d620771e5 1-25
+results/logs/pilot_v2_random_r0.log
+  s_cb15de1daa3e54::t_b1245521d96346 1-2
+results/logs/pilot_v2_random_r1.log
+  s_5bffe25874b39e::t_008904ec18216c 1-2
+results/logs/pilot_v2_random_r2.log
+  s_a4d3a866a2ccfe::t_c4006040a64be4 1-2
+results/logs/pilot_v2_size_matched_r0.log
+  s_cb15de1daa3e54::t_c734baf1de17cf 1-2
+results/logs/pilot_v2_size_matched_r1.log
+  s_cb15de1daa3e54::t_30f7ffb7319ba3 1-2
+results/pilot_v2/random_r0/environments.csv
+  s_cb15de1daa3e54::t_7963aeb3985dd5 1-401
+results/pilot_v2/random_r0/manifest.json
+  s_cb15de1daa3e54::t_ada913f9b7cb70 1-208
+results/pilot_v2/random_r0/observations_summary.csv
+  s_cb15de1daa3e54::t_7041ed93d7f3cb 1-4
+results/pilot_v2/random_r0/splits.json
+  s_cb15de1daa3e54::t_4ef7f89561857e 1-8550
+results/pilot_v2/random_r0/summary.csv
+  s_cb15de1daa3e54::t_4b0d1f01b0f118 1-21
+results/pilot_v2/random_r1/config.yaml
+  s_cb15de1daa3e54::t_986db7fdd0dc17 1-92
+results/pilot_v2/random_r1/environments.csv
+  s_5bffe25874b39e::t_6a3c2c9114c6eb 1-401
+results/pilot_v2/random_r1/manifest.json
+  s_5bffe25874b39e::t_fe1023e2b70187 1-208
+results/pilot_v2/random_r1/observations_summary.csv
+  s_5bffe25874b39e::t_c07588f3c1a56d 1-4
+results/pilot_v2/random_r1/splits.json
+  s_5bffe25874b39e::t_d9b32a8e2f7c16 1-8603
+results/pilot_v2/random_r1/summary.csv
+  s_5bffe25874b39e::t_25e4c73e1a99e7 1-21
+results/pilot_v2/random_r2/config.yaml
+  s_5bffe25874b39e::t_27d3d9badc0ebd 1-92
+results/pilot_v2/random_r2/environments.csv
+  s_a4d3a866a2ccfe::t_93518bc3c877fe 1-401
+results/pilot_v2/random_r2/manifest.json
+  s_a4d3a866a2ccfe::t_647a1368658f2e 1-208
+results/pilot_v2/random_r2/observations_summary.csv
+  s_a4d3a866a2ccfe::t_6984f8cb6ed836 1-4
+results/pilot_v2/random_r2/splits.json
+  s_a4d3a866a2ccfe::t_e411c2648ba338 1-8558
+results/pilot_v2/random_r2/summary.csv
+  s_a4d3a866a2ccfe::t_fa6e8d37799602 1-21
+results/pilot_v2/size_matched_r0/config.yaml
+  s_a4d3a866a2ccfe::t_88690d82b70b52 1-92
+results/pilot_v2/size_matched_r0/environments.csv
+  s_5bffe25874b39e::t_b72cca9dd08cd0 1-401
+results/pilot_v2/size_matched_r0/manifest.json
+  s_cb15de1daa3e54::t_df3080eda11139 1-208
+results/pilot_v2/size_matched_r0/observations_summary.csv
+  s_cb15de1daa3e54::t_36e458b64f27fe 1-4
+results/pilot_v2/size_matched_r0/splits.json
+  s_cb15de1daa3e54::t_9f7bc8e8ae513b 1-8423
+results/pilot_v2/size_matched_r0/summary.csv
+  s_cb15de1daa3e54::t_c4f837047f01a1 1-21
+results/pilot_v2/size_matched_r1/config.yaml
+  s_5bffe25874b39e::t_c5de304b48f7fa 1-92
+results/pilot_v2/size_matched_r1/environments.csv
+  s_cb15de1daa3e54::t_1c3e2f080b3014 1-401
+results/pilot_v2/size_matched_r1/manifest.json
+  s_cb15de1daa3e54::t_65bc3c741a853f 1-208
+results/pilot_v2/size_matched_r1/observations_summary.csv
+  s_cb15de1daa3e54::t_bf98b67a7ed420 1-4
+results/pilot_v2/size_matched_r1/splits.json
+  s_cb15de1daa3e54::t_a44c56b2ac2748 1-8441
+results/pilot_v2/size_matched_r1/summary.csv
+  s_cb15de1daa3e54::t_4083f4f7f5ec83 1-21
+results/pilot_v2/size_matched_r2/config.yaml
+  s_cb15de1daa3e54::t_d1a877bf6db384 1-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c08b5c5b013c2a15b6cca4d4df615506d4eebaff",
+  "prompts": {},
+  "sessions": {
+    "s_5bffe25874b39e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a8431862c1f74fbf2",
+        "model": "unknown"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    },
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "unknown"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    },
+    "s_cb15de1daa3e54": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a79234491b0b3d509",
+        "model": "unknown"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
