@@ -89,3 +89,9 @@ run's CSVs, never typed from memory.
     - C3: H4 with a validation prior.
     - B4: universal-criterion v2 power.
     - Both are running on dev data only.
+- **Post-session (18:45–19:10).**
+  - **16-seed dress rehearsal** (dev only; clean at `1ea7097`) through the pre-registered analysis code. Between-cluster SD is 0.177, against a predicted 0.163–0.191.
+  - **Thread-invariance check** (scratch): smoke_adaptive and a surrogate-evolution mini pilot are byte-identical, across episodes, summary and discovery logs, with and without BLAS/OpenMP thread caps.
+  - **B4** universal-criterion power: the clean-commit rerun reproduces every CSV byte for byte (`8bd9c57`). The criterion needs a bigram reference; B4 is implementing it.
+  - **f4 diagnostic:** planted morphemes are un-English (session-1 options −2.94 vs −2.63 nats per transition). The session-1 report limitations were updated accordingly. A4 is building f4 v3 with bigram-sampled morphemes.
+  - **Full suite at `8bd9c57`:** 1,019 tests pass, ruff is clean (clean worktree).
