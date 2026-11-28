@@ -170,3 +170,24 @@ def test_cluster_level_signflip_floor_with_six_clusters():
         rows.append({"partition": partition, "env_id": "e", "method": "b", "score": 1.0})
     result = cluster_level_test(pl.DataFrame(rows), "score", "a", "b")
     assert result.signflip_p == 2 / 64  # all positive: the most extreme of 64 patterns, two-sided
+
+
+def test_cluster_tests_invariant_to_row_order():
+    import numpy as np
+    import polars as pl
+
+    from baleen.evaluation.stats import cluster_bootstrap_test, cluster_level_test
+
+    rng = np.random.default_rng(0)
+    rows = []
+    for partition in range(6):
+        for env in range(7):
+            for q in range(5):
+                for method in ("a", "b"):
+                    rows.append({"partition": partition, "env_id": f"e{env}", "q": q, "method": method, "score": float(rng.random() * 0.3 + (0.1 if method == "a" else 0.0))})
+    df = pl.DataFrame(rows)
+    shuffled = df.sample(fraction=1.0, shuffle=True, seed=7)
+    a = cluster_level_test(df, "score", "a", "b")
+    b = cluster_level_test(shuffled, "score", "a", "b")
+    assert a == b
+    assert cluster_bootstrap_test(df, "score", "a", "b", n=200, seed=1) == cluster_bootstrap_test(shuffled, "score", "a", "b", n=200, seed=1)

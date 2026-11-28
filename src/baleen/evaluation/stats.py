@@ -39,7 +39,9 @@ def _validate_clusters(clusters: Sequence[str]) -> None:
 
 def _leaf_frame(df: pl.DataFrame, metric: str, keys: list[str]) -> pl.DataFrame:
     clean = df.with_columns(pl.col(metric).cast(pl.Float64).fill_nan(None).alias(metric))
-    return clean.group_by(keys).agg(pl.col(metric).mean().alias(metric)).filter(pl.col(metric).is_not_null())
+    # Sort first so each group's floating-point summation order is fixed (byte-stable outputs).
+    ordered = clean.sort(keys, maintain_order=True)
+    return ordered.group_by(keys, maintain_order=True).agg(pl.col(metric).mean().alias(metric)).filter(pl.col(metric).is_not_null())
 
 
 def _groups(leaves: pl.DataFrame, value: str, clusters: Sequence[str]) -> list[np.ndarray]:
@@ -215,7 +217,8 @@ def cluster_level_test(
     paired = left.join(right, on=keys, how="inner").with_columns((pl.col("_a") - pl.col("_b")).alias("_diff"))
     if paired.height == 0:
         return ClusterTestResult(math.nan, math.nan, math.nan, 0, 0)
-    top = paired.group_by(keys[0]).agg(pl.col("_diff").mean()).sort(keys[0])
+    paired = paired.sort(keys)  # join output order is not guaranteed; fix summation order
+    top = paired.group_by(keys[0], maintain_order=True).agg(pl.col("_diff").mean()).sort(keys[0])
     values = top["_diff"].to_numpy().astype(np.float64)
     k = len(values)
     mean = float(values.mean())
