@@ -1,0 +1,234 @@
+{
+  "script": "scripts/tune_bandit_priors.py",
+  "script_sha256": "3435f5da4fccf3c1e72b595bb0cc9d65dbe89f90faa9c757235e51bfde1bda8f",
+  "smoke": false,
+  "started_at": "2026-11-28T01:44:02.756145+00:00",
+  "finished_at": "2026-11-28T02:03:31.234665+00:00",
+  "runtime_seconds": {
+    "total": 1168.4260236658156,
+    "grid_A_coarse": 1049.1850910419598,
+    "grid_A_fine": 60.79343054187484,
+    "holdout_B": 56.662076875101775
+  },
+  "workers": 10,
+  "git_at_start": {
+    "available": true,
+    "sha": "87e1344389cf1385639a884fcf05659a825f488c",
+    "dirty": true,
+    "dirty_paths": [
+      "M scripts/build_lexicon.py",
+      "M src/baleen/analysis/structure.py",
+      "M src/baleen/environments/families.py",
+      "M src/baleen/environments/lexicon.py",
+      "M src/baleen/environments/synthetic.py",
+      "?? scripts/calibrate_universal_v2.py",
+      "?? scripts/tune_bandit_priors.py"
+    ]
+  },
+  "baleen_import_path": "/private/tmp/claude-501/-Users-sanjay-projects-ProjOTW-Baleen/13017fdc-b840-4d82-8b3c-d0e93593fce6/scratchpad/snap_87e1344/src/baleen",
+  "baleen_source_sha256": "d52ea92eb5f054a2d3efcd4bb8bd551d203388c30e52bfbd5435af1bbeac55ff",
+  "packages": {
+    "baleen": "0.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "polars": "2.2.0",
+    "pydantic": "2.14.4",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "rapidfuzz": "3.14.6",
+    "jellyfish": "1.3.0",
+    "wordfreq": "3.1.1",
+    "wn": "1.1.1"
+  },
+  "python": "3.12.13",
+  "platform": "Darwin-arm64",
+  "seeds": {
+    "root_seed": 20261127,
+    "eval_rng_seed": 27182818,
+    "burned_test_seed_never_used": 31415926,
+    "eval_instance_namespaces": {
+      "A": "bandit_tune_A",
+      "B": "bandit_tune_B"
+    }
+  },
+  "families": {
+    "f1_fuzzy": {
+      "source_config": "configs/exp02b_f1_fuzzy.yaml",
+      "source_config_hash": "d00ea4ec28ae9236a30d7d4ca06d6c53553c12396f2274389805a6af283cbca1",
+      "tuning_config_hash": "bba048b79b84e0e87f29e24114af9ae590c25e14b559858641f8fc33dda7fb73",
+      "variant_label": "base",
+      "partitions": 6,
+      "discovery_seeds": 3,
+      "n_eval_A_per_partition": 10,
+      "n_eval_B_per_partition": 20
+    },
+    "f3_mixed": {
+      "source_config": "configs/exp02b_f3_mixed.yaml",
+      "source_config_hash": "04f0a333e624f0deafa9e4adcd6a86d1a4020afc87d45ee5bc9ffd398f95221e",
+      "tuning_config_hash": "fff85c70ad4abe0757221523013e9a948ffda36e1a7bfb22a0e1e7da52e71373",
+      "variant_label": "base",
+      "partitions": 6,
+      "discovery_seeds": 3,
+      "n_eval_A_per_partition": 10,
+      "n_eval_B_per_partition": 20
+    },
+    "f4_latent": {
+      "source_config": "configs/exp02b_f4_latent.yaml",
+      "source_config_hash": "f079492828922287e59ebaefa95d0e17b72ffb5102572f435ada56a57dc8b95d",
+      "tuning_config_hash": "94b19663783838d21ba10403d5034d871a780e8efcccf055d519af31c200e5c5",
+      "variant_label": "p_shared=0.4",
+      "partitions": 10,
+      "discovery_seeds": 3,
+      "n_eval_A_per_partition": 10,
+      "n_eval_B_per_partition": 10
+    }
+  },
+  "K": [
+    5,
+    20
+  ],
+  "selection_K": 5,
+  "selection_rule": "per policy, argmax over coarse+fine configs of the mean K=5 episode score on eval set A, averaged with equal weight over f1_fuzzy, f3_mixed, f4_latent (family score = mean over (partition, instance) leaves); ties -> earlier config",
+  "fine_stage_rule": "one round on set A around each policy's coarse winner, one parameter at a time: midpoints to the grid neighbours (geometric; arithmetic next to 0) plus x2 (upper edge) or /2 (positive lower edge) extensions; values rounded to 3 significant digits",
+  "grid": {
+    "noise_std": [
+      0.5,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "per_arm_tau": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "prior_std_floor": [
+      0.0,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "beta": [
+      0.1,
+      0.3,
+      1.0,
+      2.0
+    ]
+  },
+  "fixed_params": {
+    "ridge": 4.0,
+    "empirical_scale": 3.0,
+    "greedy_prior_std_floor": 0.5
+  },
+  "tuned_params_by_policy": {
+    "greedy": [
+      "noise_std",
+      "per_arm_tau"
+    ],
+    "ucb": [
+      "noise_std",
+      "per_arm_tau",
+      "prior_std_floor",
+      "beta"
+    ],
+    "thompson": [
+      "noise_std",
+      "per_arm_tau",
+      "prior_std_floor"
+    ]
+  },
+  "grid_size": {
+    "coarse_per_policy": {
+      "greedy": 16,
+      "ucb": 256,
+      "thompson": 64
+    },
+    "fine_per_policy": {
+      "greedy": 3,
+      "ucb": 7,
+      "thompson": 4
+    },
+    "coarse_total": 336,
+    "fine_total": 14,
+    "references": 2,
+    "adaptive_runs_set_A": 464640,
+    "episodes_set_A": 3548160,
+    "episodes_set_B": 132480
+  },
+  "coarse_winners": {
+    "greedy": "greedy|noise_std=0.5|per_arm_tau=0",
+    "ucb": "ucb|noise_std=0.5|per_arm_tau=0|prior_std_floor=0.1|beta=0.3",
+    "thompson": "thompson|noise_std=0.5|per_arm_tau=0|prior_std_floor=0"
+  },
+  "selected": {
+    "greedy": {
+      "config_id": "greedy|noise_std=0.5|per_arm_tau=0",
+      "params": {
+        "noise_std": 0.5,
+        "per_arm_tau": 0.0
+      },
+      "stage": "coarse"
+    },
+    "ucb": {
+      "config_id": "ucb|noise_std=0.25|per_arm_tau=0|prior_std_floor=0.1|beta=0.3",
+      "params": {
+        "noise_std": 0.25,
+        "per_arm_tau": 0.0,
+        "prior_std_floor": 0.1,
+        "beta": 0.3
+      },
+      "stage": "fine"
+    },
+    "thompson": {
+      "config_id": "thompson|noise_std=0.25|per_arm_tau=0|prior_std_floor=0",
+      "params": {
+        "noise_std": 0.25,
+        "per_arm_tau": 0.0,
+        "prior_std_floor": 0.0
+      },
+      "stage": "fine"
+    }
+  },
+  "holdout_configs": [
+    "fixed_ranking",
+    "model_ranking",
+    "greedy|noise_std=3|per_arm_tau=2",
+    "ucb|noise_std=3|per_arm_tau=2|prior_std_floor=0.5|beta=1",
+    "thompson|noise_std=3|per_arm_tau=2|prior_std_floor=0.5",
+    "greedy|noise_std=0.5|per_arm_tau=0",
+    "ucb|noise_std=0.25|per_arm_tau=0|prior_std_floor=0.1|beta=0.3",
+    "thompson|noise_std=0.25|per_arm_tau=0|prior_std_floor=0"
+  ],
+  "verification": {
+    "pool_units_checked": 66,
+    "pool_units_matched": 66,
+    "pool_reference_missing": [],
+    "fingerprints_checked": 330,
+    "fingerprints_matched": 330,
+    "fingerprint_reference_missing": [],
+    "memo_checks": 198,
+    "memo_passed": 198,
+    "cross_stage_units": 132,
+    "cross_stage_identical": 132,
+    "queries_metered_max": 2000,
+    "eval_seed_overlap_A_B": 0,
+    "failures": []
+  },
+  "test_split_guard": "environments built with test_seed=EVAL_SEED and one dummy test instance that no policy touches; every scored run is on a 'tune{A,B}-*' split='val' instance whose seed was checked against all discovery/rerank/test instance seeds",
+  "outputs": [
+    "bandit_priors_grid.csv",
+    "bandit_priors_selected.csv",
+    "bandit_priors_holdout_tests.csv",
+    "manifest.json",
+    "raw/grid_A_coarse.parquet",
+    "raw/grid_A_fine.parquet",
+    "raw/holdout_B.parquet"
+  ],
+  "post_run_annotations": {
+    "added_by": "Agent C2 after the run (not script output)",
+    "source_isolation": "baleen was imported via PYTHONPATH from a `git archive 87e1344 src` snapshot (data/lexicons symlinked), because other agents had uncommitted edits in src/baleen/environments/ during the run. Verified: baleen_source_sha256 equals the same digest computed over a fresh `git archive 87e1344 src/baleen`. git_at_start.dirty=true reflects those other agents' working-tree files, not the code that ran.",
+    "reproduce": "git archive 87e1344 src | tar -x -C SNAP && ln -s $PWD/data/lexicons SNAP/data/lexicons && PYTHONPATH=SNAP/src .venv/bin/python scripts/tune_bandit_priors.py --workers 10"
+  }
+}
