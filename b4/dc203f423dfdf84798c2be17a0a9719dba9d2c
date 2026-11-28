@@ -1,0 +1,61 @@
+results/pilot_v2_secondary/f1_fuzzy_size_matched/config.yaml
+  s_a4d3a866a2ccfe::t_c532d721f2e403 1-67
+results/pilot_v2/secondary_families.csv
+  s_a4d3a866a2ccfe::t_d5aef6c5577186 1-13
+scripts/pilot_v2.py
+  s_a4d3a866a2ccfe::t_bd1d7dc43a08e3 259-322,324-325,328,330-331
+configs/pilot_v2_secondary/f1_fuzzy_size_matched_r1.yaml
+  s_a4d3a866a2ccfe::t_c5508b3d09b1d7 1-26
+configs/pilot_v2_secondary/f1_fuzzy_size_matched_r2.yaml
+  s_a4d3a866a2ccfe::t_b84d85b59a3c63 1-26
+results/logs/pilot_v2_f4_redesigned.log
+  s_a4d3a866a2ccfe::t_df7018f4d0b54a 1-2
+results/pilot_v2_secondary/f4_redesigned/environments.csv
+  s_a4d3a866a2ccfe::t_dcdd87d0ae7123 1-1001
+results/pilot_v2_secondary/f4_redesigned/manifest.json
+  s_a4d3a866a2ccfe::t_2a1f5d0bf614ed 1-424
+results/pilot_v2_secondary/f4_redesigned/observations_summary.csv
+  s_a4d3a866a2ccfe::t_b75caf93bc9c53 1-4
+results/pilot_v2_secondary/f4_redesigned/splits.json
+  s_a4d3a866a2ccfe::t_c19f8199b57b22 1-16507
+results/pilot_v2_secondary/f4_redesigned/summary.csv
+  s_a4d3a866a2ccfe::t_2fd080f7b85750 1-9
+results/logs/pilot_v2_f1_fuzzy_size_matched.log
+  s_a4d3a866a2ccfe::t_934119108fcc75 1-2
+results/pilot_v2_secondary/f1_fuzzy_size_matched/environments.csv
+  s_a4d3a866a2ccfe::t_c48cbea8a69195 1-401
+results/pilot_v2_secondary/f1_fuzzy_size_matched/manifest.json
+  s_a4d3a866a2ccfe::t_ac894bf82e70a1 1-208
+results/pilot_v2_secondary/f1_fuzzy_size_matched/observations_summary.csv
+  s_a4d3a866a2ccfe::t_af24dc15af720e 1-4
+results/pilot_v2_secondary/f1_fuzzy_size_matched/splits.json
+  s_a4d3a866a2ccfe::t_8c7a686ea40ed2 1-8423
+results/pilot_v2_secondary/f1_fuzzy_size_matched/summary.csv
+  s_a4d3a866a2ccfe::t_aa562e73ac5bd4 1-5
+results/pilot_v2_secondary/f4_redesigned/config.yaml
+  s_5bffe25874b39e::t_177d2ddd69ed7a 1-67
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b4dc203f423dfdf84798c2be17a0a9719dba9d2c",
+  "prompts": {},
+  "sessions": {
+    "s_5bffe25874b39e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a8431862c1f74fbf2",
+        "model": "unknown"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    },
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
