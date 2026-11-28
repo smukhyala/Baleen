@@ -177,6 +177,7 @@ with 30 test environments and 4 discovery seeds).
 - **Keeping `pool_diversity_radius = 1` is supported:**
   - Radius 0 (no reordering) lowers the primary contrast at K = 20 (−0.34, p = 0.017) and on the synthetic f4 v3 runs.
   - Radius 2 or 3 does not raise it (K = 5: +0.01, p = 0.63; −0.01, p = 0.87).
+  - Shared-substring deferral (`pool_diversity_ngram` 3 or 4) does not raise it at K = 5 either (−0.06, p = 0.38; 0.00).
 
 ## Limitations
 

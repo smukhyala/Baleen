@@ -64,7 +64,9 @@ All of this ran on development or validation data only; the sealed confirmatory 
     - **Next:**
       - Answer-diversity-aware deployment, e.g. predicting answer collisions from the agent's own discovery logs. This is a concrete lever for H5.
         - **Edit-distance diversity is not enough** (`results/pilot_v2_radius/`, paired, discovery identical). Radius 0 is much worse than 1 (f4 v3 p = 0.4: −0.73 at K = 5, p = 7e-5), but radius 2 or 3 adds nothing significant.
-        - Morpheme-sharing strings can be more than 3 edits apart. Next, try substring-aware diversity, e.g. no two deployed strings sharing a 3-gram.
+        - Morpheme-sharing strings can be more than 3 edits apart.
+        - **Substring-aware diversity is no better** (`pool_diversity_ngram`, `d8121f5`). Shared-3-gram deferral *hurts* in the planted world (f4 v3 p = 0.4, K = 5: −0.31, p = 0.008), because it pushes the best, morpheme-bearing strings out of the top 5. Shared-4-gram deferral changes nothing significant.
+        - **Conclusion:** input-space diversity heuristics cannot fix collisions that happen in answer space. The remaining levers need answer-level information: the adaptive regime's revealed answers (`sysid_dedup`), or a model of P(same answer | string pair).
       - Junction-conditioned planting, to remove the remaining confound.
 
 ## Next session, in priority order

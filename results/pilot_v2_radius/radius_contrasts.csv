@@ -1,51 +1,79 @@
-setting,variant,K,radius,quantity,clusters,effect,sd,t_p,clusters_positive
-f3_size_matched_r0,base,5,0,E_fs - random_freq,16,0.213541666667,0.452471351661,0.078556267193,10
-f3_size_matched_r0,base,5,0,gap change vs radius 1,16,-0.090104166667,0.193031823082,0.081550071945,5
-f3_size_matched_r0,base,5,1,E_fs - random_freq,16,0.303645833333,0.421570792241,0.011424295432,12
-f3_size_matched_r0,base,5,2,E_fs - random_freq,16,0.314583333333,0.424465895328,0.009644697797,13
-f3_size_matched_r0,base,5,2,gap change vs radius 1,16,0.0109375,0.089065038138,0.63038438216,8
-f3_size_matched_r0,base,5,3,E_fs - random_freq,16,0.290625,0.389085763658,0.00919887921,13
-f3_size_matched_r0,base,5,3,gap change vs radius 1,16,-0.013020833333,0.314480299536,0.870669778169,8
-f3_size_matched_r0,base,20,0,E_fs - random_freq,16,-0.205729166667,0.97146185544,0.410256676191,8
-f3_size_matched_r0,base,20,0,gap change vs radius 1,16,-0.341145833333,0.509361153527,0.017165813729,3
-f3_size_matched_r0,base,20,1,E_fs - random_freq,16,0.135416666667,1.028107304531,0.605996620282,10
-f3_size_matched_r0,base,20,2,E_fs - random_freq,16,0.297916666667,1.179463547236,0.328350522461,13
-f3_size_matched_r0,base,20,2,gap change vs radius 1,16,0.1625,0.52503968104,0.234742918074,10
-f3_size_matched_r0,base,20,3,E_fs - random_freq,16,0.102604166667,1.226186948581,0.742478597786,10
-f3_size_matched_r0,base,20,3,gap change vs radius 1,16,-0.0328125,0.655450571278,0.843979401365,9
-f4_v3_dose,p_shared=0.0,5,0,E_fs - random_freq,20,0.465625,0.813922927431,0.019213554455,12
-f4_v3_dose,p_shared=0.0,5,0,gap change vs radius 1,20,-0.240625,0.371715329499,0.009280514331,4
-f4_v3_dose,p_shared=0.0,5,1,E_fs - random_freq,20,0.70625,0.768339969336,0.000594975574,18
-f4_v3_dose,p_shared=0.0,5,2,E_fs - random_freq,20,0.909166666667,0.695917502001,0.000012562679,19
-f4_v3_dose,p_shared=0.0,5,2,gap change vs radius 1,20,0.202916666667,0.56217762042,0.122967654119,11
-f4_v3_dose,p_shared=0.0,5,3,E_fs - random_freq,20,0.946458333333,1.066335333511,0.000821702096,15
-f4_v3_dose,p_shared=0.0,5,3,gap change vs radius 1,20,0.240208333333,0.988955156114,0.29096168173,11
-f4_v3_dose,p_shared=0.4,5,0,E_fs - random_freq,20,0.2575,1.101215934814,0.308807845078,12
-f4_v3_dose,p_shared=0.4,5,0,gap change vs radius 1,20,-0.732083333333,0.650112591463,0.000073361227,3
-f4_v3_dose,p_shared=0.4,5,1,E_fs - random_freq,20,0.989583333333,0.9403737631,0.000153769059,19
-f4_v3_dose,p_shared=0.4,5,2,E_fs - random_freq,20,1.104375,0.897167483688,0.000026063589,19
-f4_v3_dose,p_shared=0.4,5,2,gap change vs radius 1,20,0.114791666667,0.471054471823,0.289422661651,12
-f4_v3_dose,p_shared=0.4,5,3,E_fs - random_freq,20,0.923541666667,0.852364138949,0.000112344548,18
-f4_v3_dose,p_shared=0.4,5,3,gap change vs radius 1,20,-0.066041666667,0.515317769093,0.573273853301,10
-f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,0,gap dose change,20,-0.208125,1.014527584116,0.370414162724,10
-f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,1,gap dose change,20,0.283333333333,0.854262403706,0.154400545036,12
-f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,2,gap dose change,20,0.195208333333,1.191783421927,0.472795352961,10
-f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,3,gap dose change,20,-0.022916666667,1.140103697064,0.929313719297,9
-f4_v3_dose,p_shared=0.0,20,0,E_fs - random_freq,20,-1.080625,2.445173397549,0.062806483908,6
-f4_v3_dose,p_shared=0.0,20,0,gap change vs radius 1,20,-1.49375,1.167001440064,0.000016197696,1
-f4_v3_dose,p_shared=0.0,20,1,E_fs - random_freq,20,0.413125,2.166518751277,0.4044068532,11
-f4_v3_dose,p_shared=0.0,20,2,E_fs - random_freq,20,0.517083333333,1.650200955776,0.177240369025,12
-f4_v3_dose,p_shared=0.0,20,2,gap change vs radius 1,20,0.103958333333,1.203629285027,0.703594358572,10
-f4_v3_dose,p_shared=0.0,20,3,E_fs - random_freq,20,0.338541666667,2.026554739865,0.464159270766,9
-f4_v3_dose,p_shared=0.0,20,3,gap change vs radius 1,20,-0.074583333333,1.47047011071,0.822978534327,9
-f4_v3_dose,p_shared=0.4,20,0,E_fs - random_freq,20,-2.51375,2.905711285982,0.001033742933,4
-f4_v3_dose,p_shared=0.4,20,0,gap change vs radius 1,20,-2.114166666667,1.260061407814,4.28291e-7,0
-f4_v3_dose,p_shared=0.4,20,1,E_fs - random_freq,20,-0.399583333333,2.77852954374,0.527817968178,10
-f4_v3_dose,p_shared=0.4,20,2,E_fs - random_freq,20,-0.083125,2.283531603554,0.87239923799,11
-f4_v3_dose,p_shared=0.4,20,2,gap change vs radius 1,20,0.316458333333,1.246848714163,0.27046809387,11
-f4_v3_dose,p_shared=0.4,20,3,E_fs - random_freq,20,-1.050833333333,2.914165468898,0.123311587913,9
-f4_v3_dose,p_shared=0.4,20,3,gap change vs radius 1,20,-0.65125,1.990353242694,0.15973352778,8
-f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,0,gap dose change,20,-1.433125,2.389293888005,0.014736691048,7
-f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,1,gap dose change,20,-0.812708333333,2.61792225819,0.181100319484,8
-f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,2,gap dose change,20,-0.600208333333,2.427667594009,0.282671293086,8
-f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,3,gap dose change,20,-1.389375,2.703134847276,0.033046042631,6
+setting,variant,K,deployment,quantity,clusters,effect,sd,t_p,clusters_positive
+f3_size_matched_r0,base,5,radius0,E_fs - random_freq,16,0.213541666667,0.452471351661,0.078556267193,10
+f3_size_matched_r0,base,5,radius0,gap change vs radius1,16,-0.090104166667,0.193031823082,0.081550071945,5
+f3_size_matched_r0,base,5,radius1,E_fs - random_freq,16,0.303645833333,0.421570792241,0.011424295432,12
+f3_size_matched_r0,base,5,radius2,E_fs - random_freq,16,0.314583333333,0.424465895328,0.009644697797,13
+f3_size_matched_r0,base,5,radius2,gap change vs radius1,16,0.0109375,0.089065038138,0.63038438216,8
+f3_size_matched_r0,base,5,radius3,E_fs - random_freq,16,0.290625,0.389085763658,0.00919887921,13
+f3_size_matched_r0,base,5,radius3,gap change vs radius1,16,-0.013020833333,0.314480299536,0.870669778169,8
+f3_size_matched_r0,base,5,radius1+ngram3,E_fs - random_freq,16,0.247916666667,0.373081512293,0.01790125535,12
+f3_size_matched_r0,base,5,radius1+ngram3,gap change vs radius1,16,-0.055729166667,0.244186456346,0.37573740986,6
+f3_size_matched_r0,base,5,radius1+ngram4,E_fs - random_freq,16,0.303645833333,0.401939381255,0.008582879815,13
+f3_size_matched_r0,base,5,radius1+ngram4,gap change vs radius1,16,-0.0,0.099907364501,1.0,5
+f3_size_matched_r0,base,20,radius0,E_fs - random_freq,16,-0.205729166667,0.97146185544,0.410256676191,8
+f3_size_matched_r0,base,20,radius0,gap change vs radius1,16,-0.341145833333,0.509361153527,0.017165813729,3
+f3_size_matched_r0,base,20,radius1,E_fs - random_freq,16,0.135416666667,1.028107304531,0.605996620282,10
+f3_size_matched_r0,base,20,radius2,E_fs - random_freq,16,0.297916666667,1.179463547236,0.328350522461,13
+f3_size_matched_r0,base,20,radius2,gap change vs radius1,16,0.1625,0.52503968104,0.234742918074,10
+f3_size_matched_r0,base,20,radius3,E_fs - random_freq,16,0.102604166667,1.226186948581,0.742478597786,10
+f3_size_matched_r0,base,20,radius3,gap change vs radius1,16,-0.0328125,0.655450571278,0.843979401365,9
+f3_size_matched_r0,base,20,radius1+ngram3,E_fs - random_freq,16,0.457291666667,1.129781505425,0.126266892578,13
+f3_size_matched_r0,base,20,radius1+ngram3,gap change vs radius1,16,0.321875,0.588043483842,0.044786506905,11
+f3_size_matched_r0,base,20,radius1+ngram4,E_fs - random_freq,16,0.25625,0.977518115774,0.310976492598,12
+f3_size_matched_r0,base,20,radius1+ngram4,gap change vs radius1,16,0.120833333333,0.367486457296,0.208180481051,10
+f4_v3_dose,p_shared=0.0,5,radius0,E_fs - random_freq,20,0.465625,0.813922927431,0.019213554455,12
+f4_v3_dose,p_shared=0.0,5,radius0,gap change vs radius1,20,-0.240625,0.371715329499,0.009280514331,4
+f4_v3_dose,p_shared=0.0,5,radius1,E_fs - random_freq,20,0.70625,0.768339969336,0.000594975574,18
+f4_v3_dose,p_shared=0.0,5,radius2,E_fs - random_freq,20,0.909166666667,0.695917502001,0.000012562679,19
+f4_v3_dose,p_shared=0.0,5,radius2,gap change vs radius1,20,0.202916666667,0.56217762042,0.122967654119,11
+f4_v3_dose,p_shared=0.0,5,radius3,E_fs - random_freq,20,0.946458333333,1.066335333511,0.000821702096,15
+f4_v3_dose,p_shared=0.0,5,radius3,gap change vs radius1,20,0.240208333333,0.988955156114,0.29096168173,11
+f4_v3_dose,p_shared=0.0,5,radius1+ngram3,E_fs - random_freq,20,0.824791666667,0.758900013591,0.000108661852,18
+f4_v3_dose,p_shared=0.0,5,radius1+ngram3,gap change vs radius1,20,0.118541666667,0.395082332359,0.195467568522,11
+f4_v3_dose,p_shared=0.0,5,radius1+ngram4,E_fs - random_freq,20,0.750625,0.747521825602,0.000250413766,18
+f4_v3_dose,p_shared=0.0,5,radius1+ngram4,gap change vs radius1,20,0.044375,0.179954281678,0.283893057644,6
+f4_v3_dose,p_shared=0.4,5,radius0,E_fs - random_freq,20,0.2575,1.101215934814,0.308807845078,12
+f4_v3_dose,p_shared=0.4,5,radius0,gap change vs radius1,20,-0.732083333333,0.650112591463,0.000073361227,3
+f4_v3_dose,p_shared=0.4,5,radius1,E_fs - random_freq,20,0.989583333333,0.9403737631,0.000153769059,19
+f4_v3_dose,p_shared=0.4,5,radius2,E_fs - random_freq,20,1.104375,0.897167483688,0.000026063589,19
+f4_v3_dose,p_shared=0.4,5,radius2,gap change vs radius1,20,0.114791666667,0.471054471823,0.289422661651,12
+f4_v3_dose,p_shared=0.4,5,radius3,E_fs - random_freq,20,0.923541666667,0.852364138949,0.000112344548,18
+f4_v3_dose,p_shared=0.4,5,radius3,gap change vs radius1,20,-0.066041666667,0.515317769093,0.573273853301,10
+f4_v3_dose,p_shared=0.4,5,radius1+ngram3,E_fs - random_freq,20,0.679375,0.816709714002,0.001451609412,15
+f4_v3_dose,p_shared=0.4,5,radius1+ngram3,gap change vs radius1,20,-0.310208333333,0.468851548455,0.008061641315,4
+f4_v3_dose,p_shared=0.4,5,radius1+ngram4,E_fs - random_freq,20,0.981458333333,0.839420176999,0.000047806106,20
+f4_v3_dose,p_shared=0.4,5,radius1+ngram4,gap change vs radius1,20,-0.008125,0.408493244288,0.930051351335,7
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,radius0,gap dose change,20,-0.208125,1.014527584116,0.370414162724,10
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,radius1,gap dose change,20,0.283333333333,0.854262403706,0.154400545036,12
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,radius2,gap dose change,20,0.195208333333,1.191783421927,0.472795352961,10
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,radius3,gap dose change,20,-0.022916666667,1.140103697064,0.929313719297,9
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,radius1+ngram3,gap dose change,20,-0.145416666667,0.895161314647,0.476395881976,10
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,5,radius1+ngram4,gap dose change,20,0.230833333333,0.951494861132,0.291521765871,13
+f4_v3_dose,p_shared=0.0,20,radius0,E_fs - random_freq,20,-1.080625,2.445173397549,0.062806483908,6
+f4_v3_dose,p_shared=0.0,20,radius0,gap change vs radius1,20,-1.49375,1.167001440064,0.000016197696,1
+f4_v3_dose,p_shared=0.0,20,radius1,E_fs - random_freq,20,0.413125,2.166518751277,0.4044068532,11
+f4_v3_dose,p_shared=0.0,20,radius2,E_fs - random_freq,20,0.517083333333,1.650200955776,0.177240369025,12
+f4_v3_dose,p_shared=0.0,20,radius2,gap change vs radius1,20,0.103958333333,1.203629285027,0.703594358572,10
+f4_v3_dose,p_shared=0.0,20,radius3,E_fs - random_freq,20,0.338541666667,2.026554739865,0.464159270766,9
+f4_v3_dose,p_shared=0.0,20,radius3,gap change vs radius1,20,-0.074583333333,1.47047011071,0.822978534327,9
+f4_v3_dose,p_shared=0.0,20,radius1+ngram3,E_fs - random_freq,20,0.187083333333,2.037315404403,0.685909671104,9
+f4_v3_dose,p_shared=0.0,20,radius1+ngram3,gap change vs radius1,20,-0.226041666667,1.060600619966,0.352494176263,9
+f4_v3_dose,p_shared=0.0,20,radius1+ngram4,E_fs - random_freq,20,0.342291666667,2.191825620862,0.493386284719,10
+f4_v3_dose,p_shared=0.0,20,radius1+ngram4,gap change vs radius1,20,-0.070833333333,0.378509407208,0.413049208124,5
+f4_v3_dose,p_shared=0.4,20,radius0,E_fs - random_freq,20,-2.51375,2.905711285982,0.001033742933,4
+f4_v3_dose,p_shared=0.4,20,radius0,gap change vs radius1,20,-2.114166666667,1.260061407814,4.28291e-7,0
+f4_v3_dose,p_shared=0.4,20,radius1,E_fs - random_freq,20,-0.399583333333,2.77852954374,0.527817968178,10
+f4_v3_dose,p_shared=0.4,20,radius2,E_fs - random_freq,20,-0.083125,2.283531603554,0.87239923799,11
+f4_v3_dose,p_shared=0.4,20,radius2,gap change vs radius1,20,0.316458333333,1.246848714163,0.27046809387,11
+f4_v3_dose,p_shared=0.4,20,radius3,E_fs - random_freq,20,-1.050833333333,2.914165468898,0.123311587913,9
+f4_v3_dose,p_shared=0.4,20,radius3,gap change vs radius1,20,-0.65125,1.990353242694,0.15973352778,8
+f4_v3_dose,p_shared=0.4,20,radius1+ngram3,E_fs - random_freq,20,-0.603333333333,2.037048392889,0.20103006268,8
+f4_v3_dose,p_shared=0.4,20,radius1+ngram3,gap change vs radius1,20,-0.20375,1.287579768153,0.487733297538,8
+f4_v3_dose,p_shared=0.4,20,radius1+ngram4,E_fs - random_freq,20,-0.071458333333,2.41038819753,0.895918888843,10
+f4_v3_dose,p_shared=0.4,20,radius1+ngram4,gap change vs radius1,20,0.328125,0.902028127236,0.120250294062,12
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,radius0,gap dose change,20,-1.433125,2.389293888005,0.014736691048,7
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,radius1,gap dose change,20,-0.812708333333,2.61792225819,0.181100319484,8
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,radius2,gap dose change,20,-0.600208333333,2.427667594009,0.282671293086,8
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,radius3,gap dose change,20,-1.389375,2.703134847276,0.033046042631,6
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,radius1+ngram3,gap dose change,20,-0.790416666667,2.620328654725,0.193192513184,7
+f4_v3_dose,p_shared=0.4 - p_shared=0.0,20,radius1+ngram4,gap dose change,20,-0.41375,2.507602512,0.469594851633,8
