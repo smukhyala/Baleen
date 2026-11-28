@@ -8,8 +8,8 @@ harder to hit for strings drawn from an English letter prior.
 The test:
 1. Fit an add-one letter-bigram model, with start and end states, to the natural v2 lexicon's
    canonical strings.
-2. Score every member of 20 redesigned-f4 worlds (``dose_mode=replace``, ``match_lengths``) at
-   p_shared 0 and 0.4, as mean log-probability per transition.
+2. Score every member of 20 worlds at p_shared 0 and 0.4, with both the redesigned-f4 options
+   (``dose_mode=replace``, ``match_lengths``) and the session-1 options (insert), as mean log-probability per transition.
 3. Compare planted vs. unplanted members, and p = 0.4 vs. p = 0 overall.
 
 Output: results/pilot_v2/f4_english_likeness.csv
@@ -91,30 +91,32 @@ def main() -> None:
     rows = []
     for i in range(WORLDS):
         world_seed = derive_seed(SEED, "f4_diag", i)
-        for p_shared in (0.0, 0.4):
-            world = sample_synthetic_world(world_seed, p_shared=p_shared, dose_mode="replace", match_lengths=True)
-            flags = world.hidden["has_morpheme"]
-            for cid, category in world.categories.items():
-                for j, member in enumerate(category.members):
-                    word = member.canonical
-                    rows.append({
-                        "world": i,
-                        "p_shared": p_shared,
-                        "planted": bool(flags[cid][j]),
-                        "length": len(word),
-                        "bigram_logp_per_transition": score(word, logp),
-                    })
+        for mode, options in (("redesigned", {"dose_mode": "replace", "match_lengths": True}), ("session1", {})):
+            for p_shared in (0.0, 0.4):
+                world = sample_synthetic_world(world_seed, p_shared=p_shared, **options)
+                flags = world.hidden["has_morpheme"]
+                for cid, category in world.categories.items():
+                    for j, member in enumerate(category.members):
+                        word = member.canonical
+                        rows.append({
+                            "world_options": mode,
+                            "world": i,
+                            "p_shared": p_shared,
+                            "planted": bool(flags[cid][j]),
+                            "length": len(word),
+                            "bigram_logp_per_transition": score(word, logp),
+                        })
     df = pl.DataFrame(rows)
-    summary = df.group_by(["p_shared", "planted"], maintain_order=True).agg(
+    summary = df.group_by(["world_options", "p_shared", "planted"], maintain_order=True).agg(
         pl.len().alias("members"),
         pl.col("bigram_logp_per_transition").mean().alias("mean_logp"),
         pl.col("length").mean().alias("mean_length"),
-    ).sort(["p_shared", "planted"])
-    overall = df.group_by("p_shared", maintain_order=True).agg(
+    ).sort(["world_options", "p_shared", "planted"])
+    overall = df.group_by(["world_options", "p_shared"], maintain_order=True).agg(
         pl.len().alias("members"),
         pl.col("bigram_logp_per_transition").mean().alias("mean_logp"),
         pl.col("length").mean().alias("mean_length"),
-    ).sort("p_shared").with_columns(pl.lit(None, dtype=pl.Boolean).alias("planted")).select(summary.columns)
+    ).sort(["world_options", "p_shared"]).with_columns(pl.lit(None, dtype=pl.Boolean).alias("planted")).select(summary.columns)
     out = pl.concat([summary, overall]).with_columns(pl.col(pl.Float64).round(12))
     out.write_csv(OUT)
     print(out)
