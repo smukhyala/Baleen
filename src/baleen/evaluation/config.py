@@ -164,6 +164,12 @@ class ExperimentConfig(_Strict):
         if self.regime == "adaptive" and not self.policies:
             raise ValueError("the adaptive regime needs at least one policy")
         _require_unique(self.variant_labels(), "family_grid variant")
+        if self.name.startswith("confirm_"):
+            from baleen.evaluation.registration import load_burned_seeds
+
+            burned = load_burned_seeds()
+            if self.root_seed in burned or self.test_seed in burned:
+                raise ValueError("a confirm_ config may not use a burned seed (data/burned_seeds.txt; review E2 2.1)")
         return self
 
     def variant_labels(self) -> list[str]:
