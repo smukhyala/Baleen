@@ -155,6 +155,16 @@ def headline(lines: list[str]) -> None:
             f"{count_sig(h5, 'p_holm', True)} were significantly positive and {count_sig(h5, 'p_holm', False)} significantly negative. "
             f"The largest point estimate was {num(float(h5['diff'].max()))} points per question."
         )
+    e1b = read(ANALYSIS / "exp01b_contrasts.csv")
+    if e1b is not None:
+        x = e1b.filter((pl.col("K") == 5) & (pl.col("D") == 8000) & (pl.col("a") == "evolution_freqinit_surrogate") & (pl.col("b") == "random_freq"))
+        parts = []
+        for r in x.sort(["family", "variant"]).iter_rows(named=True):
+            parts.append(f"{r['family']} {r['variant']}: {ci(r['diff'], r['lo'], r['hi'])}, {r['n_clusters_pos']}/{r['n_clusters']} clusters positive, Holm p = {pval(r['p_holm'])}")
+        out.append(
+            "**Search beyond the prior is possible at larger budgets (exploratory, burned test split).** "
+            "Frequency-seeded evolution with a surrogate model vs. frequency-weighted random search, K = 5, D = 8000: " + "; ".join(parts) + "."
+        )
     planted = read(EXP04 / "f4_planted_reference_summary.csv")
     if planted is not None:
         r = first(planted, setting="f4_p04", method="evolution")
@@ -601,8 +611,8 @@ def limitations(lines: list[str]) -> None:
 def next_experiment(lines: list[str]) -> None:
     lines.append("## Recommended next experiment\n")
     lines.append(
-        "**A new confirmatory test of 'search beyond the prior' on fresh data.** Pre-register frequency-seeded evolution (and the surrogate variant) against frequency-weighted random search, "
-        "at the discovery budget where the exploratory Exp-1b result is most informative. Run it on:\n"
+        "**A new confirmatory test of 'search beyond the prior' on fresh data.** Pre-register `evolution` with `init_generator: freq_weighted` and a logistic surrogate against frequency-weighted random search, "
+        "at D = 8000, K = 5, where exploratory Exp-1b showed the clearest positive signal (headline above). Run it on:\n"
         "- a **larger, freshly held-out category bank**: categories never touched by any pilot or test, giving ≥ 20 disjoint test partitions;\n"
         "- a **redesigned f4**: morphemes replace characters instead of being inserted, members are length-matched across doses, exclusion is equalized, and there is a non-English null world;\n"
         "- a **new test seed**.\n\n"

@@ -139,9 +139,12 @@ def exp1b() -> None:
                         rows.append({"family": family, "variant": variant, "D": D, "K": K, "a": a, "b": b, **contrast(sub, a, b, "method")})
             if old is not None:
                 for method in ("random_uniform", "random_freq", "evolution", "evolution_surrogate"):
-                    keys = ["partition", "env_id", "question_id", "D", "discovery_seed", "K"]
-                    new_m = df.filter((pl.col("variant") == variant) & (pl.col("method") == method)).select([*keys, "episode_score"])
-                    old_m = old.filter((pl.col("variant") == variant) & (pl.col("method") == method)).select([*keys, pl.col("episode_score").alias("old")])
+                    # env ids embed the variant INDEX (v1 vs v2 across configs); environments are
+                    # keyed by the variant LABEL, so compare on the index-free id.
+                    keys = ["partition", "env_key", "question_id", "D", "discovery_seed", "K"]
+                    strip = pl.col("env_id").str.replace(r"^v\d+-", "").alias("env_key")
+                    new_m = df.filter((pl.col("variant") == variant) & (pl.col("method") == method)).with_columns(strip).select([*keys, "episode_score"])
+                    old_m = old.filter((pl.col("variant") == variant) & (pl.col("method") == method)).with_columns(strip).select([*keys, pl.col("episode_score").alias("old")])
                     joined = new_m.join(old_m, on=keys, how="inner")
                     mismatches = joined.filter(pl.col("episode_score") != pl.col("old")).height
                     repro.append({"family": family, "variant": variant, "method": method, "n_matched_rows": joined.height, "n_mismatches": mismatches})
