@@ -99,6 +99,22 @@ def main() -> None:
         score_rows.extend(dose_rows(table, low, high, partitions, "episode_score", K))
     scores = pl.DataFrame(score_rows)
     scores.write_csv(OUT / "f4_v3_dose_scores.csv")
+    mechanism = (
+        episodes.filter(pl.col("D") == 8000)
+        .sort(["variant", "method", "K", "unit_id", "env_id", "question_id"])
+        .group_by(["variant", "method", "K"], maintain_order=True)
+        .agg(
+            pl.col("episode_score").mean().alias("score"),
+            pl.col("acceptance_rate").mean().alias("acceptance_rate"),
+            (pl.col("n_distinct_answers") / pl.col("n_submissions")).mean().alias("distinct_per_submission"),
+            pl.col("best_reward").mean().alias("best_reward"),
+            pl.col("oracle_upper").mean().alias("oracle_upper"),
+        )
+        .sort(["K", "method", "variant"])
+        .with_columns(pl.col(pl.Float64).round(12))
+    )
+    mechanism = mechanism.with_columns((pl.col("distinct_per_submission") / pl.col("acceptance_rate")).round(12).alias("distinct_share_of_accepted"))
+    mechanism.write_csv(OUT / "f4_v3_dose_mechanism.csv")
 
     banks: dict[tuple[int, int], list[str]] = {}
     for variant_index in range(len(labels)):
