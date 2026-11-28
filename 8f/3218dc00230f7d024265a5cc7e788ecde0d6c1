@@ -1,0 +1,23 @@
+src/baleen/evaluation/config.py
+  s_a4d3a866a2ccfe::t_ca7881045796c0 105,121
+src/baleen/evaluation/runner.py
+  s_a4d3a866a2ccfe::t_e76c6b72263b3d 165-168
+tests/evaluation/test_runner.py
+  s_a4d3a866a2ccfe::t_cd8a76243e9498 381-393
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8f3218dc00230f7d024265a5cc7e788ecde0d6c1",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
