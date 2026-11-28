@@ -1,0 +1,19 @@
+=== exp01_f1_fuzzy 14:44:35
+810 units, 6165900 observations -> results/exp01_f1_fuzzy
+validation errors: 0; duplicate ids: 0
+=== exp01_f4_latent 14:46:14
+7290 units, 27766800 observations -> results/exp01_f4_latent
+validation errors: 0; duplicate ids: 0
+=== exp01_f1_strict 15:04:09
+810 units, 6165900 observations -> results/exp01_f1_strict
+validation errors: 0; duplicate ids: 0
+=== exp01_f2_aliases 15:08:34
+810 units, 6165900 observations -> results/exp01_f2_aliases
+validation errors: 0; duplicate ids: 0
+=== exp01_f3_mixed 15:14:16
+810 units, 6165900 observations -> results/exp01_f3_mixed
+validation errors: 0; duplicate ids: 0
+=== exp01_f3_misspec 15:17:34
+810 units, 6165900 observations -> results/exp01_f3_misspec
+validation errors: 0; duplicate ids: 0
+EXP01 DONE 15:23:51

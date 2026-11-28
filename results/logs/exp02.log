@@ -1,0 +1,30 @@
+=== exp02_f1_fuzzy_main 15:24:05
+36 units, 2093760 observations -> results/exp02_f1_fuzzy_main
+validation errors: 0; duplicate ids: 0
+=== exp02_f3_mixed_main 15:30:36
+36 units, 2093760 observations -> results/exp02_f3_mixed_main
+validation errors: 0; duplicate ids: 0
+=== exp02_f4_latent_main 15:44:00
+60 units, 1243200 observations -> results/exp02_f4_latent_main
+validation errors: 0; duplicate ids: 0
+=== exp02_f1_fuzzy_nomodel 15:49:08
+36 units, 1082880 observations -> results/exp02_f1_fuzzy_nomodel
+validation errors: 0; duplicate ids: 0
+=== exp02_f3_mixed_nomodel 15:50:05
+36 units, 1082880 observations -> results/exp02_f3_mixed_nomodel
+validation errors: 0; duplicate ids: 0
+=== exp02_f4_latent_nomodel 15:53:06
+60 units, 681600 observations -> results/exp02_f4_latent_nomodel
+validation errors: 0; duplicate ids: 0
+=== exp02_f1_fuzzy_nocontext 15:55:03
+36 units, 1082880 observations -> results/exp02_f1_fuzzy_nocontext
+validation errors: 0; duplicate ids: 0
+=== exp02_f3_mixed_nocontext 16:02:59
+36 units, 1082880 observations -> results/exp02_f3_mixed_nocontext
+validation errors: 0; duplicate ids: 0
+=== exp02_f4_latent_nocontext 16:05:00
+60 units, 681600 observations -> results/exp02_f4_latent_nocontext
+validation errors: 0; duplicate ids: 0
+=== exp02_f1_fuzzy_hgb 16:06:18
+/Users/sanjay/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

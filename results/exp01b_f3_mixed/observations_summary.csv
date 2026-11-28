@@ -1,0 +1,4 @@
+split,phase,kind,env_family,n,n_accepted_observed,n_reward_revealed,n_terminal,n_episodes
+test,test,submit,f3_mixed,1944000,319319,1944000,97200,97200
+train,discovery,submit,f3_mixed,1543680,196724,1543680,1543680,1543680
+val,rerank,submit,f3_mixed,256320,37071,256320,256320,256320

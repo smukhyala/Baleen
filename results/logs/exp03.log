@@ -1,0 +1,32 @@
+f3_mixed partition 0 done
+f3_mixed partition 1 done
+f3_mixed partition 2 done
+f3_misspec partition 0 done
+f3_misspec partition 1 done
+f3_misspec partition 2 done
+f4_latent partition 0 done
+f4_latent partition 1 done
+f4_latent partition 2 done
+{
+  "experiment": "exp03_sysid",
+  "git_sha": "15dcf1923eefa567ae3eb32bb16d3bf9694ccd40",
+  "dirty": false,
+  "root_seed": 20261127,
+  "test_seed": 31415926,
+  "D": 2000,
+  "m_max": 30,
+  "strategies": [
+    "eig",
+    "random",
+    "battery"
+  ],
+  "families": [
+    "f3_mixed",
+    "f3_misspec",
+    "f4_latent"
+  ],
+  "partitions": 3,
+  "n_test": 10,
+  "split": "test",
+  "seconds": 577.9
+}

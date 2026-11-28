@@ -1,0 +1,58 @@
+f1_fuzzy done
+f3_mixed done
+f4_p04 done
+shape: (48, 6)
+┌──────────┬────────────────────┬───────────────────┬─────────────────┬─────────────┬─────────┐
+│ setting  ┆ method             ┆ env_set           ┆ mean_raw_reward ┆ accept_rate ┆ n_units │
+│ ---      ┆ ---                ┆ ---               ┆ ---             ┆ ---         ┆ ---     │
+│ str      ┆ str                ┆ str               ┆ f64             ┆ f64         ┆ u32     │
+╞══════════╪════════════════════╪═══════════════════╪═════════════════╪═════════════╪═════════╡
+│ f1_fuzzy ┆ evolution          ┆ rerank_contexts   ┆ 1.121667        ┆ 0.255833    ┆ 30      │
+│ f1_fuzzy ┆ evolution          ┆ fresh_val         ┆ 0.632148        ┆ 0.168444    ┆ 30      │
+│ f1_fuzzy ┆ evolution          ┆ test_no_exclusion ┆ 0.481111        ┆ 0.134025    ┆ 30      │
+│ f1_fuzzy ┆ evolution          ┆ test              ┆ 0.385877        ┆ 0.100617    ┆ 30      │
+│ f1_fuzzy ┆ random_freq        ┆ rerank_contexts   ┆ 1.751667        ┆ 0.3375      ┆ 30      │
+│ f1_fuzzy ┆ random_freq        ┆ fresh_val         ┆ 1.006667        ┆ 0.22237     ┆ 30      │
+│ f1_fuzzy ┆ random_freq        ┆ test_no_exclusion ┆ 0.596667        ┆ 0.152716    ┆ 30      │
+│ f1_fuzzy ┆ random_freq        ┆ test              ┆ 0.534642        ┆ 0.128716    ┆ 30      │
+│ f1_fuzzy ┆ random_uniform     ┆ rerank_contexts   ┆ 1.070833        ┆ 0.2575      ┆ 30      │
+│ f1_fuzzy ┆ random_uniform     ┆ fresh_val         ┆ 0.570519        ┆ 0.153185    ┆ 30      │
+│ f1_fuzzy ┆ random_uniform     ┆ test_no_exclusion ┆ 0.369556        ┆ 0.107531    ┆ 30      │
+│ f1_fuzzy ┆ random_uniform     ┆ test              ┆ 0.283679        ┆ 0.07363     ┆ 30      │
+│ f1_fuzzy ┆ unselected_uniform ┆ rerank_contexts   ┆ 0.065278        ┆ 0.018056    ┆ 6       │
+│ f1_fuzzy ┆ unselected_uniform ┆ fresh_val         ┆ 0.081049        ┆ 0.024012    ┆ 6       │
+│ f1_fuzzy ┆ unselected_uniform ┆ test_no_exclusion ┆ 0.083745        ┆ 0.024136    ┆ 6       │
+│ f1_fuzzy ┆ unselected_uniform ┆ test              ┆ 0.066718        ┆ 0.016646    ┆ 6       │
+│ f3_mixed ┆ evolution          ┆ rerank_contexts   ┆ 1.435           ┆ 0.268333    ┆ 30      │
+│ f3_mixed ┆ evolution          ┆ fresh_val         ┆ 0.821185        ┆ 0.19363     ┆ 30      │
+│ f3_mixed ┆ evolution          ┆ test_no_exclusion ┆ 0.588741        ┆ 0.150938    ┆ 30      │
+│ f3_mixed ┆ evolution          ┆ test              ┆ 0.546667        ┆ 0.135827    ┆ 30      │
+│ f3_mixed ┆ random_freq        ┆ rerank_contexts   ┆ 1.895833        ┆ 0.331667    ┆ 30      │
+│ f3_mixed ┆ random_freq        ┆ fresh_val         ┆ 1.062222        ┆ 0.243111    ┆ 30      │
+│ f3_mixed ┆ random_freq        ┆ test_no_exclusion ┆ 0.765877        ┆ 0.192469    ┆ 30      │
+│ f3_mixed ┆ random_freq        ┆ test              ┆ 0.73516         ┆ 0.176642    ┆ 30      │
+│ f3_mixed ┆ random_uniform     ┆ rerank_contexts   ┆ 1.225           ┆ 0.233333    ┆ 30      │
+│ f3_mixed ┆ random_uniform     ┆ fresh_val         ┆ 0.681481        ┆ 0.170815    ┆ 30      │
+│ f3_mixed ┆ random_uniform     ┆ test_no_exclusion ┆ 0.467481        ┆ 0.120963    ┆ 30      │
+│ f3_mixed ┆ random_uniform     ┆ test              ┆ 0.417259        ┆ 0.104864    ┆ 30      │
+│ f3_mixed ┆ unselected_uniform ┆ rerank_contexts   ┆ 0.095139        ┆ 0.026736    ┆ 6       │
+│ f3_mixed ┆ unselected_uniform ┆ fresh_val         ┆ 0.150926        ┆ 0.042346    ┆ 6       │
+│ f3_mixed ┆ unselected_uniform ┆ test_no_exclusion ┆ 0.156996        ┆ 0.038971    ┆ 6       │
+│ f3_mixed ┆ unselected_uniform ┆ test              ┆ 0.134331        ┆ 0.032582    ┆ 6       │
+│ f4_p04   ┆ evolution          ┆ rerank_contexts   ┆ 2.9025          ┆ 0.484167    ┆ 30      │
+│ f4_p04   ┆ evolution          ┆ fresh_val         ┆ 1.970667        ┆ 0.374444    ┆ 30      │
+│ f4_p04   ┆ evolution          ┆ test_no_exclusion ┆ 1.217222        ┆ 0.248889    ┆ 30      │
+│ f4_p04   ┆ evolution          ┆ test              ┆ 0.867           ┆ 0.171333    ┆ 30      │
+│ f4_p04   ┆ random_freq        ┆ rerank_contexts   ┆ 3.38            ┆ 0.551667    ┆ 30      │
+│ f4_p04   ┆ random_freq        ┆ fresh_val         ┆ 2.096           ┆ 0.412222    ┆ 30      │
+│ f4_p04   ┆ random_freq        ┆ test_no_exclusion ┆ 1.404444        ┆ 0.290333    ┆ 30      │
+│ f4_p04   ┆ random_freq        ┆ test              ┆ 1.037889        ┆ 0.207778    ┆ 30      │
+│ f4_p04   ┆ random_uniform     ┆ rerank_contexts   ┆ 2.545833        ┆ 0.426667    ┆ 30      │
+│ f4_p04   ┆ random_uniform     ┆ fresh_val         ┆ 1.546889        ┆ 0.297333    ┆ 30      │
+│ f4_p04   ┆ random_uniform     ┆ test_no_exclusion ┆ 0.916556        ┆ 0.186222    ┆ 30      │
+│ f4_p04   ┆ random_uniform     ┆ test              ┆ 0.652111        ┆ 0.125889    ┆ 30      │
+│ f4_p04   ┆ unselected_uniform ┆ rerank_contexts   ┆ 0.379792        ┆ 0.079167    ┆ 10      │
+│ f4_p04   ┆ unselected_uniform ┆ fresh_val         ┆ 0.354556        ┆ 0.072611    ┆ 10      │
+│ f4_p04   ┆ unselected_uniform ┆ test_no_exclusion ┆ 0.248222        ┆ 0.050806    ┆ 10      │
+│ f4_p04   ┆ unselected_uniform ┆ test              ┆ 0.161917        ┆ 0.032056    ┆ 10      │
+└──────────┴────────────────────┴───────────────────┴─────────────────┴─────────────┴─────────┘

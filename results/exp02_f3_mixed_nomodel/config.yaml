@@ -1,0 +1,62 @@
+name: exp02_f3_mixed_nomodel
+root_seed: 20261127
+test_seed: 31415926
+family:
+  name: f3_mixed
+  params: {}
+family_grid:
+- {}
+partitions: 6
+n_envs:
+  train: 10
+  val: 5
+  test: 20
+questions_per_env: null
+split_fractions:
+- 0.7
+- 0.15
+- 0.15
+discovery:
+  methods:
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+    label: evolution
+  - name: random_search
+    params: {}
+    label: random_uniform
+  budgets:
+  - 2000
+  seeds: 3
+reward_model: null
+regime: adaptive
+policies:
+- name: fixed_ranking
+  params: {}
+  label: fixed_ranking
+- name: greedy
+  params:
+    online: false
+  label: model_ranking
+- name: greedy
+  params: {}
+  label: greedy
+- name: thompson
+  params: {}
+  label: thompson
+K:
+- 1
+- 3
+- 5
+- 10
+- 20
+n_workers: 12
+taint: false
+load_plugins: true
+plugin_modules: []
+pool_diversity_radius: 1
+oracles: true
+bootstrap_n: 2000
+report_top_n: 20

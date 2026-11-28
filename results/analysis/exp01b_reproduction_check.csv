@@ -1,0 +1,17 @@
+family,variant,method,n_matched_rows,n_mismatches
+f1_fuzzy,base,random_uniform,48600,0
+f1_fuzzy,base,random_freq,48600,0
+f1_fuzzy,base,evolution,48600,0
+f1_fuzzy,base,evolution_surrogate,48600,0
+f3_mixed,base,random_uniform,48600,0
+f3_mixed,base,random_freq,48600,0
+f3_mixed,base,evolution,48600,0
+f3_mixed,base,evolution_surrogate,48600,0
+f4_latent,p_shared=0.0,random_uniform,32400,0
+f4_latent,p_shared=0.0,random_freq,32400,0
+f4_latent,p_shared=0.0,evolution,32400,0
+f4_latent,p_shared=0.0,evolution_surrogate,32400,0
+f4_latent,p_shared=0.4,random_uniform,32400,0
+f4_latent,p_shared=0.4,random_freq,32400,0
+f4_latent,p_shared=0.4,evolution,32400,0
+f4_latent,p_shared=0.4,evolution_surrogate,32400,0

@@ -283,7 +283,8 @@ def section_exp01(lines: list[str]) -> None:
             f"On bootstrap p-values, {reg.filter(pl.col('p_holm') < 0.05).height} survive Holm; the bootstrap cannot resolve below 0.001. "
             f"On cluster-level t-tests, {reg.filter(pl.col('p_holm_cluster_t') < 0.05).height} survive. "
             f"The post-hoc family (vs. `random_freq`) has {post.height} contrasts, of which {post.filter(pl.col('p_holm_cluster_t') < 0.05).height} survive Holm on cluster-level t-tests. "
-            "With 6 clusters, natural-family contrasts cannot reach these thresholds even in principle (the sign-flip floor is 2/64); f4 has 30 worlds.\n"
+            "Caution for natural families: with only 6 clusters the t-test's significance rests on approximate normality of the cluster means. "
+            "The assumption-free exact sign-flip test cannot go below 2/64 ≈ 0.031, so no natural-family contrast would survive Holm on it; f4 has 30 worlds and is not limited this way.\n"
         )
         lines.append("**Discovery methods vs. `random_freq` at K = 5 (post hoc).**\n")
         sub = post.filter((pl.col("K") == 5) & pl.col("a").is_in(["evolution", "evolution_surrogate", "ngram_cem"]) & (pl.col("family") != "f1_strict")).sort(["family", "variant", "a", "D"])
@@ -542,10 +543,16 @@ def scorecard(lines: list[str]) -> None:
     h1 = "–"
     if enrich is not None and density is not None:
         n_rand = enrich.filter((pl.col("method") == "random_uniform") & (pl.col("p_holm") < 0.05)).height
-        n_dens = density.filter(pl.col("p_holm") < 0.05).height if "p_holm" in density.columns else 0
+        clean = density.filter(pl.col("method") == "random_uniform")
+        non_null = clean.filter(pl.col("setting") != "f1_strict")
+        null = clean.filter(pl.col("setting") == "f1_strict")
+        n_dense = non_null.filter(pl.col("p_holm") < 0.05).height
+        null_p = pval(null.row(0, named=True)["p_holm"]) if null.height else "–"
         h1 = (
-            f"Partly. Successful strings are English-like: the frequency prior wins everywhere, and they have high acceptance. "
-            f"Lineage-aware tests find {n_rand} enriched affixes in random-search pools and {n_dens} Holm-significant density results."
+            f"Supported (exploratory), in a specific sense: the successful region is 'English-like'. In the clean test (selections of uniform random strings), "
+            f"{n_rand} affixes are Holm-significantly enriched, mostly English word endings such as final -e. Successful strings are denser in edit space in "
+            f"{n_dense} of {non_null.height} non-null settings, but not in the f1_strict null (Holm p = {null_p}). "
+            "Nothing here is specific to `bonos`-like strings."
         )
     e2 = read(ANALYSIS / "exp02_contrasts.csv")
     e2b = read(ANALYSIS / "exp02b_contrasts.csv")

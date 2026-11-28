@@ -1,0 +1,4 @@
+split,phase,kind,env_family,n,n_accepted_observed,n_reward_revealed,n_terminal,n_episodes
+test,test,submit,f4_latent,561600,66683,561600,72000,72000
+train,discovery,submit,f4_latent,96000,9700,96000,96000,96000
+val,rerank,submit,f4_latent,24000,4745,24000,24000,24000

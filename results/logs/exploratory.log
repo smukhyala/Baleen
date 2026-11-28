@@ -1,0 +1,28 @@
+=== exp05_f3_mixed 16:16:35
+18 units, 943200 observations -> /Users/sanjay/projects/ProjOTW/Baleen/results/exp05_f3_mixed
+validation errors: 0; duplicate ids: 0
+=== exp05_f1_fuzzy 16:18:35
+18 units, 943200 observations -> /Users/sanjay/projects/ProjOTW/Baleen/results/exp05_f1_fuzzy
+validation errors: 0; duplicate ids: 0
+=== exp05_f4_latent 16:20:18
+30 units, 564000 observations -> /Users/sanjay/projects/ProjOTW/Baleen/results/exp05_f4_latent
+validation errors: 0; duplicate ids: 0
+=== exp01b_f1_fuzzy 16:21:36
+360 units, 3744000 observations -> /Users/sanjay/projects/ProjOTW/Baleen/results/exp01b_f1_fuzzy
+validation errors: 0; duplicate ids: 0
+=== exp01b_f3_mixed 16:24:01
+360 units, 3744000 observations -> /Users/sanjay/projects/ProjOTW/Baleen/results/exp01b_f3_mixed
+validation errors: 0; duplicate ids: 0
+=== exp01b_f4_latent 16:26:52
+2160 units, 13392000 observations -> /Users/sanjay/projects/ProjOTW/Baleen/results/exp01b_f4_latent
+validation errors: 0; duplicate ids: 0
+=== exp02b_f1_fuzzy 16:38:22
+18 units, 457200 observations -> /Users/sanjay/projects/ProjOTW/Baleen/results/exp02b_f1_fuzzy
+validation errors: 0; duplicate ids: 0
+=== exp02b_f3_mixed 16:39:46
+18 units, 457200 observations -> /Users/sanjay/projects/ProjOTW/Baleen/results/exp02b_f3_mixed
+validation errors: 0; duplicate ids: 0
+=== exp02b_f4_latent 16:41:21
+30 units, 294000 observations -> /Users/sanjay/projects/ProjOTW/Baleen/results/exp02b_f4_latent
+validation errors: 0; duplicate ids: 0
+EXPLORATORY DONE 16:42:20

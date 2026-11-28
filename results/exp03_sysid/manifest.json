@@ -1,0 +1,23 @@
+{
+  "experiment": "exp03_sysid",
+  "git_sha": "fb85fe0edfd835284c4b5314064cf90cca57d3d8",
+  "dirty": false,
+  "root_seed": 20261127,
+  "test_seed": 31415926,
+  "D": 2000,
+  "m_max": 30,
+  "strategies": [
+    "eig",
+    "random",
+    "battery"
+  ],
+  "families": [
+    "f3_mixed",
+    "f3_misspec",
+    "f4_latent"
+  ],
+  "partitions": 3,
+  "n_test": 10,
+  "split": "test",
+  "seconds": 79.0
+}

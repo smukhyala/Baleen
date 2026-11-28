@@ -10,3 +10,7 @@ data/external/
 *.parquet
 results/pilot/*_episodes.csv
 .claude/
+# Large per-episode logs: regenerate deterministically with make exp01/exp02/... (see README)
+results/**/episodes.csv
+results/**/discovery.csv
+results/smoke/

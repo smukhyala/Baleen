@@ -1,0 +1,18 @@
+{
+  "experiment": "exp04_structure",
+  "git_sha": "789714ac87735c4f7ed1576f68068cd5ad2aeea0",
+  "dirty": false,
+  "D": 2000,
+  "top_n": 20,
+  "settings": [
+    "f1_fuzzy",
+    "f1_strict",
+    "f2_aliases",
+    "f3_mixed",
+    "f4_p0",
+    "f4_p015",
+    "f4_p04"
+  ],
+  "seeds": "all discovery seeds of each Exp-1 config",
+  "single_pass": true
+}

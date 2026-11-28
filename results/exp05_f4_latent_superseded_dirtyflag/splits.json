@@ -1,0 +1,2909 @@
+[
+  {
+    "partition": 0,
+    "split": {
+      "assignment": {
+        "syne8a6fe-00": "train",
+        "syne8a6fe-01": "train",
+        "syne8a6fe-02": "val",
+        "syne8a6fe-03": "test",
+        "syne8a6fe-04": "train",
+        "syne8a6fe-05": "train",
+        "syne8a6fe-06": "train",
+        "syne8a6fe-07": "train",
+        "syne8a6fe-08": "train",
+        "syne8a6fe-09": "train",
+        "syne8a6fe-10": "test",
+        "syne8a6fe-11": "val",
+        "syne8a6fe-12": "train",
+        "syne8a6fe-13": "train",
+        "syne8a6fe-14": "train",
+        "syne8a6fe-15": "train",
+        "syne8a6fe-16": "train",
+        "syne8a6fe-17": "val",
+        "syne8a6fe-18": "train",
+        "syne8a6fe-19": "train",
+        "syne8a6fe-20": "test",
+        "syne8a6fe-21": "train",
+        "syne8a6fe-22": "train",
+        "syne8a6fe-23": "test",
+        "syne8a6fe-24": "train",
+        "syne8a6fe-25": "val",
+        "syne8a6fe-26": "train",
+        "syne8a6fe-27": "test",
+        "syne8a6fe-28": "train",
+        "syne8a6fe-29": "train",
+        "syne8a6fe-30": "test",
+        "syne8a6fe-31": "train",
+        "syne8a6fe-32": "train",
+        "syne8a6fe-33": "val",
+        "syne8a6fe-34": "train",
+        "syne8a6fe-35": "train",
+        "syne8a6fe-36": "train",
+        "syne8a6fe-37": "train",
+        "syne8a6fe-38": "val",
+        "syne8a6fe-39": "train"
+      },
+      "components": [
+        [
+          "syne8a6fe-00"
+        ],
+        [
+          "syne8a6fe-01"
+        ],
+        [
+          "syne8a6fe-02"
+        ],
+        [
+          "syne8a6fe-03"
+        ],
+        [
+          "syne8a6fe-04"
+        ],
+        [
+          "syne8a6fe-05"
+        ],
+        [
+          "syne8a6fe-06"
+        ],
+        [
+          "syne8a6fe-07"
+        ],
+        [
+          "syne8a6fe-08"
+        ],
+        [
+          "syne8a6fe-09"
+        ],
+        [
+          "syne8a6fe-10"
+        ],
+        [
+          "syne8a6fe-11"
+        ],
+        [
+          "syne8a6fe-12"
+        ],
+        [
+          "syne8a6fe-13"
+        ],
+        [
+          "syne8a6fe-14"
+        ],
+        [
+          "syne8a6fe-15"
+        ],
+        [
+          "syne8a6fe-16"
+        ],
+        [
+          "syne8a6fe-17"
+        ],
+        [
+          "syne8a6fe-18"
+        ],
+        [
+          "syne8a6fe-19"
+        ],
+        [
+          "syne8a6fe-20"
+        ],
+        [
+          "syne8a6fe-21"
+        ],
+        [
+          "syne8a6fe-22"
+        ],
+        [
+          "syne8a6fe-23"
+        ],
+        [
+          "syne8a6fe-24"
+        ],
+        [
+          "syne8a6fe-25"
+        ],
+        [
+          "syne8a6fe-26"
+        ],
+        [
+          "syne8a6fe-27"
+        ],
+        [
+          "syne8a6fe-28"
+        ],
+        [
+          "syne8a6fe-29"
+        ],
+        [
+          "syne8a6fe-30"
+        ],
+        [
+          "syne8a6fe-31"
+        ],
+        [
+          "syne8a6fe-32"
+        ],
+        [
+          "syne8a6fe-33"
+        ],
+        [
+          "syne8a6fe-34"
+        ],
+        [
+          "syne8a6fe-35"
+        ],
+        [
+          "syne8a6fe-36"
+        ],
+        [
+          "syne8a6fe-37"
+        ],
+        [
+          "syne8a6fe-38"
+        ],
+        [
+          "syne8a6fe-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "syne8a6fe-03": [
+          "acte",
+          "ald",
+          "artt",
+          "ary",
+          "ate",
+          "baks",
+          "bfe",
+          "breures",
+          "bros",
+          "bxg",
+          "chuft",
+          "clin",
+          "coy",
+          "gly",
+          "gus",
+          "iasptus",
+          "ins",
+          "int",
+          "iots",
+          "tim",
+          "tin",
+          "ude",
+          "ust"
+        ],
+        "syne8a6fe-10": [
+          "allere",
+          "bratr",
+          "frn",
+          "mtalner",
+          "otey",
+          "outs",
+          "rde",
+          "rss",
+          "rste",
+          "tbe",
+          "tur",
+          "wrve"
+        ],
+        "syne8a6fe-20": [
+          "bael",
+          "bat",
+          "bed",
+          "bict",
+          "blly",
+          "bol",
+          "bond",
+          "bry",
+          "erm",
+          "fang",
+          "fat",
+          "fly",
+          "grry",
+          "juing",
+          "kea",
+          "lys",
+          "mexx",
+          "moly",
+          "nis"
+        ],
+        "syne8a6fe-23": [
+          "cct",
+          "dal",
+          "edy",
+          "evenhh",
+          "gnn",
+          "hat",
+          "oga",
+          "pain",
+          "plis",
+          "pse",
+          "rel",
+          "rint",
+          "stins",
+          "tea",
+          "tio"
+        ],
+        "syne8a6fe-27": [
+          "afed",
+          "apgus",
+          "bse",
+          "cely",
+          "cont",
+          "cosin",
+          "ely",
+          "ert",
+          "fut",
+          "gns",
+          "guly",
+          "iole",
+          "mor",
+          "ped",
+          "pist",
+          "ple",
+          "pled",
+          "pss",
+          "ticee",
+          "urecon"
+        ],
+        "syne8a6fe-30": [
+          "adoefuste",
+          "bres",
+          "caty",
+          "cco",
+          "madkg",
+          "rory",
+          "veses",
+          "vex"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 2044915010966974907,
+      "sha256": "fd6c104df73ad9bf93e7f82eb2e37e7d955d858c9d332d04074936119372498d"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  },
+  {
+    "partition": 1,
+    "split": {
+      "assignment": {
+        "syncea172-00": "test",
+        "syncea172-01": "val",
+        "syncea172-02": "train",
+        "syncea172-03": "train",
+        "syncea172-04": "test",
+        "syncea172-05": "train",
+        "syncea172-06": "train",
+        "syncea172-07": "train",
+        "syncea172-08": "train",
+        "syncea172-09": "train",
+        "syncea172-10": "train",
+        "syncea172-11": "val",
+        "syncea172-12": "train",
+        "syncea172-13": "val",
+        "syncea172-14": "test",
+        "syncea172-15": "val",
+        "syncea172-16": "train",
+        "syncea172-17": "train",
+        "syncea172-18": "train",
+        "syncea172-19": "train",
+        "syncea172-20": "train",
+        "syncea172-21": "train",
+        "syncea172-22": "train",
+        "syncea172-23": "train",
+        "syncea172-24": "train",
+        "syncea172-25": "train",
+        "syncea172-26": "val",
+        "syncea172-27": "train",
+        "syncea172-28": "train",
+        "syncea172-29": "train",
+        "syncea172-30": "test",
+        "syncea172-31": "train",
+        "syncea172-32": "test",
+        "syncea172-33": "val",
+        "syncea172-34": "train",
+        "syncea172-35": "train",
+        "syncea172-36": "train",
+        "syncea172-37": "train",
+        "syncea172-38": "train",
+        "syncea172-39": "test"
+      },
+      "components": [
+        [
+          "syncea172-00"
+        ],
+        [
+          "syncea172-01"
+        ],
+        [
+          "syncea172-02"
+        ],
+        [
+          "syncea172-03"
+        ],
+        [
+          "syncea172-04"
+        ],
+        [
+          "syncea172-05"
+        ],
+        [
+          "syncea172-06"
+        ],
+        [
+          "syncea172-07"
+        ],
+        [
+          "syncea172-08"
+        ],
+        [
+          "syncea172-09"
+        ],
+        [
+          "syncea172-10"
+        ],
+        [
+          "syncea172-11"
+        ],
+        [
+          "syncea172-12"
+        ],
+        [
+          "syncea172-13"
+        ],
+        [
+          "syncea172-14"
+        ],
+        [
+          "syncea172-15"
+        ],
+        [
+          "syncea172-16"
+        ],
+        [
+          "syncea172-17"
+        ],
+        [
+          "syncea172-18"
+        ],
+        [
+          "syncea172-19"
+        ],
+        [
+          "syncea172-20"
+        ],
+        [
+          "syncea172-21"
+        ],
+        [
+          "syncea172-22"
+        ],
+        [
+          "syncea172-23"
+        ],
+        [
+          "syncea172-24"
+        ],
+        [
+          "syncea172-25"
+        ],
+        [
+          "syncea172-26"
+        ],
+        [
+          "syncea172-27"
+        ],
+        [
+          "syncea172-28"
+        ],
+        [
+          "syncea172-29"
+        ],
+        [
+          "syncea172-30"
+        ],
+        [
+          "syncea172-31"
+        ],
+        [
+          "syncea172-32"
+        ],
+        [
+          "syncea172-33"
+        ],
+        [
+          "syncea172-34"
+        ],
+        [
+          "syncea172-35"
+        ],
+        [
+          "syncea172-36"
+        ],
+        [
+          "syncea172-37"
+        ],
+        [
+          "syncea172-38"
+        ],
+        [
+          "syncea172-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "syncea172-00": [
+          "aded",
+          "als",
+          "cke",
+          "cks",
+          "mpeld",
+          "oul",
+          "rorry",
+          "tine"
+        ],
+        "syncea172-04": [
+          "bure",
+          "ctin",
+          "cus",
+          "dary",
+          "dily",
+          "haly",
+          "laby",
+          "man",
+          "marg",
+          "merns",
+          "min",
+          "mping",
+          "mpr",
+          "oved",
+          "ping",
+          "ply",
+          "ppesd",
+          "prngd",
+          "sion",
+          "sts",
+          "ver",
+          "wow"
+        ],
+        "syncea172-14": [
+          "cce",
+          "creon",
+          "crk",
+          "drin",
+          "eie",
+          "gans",
+          "gng",
+          "gre",
+          "gunse",
+          "iot",
+          "kex",
+          "livad",
+          "sed",
+          "teis",
+          "tot",
+          "ujteron",
+          "veret",
+          "wein"
+        ],
+        "syncea172-30": [
+          "ardong",
+          "dry",
+          "felhon",
+          "frod",
+          "hsy",
+          "lon",
+          "pioy",
+          "raplied",
+          "ule"
+        ],
+        "syncea172-32": [
+          "aor",
+          "bacy",
+          "bel",
+          "bod",
+          "cered",
+          "des",
+          "ert",
+          "esuly",
+          "jong",
+          "mere",
+          "mpl",
+          "onun",
+          "pers",
+          "ppred",
+          "qus",
+          "rid",
+          "rrs",
+          "rtht",
+          "str",
+          "tcng",
+          "tes",
+          "tich"
+        ],
+        "syncea172-39": [
+          "antin",
+          "aptr",
+          "cht",
+          "eaty",
+          "jene",
+          "lat",
+          "lote",
+          "lstes",
+          "ngan",
+          "oss",
+          "pio",
+          "pranst",
+          "rsntoed",
+          "shan",
+          "spat",
+          "wag"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 8357200336574137110,
+      "sha256": "dfdfbce881530c638535ee3ea793187333877e70be44687a25dd0fe88bf845d7"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  },
+  {
+    "partition": 2,
+    "split": {
+      "assignment": {
+        "syna4d169-00": "train",
+        "syna4d169-01": "test",
+        "syna4d169-02": "val",
+        "syna4d169-03": "train",
+        "syna4d169-04": "train",
+        "syna4d169-05": "train",
+        "syna4d169-06": "test",
+        "syna4d169-07": "train",
+        "syna4d169-08": "val",
+        "syna4d169-09": "val",
+        "syna4d169-10": "train",
+        "syna4d169-11": "test",
+        "syna4d169-12": "test",
+        "syna4d169-13": "val",
+        "syna4d169-14": "train",
+        "syna4d169-15": "train",
+        "syna4d169-16": "train",
+        "syna4d169-17": "train",
+        "syna4d169-18": "train",
+        "syna4d169-19": "train",
+        "syna4d169-20": "train",
+        "syna4d169-21": "train",
+        "syna4d169-22": "val",
+        "syna4d169-23": "train",
+        "syna4d169-24": "test",
+        "syna4d169-25": "train",
+        "syna4d169-26": "train",
+        "syna4d169-27": "train",
+        "syna4d169-28": "train",
+        "syna4d169-29": "train",
+        "syna4d169-30": "train",
+        "syna4d169-31": "train",
+        "syna4d169-32": "train",
+        "syna4d169-33": "train",
+        "syna4d169-34": "train",
+        "syna4d169-35": "val",
+        "syna4d169-36": "train",
+        "syna4d169-37": "train",
+        "syna4d169-38": "test",
+        "syna4d169-39": "train"
+      },
+      "components": [
+        [
+          "syna4d169-00"
+        ],
+        [
+          "syna4d169-01"
+        ],
+        [
+          "syna4d169-02"
+        ],
+        [
+          "syna4d169-03"
+        ],
+        [
+          "syna4d169-04"
+        ],
+        [
+          "syna4d169-05"
+        ],
+        [
+          "syna4d169-06"
+        ],
+        [
+          "syna4d169-07"
+        ],
+        [
+          "syna4d169-08"
+        ],
+        [
+          "syna4d169-09"
+        ],
+        [
+          "syna4d169-10"
+        ],
+        [
+          "syna4d169-11"
+        ],
+        [
+          "syna4d169-12"
+        ],
+        [
+          "syna4d169-13"
+        ],
+        [
+          "syna4d169-14"
+        ],
+        [
+          "syna4d169-15"
+        ],
+        [
+          "syna4d169-16"
+        ],
+        [
+          "syna4d169-17"
+        ],
+        [
+          "syna4d169-18"
+        ],
+        [
+          "syna4d169-19"
+        ],
+        [
+          "syna4d169-20"
+        ],
+        [
+          "syna4d169-21"
+        ],
+        [
+          "syna4d169-22"
+        ],
+        [
+          "syna4d169-23"
+        ],
+        [
+          "syna4d169-24"
+        ],
+        [
+          "syna4d169-25"
+        ],
+        [
+          "syna4d169-26"
+        ],
+        [
+          "syna4d169-27"
+        ],
+        [
+          "syna4d169-28"
+        ],
+        [
+          "syna4d169-29"
+        ],
+        [
+          "syna4d169-30"
+        ],
+        [
+          "syna4d169-31"
+        ],
+        [
+          "syna4d169-32"
+        ],
+        [
+          "syna4d169-33"
+        ],
+        [
+          "syna4d169-34"
+        ],
+        [
+          "syna4d169-35"
+        ],
+        [
+          "syna4d169-36"
+        ],
+        [
+          "syna4d169-37"
+        ],
+        [
+          "syna4d169-38"
+        ],
+        [
+          "syna4d169-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "syna4d169-01": [
+          "bay",
+          "bre",
+          "cht",
+          "cok",
+          "fily",
+          "fint",
+          "for",
+          "fty",
+          "hed",
+          "hid",
+          "jal",
+          "jivel",
+          "jorts",
+          "thed",
+          "theds",
+          "tig",
+          "tss",
+          "tst"
+        ],
+        "syna4d169-06": [
+          "bats",
+          "bend",
+          "clat",
+          "crd",
+          "edes",
+          "fat",
+          "lyl",
+          "med",
+          "mued",
+          "penrbat",
+          "rded",
+          "ric",
+          "vis",
+          "wee"
+        ],
+        "syna4d169-11": [
+          "bedes",
+          "chin",
+          "chit",
+          "cope",
+          "criss",
+          "easte",
+          "ing",
+          "ldre",
+          "ort",
+          "rde",
+          "sedes",
+          "shich",
+          "ssus"
+        ],
+        "syna4d169-12": [
+          "ans",
+          "bal",
+          "dsind",
+          "edeae",
+          "ent",
+          "ong",
+          "pate",
+          "pit",
+          "plea",
+          "sic",
+          "sog"
+        ],
+        "syna4d169-24": [
+          "apa",
+          "brly",
+          "ens",
+          "fout",
+          "igh",
+          "ine",
+          "jont",
+          "lerie",
+          "malen",
+          "mes",
+          "moaly",
+          "ply",
+          "ptrs",
+          "seas",
+          "sint",
+          "siss",
+          "sst",
+          "sung",
+          "tio",
+          "tod",
+          "try",
+          "vely",
+          "veng"
+        ],
+        "syna4d169-38": [
+          "avel",
+          "eha",
+          "hive",
+          "htit",
+          "lains",
+          "pats",
+          "ropl",
+          "seg",
+          "tay",
+          "ual"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 8176817895690496477,
+      "sha256": "1300ff9b6c3c07c2db692866e7710e8f6a845117eb41a718d01edc497581819b"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  },
+  {
+    "partition": 3,
+    "split": {
+      "assignment": {
+        "syn5cccdd-00": "train",
+        "syn5cccdd-01": "train",
+        "syn5cccdd-02": "train",
+        "syn5cccdd-03": "train",
+        "syn5cccdd-04": "test",
+        "syn5cccdd-05": "train",
+        "syn5cccdd-06": "test",
+        "syn5cccdd-07": "train",
+        "syn5cccdd-08": "val",
+        "syn5cccdd-09": "val",
+        "syn5cccdd-10": "train",
+        "syn5cccdd-11": "train",
+        "syn5cccdd-12": "train",
+        "syn5cccdd-13": "val",
+        "syn5cccdd-14": "train",
+        "syn5cccdd-15": "train",
+        "syn5cccdd-16": "train",
+        "syn5cccdd-17": "train",
+        "syn5cccdd-18": "train",
+        "syn5cccdd-19": "train",
+        "syn5cccdd-20": "train",
+        "syn5cccdd-21": "train",
+        "syn5cccdd-22": "train",
+        "syn5cccdd-23": "train",
+        "syn5cccdd-24": "test",
+        "syn5cccdd-25": "train",
+        "syn5cccdd-26": "test",
+        "syn5cccdd-27": "train",
+        "syn5cccdd-28": "train",
+        "syn5cccdd-29": "val",
+        "syn5cccdd-30": "train",
+        "syn5cccdd-31": "train",
+        "syn5cccdd-32": "val",
+        "syn5cccdd-33": "val",
+        "syn5cccdd-34": "test",
+        "syn5cccdd-35": "train",
+        "syn5cccdd-36": "train",
+        "syn5cccdd-37": "train",
+        "syn5cccdd-38": "test",
+        "syn5cccdd-39": "train"
+      },
+      "components": [
+        [
+          "syn5cccdd-00"
+        ],
+        [
+          "syn5cccdd-01"
+        ],
+        [
+          "syn5cccdd-02"
+        ],
+        [
+          "syn5cccdd-03"
+        ],
+        [
+          "syn5cccdd-04"
+        ],
+        [
+          "syn5cccdd-05"
+        ],
+        [
+          "syn5cccdd-06"
+        ],
+        [
+          "syn5cccdd-07"
+        ],
+        [
+          "syn5cccdd-08"
+        ],
+        [
+          "syn5cccdd-09"
+        ],
+        [
+          "syn5cccdd-10"
+        ],
+        [
+          "syn5cccdd-11"
+        ],
+        [
+          "syn5cccdd-12"
+        ],
+        [
+          "syn5cccdd-13"
+        ],
+        [
+          "syn5cccdd-14"
+        ],
+        [
+          "syn5cccdd-15"
+        ],
+        [
+          "syn5cccdd-16"
+        ],
+        [
+          "syn5cccdd-17"
+        ],
+        [
+          "syn5cccdd-18"
+        ],
+        [
+          "syn5cccdd-19"
+        ],
+        [
+          "syn5cccdd-20"
+        ],
+        [
+          "syn5cccdd-21"
+        ],
+        [
+          "syn5cccdd-22"
+        ],
+        [
+          "syn5cccdd-23"
+        ],
+        [
+          "syn5cccdd-24"
+        ],
+        [
+          "syn5cccdd-25"
+        ],
+        [
+          "syn5cccdd-26"
+        ],
+        [
+          "syn5cccdd-27"
+        ],
+        [
+          "syn5cccdd-28"
+        ],
+        [
+          "syn5cccdd-29"
+        ],
+        [
+          "syn5cccdd-30"
+        ],
+        [
+          "syn5cccdd-31"
+        ],
+        [
+          "syn5cccdd-32"
+        ],
+        [
+          "syn5cccdd-33"
+        ],
+        [
+          "syn5cccdd-34"
+        ],
+        [
+          "syn5cccdd-35"
+        ],
+        [
+          "syn5cccdd-36"
+        ],
+        [
+          "syn5cccdd-37"
+        ],
+        [
+          "syn5cccdd-38"
+        ],
+        [
+          "syn5cccdd-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "syn5cccdd-04": [
+          "apan",
+          "ass",
+          "cant",
+          "cion",
+          "cre",
+          "dict",
+          "inin",
+          "lang",
+          "pes",
+          "pet",
+          "pus",
+          "rads",
+          "raped",
+          "secte",
+          "sug",
+          "swnd",
+          "teed"
+        ],
+        "syn5cccdd-06": [
+          "ber",
+          "bust",
+          "cengaip",
+          "cess",
+          "ctis",
+          "dely",
+          "fin",
+          "hes",
+          "lin",
+          "mes",
+          "min",
+          "oly",
+          "rinen",
+          "sit",
+          "tay"
+        ],
+        "syn5cccdd-24": [
+          "ace",
+          "adg",
+          "aind",
+          "aing",
+          "alt",
+          "calon",
+          "ccoteal",
+          "heg",
+          "hon",
+          "hys",
+          "ilin",
+          "lal",
+          "lil",
+          "lll",
+          "ngue",
+          "ron",
+          "rss",
+          "rsst",
+          "rtry",
+          "sedec",
+          "tat",
+          "tatin",
+          "tianes",
+          "trd",
+          "tros",
+          "wed",
+          "wes",
+          "wile",
+          "wis",
+          "wns",
+          "wnt"
+        ],
+        "syn5cccdd-26": [
+          "boned",
+          "cans",
+          "che",
+          "cour",
+          "cray",
+          "crre",
+          "cveliy",
+          "epe",
+          "fes",
+          "fion",
+          "mag",
+          "mated",
+          "prek",
+          "scog",
+          "sind",
+          "ued",
+          "weas"
+        ],
+        "syn5cccdd-34": [
+          "aipbee",
+          "dos",
+          "erom",
+          "fidec",
+          "foves",
+          "int",
+          "july",
+          "lie",
+          "lllt",
+          "lomed",
+          "lyon",
+          "mpeks",
+          "oml",
+          "pply",
+          "rant"
+        ],
+        "syn5cccdd-38": [
+          "cepy",
+          "crer",
+          "deiobs",
+          "gin",
+          "lam",
+          "manst",
+          "met",
+          "ory",
+          "poren",
+          "port",
+          "rlbly",
+          "rmin",
+          "tely",
+          "uly"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 7444821745794216477,
+      "sha256": "a10b79113b71bbc19511d49d92810d21b3a7d6034f89422f0f033fadebe97f0f"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  },
+  {
+    "partition": 4,
+    "split": {
+      "assignment": {
+        "syndeef62-00": "val",
+        "syndeef62-01": "train",
+        "syndeef62-02": "train",
+        "syndeef62-03": "test",
+        "syndeef62-04": "train",
+        "syndeef62-05": "train",
+        "syndeef62-06": "train",
+        "syndeef62-07": "train",
+        "syndeef62-08": "test",
+        "syndeef62-09": "train",
+        "syndeef62-10": "train",
+        "syndeef62-11": "train",
+        "syndeef62-12": "train",
+        "syndeef62-13": "train",
+        "syndeef62-14": "train",
+        "syndeef62-15": "train",
+        "syndeef62-16": "train",
+        "syndeef62-17": "train",
+        "syndeef62-18": "train",
+        "syndeef62-19": "train",
+        "syndeef62-20": "train",
+        "syndeef62-21": "test",
+        "syndeef62-22": "test",
+        "syndeef62-23": "val",
+        "syndeef62-24": "train",
+        "syndeef62-25": "test",
+        "syndeef62-26": "train",
+        "syndeef62-27": "train",
+        "syndeef62-28": "train",
+        "syndeef62-29": "test",
+        "syndeef62-30": "train",
+        "syndeef62-31": "val",
+        "syndeef62-32": "val",
+        "syndeef62-33": "train",
+        "syndeef62-34": "train",
+        "syndeef62-35": "train",
+        "syndeef62-36": "val",
+        "syndeef62-37": "train",
+        "syndeef62-38": "train",
+        "syndeef62-39": "val"
+      },
+      "components": [
+        [
+          "syndeef62-00"
+        ],
+        [
+          "syndeef62-01"
+        ],
+        [
+          "syndeef62-02"
+        ],
+        [
+          "syndeef62-03"
+        ],
+        [
+          "syndeef62-04"
+        ],
+        [
+          "syndeef62-05"
+        ],
+        [
+          "syndeef62-06"
+        ],
+        [
+          "syndeef62-07"
+        ],
+        [
+          "syndeef62-08"
+        ],
+        [
+          "syndeef62-09"
+        ],
+        [
+          "syndeef62-10"
+        ],
+        [
+          "syndeef62-11"
+        ],
+        [
+          "syndeef62-12"
+        ],
+        [
+          "syndeef62-13"
+        ],
+        [
+          "syndeef62-14"
+        ],
+        [
+          "syndeef62-15"
+        ],
+        [
+          "syndeef62-16"
+        ],
+        [
+          "syndeef62-17"
+        ],
+        [
+          "syndeef62-18"
+        ],
+        [
+          "syndeef62-19"
+        ],
+        [
+          "syndeef62-20"
+        ],
+        [
+          "syndeef62-21"
+        ],
+        [
+          "syndeef62-22"
+        ],
+        [
+          "syndeef62-23"
+        ],
+        [
+          "syndeef62-24"
+        ],
+        [
+          "syndeef62-25"
+        ],
+        [
+          "syndeef62-26"
+        ],
+        [
+          "syndeef62-27"
+        ],
+        [
+          "syndeef62-28"
+        ],
+        [
+          "syndeef62-29"
+        ],
+        [
+          "syndeef62-30"
+        ],
+        [
+          "syndeef62-31"
+        ],
+        [
+          "syndeef62-32"
+        ],
+        [
+          "syndeef62-33"
+        ],
+        [
+          "syndeef62-34"
+        ],
+        [
+          "syndeef62-35"
+        ],
+        [
+          "syndeef62-36"
+        ],
+        [
+          "syndeef62-37"
+        ],
+        [
+          "syndeef62-38"
+        ],
+        [
+          "syndeef62-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "syndeef62-03": [
+          "anad",
+          "ate",
+          "aton",
+          "bon",
+          "cansn",
+          "cnoon",
+          "dis",
+          "hes",
+          "hisce",
+          "pat",
+          "ppr",
+          "pres",
+          "rced",
+          "ren",
+          "rin",
+          "ssn",
+          "tut"
+        ],
+        "syndeef62-08": [
+          "bea",
+          "bme",
+          "cil",
+          "isict",
+          "jeve",
+          "jong",
+          "jum",
+          "mung",
+          "nset",
+          "otil",
+          "pans",
+          "pay",
+          "perlrow",
+          "plze",
+          "pown",
+          "shese",
+          "ung",
+          "wes",
+          "wse"
+        ],
+        "syndeef62-21": [
+          "aret",
+          "beil",
+          "bst",
+          "cak",
+          "cope",
+          "cor",
+          "derd",
+          "ghnd",
+          "hetn",
+          "iens",
+          "mast",
+          "mind",
+          "peer",
+          "rely",
+          "rmad",
+          "stey",
+          "tacy",
+          "tak",
+          "tat",
+          "tel",
+          "tin",
+          "trct",
+          "tst",
+          "tur",
+          "vedno",
+          "ver",
+          "vize"
+        ],
+        "syndeef62-22": [
+          "acy",
+          "acynni",
+          "aind",
+          "alo",
+          "arint",
+          "bje",
+          "cded",
+          "drn",
+          "home",
+          "lenr",
+          "lere",
+          "llp",
+          "lon",
+          "med",
+          "mera",
+          "mox",
+          "nniles",
+          "pent",
+          "pente",
+          "pro",
+          "ved"
+        ],
+        "syndeef62-25": [
+          "bwn",
+          "cared",
+          "eace",
+          "gestye",
+          "gong",
+          "onte",
+          "pimat",
+          "sprs",
+          "sted",
+          "stk",
+          "stx",
+          "tet",
+          "vor"
+        ],
+        "syndeef62-29": [
+          "biernt",
+          "cun",
+          "darea",
+          "edis",
+          "eris",
+          "riiss",
+          "rout",
+          "sar",
+          "ssse"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 6156592698692248658,
+      "sha256": "33d465166eb3ce42c30e2b1ef46cc7dea7c0e590c7db289d1cb3fda739afeb56"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  },
+  {
+    "partition": 5,
+    "split": {
+      "assignment": {
+        "syndd4897-00": "val",
+        "syndd4897-01": "train",
+        "syndd4897-02": "train",
+        "syndd4897-03": "train",
+        "syndd4897-04": "val",
+        "syndd4897-05": "train",
+        "syndd4897-06": "train",
+        "syndd4897-07": "train",
+        "syndd4897-08": "train",
+        "syndd4897-09": "train",
+        "syndd4897-10": "val",
+        "syndd4897-11": "val",
+        "syndd4897-12": "train",
+        "syndd4897-13": "test",
+        "syndd4897-14": "train",
+        "syndd4897-15": "train",
+        "syndd4897-16": "test",
+        "syndd4897-17": "train",
+        "syndd4897-18": "train",
+        "syndd4897-19": "train",
+        "syndd4897-20": "train",
+        "syndd4897-21": "train",
+        "syndd4897-22": "test",
+        "syndd4897-23": "train",
+        "syndd4897-24": "train",
+        "syndd4897-25": "test",
+        "syndd4897-26": "train",
+        "syndd4897-27": "test",
+        "syndd4897-28": "train",
+        "syndd4897-29": "train",
+        "syndd4897-30": "train",
+        "syndd4897-31": "test",
+        "syndd4897-32": "train",
+        "syndd4897-33": "train",
+        "syndd4897-34": "val",
+        "syndd4897-35": "train",
+        "syndd4897-36": "val",
+        "syndd4897-37": "train",
+        "syndd4897-38": "train",
+        "syndd4897-39": "train"
+      },
+      "components": [
+        [
+          "syndd4897-00"
+        ],
+        [
+          "syndd4897-01"
+        ],
+        [
+          "syndd4897-02"
+        ],
+        [
+          "syndd4897-03"
+        ],
+        [
+          "syndd4897-04"
+        ],
+        [
+          "syndd4897-05"
+        ],
+        [
+          "syndd4897-06"
+        ],
+        [
+          "syndd4897-07"
+        ],
+        [
+          "syndd4897-08"
+        ],
+        [
+          "syndd4897-09"
+        ],
+        [
+          "syndd4897-10"
+        ],
+        [
+          "syndd4897-11"
+        ],
+        [
+          "syndd4897-12"
+        ],
+        [
+          "syndd4897-13"
+        ],
+        [
+          "syndd4897-14"
+        ],
+        [
+          "syndd4897-15"
+        ],
+        [
+          "syndd4897-16"
+        ],
+        [
+          "syndd4897-17"
+        ],
+        [
+          "syndd4897-18"
+        ],
+        [
+          "syndd4897-19"
+        ],
+        [
+          "syndd4897-20"
+        ],
+        [
+          "syndd4897-21"
+        ],
+        [
+          "syndd4897-22"
+        ],
+        [
+          "syndd4897-23"
+        ],
+        [
+          "syndd4897-24"
+        ],
+        [
+          "syndd4897-25"
+        ],
+        [
+          "syndd4897-26"
+        ],
+        [
+          "syndd4897-27"
+        ],
+        [
+          "syndd4897-28"
+        ],
+        [
+          "syndd4897-29"
+        ],
+        [
+          "syndd4897-30"
+        ],
+        [
+          "syndd4897-31"
+        ],
+        [
+          "syndd4897-32"
+        ],
+        [
+          "syndd4897-33"
+        ],
+        [
+          "syndd4897-34"
+        ],
+        [
+          "syndd4897-35"
+        ],
+        [
+          "syndd4897-36"
+        ],
+        [
+          "syndd4897-37"
+        ],
+        [
+          "syndd4897-38"
+        ],
+        [
+          "syndd4897-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "syndd4897-13": [
+          "cad",
+          "cres",
+          "der",
+          "djus",
+          "ery",
+          "glen",
+          "goy",
+          "ict",
+          "pen",
+          "pitmeing",
+          "prese",
+          "sars",
+          "sen",
+          "shat",
+          "sis",
+          "sten",
+          "steves",
+          "tst",
+          "wewas",
+          "wole"
+        ],
+        "syndd4897-16": [
+          "ack",
+          "eat",
+          "egred",
+          "ehit",
+          "enn",
+          "ernig",
+          "fed",
+          "ged",
+          "get",
+          "gost",
+          "mans",
+          "senye",
+          "ten",
+          "tily",
+          "tins"
+        ],
+        "syndd4897-22": [
+          "atzy",
+          "cores",
+          "dered",
+          "dern",
+          "exe",
+          "faly",
+          "far",
+          "fing",
+          "ingm",
+          "kes",
+          "man",
+          "onasp",
+          "pong",
+          "ril"
+        ],
+        "syndd4897-25": [
+          "ais",
+          "atit",
+          "chty",
+          "cken",
+          "crt",
+          "degld",
+          "duty",
+          "hagn",
+          "hion",
+          "his",
+          "mend",
+          "mond",
+          "rend",
+          "resl",
+          "sist",
+          "veded",
+          "via",
+          "way",
+          "wes",
+          "wnest"
+        ],
+        "syndd4897-27": [
+          "aten",
+          "chit",
+          "ckly",
+          "ctesty",
+          "dio",
+          "fens",
+          "fine",
+          "ftes",
+          "icod",
+          "inco",
+          "jade",
+          "jag",
+          "joc",
+          "jod",
+          "oct",
+          "ook",
+          "pruly",
+          "sho",
+          "tut",
+          "vel",
+          "was",
+          "wid"
+        ],
+        "syndd4897-31": [
+          "alt",
+          "cas",
+          "cat",
+          "cate",
+          "chk",
+          "coden",
+          "cor",
+          "cut",
+          "jge",
+          "mealy",
+          "yry"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 2477844433971539106,
+      "sha256": "074ccea4d70727a3729a425539f9feded4c21b3ad1de263d274234a3569d7785"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  },
+  {
+    "partition": 6,
+    "split": {
+      "assignment": {
+        "syn039ffa-00": "train",
+        "syn039ffa-01": "train",
+        "syn039ffa-02": "train",
+        "syn039ffa-03": "train",
+        "syn039ffa-04": "train",
+        "syn039ffa-05": "val",
+        "syn039ffa-06": "test",
+        "syn039ffa-07": "train",
+        "syn039ffa-08": "train",
+        "syn039ffa-09": "train",
+        "syn039ffa-10": "train",
+        "syn039ffa-11": "train",
+        "syn039ffa-12": "val",
+        "syn039ffa-13": "val",
+        "syn039ffa-14": "train",
+        "syn039ffa-15": "train",
+        "syn039ffa-16": "val",
+        "syn039ffa-17": "test",
+        "syn039ffa-18": "test",
+        "syn039ffa-19": "train",
+        "syn039ffa-20": "test",
+        "syn039ffa-21": "test",
+        "syn039ffa-22": "train",
+        "syn039ffa-23": "train",
+        "syn039ffa-24": "train",
+        "syn039ffa-25": "train",
+        "syn039ffa-26": "train",
+        "syn039ffa-27": "train",
+        "syn039ffa-28": "test",
+        "syn039ffa-29": "val",
+        "syn039ffa-30": "train",
+        "syn039ffa-31": "train",
+        "syn039ffa-32": "train",
+        "syn039ffa-33": "train",
+        "syn039ffa-34": "train",
+        "syn039ffa-35": "train",
+        "syn039ffa-36": "train",
+        "syn039ffa-37": "train",
+        "syn039ffa-38": "val",
+        "syn039ffa-39": "train"
+      },
+      "components": [
+        [
+          "syn039ffa-00"
+        ],
+        [
+          "syn039ffa-01"
+        ],
+        [
+          "syn039ffa-02"
+        ],
+        [
+          "syn039ffa-03"
+        ],
+        [
+          "syn039ffa-04"
+        ],
+        [
+          "syn039ffa-05"
+        ],
+        [
+          "syn039ffa-06"
+        ],
+        [
+          "syn039ffa-07"
+        ],
+        [
+          "syn039ffa-08"
+        ],
+        [
+          "syn039ffa-09"
+        ],
+        [
+          "syn039ffa-10"
+        ],
+        [
+          "syn039ffa-11"
+        ],
+        [
+          "syn039ffa-12"
+        ],
+        [
+          "syn039ffa-13"
+        ],
+        [
+          "syn039ffa-14"
+        ],
+        [
+          "syn039ffa-15"
+        ],
+        [
+          "syn039ffa-16"
+        ],
+        [
+          "syn039ffa-17"
+        ],
+        [
+          "syn039ffa-18"
+        ],
+        [
+          "syn039ffa-19"
+        ],
+        [
+          "syn039ffa-20"
+        ],
+        [
+          "syn039ffa-21"
+        ],
+        [
+          "syn039ffa-22"
+        ],
+        [
+          "syn039ffa-23"
+        ],
+        [
+          "syn039ffa-24"
+        ],
+        [
+          "syn039ffa-25"
+        ],
+        [
+          "syn039ffa-26"
+        ],
+        [
+          "syn039ffa-27"
+        ],
+        [
+          "syn039ffa-28"
+        ],
+        [
+          "syn039ffa-29"
+        ],
+        [
+          "syn039ffa-30"
+        ],
+        [
+          "syn039ffa-31"
+        ],
+        [
+          "syn039ffa-32"
+        ],
+        [
+          "syn039ffa-33"
+        ],
+        [
+          "syn039ffa-34"
+        ],
+        [
+          "syn039ffa-35"
+        ],
+        [
+          "syn039ffa-36"
+        ],
+        [
+          "syn039ffa-37"
+        ],
+        [
+          "syn039ffa-38"
+        ],
+        [
+          "syn039ffa-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "syn039ffa-06": [
+          "ats",
+          "bond",
+          "caine",
+          "cin",
+          "crt",
+          "ding",
+          "fle",
+          "incgrnd",
+          "jan",
+          "ntin",
+          "one",
+          "phin",
+          "pos",
+          "ppers",
+          "pran",
+          "she",
+          "ule",
+          "wic"
+        ],
+        "syn039ffa-17": [
+          "ack",
+          "brs",
+          "cauy",
+          "che",
+          "fie",
+          "fode",
+          "garsy",
+          "gef",
+          "hans",
+          "marire",
+          "may",
+          "ncgrtas",
+          "ssie"
+        ],
+        "syn039ffa-18": [
+          "aep",
+          "ank",
+          "cax",
+          "chonay",
+          "crit",
+          "eay",
+          "este",
+          "lated",
+          "lay",
+          "mmat",
+          "mouser",
+          "mpes",
+          "mqs",
+          "pant",
+          "par",
+          "rong",
+          "rsa",
+          "sel",
+          "tef",
+          "ucrs",
+          "uer",
+          "wna"
+        ],
+        "syn039ffa-20": [
+          "alle",
+          "ety",
+          "ior",
+          "oon",
+          "qun",
+          "rag",
+          "rit",
+          "rkers",
+          "rkid",
+          "tit"
+        ],
+        "syn039ffa-21": [
+          "arag",
+          "artt",
+          "bard",
+          "cig",
+          "gid",
+          "hnse",
+          "real",
+          "suss",
+          "tine"
+        ],
+        "syn039ffa-28": [
+          "anon",
+          "avy",
+          "car",
+          "dare",
+          "far",
+          "gate",
+          "ite",
+          "lans",
+          "lell",
+          "lury",
+          "men",
+          "mer",
+          "mks",
+          "mune",
+          "nne",
+          "pan",
+          "pret",
+          "pun",
+          "subd",
+          "sue",
+          "sun"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 8615923799973629907,
+      "sha256": "218d9aca102be8e12a2dd8add8059cfcc499875541cc90eca5c91b325f0f5474"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  },
+  {
+    "partition": 7,
+    "split": {
+      "assignment": {
+        "syn26c6d5-00": "train",
+        "syn26c6d5-01": "test",
+        "syn26c6d5-02": "train",
+        "syn26c6d5-03": "test",
+        "syn26c6d5-04": "val",
+        "syn26c6d5-05": "train",
+        "syn26c6d5-06": "test",
+        "syn26c6d5-07": "val",
+        "syn26c6d5-08": "val",
+        "syn26c6d5-09": "train",
+        "syn26c6d5-10": "val",
+        "syn26c6d5-11": "train",
+        "syn26c6d5-12": "train",
+        "syn26c6d5-13": "train",
+        "syn26c6d5-14": "train",
+        "syn26c6d5-15": "train",
+        "syn26c6d5-16": "train",
+        "syn26c6d5-17": "val",
+        "syn26c6d5-18": "test",
+        "syn26c6d5-19": "train",
+        "syn26c6d5-20": "train",
+        "syn26c6d5-21": "test",
+        "syn26c6d5-22": "train",
+        "syn26c6d5-23": "train",
+        "syn26c6d5-24": "train",
+        "syn26c6d5-25": "train",
+        "syn26c6d5-26": "train",
+        "syn26c6d5-27": "train",
+        "syn26c6d5-28": "train",
+        "syn26c6d5-29": "train",
+        "syn26c6d5-30": "train",
+        "syn26c6d5-31": "train",
+        "syn26c6d5-32": "val",
+        "syn26c6d5-33": "test",
+        "syn26c6d5-34": "train",
+        "syn26c6d5-35": "train",
+        "syn26c6d5-36": "train",
+        "syn26c6d5-37": "train",
+        "syn26c6d5-38": "train",
+        "syn26c6d5-39": "train"
+      },
+      "components": [
+        [
+          "syn26c6d5-00"
+        ],
+        [
+          "syn26c6d5-01"
+        ],
+        [
+          "syn26c6d5-02"
+        ],
+        [
+          "syn26c6d5-03"
+        ],
+        [
+          "syn26c6d5-04"
+        ],
+        [
+          "syn26c6d5-05"
+        ],
+        [
+          "syn26c6d5-06"
+        ],
+        [
+          "syn26c6d5-07"
+        ],
+        [
+          "syn26c6d5-08"
+        ],
+        [
+          "syn26c6d5-09"
+        ],
+        [
+          "syn26c6d5-10"
+        ],
+        [
+          "syn26c6d5-11"
+        ],
+        [
+          "syn26c6d5-12"
+        ],
+        [
+          "syn26c6d5-13"
+        ],
+        [
+          "syn26c6d5-14"
+        ],
+        [
+          "syn26c6d5-15"
+        ],
+        [
+          "syn26c6d5-16"
+        ],
+        [
+          "syn26c6d5-17"
+        ],
+        [
+          "syn26c6d5-18"
+        ],
+        [
+          "syn26c6d5-19"
+        ],
+        [
+          "syn26c6d5-20"
+        ],
+        [
+          "syn26c6d5-21"
+        ],
+        [
+          "syn26c6d5-22"
+        ],
+        [
+          "syn26c6d5-23"
+        ],
+        [
+          "syn26c6d5-24"
+        ],
+        [
+          "syn26c6d5-25"
+        ],
+        [
+          "syn26c6d5-26"
+        ],
+        [
+          "syn26c6d5-27"
+        ],
+        [
+          "syn26c6d5-28"
+        ],
+        [
+          "syn26c6d5-29"
+        ],
+        [
+          "syn26c6d5-30"
+        ],
+        [
+          "syn26c6d5-31"
+        ],
+        [
+          "syn26c6d5-32"
+        ],
+        [
+          "syn26c6d5-33"
+        ],
+        [
+          "syn26c6d5-34"
+        ],
+        [
+          "syn26c6d5-35"
+        ],
+        [
+          "syn26c6d5-36"
+        ],
+        [
+          "syn26c6d5-37"
+        ],
+        [
+          "syn26c6d5-38"
+        ],
+        [
+          "syn26c6d5-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "syn26c6d5-01": [
+          "azer",
+          "cks",
+          "ded",
+          "done",
+          "har",
+          "htw",
+          "mur",
+          "rers",
+          "rons",
+          "rwr",
+          "sery",
+          "taz",
+          "tilt",
+          "veps",
+          "ving",
+          "wal"
+        ],
+        "syn26c6d5-03": [
+          "case",
+          "centd",
+          "cer",
+          "coted",
+          "fin",
+          "fomal",
+          "ocy",
+          "veraabo"
+        ],
+        "syn26c6d5-06": [
+          "ame",
+          "bean",
+          "bus",
+          "cak",
+          "chy",
+          "corl",
+          "cye",
+          "for",
+          "hal",
+          "her",
+          "hie",
+          "led",
+          "lert",
+          "lthy",
+          "lts",
+          "man",
+          "mar",
+          "nte",
+          "pea",
+          "perin",
+          "pon",
+          "poted",
+          "pra",
+          "rie",
+          "sta",
+          "ste",
+          "sth",
+          "stse",
+          "vede",
+          "ver"
+        ],
+        "syn26c6d5-18": [
+          "ben",
+          "ble",
+          "brr",
+          "bud",
+          "bxy",
+          "bze",
+          "cqang",
+          "eer",
+          "enn",
+          "fan",
+          "fore",
+          "hod",
+          "meeg",
+          "roy",
+          "rys",
+          "sue"
+        ],
+        "syn26c6d5-21": [
+          "atrs",
+          "cens",
+          "cher",
+          "cone",
+          "conhwes",
+          "cons",
+          "coun",
+          "fond",
+          "hil",
+          "hrel",
+          "htint",
+          "leoilgs",
+          "montes",
+          "ont",
+          "ooy",
+          "org",
+          "othe",
+          "pay",
+          "per",
+          "rind",
+          "sens",
+          "terdirt"
+        ],
+        "syn26c6d5-33": [
+          "abohid",
+          "agir",
+          "agred",
+          "aig",
+          "cchag",
+          "cha",
+          "fid",
+          "fon",
+          "fot",
+          "hate",
+          "hore",
+          "hrs",
+          "lfon",
+          "pply",
+          "print",
+          "prir",
+          "rde",
+          "rered",
+          "ris"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 1157498020989539498,
+      "sha256": "d53d3cbefa85e3ca5b552679d0a319f2a2986448d4ecc41601f79c9bbaaf4038"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  },
+  {
+    "partition": 8,
+    "split": {
+      "assignment": {
+        "syna7559a-00": "val",
+        "syna7559a-01": "train",
+        "syna7559a-02": "train",
+        "syna7559a-03": "train",
+        "syna7559a-04": "train",
+        "syna7559a-05": "train",
+        "syna7559a-06": "train",
+        "syna7559a-07": "train",
+        "syna7559a-08": "val",
+        "syna7559a-09": "train",
+        "syna7559a-10": "test",
+        "syna7559a-11": "train",
+        "syna7559a-12": "train",
+        "syna7559a-13": "train",
+        "syna7559a-14": "val",
+        "syna7559a-15": "test",
+        "syna7559a-16": "train",
+        "syna7559a-17": "train",
+        "syna7559a-18": "train",
+        "syna7559a-19": "train",
+        "syna7559a-20": "val",
+        "syna7559a-21": "train",
+        "syna7559a-22": "val",
+        "syna7559a-23": "train",
+        "syna7559a-24": "train",
+        "syna7559a-25": "train",
+        "syna7559a-26": "train",
+        "syna7559a-27": "train",
+        "syna7559a-28": "test",
+        "syna7559a-29": "test",
+        "syna7559a-30": "train",
+        "syna7559a-31": "train",
+        "syna7559a-32": "train",
+        "syna7559a-33": "test",
+        "syna7559a-34": "val",
+        "syna7559a-35": "test",
+        "syna7559a-36": "train",
+        "syna7559a-37": "train",
+        "syna7559a-38": "train",
+        "syna7559a-39": "train"
+      },
+      "components": [
+        [
+          "syna7559a-00"
+        ],
+        [
+          "syna7559a-01"
+        ],
+        [
+          "syna7559a-02"
+        ],
+        [
+          "syna7559a-03"
+        ],
+        [
+          "syna7559a-04"
+        ],
+        [
+          "syna7559a-05"
+        ],
+        [
+          "syna7559a-06"
+        ],
+        [
+          "syna7559a-07"
+        ],
+        [
+          "syna7559a-08"
+        ],
+        [
+          "syna7559a-09"
+        ],
+        [
+          "syna7559a-10"
+        ],
+        [
+          "syna7559a-11"
+        ],
+        [
+          "syna7559a-12"
+        ],
+        [
+          "syna7559a-13"
+        ],
+        [
+          "syna7559a-14"
+        ],
+        [
+          "syna7559a-15"
+        ],
+        [
+          "syna7559a-16"
+        ],
+        [
+          "syna7559a-17"
+        ],
+        [
+          "syna7559a-18"
+        ],
+        [
+          "syna7559a-19"
+        ],
+        [
+          "syna7559a-20"
+        ],
+        [
+          "syna7559a-21"
+        ],
+        [
+          "syna7559a-22"
+        ],
+        [
+          "syna7559a-23"
+        ],
+        [
+          "syna7559a-24"
+        ],
+        [
+          "syna7559a-25"
+        ],
+        [
+          "syna7559a-26"
+        ],
+        [
+          "syna7559a-27"
+        ],
+        [
+          "syna7559a-28"
+        ],
+        [
+          "syna7559a-29"
+        ],
+        [
+          "syna7559a-30"
+        ],
+        [
+          "syna7559a-31"
+        ],
+        [
+          "syna7559a-32"
+        ],
+        [
+          "syna7559a-33"
+        ],
+        [
+          "syna7559a-34"
+        ],
+        [
+          "syna7559a-35"
+        ],
+        [
+          "syna7559a-36"
+        ],
+        [
+          "syna7559a-37"
+        ],
+        [
+          "syna7559a-38"
+        ],
+        [
+          "syna7559a-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "syna7559a-10": [
+          "bomin",
+          "cereing",
+          "diney",
+          "enut",
+          "farm",
+          "ger",
+          "grs",
+          "hin",
+          "inns",
+          "isen",
+          "iss",
+          "mpa",
+          "ngin",
+          "pag",
+          "prs",
+          "rst",
+          "rtid",
+          "ses"
+        ],
+        "syna7559a-15": [
+          "ang",
+          "anin",
+          "ass",
+          "aun",
+          "aut",
+          "bin",
+          "digbter",
+          "esl",
+          "hores",
+          "itit",
+          "jes",
+          "lencl",
+          "mas",
+          "minn",
+          "mioy",
+          "plin",
+          "pry",
+          "sissn",
+          "slas",
+          "wema",
+          "wid"
+        ],
+        "syna7559a-28": [
+          "bre",
+          "chou",
+          "cintnc",
+          "cirir",
+          "dds",
+          "doone",
+          "dor",
+          "ghong",
+          "mune",
+          "ons",
+          "orhin",
+          "scr",
+          "stes",
+          "vikes",
+          "war",
+          "wess",
+          "whans",
+          "wie"
+        ],
+        "syna7559a-29": [
+          "btid",
+          "cing",
+          "cut",
+          "fus",
+          "gghed",
+          "hery",
+          "ling",
+          "mand",
+          "paks",
+          "pon",
+          "prem",
+          "pun",
+          "sat"
+        ],
+        "syna7559a-33": [
+          "ats",
+          "divin",
+          "dote",
+          "drng",
+          "elin",
+          "lers",
+          "lus",
+          "peme",
+          "sca",
+          "seres",
+          "them",
+          "tsen",
+          "tthe"
+        ],
+        "syna7559a-35": [
+          "ane",
+          "atsigbt",
+          "chene",
+          "chin",
+          "cuns",
+          "fies",
+          "fmner",
+          "gove",
+          "hndy",
+          "hnt",
+          "maves",
+          "povet",
+          "ppr",
+          "rer",
+          "rerf",
+          "tes",
+          "trte"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 6045140489276593882,
+      "sha256": "a4289c9cc0320543c429fe9266a78de5a4fa251ffbeb7664547092a8f974a800"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  },
+  {
+    "partition": 9,
+    "split": {
+      "assignment": {
+        "synd22196-00": "train",
+        "synd22196-01": "train",
+        "synd22196-02": "train",
+        "synd22196-03": "test",
+        "synd22196-04": "train",
+        "synd22196-05": "train",
+        "synd22196-06": "val",
+        "synd22196-07": "train",
+        "synd22196-08": "train",
+        "synd22196-09": "train",
+        "synd22196-10": "train",
+        "synd22196-11": "train",
+        "synd22196-12": "train",
+        "synd22196-13": "train",
+        "synd22196-14": "train",
+        "synd22196-15": "train",
+        "synd22196-16": "train",
+        "synd22196-17": "train",
+        "synd22196-18": "train",
+        "synd22196-19": "test",
+        "synd22196-20": "train",
+        "synd22196-21": "test",
+        "synd22196-22": "train",
+        "synd22196-23": "train",
+        "synd22196-24": "train",
+        "synd22196-25": "train",
+        "synd22196-26": "train",
+        "synd22196-27": "train",
+        "synd22196-28": "train",
+        "synd22196-29": "val",
+        "synd22196-30": "val",
+        "synd22196-31": "train",
+        "synd22196-32": "train",
+        "synd22196-33": "val",
+        "synd22196-34": "test",
+        "synd22196-35": "test",
+        "synd22196-36": "val",
+        "synd22196-37": "val",
+        "synd22196-38": "train",
+        "synd22196-39": "test"
+      },
+      "components": [
+        [
+          "synd22196-00"
+        ],
+        [
+          "synd22196-01"
+        ],
+        [
+          "synd22196-02"
+        ],
+        [
+          "synd22196-03"
+        ],
+        [
+          "synd22196-04"
+        ],
+        [
+          "synd22196-05"
+        ],
+        [
+          "synd22196-06"
+        ],
+        [
+          "synd22196-07"
+        ],
+        [
+          "synd22196-08"
+        ],
+        [
+          "synd22196-09"
+        ],
+        [
+          "synd22196-10"
+        ],
+        [
+          "synd22196-11"
+        ],
+        [
+          "synd22196-12"
+        ],
+        [
+          "synd22196-13"
+        ],
+        [
+          "synd22196-14"
+        ],
+        [
+          "synd22196-15"
+        ],
+        [
+          "synd22196-16"
+        ],
+        [
+          "synd22196-17"
+        ],
+        [
+          "synd22196-18"
+        ],
+        [
+          "synd22196-19"
+        ],
+        [
+          "synd22196-20"
+        ],
+        [
+          "synd22196-21"
+        ],
+        [
+          "synd22196-22"
+        ],
+        [
+          "synd22196-23"
+        ],
+        [
+          "synd22196-24"
+        ],
+        [
+          "synd22196-25"
+        ],
+        [
+          "synd22196-26"
+        ],
+        [
+          "synd22196-27"
+        ],
+        [
+          "synd22196-28"
+        ],
+        [
+          "synd22196-29"
+        ],
+        [
+          "synd22196-30"
+        ],
+        [
+          "synd22196-31"
+        ],
+        [
+          "synd22196-32"
+        ],
+        [
+          "synd22196-33"
+        ],
+        [
+          "synd22196-34"
+        ],
+        [
+          "synd22196-35"
+        ],
+        [
+          "synd22196-36"
+        ],
+        [
+          "synd22196-37"
+        ],
+        [
+          "synd22196-38"
+        ],
+        [
+          "synd22196-39"
+        ]
+      ],
+      "dropped_test_members": {
+        "synd22196-03": [
+          "aly",
+          "aur",
+          "brat",
+          "chr",
+          "cor",
+          "ctr",
+          "cut",
+          "ecees",
+          "eng",
+          "fige",
+          "het",
+          "pede",
+          "pers",
+          "pred",
+          "reens",
+          "wen",
+          "wit"
+        ],
+        "synd22196-19": [
+          "bon",
+          "cur",
+          "dsed",
+          "jut",
+          "mar",
+          "meq",
+          "mpss",
+          "ourr",
+          "sedre",
+          "ter",
+          "uas",
+          "wed"
+        ],
+        "synd22196-21": [
+          "cord",
+          "dei",
+          "dor",
+          "esy",
+          "fiss",
+          "icrt",
+          "ive",
+          "pded",
+          "ppe",
+          "qgnhsun",
+          "sms",
+          "sode",
+          "sst",
+          "sxn",
+          "teeufin",
+          "wel"
+        ],
+        "synd22196-34": [
+          "alins",
+          "bsing",
+          "cke",
+          "coris",
+          "fid",
+          "lall",
+          "mffe",
+          "mmer",
+          "oamve",
+          "onges",
+          "ooong",
+          "ppes",
+          "samed",
+          "side",
+          "sine",
+          "sing",
+          "siore",
+          "tide",
+          "wer",
+          "wot"
+        ],
+        "synd22196-35": [
+          "ail",
+          "aleh",
+          "are",
+          "bang",
+          "bars",
+          "boull",
+          "con",
+          "esth",
+          "mat"
+        ],
+        "synd22196-39": [
+          "behs",
+          "coe",
+          "cte",
+          "dal",
+          "ind",
+          "pag",
+          "rese",
+          "sce",
+          "tile",
+          "ulotaig",
+          "weng"
+        ]
+      },
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "seed": 5511028720595259913,
+      "sha256": "f332b1a8fe5ed9026778ab1cdbe408648593ac657423b8ba7ec45838694413f9"
+    },
+    "variant": "p_shared=0.4",
+    "variant_index": 0
+  }
+]

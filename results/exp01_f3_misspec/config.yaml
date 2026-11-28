@@ -1,0 +1,87 @@
+name: exp01_f3_misspec
+root_seed: 20261127
+test_seed: 31415926
+family:
+  name: f3_misspec
+  params: {}
+family_grid:
+- {}
+partitions: 6
+n_envs:
+  train: 10
+  val: 5
+  test: 30
+questions_per_env: null
+split_fractions:
+- 0.7
+- 0.15
+- 0.15
+discovery:
+  methods:
+  - name: random_search
+    params: {}
+    label: random_uniform
+  - name: random_search
+    params:
+      generator:
+        name: freq_weighted
+        params: {}
+    label: random_freq
+  - name: random_search
+    params:
+      generator:
+        name: uniform
+        params:
+          length_mode: stratified
+    label: random_stratified
+  - name: ngram_cem
+    params: {}
+    label: ngram_cem
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+    label: evolution
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      surrogate:
+        name: logreg
+        params: {}
+    label: evolution_surrogate
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      diversity: false
+    label: evolution_nodiv
+  - name: random_unranked
+    params: {}
+    label: no_discovery
+  - name: fixed_known
+    params: {}
+    label: fixed_known
+  budgets:
+  - 500
+  - 2000
+  - 8000
+  seeds: 5
+reward_model: null
+regime: static
+policies: []
+K:
+- 1
+- 5
+- 20
+n_workers: 12
+taint: false
+load_plugins: true
+plugin_modules: []
+pool_diversity_radius: 1
+oracles: true
+bootstrap_n: 2000
+report_top_n: 20

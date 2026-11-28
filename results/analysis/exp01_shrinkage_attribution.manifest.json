@@ -1,0 +1,16 @@
+{
+  "script": "diagnose_shrinkage.py",
+  "git_sha": "7e19f28936784c055a50049c3c2646bdc97ddd43",
+  "dirty": false,
+  "settings": [
+    "f1_fuzzy",
+    "f3_mixed",
+    "f4_p04"
+  ],
+  "methods": [
+    "random_uniform",
+    "random_freq",
+    "evolution"
+  ],
+  "top": 5
+}

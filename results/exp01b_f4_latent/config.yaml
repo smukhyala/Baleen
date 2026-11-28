@@ -1,0 +1,87 @@
+name: exp01b_f4_latent
+root_seed: 20261127
+test_seed: 31415926
+family:
+  name: f4_latent
+  params: {}
+family_grid:
+- p_shared: 0.0
+- p_shared: 0.4
+partitions: 30
+n_envs:
+  train: 10
+  val: 5
+  test: 10
+questions_per_env: null
+split_fractions:
+- 0.7
+- 0.15
+- 0.15
+discovery:
+  methods:
+  - name: random_search
+    params: {}
+    label: random_uniform
+  - name: random_search
+    params:
+      generator:
+        name: freq_weighted
+        params: {}
+    label: random_freq
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+    label: evolution
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      surrogate:
+        name: logreg
+        params: {}
+    label: evolution_surrogate
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      init_generator:
+        name: freq_weighted
+        params: {}
+    label: evolution_freqinit
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      init_generator:
+        name: freq_weighted
+        params: {}
+      surrogate:
+        name: logreg
+        params: {}
+    label: evolution_freqinit_surrogate
+  budgets:
+  - 2000
+  - 8000
+  seeds: 3
+reward_model: null
+reward_model_phases:
+- discovery
+regime: static
+policies: []
+K:
+- 1
+- 5
+- 20
+n_workers: 6
+taint: false
+load_plugins: true
+plugin_modules: []
+pool_diversity_radius: 1
+oracles: true
+bootstrap_n: 2000
+report_top_n: 20

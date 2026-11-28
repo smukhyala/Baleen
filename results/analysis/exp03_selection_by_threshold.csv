@@ -1,0 +1,10 @@
+family,true_threshold,n_analyzed,n_envs
+f3_misspec,loose,10,12
+f3_misspec,medium,6,9
+f3_misspec,strict,0,9
+f3_mixed,loose,5,5
+f3_mixed,medium,9,14
+f3_mixed,strict,1,11
+f4_latent,loose,12,12
+f4_latent,medium,9,9
+f4_latent,strict,1,9

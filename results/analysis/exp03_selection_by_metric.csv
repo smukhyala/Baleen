@@ -1,0 +1,10 @@
+family,true_metric,n_analyzed,n_envs
+f3_misspec,keyboard,10,14
+f3_misspec,phonetic,6,12
+f3_misspec,prefix_weighted,0,4
+f3_mixed,levenshtein,7,13
+f3_mixed,osa,4,8
+f3_mixed,partial,4,9
+f4_latent,levenshtein,6,8
+f4_latent,osa,7,12
+f4_latent,partial,9,10
