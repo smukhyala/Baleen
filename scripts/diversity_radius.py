@@ -1,0 +1,126 @@
+"""Does a wider deployment-diversity radius turn found structure into reward? (exploratory)
+
+``pool_diversity_radius`` reorders the deployed pool after discovery. Strings within that edit
+distance of an already-picked string are pushed to the end. Seeds do not depend on the config
+name, so the radius variants (``configs/pilot_v2_radius/``) share discovery exactly with their
+radius-1 originals. The script checks this on ``discovery.csv``. Every contrast is therefore
+paired on identical pools, and only the deployment order differs.
+
+Settings:
+- f3_mixed v2 (dev pool), ``size_matched_r0``: E_fs − random_freq at K = 5 and 20.
+- f4 v3 dose pilot: E_fs − random_freq at p_shared 0 and 0.4, plus its dose change.
+
+For each setting it reports each radius's contrast and that radius minus radius 1, paired by
+partition.
+
+Output: results/pilot_v2_radius/radius_contrasts.csv and discovery_identity.csv
+"""
+
+from __future__ import annotations
+
+import os
+
+os.environ.setdefault("POLARS_MAX_THREADS", "1")
+
+import math  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import polars as pl  # noqa: E402
+from scipy import stats  # noqa: E402
+
+OUT = Path("results/pilot_v2_radius")
+SETTINGS = {
+    "f3_size_matched_r0": {
+        1: Path("results/pilot_v2/size_matched_r0"),
+        0: OUT / "size_matched_r0_rad0",
+        2: OUT / "size_matched_r0_rad2",
+        3: OUT / "size_matched_r0_rad3",
+    },
+    "f4_v3_dose": {
+        1: Path("results/pilot_v2_secondary/f4_v3_dose"),
+        0: OUT / "f4_v3_dose_rad0",
+        2: OUT / "f4_v3_dose_rad2",
+        3: OUT / "f4_v3_dose_rad3",
+    },
+}
+RADII = (0, 1, 2, 3)
+
+
+def describe(values: list[float]) -> dict[str, float | int | None]:
+    n = len(values)
+    mean = sum(values) / n
+    sd = math.sqrt(sum((v - mean) ** 2 for v in values) / (n - 1))
+    return {
+        "clusters": n,
+        "effect": round(mean, 12),
+        "sd": round(sd, 12),
+        "t_p": round(float(stats.ttest_1samp(values, 0.0).pvalue), 12) if sd > 0 else None,
+        "clusters_positive": sum(1 for v in values if v > 0),
+    }
+
+
+def gaps(path: Path, K: int) -> dict[tuple[str, int], float]:
+    """(variant, partition) -> mean E_fs - random_freq at D = 8000."""
+    df = pl.read_csv(path / "episodes.csv", infer_schema_length=20000).filter((pl.col("K") == K) & (pl.col("D") == 8000) & pl.col("method").is_in(["E_fs", "random_freq"]))
+    ordered = df.sort(["variant", "partition", "method", "episode_score"])
+    means = ordered.group_by(["variant", "partition", "method"], maintain_order=True).agg(pl.col("episode_score").mean())
+    by_key: dict[tuple[str, int, str], float] = {}
+    for row in means.iter_rows(named=True):
+        by_key[(row["variant"], int(row["partition"]), row["method"])] = float(row["episode_score"])
+    out = {}
+    for (variant, partition, method), value in by_key.items():
+        if method == "E_fs":
+            out[(variant, partition)] = value - by_key[(variant, partition, "random_freq")]
+    return out
+
+
+POOL_COLUMNS = ["unit_id", "queries_metered", "n_evaluations", "pool_size", "string", "origin", "cid", "n_train", "train_mean", "n_val", "val_mean", "selection_score"]
+
+
+def discovery_identical(a: Path, b: Path) -> bool:
+    """Same discovered pools: contents and statistics. ``rank`` is post-diversification, so excluded."""
+    left = pl.read_csv(a / "discovery.csv", infer_schema_length=20000).select(POOL_COLUMNS).sort(["unit_id", "cid"])
+    right = pl.read_csv(b / "discovery.csv", infer_schema_length=20000).select(POOL_COLUMNS).sort(["unit_id", "cid"])
+    return left.equals(right)
+
+
+def main() -> None:
+    rows = []
+    identity = []
+    for setting, paths in SETTINGS.items():
+        for radius in (0, 2, 3):
+            identity.append({"setting": setting, "radius": radius, "discovery_identical_to_radius_1": discovery_identical(paths[1], paths[radius])})
+        for K in (5, 20):
+            by_radius = {}
+            for radius in RADII:
+                by_radius[radius] = gaps(paths[radius], K)
+            variants = sorted({variant for variant, _p in by_radius[1]})
+            partitions = sorted({p for _v, p in by_radius[1]})
+            for variant in variants:
+                for radius in RADII:
+                    values = []
+                    for p in partitions:
+                        values.append(by_radius[radius][(variant, p)])
+                    rows.append({"setting": setting, "variant": variant, "K": K, "radius": radius, "quantity": "E_fs - random_freq", **describe(values)})
+                    if radius != 1:
+                        diffs = []
+                        for p in partitions:
+                            diffs.append(by_radius[radius][(variant, p)] - by_radius[1][(variant, p)])
+                        rows.append({"setting": setting, "variant": variant, "K": K, "radius": radius, "quantity": "gap change vs radius 1", **describe(diffs)})
+            if len(variants) == 2:
+                low, high = variants[0], variants[1]
+                for radius in RADII:
+                    values = []
+                    for p in partitions:
+                        values.append(by_radius[radius][(high, p)] - by_radius[radius][(low, p)])
+                    rows.append({"setting": setting, "variant": f"{high} - {low}", "K": K, "radius": radius, "quantity": "gap dose change", **describe(values)})
+    out = pl.DataFrame(rows)
+    out.write_csv(OUT / "radius_contrasts.csv")
+    pl.DataFrame(identity).write_csv(OUT / "discovery_identity.csv")
+    with pl.Config(tbl_rows=80, tbl_width_chars=200, fmt_str_lengths=40):
+        print(pl.DataFrame(identity))
+        print(out)
+
+
+if __name__ == "__main__":
+    main()
