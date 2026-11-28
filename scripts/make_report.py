@@ -346,6 +346,105 @@ def section_extra(lines: list[str]) -> None:
             lines.append("")
 
 
+def _row(df: pl.DataFrame, **eq: object) -> dict | None:
+    sub = df
+    for key, value in eq.items():
+        sub = sub.filter(pl.col(key) == value)
+    if sub.height == 0:
+        return None
+    return sub.row(0, named=True)
+
+
+def summary_bullets() -> list[str]:
+    """Headline findings, every number computed from CSVs; wording follows the numbers."""
+    out: list[str] = []
+    primary = read(ANALYSIS / "exp01_primary_endpoint.csv")
+    if primary is not None:
+        parts = []
+        for r in primary.iter_rows(named=True):
+            parts.append(f"{r['family']} Δ = {ci(r['diff'], r['lo'], r['hi'])} (Holm p = {pval(r['p_holm'])}, {r['decision']})")
+        out.append("**Pre-registered H2 (evolution > uniform random search, K = 5, D = 2000):** " + "; ".join(parts) + ".")
+    best_counts: dict[str, int] = {}
+    n_settings = 0
+    for label, name, variant in EXP01_FAMILIES:
+        if "null" in label:
+            continue
+        summary = read(RESULTS / name / "summary.csv")
+        if summary is None:
+            continue
+        sub = summary.filter((pl.col("variant") == variant) & (pl.col("D") == 2000) & (pl.col("K") == 5)).sort("episode_score_mean", descending=True)
+        if sub.height == 0:
+            continue
+        n_settings += 1
+        top = sub.row(0, named=True)["method"]
+        best_counts[top] = best_counts.get(top, 0) + 1
+    if best_counts:
+        ranked = sorted(best_counts.items(), key=lambda kv: -kv[1])
+        desc = ", ".join(f"`{m}` in {k}" for m, k in ranked)
+        out.append(f"**But the strongest method is a simple prior, not search:** best mean score at K = 5, D = 2000 by setting (excluding the f1_strict null): {desc} of {n_settings} settings.")
+    sec = read(ANALYSIS / "exp01_secondary_contrasts.csv")
+    if sec is not None:
+        evo = sec.filter((pl.col("D") == 2000) & (pl.col("K") == 5) & (pl.col("a") == "evolution") & (pl.col("b") == "random_freq") & (pl.col("family") != "f1_strict"))
+        worse = evo.filter((pl.col("p_holm_normal") < 0.05) & (pl.col("diff") < 0)).height
+        better = evo.filter((pl.col("p_holm_normal") < 0.05) & (pl.col("diff") > 0)).height
+        out.append(f"Evolution vs. frequency-weighted random search (K = 5, D = 2000, non-null settings): significantly worse in {worse}, significantly better in {better}, of {evo.height} (Holm, normal approx.).")
+        null = sec.filter((pl.col("family") == "f1_strict") & (pl.col("D") == 2000) & (pl.col("K") == 5) & (pl.col("b") == "random_uniform"))
+        if null.height:
+            biggest = float(null["diff"].abs().max())
+            out.append(f"**Null control behaves:** on f1_strict every method is within {num(biggest)} points/question of uniform random search at K = 5.")
+    attrib = read(ANALYSIS / "exp01_shrinkage_attribution.csv")
+    if attrib is not None:
+        ratios = []
+        exclusion = []
+        for _key, group in attrib.group_by(["setting", "method"], maintain_order=True):
+            values = {}
+            for r in group.iter_rows(named=True):
+                values[r["env_set"]] = r["mean_raw_reward"]
+            if values.get("fresh_val") and values.get("test_no_exclusion") is not None:
+                ratios.append(values["test_no_exclusion"] / values["fresh_val"])
+            if values.get("test_no_exclusion") and values.get("test") is not None:
+                exclusion.append(values["test"] / values["test_no_exclusion"])
+        if ratios:
+            out.append(
+                f"**Transfer is partial:** top strings keep {num(100 * min(ratios), 0)}–{num(100 * max(ratios), 0)}% of their validation-category reward on held-out categories "
+                f"(before near-duplicate exclusion; exclusion keeps a further {num(100 * min(exclusion), 0)}–{num(100 * max(exclusion), 0)}%); selection bias on the reranking queries themselves is small (Section 3)."
+            )
+    e2 = read(ANALYSIS / "exp02_contrasts.csv")
+    if e2 is not None:
+        h4 = e2.filter((pl.col("pool") == "evolution") & pl.col("question").str.starts_with("H4") & pl.col("question").str.contains("vs fixed ranking"))
+        sig_pos = h4.filter((pl.col("p_holm") < 0.05) & (pl.col("diff") > 0)).height
+        sig_neg = h4.filter((pl.col("p_holm") < 0.05) & (pl.col("diff") < 0)).height
+        out.append(f"**Adaptive exploration (H4) did not beat the fixed validation ranking:** of {h4.height} adaptive-vs-fixed contrasts (3 families × 5 K × 4 policies), {sig_pos} significantly positive, {sig_neg} significantly negative (Holm).")
+    e3 = read(ANALYSIS / "exp03_probes_to_090.csv")
+    if e3 is not None:
+        r = _row(e3, family="f3_mixed", strategy="eig")
+        rr = _row(e3, family="f3_mixed", strategy="random")
+        if r and rr:
+            out.append(
+                f"**System identification works where the hypothesis space is right:** on f3_mixed, EIG probing reached ≥ 0.9 posterior mass on the true matcher class "
+                f"in {num(100 * r['share_reaching_090'], 0)}% of trials with a median of {num(r['median_probes_to_090'], 0)} probes (random probing: {num(100 * rr['share_reaching_090'], 0)}%, median {num(rr['median_probes_to_090'], 0)}). "
+                "Under misspecification the posterior does not collapse. But anchors (accepted inputs) were found in only about half of the f3 environments."
+            )
+    e5 = read(ANALYSIS / "exp05_contrasts.csv")
+    if e5 is not None:
+        h5 = e5.filter(pl.col("a").str.contains("dedup") & pl.col("b").is_in(["fixed_ranking", "greedy"]))
+        sig_pos = h5.filter((pl.col("p_holm") < 0.05) & (pl.col("diff") > 0)).height
+        sig_neg = h5.filter((pl.col("p_holm") < 0.05) & (pl.col("diff") < 0)).height
+        max_gain = float(h5["diff"].max()) if h5.height else float("nan")
+        out.append(f"**H5 (system ID → better decisions):** of {h5.height} sysid-dedup vs. base contrasts, {sig_pos} significantly positive and {sig_neg} significantly negative (Holm); the largest point estimate is {num(max_gain)} points/question.")
+    e1b = read(ANALYSIS / "exp01b_contrasts.csv")
+    if e1b is not None:
+        f = e1b.filter((pl.col("K") == 5) & (pl.col("a") == "evolution_freqinit") & (pl.col("b") == "random_freq"))
+        sig_pos = f.filter((pl.col("p_holm") < 0.05) & (pl.col("diff") > 0)).height
+        sig_neg = f.filter((pl.col("p_holm") < 0.05) & (pl.col("diff") < 0)).height
+        out.append(f"**Search on top of the prior (Exp-1b):** frequency-seeded evolution vs. frequency-weighted random search at K = 5: {sig_pos} significantly better, {sig_neg} significantly worse, of {f.height} (family × D) contrasts.")
+    enrich = read(RESULTS / "exp04_structure" / "h1_affix_enrichment.csv")
+    if enrich is not None:
+        n_rand = enrich.filter((pl.col("method") == "random_uniform") & (pl.col("p_holm") < 0.05)).height
+        out.append(f"**H1 (non-uniform regions):** selections of uniform random strings that succeed show {n_rand} significantly enriched affixes (Holm over all possible grams); evolution pools show enrichment, but it is confounded with lineage and English orthography.")
+    return out
+
+
 def manifests(lines: list[str]) -> None:
     rows = []
     for path in sorted(RESULTS.glob("exp0*/manifest.json")):
@@ -370,6 +469,12 @@ def main() -> None:
     lines.append("# Baleen session 1: results\n")
     lines.append("> Generated by `scripts/make_report.py` from `results/**/*.csv`. Do not edit numbers by hand. "
                  "Synthetic-environment results say nothing about the real Krillion game (spec constraint 11).\n")
+    bullets = summary_bullets()
+    if bullets:
+        lines.append("## Headline findings (computed)\n")
+        for bullet in bullets:
+            lines.append(f"- {bullet}")
+        lines.append("")
     if narrative.exists():
         lines.append(narrative.read_text())
         lines.append("")

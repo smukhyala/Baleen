@@ -8,12 +8,14 @@ replacement. With a single cluster level the leaves are resampled directly.
 
 from __future__ import annotations
 
+import itertools
 import math
 from collections.abc import Sequence
 from typing import NamedTuple
 
 import numpy as np
 import polars as pl
+from scipy import stats
 
 from baleen.core.seeding import make_rng
 
@@ -173,3 +175,64 @@ def holm(pvals: Sequence[float]) -> list[float]:
         running = value
         adjusted[index] = value
     return adjusted
+
+
+class ClusterTestResult(NamedTuple):
+    mean: float  # mean over top-level clusters of the per-cluster mean paired difference
+    t_p: float  # two-sided one-sample t-test on cluster means (df = n_clusters - 1)
+    signflip_p: float  # two-sided sign-flip permutation p on cluster means (exact when feasible)
+    n_clusters: int
+    n_positive: int
+
+
+def cluster_level_test(
+    df: pl.DataFrame,
+    metric: str,
+    a: str,
+    b: str,
+    *,
+    group_col: str = "method",
+    clusters: Sequence[str] = ("partition", "env_id"),
+    max_exact: int = 16,
+    n_random: int = 100_000,
+    seed: int = 0,
+) -> ClusterTestResult:
+    """Calibrated test with few top-level clusters (e.g. 6 overlapping category partitions).
+
+    Leaves (all ``clusters`` columns) are averaged first, paired (a - b), then averaged within
+    the TOP-level cluster (``clusters[0]``). The cluster means are tested with a one-sample
+    t-test and with a sign-flip permutation test, exact for up to ``max_exact`` clusters.
+    """
+    _validate_clusters(clusters)
+    keys = list(clusters)
+    subset = df.filter(pl.col(group_col).is_in([a, b]))
+    leaves = _leaf_frame(subset, metric, [*keys, group_col])
+    left = leaves.filter(pl.col(group_col) == a).select([*keys, pl.col(metric).alias("_a")])
+    right = leaves.filter(pl.col(group_col) == b).select([*keys, pl.col(metric).alias("_b")])
+    paired = left.join(right, on=keys, how="inner").with_columns((pl.col("_a") - pl.col("_b")).alias("_diff"))
+    if paired.height == 0:
+        return ClusterTestResult(math.nan, math.nan, math.nan, 0, 0)
+    top = paired.group_by(keys[0]).agg(pl.col("_diff").mean()).sort(keys[0])
+    values = top["_diff"].to_numpy().astype(np.float64)
+    k = len(values)
+    mean = float(values.mean())
+    n_positive = int((values > 0).sum())
+    if k < 2:
+        return ClusterTestResult(mean, math.nan, math.nan, k, n_positive)
+    sd = float(values.std(ddof=1))
+    if sd == 0.0:
+        t_p = 1.0 if mean == 0.0 else 0.0
+    else:
+        t_stat = mean / (sd / math.sqrt(k))
+        t_p = float(2 * stats.t.sf(abs(t_stat), df=k - 1))
+    observed = abs(mean)
+    if k <= max_exact:
+        signs = np.array(list(itertools.product((-1.0, 1.0), repeat=k)))
+        null = np.abs((signs * values).mean(axis=1))
+        signflip_p = float((null >= observed - 1e-12).mean())
+    else:
+        rng = np.random.default_rng(seed)
+        signs = rng.choice((-1.0, 1.0), size=(n_random, k))
+        null = np.abs((signs * values).mean(axis=1))
+        signflip_p = float((1 + (null >= observed - 1e-12).sum()) / (n_random + 1))
+    return ClusterTestResult(mean, t_p, signflip_p, k, n_positive)

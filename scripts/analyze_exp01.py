@@ -13,14 +13,13 @@ Primary endpoint (docs/hypotheses.md):
 
 from __future__ import annotations
 
-import math
 from pathlib import Path
 
 import polars as pl
-from scipy import stats as scipy_stats
 
+from baleen.core.seeding import derive_seed
 from baleen.evaluation.plots import reward_vs_budget
-from baleen.evaluation.stats import cluster_bootstrap_test, holm
+from baleen.evaluation.stats import cluster_bootstrap_test, cluster_level_test, holm
 
 RESULTS = Path("results")
 OUT = RESULTS / "analysis"
@@ -53,19 +52,19 @@ def load(name: str, file: str) -> pl.DataFrame | None:
 
 
 def contrast(episodes: pl.DataFrame, variant: str, D: int, K: int, a: str, b: str, metric: str = "episode_score") -> dict:
+    """Registered hierarchical bootstrap plus calibrated cluster-level tests (review M1/M2).
+
+    The bootstrap p-value cannot resolve below ~0.001 and is anti-conservative with few
+    top-level clusters (6 overlapping category partitions for natural families). We therefore
+    also report a one-sample t-test and a sign-flip permutation test on the per-cluster mean
+    paired differences; multiplicity control for exploratory contrasts uses the cluster t-test.
+    """
     subset = episodes.filter(
         (pl.col("variant") == variant) & (pl.col("D") == D) & (pl.col("K") == K) & (pl.col("regime") == "static")
     )
-    result = cluster_bootstrap_test(subset, metric, a, b, n=N_BOOT, seed=SEED)
-    # The bootstrap p-value cannot go below ~1/N_BOOT, which makes Holm over hundreds of
-    # exploratory contrasts vacuous. p_normal uses the bootstrap standard error instead,
-    # estimated from the 95% percentile interval, under a normal approximation.
-    se = (result.hi - result.lo) / (2 * 1.959964) if result.n_leaves > 0 else math.nan
-    p_normal = math.nan
-    if se == se and se > 0:
-        p_normal = float(2 * scipy_stats.norm.sf(abs(result.mean) / se))
-    elif se == 0 and result.n_leaves > 0:
-        p_normal = 1.0 if result.mean == 0 else 0.0
+    seed = derive_seed(SEED, "exp01", variant, D, K, a, b)  # per-contrast seed (review m10)
+    result = cluster_bootstrap_test(subset, metric, a, b, n=N_BOOT, seed=seed % (2**32))
+    cluster = cluster_level_test(subset, metric, a, b, seed=seed % (2**32))
     return {
         "variant": variant,
         "D": D,
@@ -77,8 +76,10 @@ def contrast(episodes: pl.DataFrame, variant: str, D: int, K: int, a: str, b: st
         "lo": result.lo,
         "hi": result.hi,
         "p": result.p_value,
-        "se": se,
-        "p_normal": p_normal,
+        "cluster_mean": cluster.mean,
+        "p_cluster_t": cluster.t_p,
+        "p_signflip": cluster.signflip_p,
+        "n_clusters_pos": cluster.n_positive,
         "n_leaves": result.n_leaves,
         "n_clusters": result.n_clusters,
     }
@@ -94,19 +95,26 @@ def primary_endpoint() -> pl.DataFrame:
         row["family"] = family
         rows.append(row)
     adjusted = holm([rows[0]["p"], rows[1]["p"]])
+    adjusted_t = holm([rows[0]["p_cluster_t"], rows[1]["p_cluster_t"]])
     for i in range(len(rows)):
         rows[i]["p_holm"] = adjusted[i]
-        # Holm-adjusted CI: the family-wise level for a test ranked r of m is 1 - alpha/(m - r).
-        decision = "inconclusive"
+        rows[i]["p_holm_cluster_t"] = adjusted_t[i]
+        decision = "inconclusive"  # the PRE-REGISTERED rule: bootstrap p, Holm over 2 families
         if adjusted[i] < 0.05 and rows[i]["diff"] > 0:
             decision = "supported"
         elif adjusted[i] < 0.05 and rows[i]["diff"] < 0:
             decision = "contradicted"
         rows[i]["decision"] = decision
-    return pl.DataFrame(rows).select(["family", "variant", "D", "K", "a", "b", "diff", "lo", "hi", "p", "p_holm", "p_normal", "decision", "n_leaves", "n_clusters"])
+    return pl.DataFrame(rows).select(
+        ["family", "variant", "D", "K", "a", "b", "diff", "lo", "hi", "p", "p_holm", "decision",
+         "p_cluster_t", "p_holm_cluster_t", "p_signflip", "n_clusters_pos", "n_leaves", "n_clusters"]
+    )
 
 
 def secondary_contrasts() -> pl.DataFrame:
+    """Two Holm families (review M2): the REGISTERED one (every method vs random_uniform) and a
+    POST-HOC one (vs random_freq, added after seeing Exp-1). fixed_known has only 3 strings, so
+    its contrasts at K > 3 are not equal-budget and are excluded from both families (m4)."""
     rows = []
     for family, name in FAMILY_DIRS:
         episodes = load(name, "episodes.csv")
@@ -120,16 +128,26 @@ def secondary_contrasts() -> pl.DataFrame:
                         for method in methods:
                             if method == baseline or (baseline != BASELINE and method == BASELINE):
                                 continue
+                            if method == "fixed_known" and K > 3:
+                                continue
                             if baseline == BASELINE and (family, variant) in PRIMARY and D == 2000 and K == 5 and method == "evolution":
                                 continue  # the primary endpoint is reported separately
                             row = contrast(episodes, variant, D, K, method, baseline)
                             row["family"] = family
+                            row["holm_family"] = "registered" if baseline == BASELINE else "post_hoc"
                             rows.append(row)
     df = pl.DataFrame(rows)
-    adjusted = holm(df["p"].fill_nan(1.0).to_list())
-    adjusted_normal = holm(df["p_normal"].fill_nan(1.0).to_list())
-    return df.with_columns(pl.Series("p_holm", adjusted), pl.Series("p_holm_normal", adjusted_normal)).select(
-        ["family", "variant", "D", "K", "a", "b", "diff", "lo", "hi", "se", "p", "p_holm", "p_normal", "p_holm_normal", "n_leaves", "n_clusters"]
+    frames = []
+    for holm_family in ("registered", "post_hoc"):
+        part = df.filter(pl.col("holm_family") == holm_family)
+        part = part.with_columns(
+            pl.Series("p_holm", holm(part["p"].fill_nan(1.0).to_list())),
+            pl.Series("p_holm_cluster_t", holm(part["p_cluster_t"].fill_nan(1.0).to_list())),
+        )
+        frames.append(part)
+    return pl.concat(frames).select(
+        ["holm_family", "family", "variant", "D", "K", "a", "b", "diff", "lo", "hi", "p", "p_holm",
+         "cluster_mean", "p_cluster_t", "p_holm_cluster_t", "p_signflip", "n_clusters_pos", "n_leaves", "n_clusters"]
     )
 
 

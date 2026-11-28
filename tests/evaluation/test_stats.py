@@ -133,3 +133,40 @@ def test_holm_known_values():
     assert adjusted == pytest.approx([0.03, 0.06, 0.06, 0.02])
     assert holm([0.5, 0.9]) == pytest.approx([1.0, 1.0])
     assert holm([]) == []
+
+
+def test_cluster_level_test_matches_hand_computation():
+    import math
+
+    import polars as pl
+    from scipy import stats as st
+
+    from baleen.evaluation.stats import cluster_level_test
+
+    rows = []
+    diffs = {0: 1.0, 1: 2.0, 2: -0.5, 3: 1.5}
+    for partition, d in diffs.items():
+        for env in range(3):
+            rows.append({"partition": partition, "env_id": f"e{env}", "method": "a", "score": 1.0 + d})
+            rows.append({"partition": partition, "env_id": f"e{env}", "method": "b", "score": 1.0})
+    result = cluster_level_test(pl.DataFrame(rows), "score", "a", "b")
+    values = list(diffs.values())
+    assert result.n_clusters == 4
+    assert result.n_positive == 3
+    assert math.isclose(result.mean, sum(values) / 4)
+    assert math.isclose(result.t_p, st.ttest_1samp(values, 0.0).pvalue)
+    # exact sign-flip: 16 sign patterns; |mean| >= 1.0 for those patterns
+    assert 0.0 < result.signflip_p <= 1.0
+
+
+def test_cluster_level_signflip_floor_with_six_clusters():
+    import polars as pl
+
+    from baleen.evaluation.stats import cluster_level_test
+
+    rows = []
+    for partition in range(6):
+        rows.append({"partition": partition, "env_id": "e", "method": "a", "score": 2.0 + partition})
+        rows.append({"partition": partition, "env_id": "e", "method": "b", "score": 1.0})
+    result = cluster_level_test(pl.DataFrame(rows), "score", "a", "b")
+    assert result.signflip_p == 2 / 64  # all positive: the most extreme of 64 patterns, two-sided

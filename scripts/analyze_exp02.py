@@ -3,7 +3,8 @@
 All contrasts are paired over (partition, test env) leaves. Each leaf is averaged over that
 environment's questions and the discovery seeds. Pools and test environments are matched
 across configs (same seeds), so cross-config contrasts (model variants) are paired too.
-Holm correction runs across every Exp-2 contrast together.
+Holm correction runs across every Exp-2 contrast together, on cluster-level t-test p-values
+(clusters = category partitions or worlds); the bootstrap-p Holm is kept as p_holm_boot.
 """
 
 from __future__ import annotations
@@ -12,8 +13,14 @@ from pathlib import Path
 
 import polars as pl
 
+from baleen.core.seeding import derive_seed
 from baleen.evaluation.plots import reward_vs_budget
-from baleen.evaluation.stats import cluster_bootstrap_mean, cluster_bootstrap_test, holm
+from baleen.evaluation.stats import (
+    cluster_bootstrap_mean,
+    cluster_bootstrap_test,
+    cluster_level_test,
+    holm,
+)
 
 RESULTS = Path("results")
 OUT = RESULTS / "analysis"
@@ -68,15 +75,20 @@ def main() -> None:
             for K in sorted(df["K"].unique().to_list()):
                 subset = df.filter((pl.col("method") == pool) & (pl.col("K") == K))
                 for question, a, b in CONTRASTS:
-                    result = cluster_bootstrap_test(subset, "episode_score", a, b, group_col="arm", n=N_BOOT, seed=SEED)
-                    rows.append({"family": family, "pool": pool, "K": K, "question": question, "a": a, "b": b, "diff": result.mean, "lo": result.lo, "hi": result.hi, "p": result.p_value, "n_leaves": result.n_leaves})
+                    seed = derive_seed(SEED, "exp02", family, pool, K, a, b) % (2**32)
+                    result = cluster_bootstrap_test(subset, "episode_score", a, b, group_col="arm", n=N_BOOT, seed=seed)
+                    cluster = cluster_level_test(subset, "episode_score", a, b, group_col="arm", seed=seed)
+                    rows.append({"family": family, "pool": pool, "K": K, "question": question, "a": a, "b": b, "diff": result.mean, "lo": result.lo, "hi": result.hi, "p": result.p_value, "p_cluster_t": cluster.t_p, "p_signflip": cluster.signflip_p, "n_clusters": cluster.n_clusters, "n_clusters_pos": cluster.n_positive, "n_leaves": result.n_leaves})
                 for arm in sorted(subset["arm"].unique().to_list()):
                     arm_rows = subset.filter(pl.col("arm") == arm)
                     stat = cluster_bootstrap_mean(arm_rows, "episode_score", n=N_BOOT, seed=SEED)
                     regret = cluster_bootstrap_mean(arm_rows.filter(pl.col("regret_best_in_pool").is_not_null()), "regret_best_in_pool", n=N_BOOT, seed=SEED)
                     summaries.append({"family": family, "pool": pool, "K": K, "arm": arm, "policy": arm.split("@")[0], "model_variant": arm.split("@")[1], "episode_score_mean": stat.mean, "episode_score_lo": stat.lo, "episode_score_hi": stat.hi, "regret_best_in_pool_mean": regret.mean, "n_leaves": stat.n_leaves})
     contrasts = pl.DataFrame(rows)
-    contrasts = contrasts.with_columns(pl.Series("p_holm", holm(contrasts["p"].fill_nan(1.0).to_list())))
+    contrasts = contrasts.with_columns(
+        pl.Series("p_holm_boot", holm(contrasts["p"].fill_nan(1.0).to_list())),
+        pl.Series("p_holm", holm(contrasts["p_cluster_t"].fill_nan(1.0).to_list())),
+    )
     contrasts.write_csv(OUT / "exp02_contrasts.csv")
     summary = pl.DataFrame(summaries)
     summary.write_csv(OUT / "exp02_summary.csv")

@@ -1,8 +1,8 @@
 """Exploratory post-hoc analyses: Exp-5 (H5 sysid dedup), Exp-1b (frequency-prior evolution), Exp-2b.
 
 Each analysis writes a CSV of paired contrasts (hierarchical cluster bootstrap over
-(partition, test env), Holm within each experiment, normal-approximation p from the
-bootstrap SE as in analyze_exp01.py) and a markdown summary that make_report.py includes
+(partition, test env), Holm within each experiment, cluster-level t-test p (df = clusters - 1)
+as in analyze_exp01.py) and a markdown summary that make_report.py includes
 verbatim. These experiments were designed AFTER seeing Exp-1/Exp-2 results and are labeled
 exploratory throughout.
 """
@@ -13,11 +13,16 @@ import math
 from pathlib import Path
 
 import polars as pl
-from scipy import stats as scipy_stats
 
-from baleen.evaluation.stats import cluster_bootstrap_mean, cluster_bootstrap_test, holm
+from baleen.core.seeding import derive_seed
+from baleen.evaluation.stats import (
+    cluster_bootstrap_mean,
+    cluster_bootstrap_test,
+    cluster_level_test,
+    holm,
+)
 
-RESULTS = Path("/Users/sanjay/projects/ProjOTW/Baleen/results")
+RESULTS = Path("results")
 ANALYSIS = RESULTS / "analysis"
 N_BOOT = 2000
 SEED = 20261127
@@ -31,12 +36,13 @@ def load(name: str) -> pl.DataFrame | None:
 
 
 def contrast(df: pl.DataFrame, a: str, b: str, group_col: str) -> dict:
-    result = cluster_bootstrap_test(df, "episode_score", a, b, group_col=group_col, n=N_BOOT, seed=SEED)
-    se = (result.hi - result.lo) / (2 * 1.959964) if result.n_leaves > 0 else math.nan
-    p_normal = math.nan
-    if se == se and se > 0:
-        p_normal = float(2 * scipy_stats.norm.sf(abs(result.mean) / se))
-    return {"diff": result.mean, "lo": result.lo, "hi": result.hi, "p_boot": result.p_value, "p_normal": p_normal, "n_leaves": result.n_leaves}
+    """Hierarchical bootstrap CI plus calibrated cluster-level tests (t and sign-flip)."""
+    seed = derive_seed(SEED, "exploratory", a, b, df.height) % (2**32)
+    result = cluster_bootstrap_test(df, "episode_score", a, b, group_col=group_col, n=N_BOOT, seed=seed)
+    cluster = cluster_level_test(df, "episode_score", a, b, group_col=group_col, seed=seed)
+    return {"diff": result.mean, "lo": result.lo, "hi": result.hi, "p_boot": result.p_value,
+            "p_cluster_t": cluster.t_p, "p_signflip": cluster.signflip_p,
+            "n_clusters": cluster.n_clusters, "n_clusters_pos": cluster.n_positive, "n_leaves": result.n_leaves}
 
 
 def fmt(x: float, d: int = 2) -> str:
@@ -55,7 +61,7 @@ def md_table(df: pl.DataFrame, cols: list[str], headers: list[str]) -> str:
         cells = []
         for c in cols:
             v = row[c]
-            if c in ("p_holm", "p_normal", "p_boot"):
+            if c in ("p_holm", "p_cluster_t", "p_signflip", "p_boot"):
                 cells.append(pfmt(v))
             elif isinstance(v, float):
                 cells.append(fmt(v))
@@ -100,7 +106,7 @@ def exp5() -> None:
     if not rows:
         return
     out = pl.DataFrame(rows)
-    out = out.with_columns(pl.Series("p_holm", holm(out["p_normal"].fill_nan(1.0).to_list())))
+    out = out.with_columns(pl.Series("p_holm", holm(out["p_cluster_t"].fill_nan(1.0).to_list())))
     out.write_csv(ANALYSIS / "exp05_contrasts.csv")
     mean_df = pl.DataFrame(means)
     mean_df.write_csv(ANALYSIS / "exp05_means.csv")
@@ -109,7 +115,7 @@ def exp5() -> None:
         "f1_fuzzy (fixed matcher) and f4_latent (p_shared = 0.4) are included as additional settings. "
         "`sysid_dedup` skips pool strings that the matcher posterior predicts would autocorrect to an already-credited answer; "
         "probes are ordinary submissions spent once per run on diagnostic perturbations of the first accepted input. "
-        "Holm across all Exp-5 contrasts (normal approximation to the bootstrap).\n",
+        "Holm across all Exp-5 contrasts (cluster-level t-test p; clusters = category partitions or worlds).\n",
         "**Contrasts (Δ episode score per question, [95% CI]).**\n",
         md_table(with_ci(out.sort(["family", "K"])), ["family", "K", "question", "delta_ci", "p_holm"], ["family", "K", "contrast", "Δ [95% CI]", "p (Holm)"]),
     ]
@@ -142,7 +148,7 @@ def exp1b() -> None:
     if not rows:
         return
     out = pl.DataFrame(rows)
-    out = out.with_columns(pl.Series("p_holm", holm(out["p_normal"].fill_nan(1.0).to_list())))
+    out = out.with_columns(pl.Series("p_holm", holm(out["p_cluster_t"].fill_nan(1.0).to_list())))
     out.write_csv(ANALYSIS / "exp01b_contrasts.csv")
     repro_df = pl.DataFrame(repro)
     repro_df.write_csv(ANALYSIS / "exp01b_reproduction_check.csv")
@@ -151,7 +157,7 @@ def exp1b() -> None:
         "Question: does evolutionary search add value once it starts from the same frequency prior as the strongest baseline? "
         "`evolution_freqinit` seeds the initial population and immigrants from the English letter-frequency generator "
         "(mutations unchanged). Same seeds as Exp-1, so shared methods reproduce Exp-1 exactly (checked below). "
-        "Holm across all Exp-1b contrasts (normal approximation).\n",
+        "Holm across all Exp-1b contrasts (cluster-level t-test p).\n",
         "**Contrasts at K = 5 (Δ episode score per question, [95% CI]).**\n",
         md_table(with_ci(focus.sort(["family", "variant", "D", "a", "b"])), ["family", "variant", "D", "a", "b", "delta_ci", "p_holm"], ["family", "variant", "D", "a", "b", "Δ [95% CI]", "p (Holm)"]),
         "\n**Cross-config reproduction check** (episode scores of methods shared with Exp-1; 0 mismatches expected).\n",
@@ -186,12 +192,12 @@ def exp2b() -> None:
     if not rows:
         return
     out = pl.DataFrame(rows)
-    out = out.with_columns(pl.Series("p_holm", holm(out["p_normal"].fill_nan(1.0).to_list())))
+    out = out.with_columns(pl.Series("p_holm", holm(out["p_cluster_t"].fill_nan(1.0).to_list())))
     out.write_csv(ANALYSIS / "exp02b_contrasts.csv")
     text = [
         "Fairness fix for Exp-2: the reward model is fit on discovery (train) AND rerank (validation) evaluations "
         "(`reward_model_phases: [discovery, rerank]`), so model-based policies see the same validation information that "
-        "`fixed_ranking` uses. Holm across all Exp-2b contrasts (normal approximation).\n",
+        "`fixed_ranking` uses. Holm across all Exp-2b contrasts (cluster-level t-test p).\n",
         md_table(with_ci(out.sort(["family", "K"])), ["family", "K", "question", "delta_ci", "p_holm"], ["family", "K", "contrast", "Δ [95% CI]", "p (Holm)"]),
     ]
     (ANALYSIS / "exp02b_summary.md").write_text("\n".join(text) + "\n")
