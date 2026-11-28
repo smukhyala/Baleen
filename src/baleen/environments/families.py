@@ -3,7 +3,8 @@
 Every family takes YAML-able constructor params, including ``pool_fraction`` (the hidden pool
 is a uniform ``[lo, hi]`` fraction of each category's members, drawn per category per
 environment instance) and an optional ``feedback`` dict turned into a ``FeedbackPolicy``.
-``make_environment`` creates one question per category id (``question_id`` = category id).
+``make_environment`` creates one question per category id (``question_id`` = category id, or its
+salted hash with ``salt_question_ids``).
 The salt, pools, aliases and drawn matcher derive from ``instance_seed`` only, so environments
 in one split are independent draws.
 
@@ -24,6 +25,21 @@ post-exclusion pool. Checked surfaces: the canonical in every family; in f2 also
 aliases and every potential synthetic alias (inclusion is drawn later, so all are checked).
 The default empty set reproduces the pre-exclusion environments bit for bit; the counts are
 recorded as ``n_excluded`` and ``n_excluded_by_category`` in ``_hidden_spec()``.
+
+**Benchmark-v2 options** (all opt-in; the defaults reproduce session 1 bit for bit, pinned by
+``tests/environments/test_v1_reproducibility.py``; non-default values add keys to
+``_hidden_spec()``, defaults add none):
+
+- Natural families: ``lexicon`` (``"v1"`` | ``"v2"``), ``category_pool`` (``"all"`` | ``"dev"`` |
+  ``"confirmatory"``; non-``"all"`` needs ``lexicon="v2"``; ``universe()`` and
+  ``make_environment`` see only the chosen sealed pool) and ``salt_question_ids``. When salted,
+  ``question_id`` (and the ``<qid>/`` prefix of hidden canonical ids) is
+  ``"q" + stable_hex("baleen-question-id-v2", category_id)``: opaque, stable across environments,
+  splits and runs, and never the WordNet synset id. The salt is a public constant, so this removes
+  the channel rather than providing secrecy. Pools, aliases and matchers still derive from the
+  category id, so salting changes ids only; ``_hidden_spec()["question_ids"]`` maps back.
+- ``f4_latent``: ``dose_mode``, ``match_lengths`` and ``base_language``, passed to
+  ``sample_synthetic_world`` (see ``environments/synthetic.py``).
 
 Synthetic aliases (f2) are labeled by kind in ``_hidden_spec()["alias_counts"]``:
 ``truncation`` (single word, length >= 7 -> first max(4, len // 2) letters), ``initialism``
@@ -47,9 +63,16 @@ from baleen.core.registry import FAMILIES
 from baleen.core.seeding import make_rng, stable_hex
 from baleen.core.types import FeedbackPolicy, Split
 from baleen.environments.base import HiddenAnswer, HiddenQuestion, SimEnvironment
-from baleen.environments.lexicon import DEFAULT_LEXICON_PATH, Lexicon, Member, load_natural_lexicon
+from baleen.environments.lexicon import (
+    LEXICON_PATHS,
+    POOL_NAMES,
+    Lexicon,
+    Member,
+    load_natural_lexicon,
+    load_pooled_lexicon,
+)
 from baleen.environments.rewards import REWARD_RULE, obscurity_reward
-from baleen.environments.synthetic import sample_synthetic_world
+from baleen.environments.synthetic import BASE_LANGUAGES, DOSE_MODES, sample_synthetic_world
 from baleen.matching.grid import (
     GRID_COLLISIONS,
     GRID_NORMALIZER_SETS,
@@ -74,7 +97,14 @@ F1_STRICT_MATCHER: dict[str, Any] = {
     "collision": "nearest_then_frequent",
 }
 SYNTHETIC_ALIAS_KINDS: tuple[str, ...] = ("truncation", "initialism", "vowel_drop")
+CATEGORY_POOLS: tuple[str, ...] = ("all", *POOL_NAMES)
+QUESTION_ID_SALT = "baleen-question-id-v2"
 _VOWELS = frozenset("aeiou")
+
+
+def salted_question_id(category_id: str) -> str:
+    """The opaque, environment-independent question id of a category (``salt_question_ids``)."""
+    return "q" + stable_hex(QUESTION_ID_SALT, category_id, n_bytes=8)
 
 
 def normalize_surface(text: str) -> str:
@@ -158,6 +188,13 @@ class _BaseFamily(EnvironmentFamily):
     def _extra_meta(self, world_seed: int, lexicon: Lexicon, counts: dict[str, int]) -> dict[str, Any]:
         return {}
 
+    def _question_id(self, category_id: str) -> str:
+        """The observable question id of a category (the category id unless overridden)."""
+        return category_id
+
+    def _id_meta(self, category_ids: Sequence[str]) -> dict[str, Any]:
+        return {}
+
     def universe(self, world_seed: int) -> dict[str, frozenset[str]]:
         lexicon = self._lexicon(world_seed)
         out: dict[str, frozenset[str]] = {}
@@ -204,11 +241,12 @@ class _BaseFamily(EnvironmentFamily):
             if n_members > 0:
                 k = max(1, int(math.floor(fraction * n_members + 0.5)))
                 chosen = sorted(rng.choice(n_members, size=k, replace=False).tolist())
+            question_id = self._question_id(cid)
             zipfs: dict[str, float] = {}
             members: list[tuple[str, Member]] = []
             for i in chosen:
                 member = eligible[int(i)]
-                canonical_id = f"{cid}/{member.canonical}"
+                canonical_id = f"{question_id}/{member.canonical}"
                 zipfs[canonical_id] = member.zipf
                 members.append((canonical_id, member))
             rewards = obscurity_reward(zipfs)
@@ -224,7 +262,7 @@ class _BaseFamily(EnvironmentFamily):
                         reward=rewards[canonical_id],
                     )
                 )
-            questions.append(HiddenQuestion(cid, category.question_text, tuple(answers)))
+            questions.append(HiddenQuestion(question_id, category.question_text, tuple(answers)))
             fractions[cid] = fraction
         meta: dict[str, Any] = {
             "reward_rule": REWARD_RULE,
@@ -236,6 +274,9 @@ class _BaseFamily(EnvironmentFamily):
         }
         extra = self._extra_meta(world_seed, lexicon, counts)
         for key, value in extra.items():
+            meta[key] = value
+        id_meta = self._id_meta(category_ids)
+        for key, value in id_meta.items():
             meta[key] = value
         return SimEnvironment(
             env_id=env_id,
@@ -252,12 +293,51 @@ class _BaseFamily(EnvironmentFamily):
 class _NaturalFamily(_BaseFamily):
     """Families over the natural OEWN lexicon; ``world_seed`` is ignored."""
 
-    def __init__(self, *, lexicon_path: str | None = None, **kwargs: Any) -> None:
+    def __init__(
+        self,
+        *,
+        lexicon_path: str | None = None,
+        lexicon: str = "v1",
+        category_pool: str = "all",
+        salt_question_ids: bool = False,
+        **kwargs: Any,
+    ) -> None:
         super().__init__(**kwargs)
-        self._path = Path(lexicon_path) if lexicon_path is not None else DEFAULT_LEXICON_PATH
+        if lexicon not in LEXICON_PATHS:
+            raise ValueError(f"unknown lexicon '{lexicon}'; expected one of {sorted(LEXICON_PATHS)}")
+        if category_pool not in CATEGORY_POOLS:
+            raise ValueError(f"unknown category_pool '{category_pool}'; expected one of {CATEGORY_POOLS}")
+        if lexicon_path is not None and lexicon != "v1":
+            raise ValueError("pass either lexicon_path or lexicon, not both")
+        if category_pool != "all" and (lexicon != "v2" or lexicon_path is not None):
+            raise ValueError("category pools are defined over the committed v2 lexicon only (lexicon='v2')")
+        self._path = Path(lexicon_path) if lexicon_path is not None else LEXICON_PATHS[lexicon]
+        self._lexicon_version = lexicon
+        self._category_pool = category_pool
+        self._salt_question_ids = bool(salt_question_ids)
 
     def _lexicon(self, world_seed: int) -> Lexicon:
-        return load_natural_lexicon(self._path)
+        if self._category_pool == "all":
+            return load_natural_lexicon(self._path)
+        return load_pooled_lexicon(self._category_pool, lexicon_path=self._path)
+
+    def _question_id(self, category_id: str) -> str:
+        if self._salt_question_ids:
+            return salted_question_id(category_id)
+        return category_id
+
+    def _id_meta(self, category_ids: Sequence[str]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        if self._lexicon_version != "v1":
+            out["lexicon_version"] = self._lexicon_version
+        if self._category_pool != "all":
+            out["category_pool"] = self._category_pool
+        if self._salt_question_ids:
+            mapping: dict[str, str] = {}
+            for cid in category_ids:
+                mapping[salted_question_id(cid)] = cid
+            out["question_ids"] = mapping
+        return out
 
 
 class _FixedMatcherFamily(_NaturalFamily):
@@ -368,13 +448,26 @@ class F3Misspec(_NaturalFamily):
 
 
 @lru_cache(maxsize=32)
-def _cached_world(seed: int, n_categories: int, p_shared: float, rho: float, members_lo: int, members_hi: int) -> Lexicon:
+def _cached_world(
+    seed: int,
+    n_categories: int,
+    p_shared: float,
+    rho: float,
+    members_lo: int,
+    members_hi: int,
+    dose_mode: str = "insert",
+    match_lengths: bool = False,
+    base_language: str = "english",
+) -> Lexicon:
     return sample_synthetic_world(
         seed,
         n_categories=n_categories,
         p_shared=p_shared,
         rho=rho,
         members_range=(members_lo, members_hi),
+        dose_mode=dose_mode,
+        match_lengths=match_lengths,
+        base_language=base_language,
     )
 
 
@@ -391,29 +484,57 @@ class F4Latent(_BaseFamily):
         rho: float = 0.5,
         n_categories: int = 40,
         members_range: Sequence[int] = (60, 160),
+        dose_mode: str = "insert",
+        match_lengths: bool = False,
+        base_language: str = "english",
         **kwargs: Any,
     ) -> None:
         super().__init__(**kwargs)
+        if dose_mode not in DOSE_MODES:
+            raise ValueError(f"dose_mode must be one of {DOSE_MODES}, got {dose_mode!r}")
+        if base_language not in BASE_LANGUAGES:
+            raise ValueError(f"base_language must be one of {BASE_LANGUAGES}, got {base_language!r}")
         self._p_shared = float(p_shared)
         self._rho = float(rho)
         self._n_categories = int(n_categories)
         self._members = (int(members_range[0]), int(members_range[1]))
+        self._dose_mode = dose_mode
+        self._match_lengths = bool(match_lengths)
+        self._base_language = base_language
+
+    def _is_v1_world(self) -> bool:
+        return self._dose_mode == "insert" and not self._match_lengths and self._base_language == "english"
 
     def _lexicon(self, world_seed: int) -> Lexicon:
+        if self._is_v1_world():
+            return _cached_world(
+                int(world_seed), self._n_categories, self._p_shared, self._rho, self._members[0], self._members[1]
+            )
         return _cached_world(
-            int(world_seed), self._n_categories, self._p_shared, self._rho, self._members[0], self._members[1]
+            int(world_seed),
+            self._n_categories,
+            self._p_shared,
+            self._rho,
+            self._members[0],
+            self._members[1],
+            self._dose_mode,
+            self._match_lengths,
+            self._base_language,
         )
 
     def _draw_matcher(self, rng: np.random.Generator) -> MatcherSpec:
         return _draw_from_grid(rng)
 
     def _extra_meta(self, world_seed: int, lexicon: Lexicon, counts: dict[str, int]) -> dict[str, Any]:
-        return {
-            "world": {
-                "seed": int(world_seed),
-                "p_shared": self._p_shared,
-                "rho": self._rho,
-                "n_categories": self._n_categories,
-                "morphemes": list(lexicon.hidden["morphemes"]),
-            }
+        world: dict[str, Any] = {
+            "seed": int(world_seed),
+            "p_shared": self._p_shared,
+            "rho": self._rho,
+            "n_categories": self._n_categories,
+            "morphemes": list(lexicon.hidden["morphemes"]),
         }
+        if not self._is_v1_world():
+            world["dose_mode"] = self._dose_mode
+            world["match_lengths"] = self._match_lengths
+            world["base_language"] = self._base_language
+        return {"world": world}

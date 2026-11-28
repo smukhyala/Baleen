@@ -1,0 +1,28 @@
+{
+  "confirmatory_fraction": 0.6,
+  "confirmatory_near_v1": {
+    "n_categories_with_edit1_neighbor": 142,
+    "n_surfaces_within_edit1": 453
+  },
+  "confirmatory_sha256": "d9b5ed5a463253b6461d984c93efcd9cbcc7c66d2418e26fb8a23e72696d8dcf",
+  "dev_sha256": "b217eba84d229736126421baa6af924d7e72929acc2d4faef5c09b6b62a3b0aa",
+  "hash_rule": "sha256 of the sorted ids, each followed by a newline",
+  "lexicon": "oewn_categories_v2.jsonl",
+  "lexicon_sha256": "d73122c31a52c841503d73532fc7031a17a4a2b4a6046e8b9e2fe1134551bc59",
+  "n_burned": 60,
+  "n_categories": 439,
+  "n_confirmatory": 228,
+  "n_dev": 211,
+  "n_members_confirmatory": 5052,
+  "n_members_dev": 10858,
+  "pools_file_sha256": "d12927578398b0f3e5ec0a677d9a5a3c0424e5ad06041c0662c349c5cf67430e",
+  "rule": {
+    "burned": "a v2 category sharing ANY normalized member surface (canonical or alias; lowercase, whitespace collapsed) with ANY v1 category; burned categories go to dev",
+    "rng": "baleen.core.seeding.make_rng(seed, 'v2_pools'): keys = rng.random(n_eligible), then u = rng.random()",
+    "split": "eligible categories ordered by (lexfile, member count, seeded uniform key); seeded systematic sampling: position i is confirmatory iff floor((i+1)f + u) > floor(i f + u)"
+  },
+  "seed": 271828,
+  "v1_lexicon": "oewn_categories.jsonl",
+  "v1_lexicon_sha256": "b334705d112445b74ebf1ff74be5979070417fa93e3708d115e6fe7a28d08320",
+  "v1_meta_sha256": "b334705d112445b74ebf1ff74be5979070417fa93e3708d115e6fe7a28d08320"
+}

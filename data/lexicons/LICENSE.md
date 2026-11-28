@@ -29,9 +29,22 @@ These files are **derived data**, produced deterministically by `scripts/build_l
 
 The `zipf` values are adapted from wordfreq data under CC BY-SA 4.0. To honor its ShareAlike term, `oewn_categories.jsonl` and `oewn_categories.meta.json` are distributed under **CC BY-SA 4.0**, with the attributions above. CC BY 4.0 material from Open English WordNet may be included in a CC BY-SA 4.0 adaptation.
 
+## `oewn_categories_v2.jsonl`, `oewn_categories_v2.meta.json`, `v2_pools.json` and `v2_pools.manifest.json`
+
+These are the benchmark-v2 files. They are **derived data**, produced deterministically by `scripts/build_lexicon.py --version v2`. That command never modifies the v1 files above.
+
+- **Sources:** the same as v1. That is Open English WordNet `oewn:2024` (CC BY 4.0, attribution as above) through `wn` 1.1.1, and `zipf` values from wordfreq 3.1.1 (data CC BY-SA 4.0, attribution as above), using the same `phrase_zipf` heuristic for multiword phrases.
+- **Changes we made:**
+  - We selected 439 noun categories with the v2 rule documented in `src/baleen/environments/lexicon.py`: minimum 12 closure lemmas, minimum 12 members, no practical category cap, member surfaces disjoint.
+  - Lemma normalization, member construction and duplicate-surface removal are the same as in v1.
+  - The 60 v1 categories reappear unchanged inside v2.
+- **Pool files:** `v2_pools.json` and `v2_pools.manifest.json` hold only category ids (OEWN synset ids), counts, hashes and the partition rule. They are derived from the two lexicon files.
+- **License of these files:** as for v1, the `zipf` values carry wordfreq's ShareAlike term. So all four files are distributed under **CC BY-SA 4.0**, with the attributions above.
+
 ## Synthetic worlds
 
 The F4 synthetic lexicons are generated at run time by `src/baleen/environments/synthetic.py` and are not stored here.
 
 - They are clearly labeled synthetic data (`Lexicon.is_synthetic = True`).
 - Their base letter-bigram statistics come from the 5000 most frequent English words in wordfreq 3.1.1, whose data is CC BY-SA 4.0.
+- With the benchmark-v2 option `base_language="random"`, letter statistics are drawn from a seeded Dirichlet. Only the English model's end-of-word probabilities are reused, and those are also derived from wordfreq 3.1.1.
