@@ -74,12 +74,15 @@ All of this ran on development or validation data only; the sealed confirmatory 
      - use a frequency-matched reference;
      - add a minimum-threshold floor;
      - require ≤ 5% false claims on null worlds *before* using it.
-2. **The next confirmatory question: search beyond the prior.** Pre-register frequency-seeded evolution (with and without a surrogate) against frequency-weighted random search, using Exp-1b only to choose the budget. See the report's "Recommended next experiment".
-3. **Adaptive deployment, done fairly.** Priors are tuned (`results/tuning/`); next, seed the policies with the validation prior.
-   - Fit reward models on train + validation (Exp-2b already does this).
-   - Tune bandit priors on validation pilots.
-   - Use longer deployment runs, since about 9 questions is short.
-   - Add a train-only ranking arm.
+2. **The next confirmatory question: search beyond the prior.** Pre-register frequency-seeded evolution (with and without a surrogate) against frequency-weighted random search, using Exp-1b only to choose the budget. See the report's "Recommended next experiment". **Now drafted with dev-only pilots, analysis code and config templates:** `docs/preregistration_v2_draft.md`. It awaits user sign-off.
+3. **Adaptive deployment, done fairly.** Priors are tuned (`results/tuning/`). The validation-prior test has also run (`d741986`, Agent C3, dev only) and is **inconclusive**:
+   - With the prior aligned to the deployed pool order (`empirical_mean: pool_rank`), tuned adaptive policies are +0.06 to +0.09 per question vs `fixed_ranking` at K = 5 on held-out replicates (best Holm p = 0.12).
+   - The raw prior's losses at large K were an ordering artifact. Diversity reordering moves near-duplicates, so the raw prior and `fixed_ranking` disagree.
+   - `random_pool` is only 0.12 below `fixed_ranking`, so the ranking itself carries little signal.
+   - Remaining ideas:
+     - Use longer deployment runs; there are 6 questions per test environment now.
+     - Use richer online features than length and suffix, so per-environment matcher learning has something to work with.
+     - Power any confirmatory H4 the way v2 is powered, with many discovery seeds.
 4. **System ID → decisions (H5).**
    - Add misfit detection or tempering for misspecified matchers.
    - Model the probability that an unrevealed answer wins, using pool-size priors rather than the constant π_new.
