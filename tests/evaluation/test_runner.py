@@ -378,3 +378,16 @@ def test_training_evaluations_respect_phases_and_splits():
     bad_result = replace(outcome.result, evaluations=[poisoned, *outcome.result.evaluations])
     with pytest.raises(LeakageError):
         training_evaluations(replace(outcome, result=bad_result), envs, ("discovery", "rerank"))
+
+
+def test_near_duplicate_exclusion_against_val_is_opt_in():
+    default = build_split_environments(_config(), 0, 0)
+    both = build_split_environments(_config(near_duplicate_against=["train", "val"]), 0, 0)
+    dropped_default = set()
+    for members in default.split.dropped_test_members.values():
+        dropped_default.update(members)
+    dropped_both = set()
+    for members in both.split.dropped_test_members.values():
+        dropped_both.update(members)
+    assert dropped_default <= dropped_both
+    assert default.split.categories("test") == both.split.categories("test")

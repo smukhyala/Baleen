@@ -102,7 +102,7 @@ def _format_value(value: Any) -> str:
 
 
 # Fields added after pre-registration (commit 15dcf19) whose DEFAULT value is result-neutral.
-_HASH_NEUTRAL_DEFAULTS: dict[str, Any] = {"reward_model_phases": ["discovery"]}
+_HASH_NEUTRAL_DEFAULTS: dict[str, Any] = {"reward_model_phases": ["discovery"], "near_duplicate_against": ["train"]}
 
 
 class ExperimentConfig(_Strict):
@@ -118,6 +118,7 @@ class ExperimentConfig(_Strict):
     discovery: DiscoveryConfig
     reward_model: ComponentSpec | None = None
     reward_model_phases: list[Literal["discovery", "rerank"]] = Field(default_factory=lambda: ["discovery"], min_length=1)
+    near_duplicate_against: list[Literal["train", "val"]] = Field(default_factory=lambda: ["train"], min_length=1)
     regime: Literal["static", "adaptive"]
     policies: list[LabeledSpec] = Field(default_factory=list)
     K: list[int] = Field(min_length=1)

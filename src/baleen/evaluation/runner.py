@@ -162,7 +162,10 @@ def build_split_environments(cfg: ExperimentConfig, variant_index: int, partitio
     world_seed = derive_seed(cfg.root_seed, "world", label, partition)
     universe = family.universe(world_seed)
     split = component_category_split(
-        universe, cfg.split_fractions, seed=derive_seed(cfg.root_seed, "split", label, partition)
+        universe,
+        cfg.split_fractions,
+        seed=derive_seed(cfg.root_seed, "split", label, partition),
+        against=tuple(cfg.near_duplicate_against),
     )
     built: dict[str, list[Environment]] = {"train": [], "val": [], "test": []}
     instance_seeds: dict[str, int] = {}
