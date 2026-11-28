@@ -38,8 +38,10 @@ recorded as ``n_excluded`` and ``n_excluded_by_category`` in ``_hidden_spec()``.
   splits and runs, and never the WordNet synset id. The salt is a public constant, so this removes
   the channel rather than providing secrecy. Pools, aliases and matchers still derive from the
   category id, so salting changes ids only; ``_hidden_spec()["question_ids"]`` maps back.
-- ``f4_latent``: ``dose_mode``, ``match_lengths`` and ``base_language``, passed to
-  ``sample_synthetic_world`` (see ``environments/synthetic.py``).
+- ``f4_latent``: ``dose_mode``, ``match_lengths``, ``base_language`` and ``morpheme_source``
+  (``"unigram"`` | ``"bigram"``, f4 v3), passed to ``sample_synthetic_world`` (see
+  ``environments/synthetic.py``). ``morpheme_source`` adds ``world["morpheme_source"]`` to
+  ``_hidden_spec()`` only when non-default.
 
 Synthetic aliases (f2) are labeled by kind in ``_hidden_spec()["alias_counts"]``:
 ``truncation`` (single word, length >= 7 -> first max(4, len // 2) letters), ``initialism``
@@ -72,7 +74,12 @@ from baleen.environments.lexicon import (
     load_pooled_lexicon,
 )
 from baleen.environments.rewards import REWARD_RULE, obscurity_reward
-from baleen.environments.synthetic import BASE_LANGUAGES, DOSE_MODES, sample_synthetic_world
+from baleen.environments.synthetic import (
+    BASE_LANGUAGES,
+    DOSE_MODES,
+    MORPHEME_SOURCES,
+    sample_synthetic_world,
+)
 from baleen.matching.grid import (
     GRID_COLLISIONS,
     GRID_NORMALIZER_SETS,
@@ -458,6 +465,7 @@ def _cached_world(
     dose_mode: str = "insert",
     match_lengths: bool = False,
     base_language: str = "english",
+    morpheme_source: str = "unigram",
 ) -> Lexicon:
     return sample_synthetic_world(
         seed,
@@ -468,6 +476,7 @@ def _cached_world(
         dose_mode=dose_mode,
         match_lengths=match_lengths,
         base_language=base_language,
+        morpheme_source=morpheme_source,
     )
 
 
@@ -487,6 +496,7 @@ class F4Latent(_BaseFamily):
         dose_mode: str = "insert",
         match_lengths: bool = False,
         base_language: str = "english",
+        morpheme_source: str = "unigram",
         **kwargs: Any,
     ) -> None:
         super().__init__(**kwargs)
@@ -494,6 +504,8 @@ class F4Latent(_BaseFamily):
             raise ValueError(f"dose_mode must be one of {DOSE_MODES}, got {dose_mode!r}")
         if base_language not in BASE_LANGUAGES:
             raise ValueError(f"base_language must be one of {BASE_LANGUAGES}, got {base_language!r}")
+        if morpheme_source not in MORPHEME_SOURCES:
+            raise ValueError(f"morpheme_source must be one of {MORPHEME_SOURCES}, got {morpheme_source!r}")
         self._p_shared = float(p_shared)
         self._rho = float(rho)
         self._n_categories = int(n_categories)
@@ -501,9 +513,15 @@ class F4Latent(_BaseFamily):
         self._dose_mode = dose_mode
         self._match_lengths = bool(match_lengths)
         self._base_language = base_language
+        self._morpheme_source = morpheme_source
 
     def _is_v1_world(self) -> bool:
-        return self._dose_mode == "insert" and not self._match_lengths and self._base_language == "english"
+        return (
+            self._dose_mode == "insert"
+            and not self._match_lengths
+            and self._base_language == "english"
+            and self._morpheme_source == "unigram"
+        )
 
     def _lexicon(self, world_seed: int) -> Lexicon:
         if self._is_v1_world():
@@ -520,6 +538,7 @@ class F4Latent(_BaseFamily):
             self._dose_mode,
             self._match_lengths,
             self._base_language,
+            self._morpheme_source,
         )
 
     def _draw_matcher(self, rng: np.random.Generator) -> MatcherSpec:
@@ -537,4 +556,6 @@ class F4Latent(_BaseFamily):
             world["dose_mode"] = self._dose_mode
             world["match_lengths"] = self._match_lengths
             world["base_language"] = self._base_language
+        if self._morpheme_source != "unigram":
+            world["morpheme_source"] = self._morpheme_source
         return {"world": world}

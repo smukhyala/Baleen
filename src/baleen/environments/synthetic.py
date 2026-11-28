@@ -22,7 +22,8 @@ Generative process for ``sample_synthetic_world(seed, n_categories, p_shared, rh
 With ``p_shared = 0`` no morpheme is ever planted; any occurrences are chance-level.
 
 **Benchmark-v2 options** (opt-in; the defaults ``dose_mode="insert"``, ``match_lengths=False``,
-``base_language="english"`` run the session-1 code path above unchanged, draw for draw):
+``base_language="english"``, ``morpheme_source="unigram"`` run the session-1 code path above
+unchanged, draw for draw):
 
 - ``dose_mode="replace"``: the morpheme *overwrites* ``len(morpheme)`` characters at a uniform
   position ``[0, len(word) - len(morpheme)]``, so planting never changes a member's length. A
@@ -58,6 +59,30 @@ With ``p_shared = 0`` no morpheme is ever planted; any occurrences are chance-le
   structure has about English strength. Member letter distributions have KL 0.70-1.41 nats
   (median 0.98, 10 seeds, 40 categories) to the Lewand table that ``freq_weighted`` uses; English
   worlds have 0.04-0.05.
+- ``morpheme_source="bigram"`` (f4 v3): the shared morphemes come from the world's base
+  letter-pair model instead of letter by letter from its unigram frequencies, so planted
+  answers keep English-like letter pairs (with unigram morphemes, planted members score -3.04
+  nats per transition under an English letter bigram, against -2.63 for unplanted members;
+  ``scripts/f4_dose_diagnostic.py``, replace + match_lengths). Morphemes are infixes, so the first letter is drawn from
+  the stationary distribution of the base letter chain (``letter_chain``: letter rows with END
+  removed and renormalized), each next letter from that chain, and there is no START or END
+  state. Length (uniform on 2-4) and uniqueness are as in the unigram bank. With
+  ``base_language="random"`` the chain is the random base's. The two splice junctions are not
+  conditioned, so a planted member still has up to two chance-level letter pairs. Session-1
+  options plus ``morpheme_source="bigram"`` are routed to the v2 sampler, which then reproduces
+  the session-1 draw order (insert on the shared category stream) with the bigram bank. The
+  option is recorded in ``hidden["morpheme_source"]`` and as a ``:bigram`` suffix of
+  ``Lexicon.source`` only when non-default, so unigram worlds keep their fingerprints.
+  Measured effect (``scripts/f4_v3_check.py``, ``results/f4_v3_check/``; replace +
+  match_lengths, 20 worlds paired across doses; English scorer fitted to the v2 dev pool):
+  planted members score -2.87 nats per transition against -2.64 unplanted (unigram bank:
+  -3.07), so the all-member shift from p = 0 to 0.4 halves (-0.081 vs -0.156) but is not zero.
+  Transitions inside the morpheme window now score -2.73 (unigram bank -3.51; unplanted
+  members -2.65), so the residual is the two unconditioned splice junctions, at -3.35. Uniform and ``freq_weighted`` random-string acceptance on train environments
+  stays flat within 0.006 absolute (0.084 and 0.201-0.206); strings from an English letter
+  bigram lose 0.006 (0.263 -> 0.258; unigram bank: -0.014). The planted morphemes (length
+  >= 3) earn 3.62 per question at p = 0.4, against 1.77 at p = 0 and 1.35 for length-matched
+  ``freq_weighted`` strings. Near-duplicate exclusion still rises by 0.036 (content channel).
 - Known limitation (``match_lengths``): length is fixed before planting, so at high doses the
   3-letter members run out of unique planted strings (a 2-letter morpheme allows at most 52, a
   3-letter one exactly 1) and fall back to unplanted. At ``p_shared = 0.4`` the realized plant
@@ -113,10 +138,12 @@ _BASE_WORDS = 5000
 _WORD_PATTERN = re.compile(r"[a-z]{2,}")
 DOSE_MODES: tuple[str, ...] = ("insert", "replace")
 BASE_LANGUAGES: tuple[str, ...] = ("english", "random")
+MORPHEME_SOURCES: tuple[str, ...] = ("unigram", "bigram")
 RANDOM_BASE_ALPHA = 1.0
 RANDOM_BASE_ROW_CONCENTRATION = 20.0
 _MAX_PLANTED_ATTEMPTS = 200
 _MAX_ATTEMPTS = 100_000
+_MAX_STATIONARY_ITERATIONS = 10_000
 
 
 @lru_cache(maxsize=1)
@@ -174,6 +201,57 @@ def _sample_morphemes(rng: np.random.Generator, n: int, unigram: np.ndarray) -> 
         if morpheme not in bank:
             bank.append(morpheme)
     return bank
+
+
+def letter_chain(base: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """(letter-to-letter chain [26 x 26], its stationary distribution [26]) of a base model.
+
+    The chain is the base model's letter rows with the END column removed and each row
+    renormalized: the next letter *given that the word continues*. The stationary distribution
+    is found by power iteration from uniform (every entry of the chain is positive, so it is
+    unique and the iteration converges geometrically).
+    """
+    letters = base[:26, :26]
+    chain = letters / letters.sum(axis=1, keepdims=True)
+    stationary = np.full(26, 1.0 / 26.0, dtype=np.float64)
+    change = 1.0
+    iterations = 0
+    while change > 1e-15 and iterations < _MAX_STATIONARY_ITERATIONS:
+        updated = stationary @ chain
+        updated = updated / updated.sum()
+        change = float(np.abs(updated - stationary).max())
+        stationary = updated
+        iterations += 1
+    return chain, stationary
+
+
+def _sample_bigram_morphemes(rng: np.random.Generator, n: int, chain: np.ndarray, stationary: np.ndarray) -> list[str]:
+    """``morpheme_source="bigram"``: a stationary run of the base letter chain, no start or END.
+
+    Same length law (uniform on 2-4) and uniqueness rule as ``_sample_morphemes``. Each letter
+    costs one uniform draw in both samplers, so a bank keeps its unigram twin's lengths until
+    the first duplicate rejection.
+    """
+    bank: list[str] = []
+    while len(bank) < n:
+        length = int(rng.integers(2, 5))
+        state = int(rng.choice(26, p=stationary))
+        letters: list[str] = [ALPHABET[state]]
+        for _ in range(length - 1):
+            state = int(rng.choice(26, p=chain[state]))
+            letters.append(ALPHABET[state])
+        morpheme = "".join(letters)
+        if morpheme not in bank:
+            bank.append(morpheme)
+    return bank
+
+
+def _morpheme_bank(seed: int, n: int, base: np.ndarray, unigram: np.ndarray, morpheme_source: str) -> list[str]:
+    rng = make_rng(seed, "synthetic", "morphemes")
+    if morpheme_source == "bigram":
+        chain, stationary = letter_chain(base)
+        return _sample_bigram_morphemes(rng, n, chain, stationary)
+    return _sample_morphemes(rng, n, unigram)
 
 
 def _category_model(rng: np.random.Generator, base: np.ndarray, concentration: float) -> np.ndarray:
@@ -367,6 +445,7 @@ def sample_synthetic_world(
     dose_mode: str = "insert",
     match_lengths: bool = False,
     base_language: str = "english",
+    morpheme_source: str = "unigram",
 ) -> Lexicon:
     """A seeded synthetic lexicon. Same arguments give an identical world."""
     if not 0.0 <= p_shared <= 1.0:
@@ -377,7 +456,11 @@ def sample_synthetic_world(
         raise ValueError(f"dose_mode must be one of {DOSE_MODES}, got {dose_mode!r}")
     if base_language not in BASE_LANGUAGES:
         raise ValueError(f"base_language must be one of {BASE_LANGUAGES}, got {base_language!r}")
-    v1_options = dose_mode == "insert" and not match_lengths and base_language == "english"
+    if morpheme_source not in MORPHEME_SOURCES:
+        raise ValueError(f"morpheme_source must be one of {MORPHEME_SOURCES}, got {morpheme_source!r}")
+    v1_options = (
+        dose_mode == "insert" and not match_lengths and base_language == "english" and morpheme_source == "unigram"
+    )
     if v1_options:
         return _sample_world_v1(seed, n_categories, p_shared, rho, n_morphemes, members_range, concentration, min_len, max_len)
     return _sample_world_v2(
@@ -393,6 +476,7 @@ def sample_synthetic_world(
         dose_mode,
         bool(match_lengths),
         base_language,
+        morpheme_source,
     )
 
 
@@ -409,10 +493,11 @@ def _sample_world_v2(
     dose_mode: str,
     match_lengths: bool,
     base_language: str,
+    morpheme_source: str = "unigram",
 ) -> Lexicon:
     """Any non-session-1 option combination (see the module docstring)."""
     base, unigram = _base_model(seed, base_language)
-    bank = _sample_morphemes(make_rng(seed, "synthetic", "morphemes"), n_morphemes, unigram)
+    bank = _morpheme_bank(seed, n_morphemes, base, unigram, morpheme_source)
     tag = stable_hex("synthetic-world", seed, n_bytes=3)
     used: set[str] = set()
     categories: dict[str, Category] = {}
@@ -463,11 +548,14 @@ def _sample_world_v2(
         "letter_distribution": [float(x) for x in unigram],
     }
     source = f"synthetic:{seed}:{dose_mode}:{'matched' if match_lengths else 'unmatched'}:{base_language}"
+    if morpheme_source != "unigram":  # recorded only when non-default: default fingerprints stay put
+        hidden["morpheme_source"] = morpheme_source
+        source = f"{source}:{morpheme_source}"
     return Lexicon(categories=categories, source=source, is_synthetic=True, hidden=hidden)
 
 
 class _SequentialInsert(_MemberSampler):
-    """Session-1 insertion on the shared category stream (used with a non-English base)."""
+    """Session-1 insertion on the shared category stream (non-English base, or bigram morphemes)."""
 
     def draw(self, rng: np.random.Generator, i: int, p_member: float, used: set[str]) -> tuple[str, str]:
         planted = bool(rng.random() < p_member)

@@ -1,0 +1,25 @@
+{
+  "script": "scripts/f4_v3_check.py",
+  "git_sha": "2a53d0eff01dff06046d976ad5302e6f55587f63",
+  "dirty": true,
+  "root_seed": 880341,
+  "test_seed": 880342,
+  "partitions": 20,
+  "doses": [
+    0.0,
+    0.15,
+    0.4
+  ],
+  "sources": [
+    "unigram",
+    "bigram"
+  ],
+  "world_options": {
+    "dose_mode": "replace",
+    "match_lengths": true
+  },
+  "n_train_envs": 10,
+  "queries_per_env": 4000,
+  "random_per_morpheme": 10,
+  "english_model": "add-one letter bigram on the canonicals of load_pooled_lexicon('dev'); no confirmatory category is used"
+}
