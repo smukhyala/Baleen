@@ -55,6 +55,7 @@ All of this ran on development or validation data only; the sealed confirmatory 
   - A dev-only 16-seed dress rehearsal is consistent with the SD model: 0.177 observed, against a corrected 0.185–0.210 predicted. It is a weak test, since the 16-cluster CI is about 0.13–0.28.
   - The pre-registered analysis code (`baleen.evaluation.confirmatory`) and unrunnable config templates are committed.
   - The independent review (`docs/review_postsession.md`) found 3 blockers and 7 majors. All were addressed: the seed rule, the run protocol, completeness checks, registration pins, pools verification, the power correction and the sealing disclosure.
+  - A round-2 review (`docs/review_postsession_round2.md`, Agent E3) found 4 more majors: unpinned contexts, no output anchors, grindable seeds, and a non-executable step 7. All were fixed and re-verified by **protocol dry run v2**, which passed end to end.
   - **Ready for user sign-off; no confirmatory run has been made.**
 - **Redesigned f4:** the planted dose lowers *acceptance*; it is not crowding (`results/pilot_v2/f4_dose_mechanism.csv`).
   - **Cause:** morphemes are sampled from unigram letter frequencies, so planted answers have un-English letter pairs. They score −3.05 vs −2.64 nats per transition (`results/pilot_v2/f4_english_likeness.csv`).
