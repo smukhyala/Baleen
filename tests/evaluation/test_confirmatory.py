@@ -126,3 +126,18 @@ def test_analysis_is_deterministic():
     b = analyze(df.sample(fraction=1.0, shuffle=True, seed=11), seed=7, n_boot=300)
     assert a.primary == b.primary
     assert a.secondary == b.secondary
+
+
+def test_extra_family_joins_the_secondary_holm_family():
+    primary_df = _episodes({"E_fs": 0.3})
+    f1 = _episodes({"E_fs": 0.4}, seed=5, budgets=(8000,)).filter(pl.col("method").is_in(["random_freq", "E_fs"]))
+    report = analyze(primary_df, seed=1, n_boot=200, extra_families={"f1_fuzzy": f1})
+    names = []
+    for result, _p in report.secondary:
+        names.append(result.name)
+    assert len(report.secondary) == 5
+    assert names[-1] == "f1_fuzzy: E_fs - random_freq"
+    alone = analyze(primary_df, seed=1, n_boot=200)
+    assert alone.primary == report.primary
+    extra_result, extra_holm = report.secondary[-1]
+    assert abs(extra_result.mean - 0.4) < 0.1 and extra_holm >= extra_result.t_p
