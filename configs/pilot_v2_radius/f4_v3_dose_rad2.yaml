@@ -1,0 +1,29 @@
+# DIVERSITY-RADIUS variant (radius 2; identical seeds and discovery to f4_v3_dose). Synthetic dose pilot on f4 v3 (Agent A4's morpheme_source: bigram): does search EXPLOIT shared
+# structure when the planted morphemes are English-like? Paired doses (seed_scope: partition)
+# share worlds, morpheme banks and instances; p_shared = 0 is the same-bank chance control.
+# Pilot-only seeds, excluded from the confirmatory run. Analysis: scripts/f4_v3_dose.py.
+name: pilot_v2_f4_v3_dose_rad2
+root_seed: 777330
+test_seed: 777430
+family:
+  name: f4_latent
+  params: {dose_mode: replace, match_lengths: true, morpheme_source: bigram}
+family_grid:
+  - {p_shared: 0.0}
+  - {p_shared: 0.4}
+seed_scope: partition
+partitions: 20
+n_envs: {train: 10, val: 5, test: 10}
+near_duplicate_against: [train, val]
+discovery:
+  methods:
+    - {name: random_search, params: {generator: {name: freq_weighted, params: {}}}, label: random_freq}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25}, label: E_uu}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, init_generator: {name: freq_weighted, params: {}}, surrogate: {name: logreg, params: {}}}, label: E_fs}
+  budgets: [8000]
+  seeds: 4
+reward_model: null
+regime: static
+K: [5, 20]
+pool_diversity_radius: 2
+n_workers: 6
