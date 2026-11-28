@@ -51,7 +51,17 @@ def load(name: str, file: str) -> pl.DataFrame | None:
     return pl.read_csv(path, infer_schema_length=10000)
 
 
-def contrast(episodes: pl.DataFrame, variant: str, D: int, K: int, a: str, b: str, metric: str = "episode_score") -> dict:
+def contrast(
+    episodes: pl.DataFrame,
+    variant: str,
+    D: int,
+    K: int,
+    a: str,
+    b: str,
+    metric: str = "episode_score",
+    *,
+    registered_seed: bool = False,
+) -> dict:
     """Registered hierarchical bootstrap plus calibrated cluster-level tests (review M1/M2).
 
     The bootstrap p-value cannot resolve below ~0.001 and is anti-conservative with few
@@ -62,9 +72,11 @@ def contrast(episodes: pl.DataFrame, variant: str, D: int, K: int, a: str, b: st
     subset = episodes.filter(
         (pl.col("variant") == variant) & (pl.col("D") == D) & (pl.col("K") == K) & (pl.col("regime") == "static")
     )
-    seed = derive_seed(SEED, "exp01", variant, D, K, a, b)  # per-contrast seed (review m10)
-    result = cluster_bootstrap_test(subset, metric, a, b, n=N_BOOT, seed=seed % (2**32))
-    cluster = cluster_level_test(subset, metric, a, b, seed=seed % (2**32))
+    # Secondary contrasts use per-contrast seeds (review m10); the PRIMARY endpoint keeps the
+    # exact registered bootstrap seed (20261127) from docs/hypotheses.md.
+    seed = SEED if registered_seed else derive_seed(SEED, "exp01", variant, D, K, a, b) % (2**32)
+    result = cluster_bootstrap_test(subset, metric, a, b, n=N_BOOT, seed=seed)
+    cluster = cluster_level_test(subset, metric, a, b, seed=seed)
     return {
         "variant": variant,
         "D": D,
@@ -91,7 +103,7 @@ def primary_endpoint() -> pl.DataFrame:
         episodes = load(f"exp01_{family}", "episodes.csv")
         if episodes is None:
             raise SystemExit(f"missing results for exp01_{family}")
-        row = contrast(episodes, variant, 2000, 5, "evolution", BASELINE)
+        row = contrast(episodes, variant, 2000, 5, "evolution", BASELINE, registered_seed=True)
         row["family"] = family
         rows.append(row)
     adjusted = holm([rows[0]["p"], rows[1]["p"]])
