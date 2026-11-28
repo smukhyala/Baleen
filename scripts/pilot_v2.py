@@ -256,13 +256,79 @@ def analyze() -> None:
         print(summary.filter(pl.col("D") == 8000))
 
 
+def cluster_means(df: pl.DataFrame, variant: str, K: int) -> dict[int, dict[str, float]]:
+    sub = df.filter((pl.col("variant") == variant) & (pl.col("D") == 8000) & (pl.col("K") == K))
+    per = sub.group_by(["partition", "method"], maintain_order=True).agg(pl.col("episode_score").mean()).sort(["partition", "method"])
+    out: dict[int, dict[str, float]] = {}
+    for row in per.iter_rows(named=True):
+        out.setdefault(int(row["partition"]), {})[row["method"]] = float(row["episode_score"])
+    return out
+
+
+def describe(name: str, diffs: list[float]) -> dict[str, object]:
+    n_obs = len(diffs)
+    mean = sum(diffs) / n_obs
+    sd = math.sqrt(sum((d - mean) ** 2 for d in diffs) / (n_obs - 1))
+    t = stats.ttest_1samp(diffs, 0.0)
+    return {
+        "quantity": name,
+        "clusters": n_obs,
+        "effect": round(mean, 12),
+        "between_cluster_sd": round(sd, 12),
+        "t_p": round(float(t.pvalue), 12),
+        "clusters_positive": sum(1 for d in diffs if d > 0),
+        f"power_at_{PLAN_CLUSTERS}": round(power(PLAN_CLUSTERS, abs(mean), sd, ALPHA), 12) if sd > 0 else None,
+    }
+
+
+def secondary() -> None:
+    """Secondary-family pilots: f1_fuzzy on v2 (size-matched) and the redesigned f4 (paired doses)."""
+    base = Path("results/pilot_v2_secondary")
+    rows = []
+    f1 = pl.read_csv(base / "f1_fuzzy_size_matched" / "episodes.csv", infer_schema_length=20000)
+    for K in (5, 20):
+        means = cluster_means(f1, f1["variant"][0], K)
+        diffs = []
+        for p in sorted(means):
+            diffs.append(means[p]["E_fs"] - means[p]["random_freq"])
+        rows.append({"family": "f1_fuzzy_v2_size_matched", "K": K, **describe("E_fs - random_freq", diffs)})
+    f4 = pl.read_csv(base / "f4_redesigned" / "episodes.csv", infer_schema_length=20000)
+    variants = sorted(f4["variant"].unique().to_list())
+    for K in (5, 20):
+        by_variant = {}
+        for variant in variants:
+            by_variant[variant] = cluster_means(f4, variant, K)
+            diffs = []
+            for p in sorted(by_variant[variant]):
+                diffs.append(by_variant[variant][p]["E_fs"] - by_variant[variant][p]["random_freq"])
+            rows.append({"family": f"f4_redesigned {variant}", "K": K, **describe("E_fs - random_freq", diffs)})
+        low, high = variants[0], variants[-1]
+        for method in ("random_freq", "E_fs"):
+            diffs = []
+            for p in sorted(by_variant[high]):
+                diffs.append(by_variant[high][p][method] - by_variant[low][p][method])
+            rows.append({"family": f"f4_redesigned dose ({high} - {low})", "K": K, **describe(f"{method} score", diffs)})
+        diffs = []
+        for p in sorted(by_variant[high]):
+            gap_high = by_variant[high][p]["E_fs"] - by_variant[high][p]["random_freq"]
+            gap_low = by_variant[low][p]["E_fs"] - by_variant[low][p]["random_freq"]
+            diffs.append(gap_high - gap_low)
+        rows.append({"family": f"f4_redesigned dose ({high} - {low})", "K": K, **describe("(E_fs - random_freq) gap", diffs)})
+    out = pl.DataFrame(rows)
+    out.write_csv(OUT / "secondary_families.csv")
+    with pl.Config(tbl_rows=40, tbl_width_chars=220, tbl_cols=10, fmt_str_lengths=40):
+        print(out)
+
+
 def main() -> None:
-    if len(sys.argv) < 2 or sys.argv[1] not in ("make", "analyze"):
-        raise SystemExit("usage: pilot_v2.py make|analyze")
+    if len(sys.argv) < 2 or sys.argv[1] not in ("make", "analyze", "secondary"):
+        raise SystemExit("usage: pilot_v2.py make|analyze|secondary")
     if sys.argv[1] == "make":
         make()
-    else:
+    elif sys.argv[1] == "analyze":
         analyze()
+    else:
+        secondary()
 
 
 if __name__ == "__main__":

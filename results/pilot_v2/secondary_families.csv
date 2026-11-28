@@ -1,0 +1,13 @@
+family,K,quantity,clusters,effect,between_cluster_sd,t_p,clusters_positive,power_at_25
+f1_fuzzy_v2_size_matched,5,E_fs - random_freq,16,0.307291666667,0.402387262795,0.0080263819,13,0.955584077204
+f1_fuzzy_v2_size_matched,20,E_fs - random_freq,16,0.828125,0.889219773484,0.002031604575,14,0.993847345217
+f4_redesigned p_shared=0.0,5,E_fs - random_freq,20,0.490833333333,1.195675993684,0.082081970871,14,0.504099288979
+f4_redesigned p_shared=0.4,5,E_fs - random_freq,20,0.620416666667,1.501355320938,0.080222075024,14,0.509318820017
+f4_redesigned dose (p_shared=0.4 - p_shared=0.0),5,random_freq score,20,-0.687083333333,1.441752798867,0.046346880089,8,0.628090463078
+f4_redesigned dose (p_shared=0.4 - p_shared=0.0),5,E_fs score,20,-0.5575,1.339290147584,0.078203349122,8,0.51510379388
+f4_redesigned dose (p_shared=0.4 - p_shared=0.0),5,(E_fs - random_freq) gap,20,0.129583333333,2.033691863343,0.778760121759,11,0.060797363473
+f4_redesigned p_shared=0.0,20,E_fs - random_freq,20,-0.508333333333,2.359567434835,0.347422495762,7,0.178726458235
+f4_redesigned p_shared=0.4,20,E_fs - random_freq,20,-0.153333333333,2.771875249296,0.80726188127,10,0.058125740549
+f4_redesigned dose (p_shared=0.4 - p_shared=0.0),20,random_freq score,20,-1.875416666667,2.677716245411,0.00548657473,6,0.919048840992
+f4_redesigned dose (p_shared=0.4 - p_shared=0.0),20,E_fs score,20,-1.520416666667,2.436451791411,0.011656275321,6,0.849241612741
+f4_redesigned dose (p_shared=0.4 - p_shared=0.0),20,(E_fs - random_freq) gap,20,0.355,2.980403098841,0.600428683614,12,0.088253141428
