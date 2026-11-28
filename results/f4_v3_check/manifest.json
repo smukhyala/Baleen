@@ -1,7 +1,7 @@
 {
   "script": "scripts/f4_v3_check.py",
-  "git_sha": "2a53d0eff01dff06046d976ad5302e6f55587f63",
-  "dirty": true,
+  "git_sha": "74da441fb6cce4e1c4895f399f58ad233f3c1e4f",
+  "dirty": false,
   "root_seed": 880341,
   "test_seed": 880342,
   "partitions": 20,
