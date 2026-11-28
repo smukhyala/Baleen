@@ -312,7 +312,13 @@ def predict_outcomes(
 
 
 def _factor_value(spec: MatcherSpec, factor: str) -> object:
-    return getattr(spec, factor)
+    values: dict[str, object] = {
+        "metric": spec.metric,
+        "normalizers": spec.normalizers,
+        "threshold": spec.threshold,
+        "collision": spec.collision,
+    }
+    return values[factor]
 
 
 def score_posterior(

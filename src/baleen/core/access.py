@@ -54,10 +54,15 @@ def answer_id_for(salt: str, canonical_id: str) -> str:
 
 
 def tainted_text(salt: str, canonical_id: str, length: int) -> str:
-    """A deterministic random replacement for answer text of the same length (taint test)."""
+    """A deterministic random replacement for answer text (taint test).
+
+    The replacement's length is also randomized (within ±3 of the original, at least 1), so
+    code that keys on answer length is caught too.
+    """
     rng = np.random.default_rng(derive_seed(0, "taint", salt, canonical_id))
+    new_length = max(1, length + int(rng.integers(-3, 4)))
     letters = []
-    for _ in range(length):
+    for _ in range(new_length):
         letters.append(_ALPHABET[int(rng.integers(0, len(_ALPHABET)))])
     return "".join(letters)
 

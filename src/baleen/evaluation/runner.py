@@ -507,7 +507,7 @@ def _episode_row(
         regime=regime,
         policy=policy,
         K=K,
-        K_effective=max(0, min(K, env.feedback_policy.submissions_per_question)),
+        K_effective=max(0, min(K, env.feedback_policy.submissions_per_question, pool_size)),
         env_id=env.env_id,
         question_id=context.question_id,
         question_order=question_order,
@@ -1150,12 +1150,12 @@ def _subprocess_git(repo_root: Path) -> GitRunner:
 
 
 def git_state(repo_root: Path, runner: GitRunner | None = None) -> GitState:
-    """Read-only git provenance: HEAD sha and a dirty flag over ``src/`` and ``configs/``."""
+    """Read-only git provenance: HEAD sha and a dirty flag over ``src/``, ``configs/`` and ``scripts/``."""
     run = runner if runner is not None else _subprocess_git(repo_root)
     code, out = run(["rev-parse", "HEAD"])
     if code != 0:
         return GitState(available=False, sha=None, dirty=None, dirty_paths=[])
-    code, status = run(["status", "--porcelain", "--untracked-files=all", "--", "src", "configs"])
+    code, status = run(["status", "--porcelain", "--untracked-files=all", "--", "src", "configs", "scripts"])
     if code != 0:
         return GitState(available=True, sha=out.strip(), dirty=None, dirty_paths=[])
     paths = []

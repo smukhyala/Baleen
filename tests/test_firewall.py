@@ -20,6 +20,17 @@ HIDDEN_ACCESSOR_ALLOWED = {"core", "environments", "evaluation"}
 AGENT_COMPONENTS = {"generators", "models", "policies", "identification", "analysis", "matching"}
 AGENT_FORBIDDEN_IMPORTS = ("baleen.evaluation", "baleen.data")
 
+# Introspection / answer-database channels banned in agent code (review m1). The guard is
+# cooperative, not adversarial: it blocks the obvious routes around the name-mangled slots.
+INTROSPECTION_MODULES = ("gc", "inspect", "ctypes")
+ANSWER_DATABASE_MODULES = ("wn", "nltk")  # WordNet would expose the full answer universe
+# wordfreq is a public English prior; it may inform system identification (collision-rule
+# priors in matching/ and identification/) but never candidate choice.
+WORDFREQ_ALLOWED = {"matching", "identification", "environments", "evaluation", "data", "core"}
+BANNED_ATTRIBUTES = {"__dict__", "__getstate__"}
+BANNED_CALLS = {"vars"}
+LEXICON_MARKERS = ("data/lexicons", "oewn_categories")
+
 TRUTH_MODULES = ("baleen.core.truth", "baleen.environments")
 FIXED_BASELINE_MODULE = "baleen.generators.fixed_baseline"
 HIDDEN_ACCESSORS = {"_resolve", "_answer_pool", "_hidden_spec"}
@@ -73,7 +84,24 @@ def scan_source(rel_path: str, source: str) -> list[str]:
                 for target in AGENT_FORBIDDEN_IMPORTS:
                     if _matches(module, target):
                         violations.append(f"{rel_path}: agent code imports {module}")
+                for target in INTROSPECTION_MODULES + ANSWER_DATABASE_MODULES:
+                    if _matches(module, target):
+                        violations.append(f"{rel_path}: agent code imports banned module {module}")
+                if _matches(module, "wordfreq") and component not in WORDFREQ_ALLOWED:
+                    violations.append(f"{rel_path}: candidate-affecting code imports wordfreq")
 
+        if component in AGENT_COMPONENTS:
+            if type(node) is ast.Attribute and node.attr in BANNED_ATTRIBUTES:
+                violations.append(f"{rel_path}:{node.lineno}: agent code uses introspection attribute {node.attr}")
+            if type(node) is ast.Call and type(node.func) is ast.Name:
+                if node.func.id in BANNED_CALLS:
+                    violations.append(f"{rel_path}:{node.lineno}: agent code calls {node.func.id}()")
+                if node.func.id == "getattr" and len(node.args) >= 2 and type(node.args[1]) is not ast.Constant:
+                    violations.append(f"{rel_path}:{node.lineno}: agent code uses getattr with a computed name")
+            if type(node) is ast.Constant and type(node.value) is str:
+                for marker in LEXICON_MARKERS:
+                    if marker in node.value:
+                        violations.append(f"{rel_path}:{node.lineno}: agent code references the hidden lexicon")
         names: list[str] = []
         if type(node) is ast.Attribute:
             names.append(node.attr)
@@ -121,6 +149,30 @@ def test_scanner_catches_violations():
     assert "agent code imports baleen.evaluation" in joined
     assert "hidden accessor _resolve" in joined
     assert joined.count("touches answer_text") == 2
+
+
+def test_scanner_catches_introspection_and_answer_databases():
+    bad = (
+        "import gc\n"
+        "import wn\n"
+        "from wordfreq import zipf_frequency\n"
+        "def f(handle, name):\n"
+        "    gc.get_referents(handle)\n"
+        "    x = handle.__dict__\n"
+        "    y = vars(handle)\n"
+        "    z = getattr(handle, name)\n"
+        "    return open('data/lexicons/oewn_categories.jsonl')\n"
+    )
+    joined = "\n".join(scan_source("policies/evil.py", bad))
+    assert "banned module gc" in joined
+    assert "banned module wn" in joined
+    assert "imports wordfreq" in joined
+    assert "introspection attribute __dict__" in joined
+    assert "calls vars()" in joined
+    assert "getattr with a computed name" in joined
+    assert "hidden lexicon" in joined
+    # wordfreq stays allowed as a public prior for system identification
+    assert scan_source("matching/frequency.py", "from wordfreq import zipf_frequency\n") == []
 
 
 def test_scanner_resolves_relative_imports():

@@ -167,7 +167,7 @@ def test_taint_replaces_answer_text_only():
     clean = _open(FakeEnvironment(), 1).submit("lemon")
     dirty = _open(FakeEnvironment(), 1, taint=True).submit("lemon")
     assert dirty.answer_text != clean.answer_text
-    assert len(dirty.answer_text) == len(clean.answer_text)
+    assert abs(len(dirty.answer_text) - len(clean.answer_text)) <= 3
     assert dirty.accepted == clean.accepted
     assert dirty.answer_id == clean.answer_id
     assert dirty.reward == clean.reward

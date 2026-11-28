@@ -300,7 +300,7 @@ def test_manifest_records_dirty_flag(tmp_path):
     assert state.dirty_paths == ["M src/baleen/evaluation/runner.py"]
     status_call = calls[1]
     assert status_call[:2] == ["status", "--porcelain"]
-    assert status_call[-3:] == ["--", "src", "configs"]
+    assert status_call[-4:] == ["--", "src", "configs", "scripts"]
 
     def clean_runner(args: list[str]) -> tuple[int, str]:
         if args[0] == "rev-parse":
