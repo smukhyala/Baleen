@@ -41,7 +41,9 @@ recorded as ``n_excluded`` and ``n_excluded_by_category`` in ``_hidden_spec()``.
 - ``f4_latent``: ``dose_mode``, ``match_lengths``, ``base_language`` and ``morpheme_source``
   (``"unigram"`` | ``"bigram"``, f4 v3), passed to ``sample_synthetic_world`` (see
   ``environments/synthetic.py``). ``morpheme_source`` adds ``world["morpheme_source"]`` to
-  ``_hidden_spec()`` only when non-default.
+  ``_hidden_spec()`` only when non-default. ``junction`` (``"none"`` | ``"conditioned"``, f4 v4;
+  needs ``dose_mode="replace"`` and ``morpheme_source="bigram"``) likewise adds
+  ``world["junction"]`` only when non-default.
 
 Synthetic aliases (f2) are labeled by kind in ``_hidden_spec()["alias_counts"]``:
 ``truncation`` (single word, length >= 7 -> first max(4, len // 2) letters), ``initialism``
@@ -78,6 +80,7 @@ from baleen.environments.synthetic import (
     BASE_LANGUAGES,
     DOSE_MODES,
     MORPHEME_SOURCES,
+    check_junction,
     sample_synthetic_world,
 )
 from baleen.matching.grid import (
@@ -466,6 +469,7 @@ def _cached_world(
     match_lengths: bool = False,
     base_language: str = "english",
     morpheme_source: str = "unigram",
+    junction: str = "none",
 ) -> Lexicon:
     return sample_synthetic_world(
         seed,
@@ -477,6 +481,7 @@ def _cached_world(
         match_lengths=match_lengths,
         base_language=base_language,
         morpheme_source=morpheme_source,
+        junction=junction,
     )
 
 
@@ -497,6 +502,7 @@ class F4Latent(_BaseFamily):
         match_lengths: bool = False,
         base_language: str = "english",
         morpheme_source: str = "unigram",
+        junction: str = "none",
         **kwargs: Any,
     ) -> None:
         super().__init__(**kwargs)
@@ -506,6 +512,7 @@ class F4Latent(_BaseFamily):
             raise ValueError(f"base_language must be one of {BASE_LANGUAGES}, got {base_language!r}")
         if morpheme_source not in MORPHEME_SOURCES:
             raise ValueError(f"morpheme_source must be one of {MORPHEME_SOURCES}, got {morpheme_source!r}")
+        check_junction(junction, dose_mode, morpheme_source)
         self._p_shared = float(p_shared)
         self._rho = float(rho)
         self._n_categories = int(n_categories)
@@ -514,6 +521,7 @@ class F4Latent(_BaseFamily):
         self._match_lengths = bool(match_lengths)
         self._base_language = base_language
         self._morpheme_source = morpheme_source
+        self._junction = junction
 
     def _is_v1_world(self) -> bool:
         return (
@@ -539,6 +547,7 @@ class F4Latent(_BaseFamily):
             self._match_lengths,
             self._base_language,
             self._morpheme_source,
+            self._junction,
         )
 
     def _draw_matcher(self, rng: np.random.Generator) -> MatcherSpec:
@@ -558,4 +567,6 @@ class F4Latent(_BaseFamily):
             world["base_language"] = self._base_language
         if self._morpheme_source != "unigram":
             world["morpheme_source"] = self._morpheme_source
+        if self._junction != "none":
+            world["junction"] = self._junction
         return {"world": world}

@@ -22,8 +22,8 @@ Generative process for ``sample_synthetic_world(seed, n_categories, p_shared, rh
 With ``p_shared = 0`` no morpheme is ever planted; any occurrences are chance-level.
 
 **Benchmark-v2 options** (opt-in; the defaults ``dose_mode="insert"``, ``match_lengths=False``,
-``base_language="english"``, ``morpheme_source="unigram"`` run the session-1 code path above
-unchanged, draw for draw):
+``base_language="english"``, ``morpheme_source="unigram"``, ``junction="none"`` run the
+session-1 code path above unchanged, draw for draw):
 
 - ``dose_mode="replace"``: the morpheme *overwrites* ``len(morpheme)`` characters at a uniform
   position ``[0, len(word) - len(morpheme)]``, so planting never changes a member's length. A
@@ -83,6 +83,28 @@ unchanged, draw for draw):
   bigram lose 0.006 (0.263 -> 0.258; unigram bank: -0.014). The planted morphemes (length
   >= 3) earn 3.62 per question at p = 0.4, against 1.77 at p = 0 and 1.35 for length-matched
   ``freq_weighted`` strings. Near-duplicate exclusion still rises by 0.036 (content channel).
+- ``junction="conditioned"`` (f4 v4; default ``"none"``; needs ``dose_mode="replace"`` and
+  ``morpheme_source="bigram"``): after the overwrite, the letter just before and the letter
+  just after the morpheme window are Gibbs-resampled from the *category* chain given their two
+  neighbours (``_condition_junctions``), so the splice junctions are no longer chance-level.
+  The uniforms come from a separate per-member stream ``make_rng(seed, "synthetic", "junction",
+  c, i)``, two per attempt, always drawn. So the option never touches an unplanted member or
+  shifts any other stream: at ``p_shared = 0`` the world is identical to ``"none"``, unplanted
+  members keep their words exactly as under ``"none"`` (only uniqueness collisions change
+  them), and a planted member differs from its ``"none"`` twin only in the two flank letters.
+  A window at the start or end of the word has no flank on that side, so its START or END
+  transition stays unconditioned. Recorded in ``hidden["junction"]`` and as a
+  ``:junction-conditioned`` source suffix only when non-default. Measured effect
+  (``scripts/f4_v4_check.py``, ``results/f4_v4_check/``; replace + match_lengths + bigram, 20
+  worlds paired across doses and junction variants; English scorer fitted to the v2 dev pool):
+  letter junctions go from -3.50 to -2.80 nats per transition (unplanted transitions -2.65);
+  START/END junctions stay at -2.89; planted members score -2.73 (``"none"``: -2.85; unplanted
+  -2.64). The all-member shift from p = 0 to 0.4 falls from -0.078 to -0.033 [-0.041, -0.025],
+  so it is not zero. English-bigram probe acceptance shifts -0.0033 (``"none"``: -0.0068),
+  ``freq_weighted`` +0.0036, uniform +0.0002. Planted morphemes (length >= 3) still earn 3.51
+  per question at p = 0.4 against 1.32 for length-matched ``freq_weighted`` strings. A two-letter
+  flank (exact joint conditional) gained only 0.03 nats at the letter junctions in a scratch
+  probe, for up to twice as many changed letters, so the flank is one letter.
 - Known limitation (``match_lengths``): length is fixed before planting, so at high doses the
   3-letter members run out of unique planted strings (a 2-letter morpheme allows at most 52, a
   3-letter one exactly 1) and fall back to unplanted. At ``p_shared = 0.4`` the realized plant
@@ -139,6 +161,7 @@ _WORD_PATTERN = re.compile(r"[a-z]{2,}")
 DOSE_MODES: tuple[str, ...] = ("insert", "replace")
 BASE_LANGUAGES: tuple[str, ...] = ("english", "random")
 MORPHEME_SOURCES: tuple[str, ...] = ("unigram", "bigram")
+JUNCTIONS: tuple[str, ...] = ("none", "conditioned")
 RANDOM_BASE_ALPHA = 1.0
 RANDOM_BASE_ROW_CONCENTRATION = 20.0
 _MAX_PLANTED_ATTEMPTS = 200
@@ -341,16 +364,86 @@ def _uniform_index(u: float, n: int) -> int:
     return min(int(u * n), n - 1)
 
 
+def _inverse_cdf(weights: np.ndarray, u: float) -> int:
+    cdf = np.cumsum(weights)
+    index = int(np.searchsorted(cdf, u * cdf[-1], side="right"))
+    if index > 25:
+        index = 25
+    return index
+
+
+def _condition_junctions(
+    word: str, morpheme: str, position: int, model: np.ndarray, truncated: bool, left_u: float, right_u: float
+) -> str:
+    """``junction="conditioned"``: Gibbs-resample the letter on each side of the morpheme window.
+
+    The letter just before the window is redrawn from the category chain given both of its
+    neighbours, ``P(x | a, m[0]) ~ model[a, x] * model[x, m[0]]`` (``a`` is the letter before it,
+    or START), and the letter just after it from ``P(y | m[-1], d) ~ model[m[-1], y] *
+    model[y, d]`` (``d`` is the next letter, or END; a word truncated at ``max_len`` has no END
+    factor). Everything else, the window included, is unchanged. A window at the start or the
+    end of the word has no letter on that side, so its START or END transition stays as it is.
+    """
+    letters = list(word)
+    stop = position + len(morpheme)
+    if position > 0:
+        flank = position - 1
+        before = _START if flank == 0 else ALPHABET.index(letters[flank - 1])
+        weights = model[before, :26] * model[:26, ALPHABET.index(morpheme[0])]
+        letters[flank] = ALPHABET[_inverse_cdf(weights, left_u)]
+    if stop < len(letters):
+        flank = stop
+        weights = model[ALPHABET.index(morpheme[-1]), :26].copy()
+        if flank + 1 < len(letters):
+            weights = weights * model[:26, ALPHABET.index(letters[flank + 1])]
+        elif not truncated:
+            weights = weights * model[:26, _END]
+        letters[flank] = ALPHABET[_inverse_cdf(weights, right_u)]
+    return "".join(letters)
+
+
+class _JunctionStream:
+    """Per-member uniforms for ``junction="conditioned"``, two per attempt, always drawn.
+
+    The stream is ``make_rng(seed, "synthetic", "junction", c, i)``, separate from every other
+    stream, so it never shifts a base word and a member's flank letters are coupled across doses.
+    """
+
+    def __init__(self, seed: int, c: int, i: int) -> None:
+        self.rng = make_rng(seed, "synthetic", "junction", c, i)
+
+    def pair(self) -> tuple[float, float]:
+        return float(self.rng.random()), float(self.rng.random())
+
+
 class _MemberSampler:
     """Draws one member word; subclasses implement the dose mode and length matching."""
 
-    def __init__(self, seed: int, c: int, model: np.ndarray, bank: list[str], min_len: int, max_len: int) -> None:
+    def __init__(
+        self, seed: int, c: int, model: np.ndarray, bank: list[str], min_len: int, max_len: int, junction: str = "none"
+    ) -> None:
         self.seed = seed
         self.c = c
         self.model = model
         self.bank = bank
         self.min_len = min_len
         self.max_len = max_len
+        self.junction = junction
+
+    def _junction_stream(self, i: int) -> _JunctionStream | None:
+        if self.junction == "conditioned":
+            return _JunctionStream(self.seed, self.c, i)
+        return None
+
+    def _splice(self, word: str, morpheme: str, position: int, stream: _JunctionStream | None) -> str:
+        """Overwrite (``replace``) and, with conditioned junctions, resample the two flank letters."""
+        spliced = _overwrite(word, morpheme, position)
+        if stream is None:
+            return spliced
+        left_u, right_u = stream.pair()
+        return _condition_junctions(
+            spliced, morpheme, position, self.model, len(word) >= self.max_len, left_u, right_u
+        )
 
     def draw(self, rng: np.random.Generator, i: int, p_member: float, used: set[str]) -> tuple[str, str]:
         """(word, planted morpheme or "") for member ``i``."""
@@ -362,6 +455,7 @@ class _SequentialReplace(_MemberSampler):
 
     def draw(self, rng: np.random.Generator, i: int, p_member: float, used: set[str]) -> tuple[str, str]:
         planted = bool(rng.random() < p_member)
+        stream = self._junction_stream(i) if planted else None
         while True:
             word = _sample_word(rng, self.model, self.min_len, self.max_len)
             morpheme = ""
@@ -370,7 +464,7 @@ class _SequentialReplace(_MemberSampler):
                 if fitting:
                     morpheme = fitting[int(rng.integers(0, len(fitting)))]
                     position = int(rng.integers(0, len(word) - len(morpheme) + 1))
-                    word = _overwrite(word, morpheme, position)
+                    word = self._splice(word, morpheme, position, stream)
             if word not in used:
                 return word, morpheme
 
@@ -378,8 +472,18 @@ class _SequentialReplace(_MemberSampler):
 class _MatchedLengths(_MemberSampler):
     """``match_lengths``: per-member streams, target length first, coupled across doses."""
 
-    def __init__(self, seed: int, c: int, model: np.ndarray, bank: list[str], min_len: int, max_len: int, replace: bool) -> None:
-        super().__init__(seed, c, model, bank, min_len, max_len)
+    def __init__(
+        self,
+        seed: int,
+        c: int,
+        model: np.ndarray,
+        bank: list[str],
+        min_len: int,
+        max_len: int,
+        replace: bool,
+        junction: str = "none",
+    ) -> None:
+        super().__init__(seed, c, model, bank, min_len, max_len, junction)
         self.replace = replace
         self.law = _length_law(model, min_len, max_len)
         self.closed, self.opened = _conditional_cdfs(model, max_len)
@@ -403,6 +507,7 @@ class _MatchedLengths(_MemberSampler):
         # Collision redraws of the morpheme/position use their own stream, so the base-word
         # stream stays aligned with the same member's stream at other doses.
         retry_rng: np.random.Generator | None = None
+        stream = self._junction_stream(i) if morpheme and self.replace else None
         attempts = 0
         while True:
             if morpheme and attempts >= _MAX_PLANTED_ATTEMPTS:
@@ -423,7 +528,7 @@ class _MatchedLengths(_MemberSampler):
                 base_len = target - len(morpheme)
             word = _sample_word_of_length(member_rng, self._cdfs(base_len), base_len)
             if morpheme and self.replace:
-                word = _overwrite(word, morpheme, _uniform_index(position_u, target - len(morpheme) + 1))
+                word = self._splice(word, morpheme, _uniform_index(position_u, target - len(morpheme) + 1), stream)
             elif morpheme:
                 position = _uniform_index(position_u, base_len + 1)
                 word = word[:position] + morpheme + word[position:]
@@ -446,6 +551,7 @@ def sample_synthetic_world(
     match_lengths: bool = False,
     base_language: str = "english",
     morpheme_source: str = "unigram",
+    junction: str = "none",
 ) -> Lexicon:
     """A seeded synthetic lexicon. Same arguments give an identical world."""
     if not 0.0 <= p_shared <= 1.0:
@@ -458,6 +564,7 @@ def sample_synthetic_world(
         raise ValueError(f"base_language must be one of {BASE_LANGUAGES}, got {base_language!r}")
     if morpheme_source not in MORPHEME_SOURCES:
         raise ValueError(f"morpheme_source must be one of {MORPHEME_SOURCES}, got {morpheme_source!r}")
+    check_junction(junction, dose_mode, morpheme_source)
     v1_options = (
         dose_mode == "insert" and not match_lengths and base_language == "english" and morpheme_source == "unigram"
     )
@@ -477,7 +584,16 @@ def sample_synthetic_world(
         bool(match_lengths),
         base_language,
         morpheme_source,
+        junction,
     )
+
+
+def check_junction(junction: str, dose_mode: str, morpheme_source: str) -> None:
+    """``junction="conditioned"`` is defined only for ``dose_mode="replace"`` with bigram morphemes."""
+    if junction not in JUNCTIONS:
+        raise ValueError(f"junction must be one of {JUNCTIONS}, got {junction!r}")
+    if junction == "conditioned" and (dose_mode != "replace" or morpheme_source != "bigram"):
+        raise ValueError('junction="conditioned" needs dose_mode="replace" and morpheme_source="bigram"')
 
 
 def _sample_world_v2(
@@ -494,6 +610,7 @@ def _sample_world_v2(
     match_lengths: bool,
     base_language: str,
     morpheme_source: str = "unigram",
+    junction: str = "none",
 ) -> Lexicon:
     """Any non-session-1 option combination (see the module docstring)."""
     base, unigram = _base_model(seed, base_language)
@@ -514,9 +631,11 @@ def _sample_world_v2(
         used.add(head)
         sampler: _MemberSampler
         if match_lengths:
-            sampler = _MatchedLengths(seed, c, model, bank, min_len, max_len, replace=dose_mode == "replace")
+            sampler = _MatchedLengths(
+                seed, c, model, bank, min_len, max_len, replace=dose_mode == "replace", junction=junction
+            )
         elif dose_mode == "replace":
-            sampler = _SequentialReplace(seed, c, model, bank, min_len, max_len)
+            sampler = _SequentialReplace(seed, c, model, bank, min_len, max_len, junction)
         else:
             sampler = _SequentialInsert(seed, c, model, bank, min_len, max_len)
         members: list[Member] = []
@@ -551,6 +670,9 @@ def _sample_world_v2(
     if morpheme_source != "unigram":  # recorded only when non-default: default fingerprints stay put
         hidden["morpheme_source"] = morpheme_source
         source = f"{source}:{morpheme_source}"
+    if junction != "none":  # likewise
+        hidden["junction"] = junction
+        source = f"{source}:junction-{junction}"
     return Lexicon(categories=categories, source=source, is_synthetic=True, hidden=hidden)
 
 
