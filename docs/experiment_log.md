@@ -100,3 +100,10 @@ run's CSVs, never typed from memory.
   - **C3 H4 with a validation prior** (`d741986`): inconclusive. The clean-commit rerun of the held-out runs and analysis is byte-identical, after a sort-before-aggregate fix to the held-out means (`a95f000`). A full tuning rerun is in progress.
   - **A4 f4 v3** (`74da441`): `morpheme_source: bigram` halves the English-likeness confound. The clean rerun of the check is byte-identical. In the clean worktree, 367 tests pass and 1 is skipped (the raw OEWN download is absent there).
   - **f4 v3 dose pilot** (`configs/pilot_v2_secondary/f4_v3_dose.yaml`) is running, with paired doses and a same-bank containment control.
+- **Post-session (19:40–20:30).**
+  - **C3 reproductions:** the full tuning rerun from a clean commit is byte-identical (`tuning_grid.csv`, `tuning_selected.csv`, held-out configs). Clean manifests are recorded for tuning and for all held-out runs.
+  - **f4 v3 dose pilot** (clean at `84f17a3`): search finds the English-like planted structure (containment +0.24 vs random_freq, p = 8.5e-7) but gains no reward, because the hits collide on the same answers.
+  - **Deployment diversity** (paired; discovery verified identical): radius 1 is supported. Radius 0 is much worse, and radius 2/3 and shared-n-gram deferral (`d8121f5`) add nothing. A first identity check was wrong (`discovery.csv` stores post-diversification top-20 rows) and was fixed before any conclusion was drawn.
+  - **Answer-aware static selection** (offline counterfactual, exact: 0 mismatches over 182,400 test questions): about +5% for evolution arms, about 0 for random_freq.
+  - **Full suite at `0a6977c`:** 1,047 tests pass, 1 is skipped (the raw OEWN download is absent in the worktree); ruff is clean.
+  - **Independent review** of the post-session work (Agent E2) is in progress.
