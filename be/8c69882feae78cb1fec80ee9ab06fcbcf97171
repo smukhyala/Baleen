@@ -1,0 +1,25 @@
+scripts/pilot_v2.py
+  s_a4d3a866a2ccfe::t_ba4da4e55663e8 52,390-391,400-402,478
+results/pilot_v2/design_power_inputs.json
+  s_a4d3a866a2ccfe::t_ba4da4e55663e8 3,5-6
+results/pilot_v2/design_power.csv
+  s_a4d3a866a2ccfe::t_ba4da4e55663e8 2-18,20-21,23-27,29-30,32-36,38-39
+results/pilot_v2/rehearsal_check.csv
+  s_a4d3a866a2ccfe::t_ba4da4e55663e8 2-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "be8c69882feae78cb1fec80ee9ab06fcbcf97171",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
