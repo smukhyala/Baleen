@@ -43,7 +43,7 @@ from baleen.evaluation.runner import (
 )
 from baleen.evaluation.selection import diversify_pool
 from baleen.identification.experiment import run_sysid_trial
-from baleen.identification.hypotheses import equivalence_classes
+from baleen.identification.hypotheses import ReferenceAnchor, equivalence_classes
 from baleen.identification.inference import predict_outcomes, score_posterior, score_predictions
 from baleen.identification.probes import diagnostic_probes
 from baleen.matching.matcher import MatcherSpec
@@ -121,7 +121,18 @@ def run_env(label, cfg, envs, env, pool_strings, partition):
     contexts = question_order(cfg, envs, env)
     anchors, anchor_cost = find_anchors(env, contexts, pool_strings, cfg, partition)
     true_spec = MatcherSpec(**env._hidden_spec()["matcher"])
-    base = {"family": label, "partition": partition, "env_id": env.env_id, "anchor_cost": anchor_cost, "n_anchors": len(anchors)}
+    base = {
+        "family": label,
+        "partition": partition,
+        "env_id": env.env_id,
+        "anchor_cost": anchor_cost,
+        "n_anchors": len(anchors),
+        # recorded for EVERY env (review M9) so the anchor-selection effect is measurable
+        "true_metric": true_spec.metric,
+        "true_threshold": true_spec.threshold,
+        "true_normalizers": "+".join(true_spec.normalizers),
+        "true_collision": true_spec.collision,
+    }
     if len(anchors) < N_TRIAL_ANCHORS + 1:
         return [], [], [dict(base, status="insufficient_anchors")]
     trial_anchors = anchors[:N_TRIAL_ANCHORS]
@@ -134,7 +145,7 @@ def run_env(label, cfg, envs, env, pool_strings, partition):
         held_labels.append(truth_outcome(env, held_context, probe.string, held_truth.canonical_id))
     held_labels_arr = np.asarray(held_labels)
 
-    step_rows, heldout_rows, trial_rows = [], [], []
+    trials = {}
     for strategy_name in STRATEGIES:
         strategy = PROBE_STRATEGIES.build(ComponentSpec(name=strategy_name))
 
@@ -151,10 +162,30 @@ def run_env(label, cfg, envs, env, pool_strings, partition):
 
         contexts_t = [a[0] for a in trial_anchors]
         strings_t = [a[1] for a in trial_anchors]
-        trial = run_sysid_trial(
+        trials[strategy_name] = run_sysid_trial(
             open_fn, contexts_t, strings_t, strategy, M_MAX, make_rng(TEST_SEED, "strategy", partition, env.env_id, strategy_name)
         )
-        classes = equivalence_classes(trial.hypotheses, trial.reference_anchors())
+
+    # One scoring target for all strategies (review m7): equivalence classes from the UNION of
+    # the answers each strategy revealed for each anchor.
+    # Keyed by anchor POSITION (one question each), never by string: the same pool string can
+    # be the anchor of two different questions.
+    union: dict[int, set[str]] = {}
+    for trial in trials.values():
+        final_known = trial.steps[-1].known
+        for index in range(len(trial.anchors)):
+            if trial.anchor_answers[index] is not None:
+                union.setdefault(index, set()).update(final_known[index])
+    references = []
+    for index in sorted(union):
+        anchor = trials[STRATEGIES[0]].anchors[index]
+        references.append(ReferenceAnchor(anchor=anchor, known_answers=tuple(sorted(union[index]))))
+    hypotheses = trials[STRATEGIES[0]].hypotheses
+    classes = equivalence_classes(hypotheses, references)
+
+    step_rows, heldout_rows, trial_rows = [], [], []
+    for strategy_name in STRATEGIES:
+        trial = trials[strategy_name]
         reached = None
         for step in trial.steps:
             scored = score_posterior(step.posterior, trial.hypotheses, true_spec, classes)
@@ -172,10 +203,6 @@ def run_env(label, cfg, envs, env, pool_strings, partition):
                 base,
                 status="ok",
                 strategy=strategy_name,
-                true_metric=true_spec.metric,
-                true_threshold=true_spec.threshold,
-                true_normalizers="+".join(true_spec.normalizers),
-                true_collision=true_spec.collision,
                 probes_to_090=reached,
                 n_probes_used=trial.steps[-1].n_probes,
                 n_classes=len(classes),

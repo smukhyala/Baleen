@@ -9,15 +9,15 @@ duplicate members excluded). Nothing was selected on these categories.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
-import numpy as np
 import polars as pl
 
 from baleen.analysis.structure import universal_claim_table
 from baleen.core.seeding import make_rng
 from baleen.evaluation.config import ExperimentConfig
-from baleen.evaluation.runner import build_split_environments
+from baleen.evaluation.runner import build_split_environments, default_repo_root, git_state
 from baleen.plugins import load_all
 
 OUT = Path("results/exp04_structure")
@@ -65,12 +65,14 @@ def main() -> None:
                         chars.append(ALPHABET[int(rng.integers(0, 26))])
                     reference.append("".join(chars))
             ref = outcomes(reference, test_envs)
-            for method in ("random_uniform", "evolution"):
-                strings = top.filter((pl.col("setting") == setting) & (pl.col("partition") == partition) & (pl.col("method") == method)).sort("rank")["string"].to_list()
-                table = universal_claim_table(outcomes(strings, test_envs), ref)
-                n_universal = int(table["universal"].sum())
-                rows.append({"setting": setting, "partition": partition, "method": method, "n_tested": table.height, "n_universal": n_universal, "any_universal": n_universal > 0})
-                details.append(table.with_columns(pl.lit(setting).alias("setting"), pl.lit(partition).alias("partition"), pl.lit(method).alias("method")))
+            seeds = sorted(top.filter((pl.col("setting") == setting) & (pl.col("partition") == partition))["seed"].unique().to_list())
+            for seed in seeds:
+                for method in ("random_uniform", "evolution"):
+                    strings = top.filter((pl.col("setting") == setting) & (pl.col("partition") == partition) & (pl.col("seed") == seed) & (pl.col("method") == method)).sort("rank")["string"].to_list()
+                    table = universal_claim_table(outcomes(strings, test_envs), ref)
+                    n_universal = int(table["universal"].sum())
+                    rows.append({"setting": setting, "partition": partition, "seed": seed, "method": method, "n_tested": table.height, "n_universal": n_universal, "any_universal": n_universal > 0})
+                    details.append(table.with_columns(pl.lit(setting).alias("setting"), pl.lit(partition).alias("partition"), pl.lit(seed).alias("seed"), pl.lit(method).alias("method")))
         print(f"{setting} done", flush=True)
     claims = pl.DataFrame(rows)
     claims.write_csv(OUT / "universal_claims_test_categories.csv")
@@ -79,9 +81,11 @@ def main() -> None:
         pl.col("any_universal").mean().alias("claim_rate"), pl.col("any_universal").sum().alias("n_claimed"), pl.len().alias("n")
     ).sort(["setting", "method"])
     summary.write_csv(OUT / "universal_claims_test_categories_summary.csv")
+    state = git_state(default_repo_root())
+    manifest = {"script": "universal_on_test.py", "git_sha": state.sha, "dirty": state.dirty, "n_test_envs": N_TEST_ENVS}
+    (OUT / "universal_claims_test_categories.manifest.json").write_text(json.dumps(manifest, indent=2))
     with pl.Config(tbl_rows=30):
         print(summary)
-    _ = np  # numpy kept for parity with exp04 helpers
 
 
 if __name__ == "__main__":

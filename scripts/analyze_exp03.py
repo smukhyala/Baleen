@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 
 import polars as pl
@@ -73,6 +74,11 @@ def main() -> None:
     held = heldout.filter(pl.col("n_probes").is_in(CHECKPOINTS)).group_by(["family", "strategy", "n_probes"]).agg(
         pl.col("log_loss").mean(), pl.col("brier").mean(), pl.col("ece").mean(), pl.col("accuracy").mean(), pl.len().alias("n_envs")
     ).sort(["family", "strategy", "n_probes"])
+    # Baselines (review M9): a uniform 3-class predictor has log-loss ln 3; the prior-only
+    # predictor is the posterior before any probe (n_probes == 0).
+    held = held.with_columns(pl.lit(math.log(3.0)).alias("uniform_log_loss"))
+    prior_only = heldout.filter(pl.col("n_probes") == 0).group_by(["family", "strategy"]).agg(pl.col("log_loss").mean().alias("prior_only_log_loss"))
+    held = held.join(prior_only, on=["family", "strategy"], how="left")
     held.write_csv(OUT / "exp03_heldout_metrics.csv")
 
     ok = trials.filter(pl.col("status") == "ok")
@@ -86,6 +92,20 @@ def main() -> None:
         pl.len().alias("n_envs"),
     ).sort("family")
     coverage.write_csv(OUT / "exp03_anchor_coverage.csv")
+    # Review M9: which environments survive the 4-anchor requirement, by true threshold/metric.
+    selection = trials.group_by(["family", "partition", "env_id"]).agg(
+        (pl.col("status") == "ok").any().alias("analyzed"),
+        pl.col("true_threshold").first(),
+        pl.col("true_metric").first(),
+    )
+    by_threshold = selection.group_by(["family", "true_threshold"]).agg(
+        pl.col("analyzed").sum().alias("n_analyzed"), pl.len().alias("n_envs")
+    ).sort(["family", "true_threshold"])
+    by_threshold.write_csv(OUT / "exp03_selection_by_threshold.csv")
+    by_metric = selection.group_by(["family", "true_metric"]).agg(
+        pl.col("analyzed").sum().alias("n_analyzed"), pl.len().alias("n_envs")
+    ).sort(["family", "true_metric"])
+    by_metric.write_csv(OUT / "exp03_selection_by_metric.csv")
     reach = ok.group_by(["family", "strategy"]).agg(
         pl.col("probes_to_090").is_not_null().mean().alias("share_reaching_090"),
         pl.col("probes_to_090").median().alias("median_probes_to_090"),
@@ -105,6 +125,7 @@ def main() -> None:
     contrasts.write_csv(OUT / "exp03_contrasts.csv")
     with pl.Config(tbl_rows=60, tbl_cols=12, tbl_width_chars=200):
         print(coverage)
+        print(by_threshold)
         print(reach)
         print(contrasts)
         print(table.filter(pl.col("n_probes").is_in([0, 10, 30])))

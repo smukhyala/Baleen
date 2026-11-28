@@ -51,6 +51,8 @@ from baleen.evaluation.runner import (
     run_discovery_unit,
 )
 from baleen.evaluation.selection import diversify_pool
+from baleen.evaluation.stats import holm
+from baleen.generators.distance import edit_families
 from baleen.plugins import load_all
 
 ALPHABET = "abcdefghijklmnopqrstuvwxyz"
@@ -168,23 +170,24 @@ def main() -> None:
             fresh = fresh_val_envs(cfg, variant_index, envs)
             reference = random_reference(make_rng(cfg.root_seed, "exp04_reference", setting, partition))
             ref_outcomes = outcomes(reference, fresh)
-            for method_label in METHODS:
+            for seed in range(cfg.discovery.seeds):
+              for method_label in METHODS:
                 method = cfg.discovery.methods[labels[method_label]]
-                outcome = run_discovery_unit(cfg, envs, method, D, 0)
+                outcome = run_discovery_unit(cfg, envs, method, D, seed)
                 pool = diversify_pool(outcome.result.pool, cfg.pool_diversity_radius)
                 top = []
                 for entry in pool[:TOP_N]:
                     top.append(entry.candidate.string)
                 for rank, s in enumerate(top):
-                    found_rows.append({"setting": setting, "partition": partition, "method": method_label, "rank": rank, "string": s})
+                    found_rows.append({"setting": setting, "partition": partition, "seed": seed, "method": method_label, "rank": rank, "string": s})
                 table = universal_claim_table(outcomes(top, fresh), ref_outcomes)
                 n_universal = int(table["universal"].sum())
-                claim_rows.append({"setting": setting, "partition": partition, "method": method_label, "n_tested": table.height, "n_universal": n_universal, "any_universal": n_universal > 0})
-                claim_details.append(table.with_columns(pl.lit(setting).alias("setting"), pl.lit(partition).alias("partition"), pl.lit(method_label).alias("method")))
+                claim_rows.append({"setting": setting, "partition": partition, "seed": seed, "method": method_label, "n_tested": table.height, "n_universal": n_universal, "any_universal": n_universal > 0})
+                claim_details.append(table.with_columns(pl.lit(setting).alias("setting"), pl.lit(partition).alias("partition"), pl.lit(seed).alias("seed"), pl.lit(method_label).alias("method")))
                 matrix = transfer_matrix(top, pl.DataFrame(per_category_rows(top, envs.test)))
                 breadth = transfer_breadth(matrix, threshold=0.0)
-                breadth_rows.append(breadth.with_columns(pl.lit(setting).alias("setting"), pl.lit(partition).alias("partition"), pl.lit(method_label).alias("method")))
-                if partition == 0 and method_label == "evolution":
+                breadth_rows.append(breadth.with_columns(pl.lit(setting).alias("setting"), pl.lit(partition).alias("partition"), pl.lit(seed).alias("seed"), pl.lit(method_label).alias("method")))
+                if partition == 0 and seed == 0 and method_label == "evolution":
                     for s in top[: args.landscape_top]:
                         land = mutation_landscape(s, mean_reward_fn(envs.test))
                         landscape_rows.append(land.rename({"string": "variant"}).with_columns(pl.lit(setting).alias("setting"), pl.lit(s).alias("base_string")))
@@ -201,12 +204,29 @@ def main() -> None:
     finish(claims, found, landscapes)
 
 
+def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    if n == 0:
+        return float("nan"), float("nan")
+    p = k / n
+    denom = 1 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * np.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / denom
+    return max(0.0, center - half), min(1.0, center + half)
+
+
 def finish(claims: pl.DataFrame, found: pl.DataFrame, landscapes: pl.DataFrame) -> None:
     # H1: enrichment / density of successful strings vs length-matched random strings.
     enrich_rows, cv_rows, density_rows = [], [], []
     for setting in found["setting"].unique().sort().to_list():
         for method_label in METHODS:
-            strings = found.filter((pl.col("setting") == setting) & (pl.col("method") == method_label))["string"].to_list()
+            # Lineage-aware (review m6): within each (partition, seed) run keep one representative
+            # per edit-distance-1 family, so siblings sharing affixes are not counted as
+            # independent evidence.
+            strings = []
+            runs = found.filter((pl.col("setting") == setting) & (pl.col("method") == method_label))
+            for _key, run in runs.group_by(["partition", "seed"], maintain_order=True):
+                for family in edit_families(run.sort("rank")["string"].to_list(), max_distance=1):
+                    strings.append(family[0])
             ref_rng = make_rng(20261127, "exp04_h1_reference", setting, method_label)
             reference = []
             for s in strings:
@@ -226,9 +246,11 @@ def finish(claims: pl.DataFrame, found: pl.DataFrame, landscapes: pl.DataFrame) 
             density_rows.append(row)
     pl.concat(enrich_rows, how="diagonal_relaxed").write_csv(OUT / "h1_affix_enrichment.csv")
     pl.concat(cv_rows, how="diagonal_relaxed").write_csv(OUT / "h1_cv_patterns.csv")
-    pl.DataFrame(density_rows).write_csv(OUT / "h1_neighborhood_density.csv")
+    density_df = pl.DataFrame(density_rows)
+    density_df = density_df.with_columns(pl.Series("p_holm", holm(density_df["p_value"].fill_nan(1.0).to_list())))
+    density_df.write_csv(OUT / "h1_neighborhood_density.csv")
 
-    # Dose-response: detection rate of universal strings vs p_shared (f4), with Wilson-ish CI.
+    # Dose-response: share of (world, seed) runs with >= 1 universal string, Wilson 95% CI.
     dose = []
     for setting, p_shared in (("f4_p0", 0.0), ("f4_p015", 0.15), ("f4_p04", 0.4)):
         for method_label in METHODS:
@@ -236,18 +258,18 @@ def finish(claims: pl.DataFrame, found: pl.DataFrame, landscapes: pl.DataFrame) 
             n = subset.height
             k = int(subset["any_universal"].sum())
             rate = k / n if n else float("nan")
-            half = 1.96 * np.sqrt(rate * (1 - rate) / n) if n else float("nan")
-            dose.append({"method": method_label, "p_shared": p_shared, "detection_rate_mean": rate, "detection_rate_lo": max(0.0, rate - half), "detection_rate_hi": min(1.0, rate + half), "n_worlds": n, "n_detected": k})
+            lo, hi = wilson(k, n)
+            dose.append({"method": method_label, "p_shared": p_shared, "detection_rate_mean": rate, "detection_rate_lo": lo, "detection_rate_hi": hi, "n_runs": n, "n_detected": k})
     dose_df = pl.DataFrame(dose)
     dose_df.write_csv(OUT / "dose_response.csv")
-    dose_response(dose_df, group="method", order=list(METHODS), title="f4: worlds with >=1 universal string vs shared-structure dose", ylabel="detection rate (any universal string)", out_path=FIGURES / "exp04_dose_response.png")
+    dose_response(dose_df, group="method", order=list(METHODS), title="f4: runs with >=1 universal-criterion string vs shared-structure dose", ylabel="detection rate (any universal string)", out_path=FIGURES / "exp04_dose_response.png")
     for setting in landscapes["setting"].unique().sort().to_list():
         first = landscapes.filter(pl.col("setting") == setting)["base_string"].to_list()[0]
         land = landscapes.filter((pl.col("setting") == setting) & (pl.col("base_string") == first))
         mutation_heatmap(land, string=first, char_col="letter", value_col="value", title=f"{setting}: single-substitution landscape of '{first}' (test envs)", out_path=FIGURES / f"exp04_landscape_{setting}.png")
 
     state = git_state(default_repo_root())
-    manifest = {"experiment": "exp04_structure", "git_sha": state.sha, "dirty": state.dirty, "D": D, "top_n": TOP_N, "settings": [s[0] for s in SETTINGS]}
+    manifest = {"experiment": "exp04_structure", "git_sha": state.sha, "dirty": state.dirty, "D": D, "top_n": TOP_N, "settings": [s[0] for s in SETTINGS], "seeds": "all discovery seeds of each Exp-1 config", "single_pass": True}
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2))
     print(claims.group_by(["setting", "method"]).agg(pl.col("any_universal").mean().alias("claim_rate"), pl.len().alias("n")).sort(["setting", "method"]))
 
