@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
-import math
-from pathlib import Path
+import os
 
-import polars as pl
+os.environ.setdefault("POLARS_MAX_THREADS", "1")  # byte-stable aggregation (review R2-N5)
 
-from baleen.evaluation.plots import sysid_curve
-from baleen.evaluation.stats import cluster_bootstrap_mean, cluster_bootstrap_test, holm
+import math  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import polars as pl  # noqa: E402
+
+from baleen.evaluation.plots import sysid_curve  # noqa: E402
+from baleen.evaluation.stats import cluster_bootstrap_mean, cluster_bootstrap_test, holm  # noqa: E402
 
 RESULTS = Path("results/exp03_sysid")
 OUT = Path("results/analysis")

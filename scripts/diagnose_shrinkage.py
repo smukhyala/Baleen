@@ -19,22 +19,26 @@ Control: 60 length-stratified uniform random strings (unselected), scored on the
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
+import os
 
-import polars as pl
+os.environ.setdefault("POLARS_MAX_THREADS", "1")  # byte-stable aggregation (review R2-N5)
 
-from baleen.core.registry import FAMILIES
-from baleen.core.seeding import derive_seed, make_rng
-from baleen.evaluation.config import ExperimentConfig
-from baleen.evaluation.runner import (
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import polars as pl  # noqa: E402
+
+from baleen.core.registry import FAMILIES  # noqa: E402
+from baleen.core.seeding import derive_seed, make_rng  # noqa: E402
+from baleen.evaluation.config import ExperimentConfig  # noqa: E402
+from baleen.evaluation.runner import (  # noqa: E402
     build_split_environments,
     default_repo_root,
     git_state,
     run_discovery_unit,
 )
-from baleen.evaluation.selection import diversify_pool
-from baleen.plugins import load_all
+from baleen.evaluation.selection import diversify_pool  # noqa: E402
+from baleen.plugins import load_all  # noqa: E402
 
 SETTINGS = [
     ("f1_fuzzy", "configs/exp01_f1_fuzzy.yaml", 0, 6),

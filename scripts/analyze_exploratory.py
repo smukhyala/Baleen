@@ -9,13 +9,17 @@ exploratory throughout.
 
 from __future__ import annotations
 
-import math
-from pathlib import Path
+import os
 
-import polars as pl
+os.environ.setdefault("POLARS_MAX_THREADS", "1")  # byte-stable aggregation (review R2-N5)
 
-from baleen.core.seeding import derive_seed
-from baleen.evaluation.stats import (
+import math  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import polars as pl  # noqa: E402
+
+from baleen.core.seeding import derive_seed  # noqa: E402
+from baleen.evaluation.stats import (  # noqa: E402
     cluster_bootstrap_mean,
     cluster_bootstrap_test,
     cluster_level_test,

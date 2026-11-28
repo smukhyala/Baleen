@@ -22,13 +22,19 @@ AGENT_FORBIDDEN_IMPORTS = ("baleen.evaluation", "baleen.data")
 
 # Introspection / answer-database channels banned in agent code (review m1). The guard is
 # cooperative, not adversarial: it blocks the obvious routes around the name-mangled slots.
-INTROSPECTION_MODULES = ("gc", "inspect", "ctypes")
+INTROSPECTION_MODULES = ("gc", "inspect", "ctypes", "importlib")
 ANSWER_DATABASE_MODULES = ("wn", "nltk")  # WordNet would expose the full answer universe
 # wordfreq is a public English prior; it may inform system identification (collision-rule
 # priors in matching/ and identification/) but never candidate choice.
 WORDFREQ_ALLOWED = {"matching", "identification", "environments", "evaluation", "data", "core"}
-BANNED_ATTRIBUTES = {"__dict__", "__getstate__"}
-BANNED_CALLS = {"vars"}
+BANNED_ATTRIBUTES = {"__dict__", "__getstate__", "__getattribute__"}
+BANNED_CALLS = {"vars", "__import__"}
+# Code that receives Feedback (generators drive discovery, policies observe test feedback) may
+# not serialize it wholesale: model_dump()/dict(fb) would expose answer_text indirectly.
+SERIALIZATION_BANNED_COMPONENTS = {"generators", "policies"}
+SERIALIZATION_ATTRIBUTES = {"model_dump", "model_dump_json", "dict", "json"}
+# wordfreq reaches agent code only through matching/ and identification/ (system-ID priors).
+WORDFREQ_WRAPPER = "baleen.matching.frequency"
 LEXICON_MARKERS = ("data/lexicons", "oewn_categories")
 
 TRUTH_MODULES = ("baleen.core.truth", "baleen.environments")
@@ -89,10 +95,18 @@ def scan_source(rel_path: str, source: str) -> list[str]:
                         violations.append(f"{rel_path}: agent code imports banned module {module}")
                 if _matches(module, "wordfreq") and component not in WORDFREQ_ALLOWED:
                     violations.append(f"{rel_path}: candidate-affecting code imports wordfreq")
+                if _matches(module, WORDFREQ_WRAPPER) and component not in WORDFREQ_ALLOWED:
+                    violations.append(f"{rel_path}: candidate-affecting code imports wordfreq indirectly")
 
         if component in AGENT_COMPONENTS:
             if type(node) is ast.Attribute and node.attr in BANNED_ATTRIBUTES:
                 violations.append(f"{rel_path}:{node.lineno}: agent code uses introspection attribute {node.attr}")
+            if component in SERIALIZATION_BANNED_COMPONENTS and type(node) is ast.Attribute and node.attr in SERIALIZATION_ATTRIBUTES:
+                violations.append(f"{rel_path}:{node.lineno}: feedback-handling code serializes an object via .{node.attr}")
+            if component in SERIALIZATION_BANNED_COMPONENTS and type(node) is ast.Call and type(node.func) is ast.Name and node.func.id == "dict":
+                for arg in node.args:
+                    if type(arg) is ast.Name and ("feedback" in arg.id.lower() or arg.id.lower() in ("fb", "obs")):
+                        violations.append(f"{rel_path}:{node.lineno}: feedback-handling code converts feedback with dict()")
             if type(node) is ast.Call and type(node.func) is ast.Name:
                 if node.func.id in BANNED_CALLS:
                     violations.append(f"{rel_path}:{node.lineno}: agent code calls {node.func.id}()")
@@ -171,6 +185,22 @@ def test_scanner_catches_introspection_and_answer_databases():
     assert "calls vars()" in joined
     assert "getattr with a computed name" in joined
     assert "hidden lexicon" in joined
+    more = (
+        "import importlib\n"
+        "from baleen.matching.frequency import zipf\n"
+        "def g(feedback, fb):\n"
+        "    a = feedback.model_dump()\n"
+        "    b = dict(fb)\n"
+        "    c = object.__getattribute__(fb, 'x')\n"
+        "    return __import__('wn')\n"
+    )
+    joined2 = "\n".join(scan_source("policies/evil2.py", more))
+    assert "banned module importlib" in joined2
+    assert "imports wordfreq indirectly" in joined2
+    assert "serializes an object via .model_dump" in joined2
+    assert "converts feedback with dict()" in joined2
+    assert "introspection attribute __getattribute__" in joined2
+    assert "calls __import__()" in joined2
     # wordfreq stays allowed as a public prior for system identification
     assert scan_source("matching/frequency.py", "from wordfreq import zipf_frequency\n") == []
 

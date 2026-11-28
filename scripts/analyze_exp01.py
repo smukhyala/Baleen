@@ -13,13 +13,17 @@ Primary endpoint (docs/hypotheses.md):
 
 from __future__ import annotations
 
-from pathlib import Path
+import os
 
-import polars as pl
+os.environ.setdefault("POLARS_MAX_THREADS", "1")  # byte-stable aggregation (review R2-N5)
 
-from baleen.core.seeding import derive_seed
-from baleen.evaluation.plots import reward_vs_budget
-from baleen.evaluation.stats import cluster_bootstrap_test, cluster_level_test, holm
+from pathlib import Path  # noqa: E402
+
+import polars as pl  # noqa: E402
+
+from baleen.core.seeding import derive_seed  # noqa: E402
+from baleen.evaluation.plots import reward_vs_budget  # noqa: E402
+from baleen.evaluation.stats import cluster_bootstrap_test, cluster_level_test, holm  # noqa: E402
 
 RESULTS = Path("results")
 OUT = RESULTS / "analysis"

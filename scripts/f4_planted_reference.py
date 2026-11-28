@@ -12,16 +12,20 @@ For each f4 world (first 10 partitions) and dose p_shared ∈ {0, 0.15, 0.4}:
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
+import os
 
-import numpy as np
-import polars as pl
+os.environ.setdefault("POLARS_MAX_THREADS", "1")  # byte-stable aggregation (review R2-N5)
 
-from baleen.core.seeding import make_rng
-from baleen.evaluation.config import ExperimentConfig
-from baleen.evaluation.runner import build_split_environments, default_repo_root, git_state
-from baleen.plugins import load_all
+import json  # noqa: E402
+from pathlib import Path  # noqa: E402
+
+import numpy as np  # noqa: E402
+import polars as pl  # noqa: E402
+
+from baleen.core.seeding import make_rng  # noqa: E402
+from baleen.evaluation.config import ExperimentConfig  # noqa: E402
+from baleen.evaluation.runner import build_split_environments, default_repo_root, git_state  # noqa: E402
+from baleen.plugins import load_all  # noqa: E402
 
 ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 OUT = Path("results/exp04_structure")
