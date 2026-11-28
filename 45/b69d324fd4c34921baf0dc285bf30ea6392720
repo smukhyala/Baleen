@@ -1,0 +1,32 @@
+src/baleen/evaluation/confirmatory.py
+  s_a4d3a866a2ccfe::t_e967f8aa661e1e 1-32,34-108,112-159,161-175
+  s_a4d3a866a2ccfe::t_f90bc2d42c028e 109-111
+  s_a4d3a866a2ccfe::t_bd14c61837fc16 160
+  s_a4d3a866a2ccfe::t_85a2e2d66c779c 33
+scripts/analyze_confirm_v2.py
+  s_a4d3a866a2ccfe::t_6fc52e97182790 1-98
+results/pilot_v2/size_matched_r0/analysis/decision.md
+  s_a4d3a866a2ccfe::t_cd735ae76327d6 1-11
+results/pilot_v2/size_matched_r0/analysis/primary.csv
+  s_a4d3a866a2ccfe::t_cd735ae76327d6 1-3
+tests/evaluation/test_confirmatory.py
+  s_a4d3a866a2ccfe::t_6ba53c053c3b41 1-128
+results/pilot_v2/size_matched_r0/analysis/secondary.csv
+  s_a4d3a866a2ccfe::t_cd735ae76327d6 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "45b69d324fd4c34921baf0dc285bf30ea6392720",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
