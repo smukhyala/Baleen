@@ -14,3 +14,4 @@ results/pilot/*_episodes.csv
 results/**/episodes.csv
 results/**/discovery.csv
 results/smoke/
+results/exp02_*_hgb/
