@@ -1,0 +1,19 @@
+scripts/diversity_radius.py
+  s_a4d3a866a2ccfe::t_ae5faebcf832c9 1,13-15,35-40,43-48,51-52,114-117,119-123,125,128-130,133-134,137,140-141
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "8c6d043939204e4eeda997bd19422a6c3f1f57ca",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
