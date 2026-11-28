@@ -1,0 +1,8441 @@
+[
+  {
+    "partition": 0,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-00956197-n": "test",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "val",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02721722-n": "test",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "val",
+        "oewn-04173614-n": "val",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "val",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "val",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "val",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "val",
+        "oewn-06991674-n": "val",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "val",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "val",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "val",
+        "oewn-08120743-n": "train",
+        "oewn-08238269-n": "test",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "val",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "val",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "val",
+        "oewn-11575864-n": "val",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "val",
+        "oewn-12432427-n": "train",
+        "oewn-12694881-n": "test",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "val",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "train",
+        "oewn-13381671-n": "val",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "val",
+        "oewn-14403878-n": "train",
+        "oewn-14510768-n": "test",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15018571-n": "test",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "val"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-00956197-n"
+        ],
+        [
+          "oewn-02721722-n"
+        ],
+        [
+          "oewn-08238269-n"
+        ],
+        [
+          "oewn-12694881-n"
+        ],
+        [
+          "oewn-14510768-n"
+        ],
+        [
+          "oewn-15018571-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-00956197-n": [
+          "pleven"
+        ],
+        "oewn-02721722-n": [
+          "maoi",
+          "paxil"
+        ],
+        "oewn-15018571-n": [
+          "arum",
+          "chitin",
+          "inulin",
+          "manioc",
+          "sago"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 8543796346770728346,
+      "sha256": "b08811bf43eb2d2eb852632962ea9c71707c8fd5ad44d3f8ed85c7ce697a3ae9"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 1,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "val",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01441762-n": "test",
+        "oewn-01507078-n": "val",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "val",
+        "oewn-03007334-n": "val",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "val",
+        "oewn-03513107-n": "val",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "val",
+        "oewn-04173614-n": "train",
+        "oewn-04467365-n": "val",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "val",
+        "oewn-05414462-n": "val",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "val",
+        "oewn-05668113-n": "train",
+        "oewn-05686773-n": "test",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06492177-n": "test",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "val",
+        "oewn-06991674-n": "train",
+        "oewn-07120141-n": "val",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "val",
+        "oewn-07825072-n": "val",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "val",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09449666-n": "test",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "val",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "val",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "val",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "train",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "val",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "train",
+        "oewn-14276346-n": "test",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14760538-n": "test",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-01441762-n"
+        ],
+        [
+          "oewn-05686773-n"
+        ],
+        [
+          "oewn-06492177-n"
+        ],
+        [
+          "oewn-09449666-n"
+        ],
+        [
+          "oewn-14276346-n"
+        ],
+        [
+          "oewn-14760538-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-01441762-n": [
+          "carp",
+          "dace",
+          "tench"
+        ],
+        "oewn-05686773-n": [
+          "coma",
+          "trance"
+        ],
+        "oewn-06492177-n": [
+          "call",
+          "put"
+        ],
+        "oewn-09449666-n": [
+          "black sea"
+        ],
+        "oewn-14760538-n": [
+          "iga",
+          "ige",
+          "igg"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 4311010903263418913,
+      "sha256": "24df3d8a75ee8e3f614cb71f57a49db763ffab67f09f2d2d44be4caf1229bc3c"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 2,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02078579-n": "test",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "val",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "val",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "val",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "val",
+        "oewn-03851070-n": "val",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "train",
+        "oewn-04173614-n": "train",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "val",
+        "oewn-05149427-n": "test",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "val",
+        "oewn-05633248-n": "val",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06317223-n": "test",
+        "oewn-06432944-n": "test",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "train",
+        "oewn-07074207-n": "test",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "val",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "val",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "val",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "val",
+        "oewn-09650650-n": "val",
+        "oewn-09653829-n": "val",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "val",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "val",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11568188-n": "test",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "val",
+        "oewn-13013628-n": "val",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "val",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "val",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "train",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-02078579-n"
+        ],
+        [
+          "oewn-05149427-n"
+        ],
+        [
+          "oewn-06317223-n"
+        ],
+        [
+          "oewn-06432944-n"
+        ],
+        [
+          "oewn-07074207-n"
+        ],
+        [
+          "oewn-11568188-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-02078579-n": [
+          "seal"
+        ],
+        "oewn-05149427-n": [
+          "better",
+          "sake"
+        ],
+        "oewn-06317223-n": [
+          "clitic",
+          "ending"
+        ],
+        "oewn-06432944-n": [
+          "guide"
+        ],
+        "oewn-07074207-n": [
+          "blues"
+        ],
+        "oewn-11568188-n": [
+          "spore"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 86248427983586401,
+      "sha256": "dbfd2187334a44870705ec8cf14bb6a41ec93b9015a631a845280a8ed4782de1"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 3,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00839759-n": "test",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "val",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "val",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "val",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "val",
+        "oewn-03007334-n": "val",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "val",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "val",
+        "oewn-04173614-n": "val",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "val",
+        "oewn-06302098-n": "test",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "val",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "train",
+        "oewn-06999218-n": "test",
+        "oewn-07120141-n": "val",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07310808-n": "test",
+        "oewn-07576677-n": "val",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08082070-n": "test",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "val",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "train",
+        "oewn-10299827-n": "test",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "val",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "val",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "val",
+        "oewn-13365086-n": "train",
+        "oewn-13381671-n": "val",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "val",
+        "oewn-14228432-n": "train",
+        "oewn-14403878-n": "val",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "val",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-00839759-n"
+        ],
+        [
+          "oewn-06302098-n"
+        ],
+        [
+          "oewn-06999218-n"
+        ],
+        [
+          "oewn-07310808-n"
+        ],
+        [
+          "oewn-08082070-n"
+        ],
+        [
+          "oewn-10299827-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-00839759-n": [
+          "chomp",
+          "dining",
+          "graze",
+          "nibble",
+          "nip",
+          "pinch",
+          "potation",
+          "sip",
+          "suck",
+          "suction"
+        ],
+        "oewn-06302098-n": [
+          "conjunctive"
+        ],
+        "oewn-06999218-n": [
+          "angas",
+          "bade",
+          "bata",
+          "berber",
+          "bole",
+          "bura",
+          "daba",
+          "gidar",
+          "hausa",
+          "higi",
+          "kera",
+          "kola",
+          "kola language",
+          "mafa",
+          "malti",
+          "malti language",
+          "masa",
+          "pabir",
+          "punic",
+          "ron",
+          "tera",
+          "warji",
+          "warji language"
+        ],
+        "oewn-07310808-n": [
+          "beat",
+          "flood",
+          "systole"
+        ],
+        "oewn-08082070-n": [
+          "fcs"
+        ],
+        "oewn-10299827-n": [
+          "hals",
+          "steen"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 6049159553471905400,
+      "sha256": "391ddaf16d5419cdf51d60abe30cac93d32b3dbd2f878fcd59abdd96e86863d9"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 4,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "val",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "val",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "val",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "val",
+        "oewn-02655298-n": "val",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "val",
+        "oewn-03851070-n": "val",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "train",
+        "oewn-04173614-n": "train",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "val",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05237687-n": "test",
+        "oewn-05277400-n": "val",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "val",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "val",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06974593-n": "test",
+        "oewn-06991674-n": "train",
+        "oewn-07012937-n": "test",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "val",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08458195-n": "test",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09264153-n": "test",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "val",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "val",
+        "oewn-11964665-n": "val",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "val",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "val",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "train",
+        "oewn-14259708-n": "test",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "val",
+        "oewn-14876637-n": "val",
+        "oewn-14956017-n": "val",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-05237687-n"
+        ],
+        [
+          "oewn-06974593-n"
+        ],
+        [
+          "oewn-07012937-n"
+        ],
+        [
+          "oewn-08458195-n"
+        ],
+        [
+          "oewn-09264153-n"
+        ],
+        [
+          "oewn-14259708-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-06974593-n": [
+          "italian",
+          "romanian",
+          "rumanian"
+        ],
+        "oewn-07012937-n": [
+          "ecg",
+          "eeg",
+          "ekg",
+          "emg",
+          "pattern"
+        ],
+        "oewn-09264153-n": [
+          "gut",
+          "rill",
+          "sound"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 91834420008476630,
+      "sha256": "588a913929c7202fe9dbc4e6850fee37c57346d7f64f89e10c18b00f4188a993"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 5,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00411260-n": "val",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "val",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "val",
+        "oewn-01761823-n": "val",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "val",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "val",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "val",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "val",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "train",
+        "oewn-04173614-n": "train",
+        "oewn-04445087-n": "test",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "val",
+        "oewn-04630470-n": "train",
+        "oewn-04655564-n": "test",
+        "oewn-04834883-n": "val",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "train",
+        "oewn-05304274-n": "test",
+        "oewn-05341325-n": "val",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "val",
+        "oewn-06009578-n": "val",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "val",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "val",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "val",
+        "oewn-08070328-n": "val",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "train",
+        "oewn-10366245-n": "test",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "val",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "val",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "val",
+        "oewn-14318750-n": "test",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14803709-n": "test",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-04445087-n"
+        ],
+        [
+          "oewn-04655564-n"
+        ],
+        [
+          "oewn-05304274-n"
+        ],
+        [
+          "oewn-10366245-n"
+        ],
+        [
+          "oewn-14318750-n"
+        ],
+        [
+          "oewn-14803709-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-04445087-n": [
+          "clock",
+          "ticker",
+          "watch"
+        ],
+        "oewn-04655564-n": [
+          "fun",
+          "humour",
+          "levity"
+        ],
+        "oewn-05304274-n": [
+          "fillet"
+        ],
+        "oewn-10366245-n": [
+          "oken"
+        ],
+        "oewn-14803709-n": [
+          "drier",
+          "sls",
+          "wetter"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 3251653723371557352,
+      "sha256": "7338abf8fe75de386b80c46fbe85fd1c4a8e127d288a20cd062f9a89f951af2d"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 6,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "val",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "val",
+        "oewn-01108713-n": "val",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "val",
+        "oewn-01629241-n": "train",
+        "oewn-01642406-n": "test",
+        "oewn-01761823-n": "train",
+        "oewn-01840679-n": "test",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "val",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "val",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "train",
+        "oewn-04160812-n": "test",
+        "oewn-04173614-n": "train",
+        "oewn-04305446-n": "test",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "val",
+        "oewn-04630470-n": "val",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "val",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "val",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "val",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "val",
+        "oewn-06991674-n": "train",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "val",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "val",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "val",
+        "oewn-12191102-n": "test",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "val",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "val",
+        "oewn-13365086-n": "val",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "val",
+        "oewn-13876846-n": "test",
+        "oewn-13996244-n": "val",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "train",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-01642406-n"
+        ],
+        [
+          "oewn-01840679-n"
+        ],
+        [
+          "oewn-04160812-n"
+        ],
+        [
+          "oewn-04305446-n"
+        ],
+        [
+          "oewn-12191102-n"
+        ],
+        [
+          "oewn-13876846-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-01840679-n": [
+          "barbet"
+        ],
+        "oewn-04160812-n": [
+          "bolt",
+          "worm"
+        ],
+        "oewn-04305446-n": [
+          "flight",
+          "ghat",
+          "ramp"
+        ],
+        "oewn-13876846-n": [
+          "reverse",
+          "sign"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 4033086731064628845,
+      "sha256": "4c7dcb941d390c4f24bbd73964ecf878a03b9741dab24684013fe23afbbed5d3"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 7,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "val",
+        "oewn-00411260-n": "val",
+        "oewn-00615511-n": "val",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "val",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "val",
+        "oewn-02003608-n": "val",
+        "oewn-02137623-n": "train",
+        "oewn-02191351-n": "test",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "val",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "val",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "train",
+        "oewn-04173614-n": "train",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "val",
+        "oewn-04630470-n": "val",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05184373-n": "test",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "val",
+        "oewn-06030848-n": "val",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "train",
+        "oewn-07120141-n": "val",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "val",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "val",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "val",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "train",
+        "oewn-10315837-n": "test",
+        "oewn-10359679-n": "train",
+        "oewn-10761247-n": "test",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "train",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "val",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "val",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "train",
+        "oewn-14338498-n": "test",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "val",
+        "oewn-14686753-n": "train",
+        "oewn-14755314-n": "test",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "val",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-02191351-n"
+        ],
+        [
+          "oewn-05184373-n"
+        ],
+        [
+          "oewn-10315837-n"
+        ],
+        [
+          "oewn-10761247-n"
+        ],
+        [
+          "oewn-14338498-n"
+        ],
+        [
+          "oewn-14755314-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-02191351-n": [
+          "fly",
+          "gnat"
+        ],
+        "oewn-10315837-n": [
+          "ney",
+          "saxe"
+        ],
+        "oewn-10761247-n": [
+          "alky",
+          "boozer",
+          "buyer",
+          "cutter",
+          "diner",
+          "eater",
+          "gobbler",
+          "gorger",
+          "habitue",
+          "luncher",
+          "lush",
+          "muncher",
+          "reader",
+          "shopper",
+          "sipper",
+          "souse",
+          "spender",
+          "sucker",
+          "taker",
+          "vendee",
+          "waster",
+          "wearer"
+        ],
+        "oewn-14338498-n": [
+          "lump",
+          "swelling"
+        ],
+        "oewn-14755314-n": [
+          "haemoprotein",
+          "hdl"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 8746188073161418186,
+      "sha256": "b30a12f6b11ec1ffdb2ad8ddbbb4388f5a7e747c08298329fa77f2742fce22c6"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 8,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "val",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "val",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "val",
+        "oewn-02003608-n": "train",
+        "oewn-02069360-n": "test",
+        "oewn-02137623-n": "val",
+        "oewn-02209508-n": "test",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "val",
+        "oewn-03139803-n": "test",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "train",
+        "oewn-04173614-n": "train",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "val",
+        "oewn-05414462-n": "val",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "train",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "val",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "val",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "val",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "val",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "val",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "val",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "val",
+        "oewn-10003828-n": "train",
+        "oewn-10104404-n": "test",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "val",
+        "oewn-10473089-n": "test",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "train",
+        "oewn-13381671-n": "val",
+        "oewn-13479774-n": "val",
+        "oewn-13578654-n": "test",
+        "oewn-13603216-n": "val",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "val",
+        "oewn-14228432-n": "val",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-02069360-n"
+        ],
+        [
+          "oewn-02209508-n"
+        ],
+        [
+          "oewn-03139803-n"
+        ],
+        [
+          "oewn-10104404-n"
+        ],
+        [
+          "oewn-10473089-n"
+        ],
+        [
+          "oewn-13578654-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-02069360-n": [
+          "killer"
+        ],
+        "oewn-03139803-n": [
+          "rood"
+        ],
+        "oewn-10104404-n": [
+          "mott",
+          "paul",
+          "wright"
+        ],
+        "oewn-10473089-n": [
+          "gerbert",
+          "odo",
+          "otho"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 4419672584705435597,
+      "sha256": "34e52681b573c1407eb5961140f8e9f1ab8144fa31889504e4bd4ad99a982d89"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 9,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "val",
+        "oewn-00411260-n": "train",
+        "oewn-00502733-n": "test",
+        "oewn-00615511-n": "val",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "val",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "val",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "val",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "val",
+        "oewn-04173614-n": "val",
+        "oewn-04467365-n": "val",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "val",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "val",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "val",
+        "oewn-06030848-n": "val",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "train",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "val",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07822197-n": "test",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "val",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "val",
+        "oewn-09327656-n": "test",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "val",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "train",
+        "oewn-10149362-n": "test",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "train",
+        "oewn-10726882-n": "test",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "val",
+        "oewn-11952387-n": "test",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "val",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "train",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "val",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "val",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-00502733-n"
+        ],
+        [
+          "oewn-07822197-n"
+        ],
+        [
+          "oewn-09327656-n"
+        ],
+        [
+          "oewn-10149362-n"
+        ],
+        [
+          "oewn-10726882-n"
+        ],
+        [
+          "oewn-11952387-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-00502733-n": [
+          "bingo",
+          "chess",
+          "keno",
+          "lotto"
+        ],
+        "oewn-07822197-n": [
+          "slaw"
+        ],
+        "oewn-09327656-n": [
+          "kettle",
+          "pit",
+          "tunnel"
+        ],
+        "oewn-10149362-n": [
+          "bimbo",
+          "bird",
+          "dame",
+          "doll",
+          "gal",
+          "lass",
+          "maid",
+          "romp",
+          "wench"
+        ],
+        "oewn-10726882-n": [
+          "coue"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 5732340459792627317,
+      "sha256": "e14d3e50129058bcdd33cca073157265a00353f72e51ac3a5a9bbc63726f5fde"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 10,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "val",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "val",
+        "oewn-02472545-n": "val",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "val",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "train",
+        "oewn-04173614-n": "val",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "train",
+        "oewn-04750845-n": "test",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "val",
+        "oewn-05341325-n": "val",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "val",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "val",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "val",
+        "oewn-06991674-n": "train",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "val",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08607357-n": "test",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "val",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "val",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "val",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "val",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12426219-n": "test",
+        "oewn-12432427-n": "val",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13104944-n": "test",
+        "oewn-13129421-n": "train",
+        "oewn-13140629-n": "test",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "val",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14083410-n": "test",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "val",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "val",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "val",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-04750845-n"
+        ],
+        [
+          "oewn-08607357-n"
+        ],
+        [
+          "oewn-12426219-n"
+        ],
+        [
+          "oewn-13104944-n"
+        ],
+        [
+          "oewn-13140629-n"
+        ],
+        [
+          "oewn-14083410-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-04750845-n": [
+          "homology"
+        ],
+        "oewn-12426219-n": [
+          "american elm"
+        ],
+        "oewn-13104944-n": [
+          "nopal",
+          "tuna"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 1521522888697061218,
+      "sha256": "ef9e122b729ce70fabb6005acb2f79ab17d7fb8f3f415c9d68c2765fae259448"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 11,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00384198-n": "test",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01120044-n": "test",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "val",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "val",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "val",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "val",
+        "oewn-02659998-n": "test",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "val",
+        "oewn-02895029-n": "test",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "val",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "val",
+        "oewn-03851070-n": "train",
+        "oewn-03882197-n": "test",
+        "oewn-03999538-n": "test",
+        "oewn-04021598-n": "val",
+        "oewn-04147147-n": "train",
+        "oewn-04173614-n": "train",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "val",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "val",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "val",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "val",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "train",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "val",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "val",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "val",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "val",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "val",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "val",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "train",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "val",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "train",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "val"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-00384198-n"
+        ],
+        [
+          "oewn-01120044-n"
+        ],
+        [
+          "oewn-02659998-n"
+        ],
+        [
+          "oewn-02895029-n"
+        ],
+        [
+          "oewn-03882197-n"
+        ],
+        [
+          "oewn-03999538-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-00384198-n": [
+          "cut",
+          "slash",
+          "snick"
+        ],
+        "oewn-01120044-n": [
+          "fair"
+        ],
+        "oewn-02659998-n": [
+          "brill",
+          "sole"
+        ],
+        "oewn-02895029-n": [
+          "baritone",
+          "cornet",
+          "horn",
+          "trump",
+          "trumpet",
+          "tuba"
+        ],
+        "oewn-03882197-n": [
+          "icon",
+          "nude",
+          "tanka"
+        ],
+        "oewn-03999538-n": [
+          "fob",
+          "pocket"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 7772153472052064378,
+      "sha256": "a2e681ba1f85c89972292a814ea3b9fad91c6c95e7b34489ae25be5ab2e93221"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 12,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "val",
+        "oewn-01761823-n": "val",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-01978787-n": "test",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "val",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "val",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-02742673-n": "test",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "val",
+        "oewn-04173614-n": "val",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "train",
+        "oewn-04554141-n": "test",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05470250-n": "test",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "val",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "val",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "val",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "val",
+        "oewn-08651532-n": "val",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "val",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "val",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "train",
+        "oewn-10106337-n": "test",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "val",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "val",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "val",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "val",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "train",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "val",
+        "oewn-14228432-n": "val",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14741158-n": "test",
+        "oewn-14876637-n": "val",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-01978787-n"
+        ],
+        [
+          "oewn-02742673-n"
+        ],
+        [
+          "oewn-04554141-n"
+        ],
+        [
+          "oewn-05470250-n"
+        ],
+        [
+          "oewn-10106337-n"
+        ],
+        [
+          "oewn-14741158-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-01978787-n": [
+          "crab",
+          "prawn"
+        ],
+        "oewn-02742673-n": [
+          "mail",
+          "pavis"
+        ],
+        "oewn-04554141-n": [
+          "gable"
+        ],
+        "oewn-05470250-n": [
+          "ans",
+          "brain",
+          "bulb",
+          "center",
+          "cortex"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 3536278785714097177,
+      "sha256": "f3c0e8c7d011a4ca548cd109c484912b4ab541e83a6ec1722332599fc5513494"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 13,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "val",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "val",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02107175-n": "test",
+        "oewn-02137623-n": "val",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02691302-n": "test",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "val",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "train",
+        "oewn-04173614-n": "train",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "val",
+        "oewn-05277400-n": "train",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "val",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "val",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "train",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "val",
+        "oewn-07617570-n": "test",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "val",
+        "oewn-08244135-n": "test",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08490798-n": "test",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "val",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "val",
+        "oewn-09867135-n": "val",
+        "oewn-09874321-n": "test",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "val",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "val",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "val",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "val",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "val",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "val",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "train",
+        "oewn-14403878-n": "val",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "val"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-02107175-n"
+        ],
+        [
+          "oewn-02691302-n"
+        ],
+        [
+          "oewn-07617570-n"
+        ],
+        [
+          "oewn-08244135-n"
+        ],
+        [
+          "oewn-08490798-n"
+        ],
+        [
+          "oewn-09874321-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-02691302-n": [
+          "flap",
+          "wing"
+        ],
+        "oewn-07617570-n": [
+          "choc"
+        ],
+        "oewn-08244135-n": [
+          "frat",
+          "hunt"
+        ],
+        "oewn-09874321-n": [
+          "chain",
+          "crick",
+          "funk",
+          "monod",
+          "sanger"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 3217766897586265544,
+      "sha256": "5d3db7c23967b5a2b3e022cc202feb1d5f716d30b023596f954171bbd908a7c0"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 14,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "train",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "val",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "val",
+        "oewn-01943377-n": "train",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "val",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "train",
+        "oewn-02719116-n": "train",
+        "oewn-02728292-n": "train",
+        "oewn-02847545-n": "test",
+        "oewn-03007334-n": "val",
+        "oewn-03269047-n": "train",
+        "oewn-03283159-n": "val",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "val",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "train",
+        "oewn-04173614-n": "val",
+        "oewn-04467365-n": "train",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "train",
+        "oewn-05336415-n": "test",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "val",
+        "oewn-05668113-n": "val",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "val",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "train",
+        "oewn-06991674-n": "val",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "train",
+        "oewn-07596911-n": "train",
+        "oewn-07604518-n": "test",
+        "oewn-07644479-n": "train",
+        "oewn-07816067-n": "test",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08651532-n": "train",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "val",
+        "oewn-09491734-n": "test",
+        "oewn-09601643-n": "train",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "val",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "train",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "train",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "val",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "train",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "train",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "train",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "val",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "val",
+        "oewn-13381671-n": "train",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "train",
+        "oewn-13996244-n": "val",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "train",
+        "oewn-14228432-n": "val",
+        "oewn-14403878-n": "train",
+        "oewn-14645624-n": "val",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15188052-n": "test",
+        "oewn-15208263-n": "val",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-02847545-n"
+        ],
+        [
+          "oewn-05336415-n"
+        ],
+        [
+          "oewn-07604518-n"
+        ],
+        [
+          "oewn-07816067-n"
+        ],
+        [
+          "oewn-09491734-n"
+        ],
+        [
+          "oewn-15188052-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-02847545-n": [
+          "bur"
+        ],
+        "oewn-05336415-n": [
+          "bag",
+          "boob",
+          "breast",
+          "dug",
+          "tit"
+        ],
+        "oewn-07604518-n": [
+          "pottage"
+        ],
+        "oewn-07816067-n": [
+          "cud",
+          "forage",
+          "grass",
+          "hay",
+          "mash",
+          "mast",
+          "slop"
+        ],
+        "oewn-09491734-n": [
+          "canon",
+          "canyon",
+          "dale",
+          "dell",
+          "dingle",
+          "gorge",
+          "gully",
+          "holler"
+        ],
+        "oewn-15188052-n": [
+          "fri",
+          "mon",
+          "sat",
+          "sun",
+          "sunday",
+          "tues",
+          "wed"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 1144543265663219181,
+      "sha256": "b287f1aa9a3d2fcdf21f537f0da308545592617e561bb8e94b8bd093de97db25"
+    },
+    "variant": "base",
+    "variant_index": 0
+  },
+  {
+    "partition": 15,
+    "split": {
+      "assignment": {
+        "oewn-00006484-n": "val",
+        "oewn-00411260-n": "train",
+        "oewn-00615511-n": "train",
+        "oewn-00672594-n": "train",
+        "oewn-00905257-n": "test",
+        "oewn-00931401-n": "train",
+        "oewn-01030597-n": "train",
+        "oewn-01108713-n": "train",
+        "oewn-01183965-n": "train",
+        "oewn-01390258-n": "train",
+        "oewn-01424448-n": "train",
+        "oewn-01507078-n": "train",
+        "oewn-01629241-n": "train",
+        "oewn-01761823-n": "train",
+        "oewn-01865198-n": "train",
+        "oewn-01941491-n": "train",
+        "oewn-01943377-n": "val",
+        "oewn-02003608-n": "train",
+        "oewn-02137623-n": "train",
+        "oewn-02319359-n": "test",
+        "oewn-02332053-n": "train",
+        "oewn-02397129-n": "train",
+        "oewn-02443957-n": "train",
+        "oewn-02472545-n": "train",
+        "oewn-02655298-n": "train",
+        "oewn-02694015-n": "val",
+        "oewn-02719116-n": "val",
+        "oewn-02728292-n": "train",
+        "oewn-03007334-n": "train",
+        "oewn-03269047-n": "val",
+        "oewn-03283159-n": "train",
+        "oewn-03410175-n": "train",
+        "oewn-03513107-n": "train",
+        "oewn-03551520-n": "train",
+        "oewn-03834005-n": "train",
+        "oewn-03851070-n": "train",
+        "oewn-04021598-n": "train",
+        "oewn-04147147-n": "val",
+        "oewn-04173614-n": "train",
+        "oewn-04467365-n": "val",
+        "oewn-04538393-n": "train",
+        "oewn-04630470-n": "train",
+        "oewn-04834883-n": "train",
+        "oewn-04940721-n": "train",
+        "oewn-05277400-n": "val",
+        "oewn-05341325-n": "train",
+        "oewn-05414462-n": "train",
+        "oewn-05426061-n": "train",
+        "oewn-05433820-n": "train",
+        "oewn-05633248-n": "train",
+        "oewn-05668113-n": "train",
+        "oewn-05902523-n": "train",
+        "oewn-06009578-n": "train",
+        "oewn-06030848-n": "train",
+        "oewn-06631935-n": "train",
+        "oewn-06919215-n": "train",
+        "oewn-06950308-n": "train",
+        "oewn-06959259-n": "val",
+        "oewn-06991674-n": "train",
+        "oewn-07120141-n": "train",
+        "oewn-07196595-n": "train",
+        "oewn-07219061-n": "train",
+        "oewn-07576677-n": "train",
+        "oewn-07596347-n": "test",
+        "oewn-07596911-n": "train",
+        "oewn-07644479-n": "train",
+        "oewn-07825072-n": "train",
+        "oewn-08070328-n": "train",
+        "oewn-08120743-n": "train",
+        "oewn-08324519-n": "train",
+        "oewn-08354251-n": "train",
+        "oewn-08526463-n": "test",
+        "oewn-08651532-n": "val",
+        "oewn-08714745-n": "train",
+        "oewn-09456346-n": "train",
+        "oewn-09601643-n": "val",
+        "oewn-09650650-n": "train",
+        "oewn-09653829-n": "train",
+        "oewn-09700747-n": "train",
+        "oewn-09867135-n": "train",
+        "oewn-09958771-n": "train",
+        "oewn-09966436-n": "train",
+        "oewn-09970753-n": "train",
+        "oewn-10003828-n": "train",
+        "oewn-10303761-n": "val",
+        "oewn-10359679-n": "train",
+        "oewn-10776101-n": "val",
+        "oewn-11551644-n": "train",
+        "oewn-11555128-n": "train",
+        "oewn-11565975-n": "train",
+        "oewn-11574626-n": "val",
+        "oewn-11575864-n": "train",
+        "oewn-11611234-n": "train",
+        "oewn-11612597-n": "val",
+        "oewn-11921038-n": "train",
+        "oewn-11964665-n": "val",
+        "oewn-12266749-n": "train",
+        "oewn-12288763-n": "train",
+        "oewn-12432427-n": "train",
+        "oewn-13013628-n": "train",
+        "oewn-13103783-n": "train",
+        "oewn-13129421-n": "train",
+        "oewn-13142303-n": "train",
+        "oewn-13365086-n": "train",
+        "oewn-13381671-n": "val",
+        "oewn-13479774-n": "train",
+        "oewn-13603216-n": "train",
+        "oewn-13684295-n": "val",
+        "oewn-13996244-n": "train",
+        "oewn-14077199-n": "train",
+        "oewn-14145535-n": "val",
+        "oewn-14228432-n": "train",
+        "oewn-14315592-n": "test",
+        "oewn-14403878-n": "val",
+        "oewn-14486250-n": "test",
+        "oewn-14645624-n": "train",
+        "oewn-14686753-n": "train",
+        "oewn-14876637-n": "train",
+        "oewn-14956017-n": "train",
+        "oewn-15208263-n": "train",
+        "oewn-15264376-n": "train"
+      },
+      "components": [
+        [
+          "oewn-00006484-n"
+        ],
+        [
+          "oewn-00411260-n"
+        ],
+        [
+          "oewn-00615511-n"
+        ],
+        [
+          "oewn-00672594-n"
+        ],
+        [
+          "oewn-00931401-n"
+        ],
+        [
+          "oewn-01030597-n"
+        ],
+        [
+          "oewn-01108713-n"
+        ],
+        [
+          "oewn-01183965-n"
+        ],
+        [
+          "oewn-01390258-n"
+        ],
+        [
+          "oewn-01424448-n"
+        ],
+        [
+          "oewn-01507078-n"
+        ],
+        [
+          "oewn-01629241-n"
+        ],
+        [
+          "oewn-01761823-n"
+        ],
+        [
+          "oewn-01865198-n"
+        ],
+        [
+          "oewn-01941491-n"
+        ],
+        [
+          "oewn-01943377-n"
+        ],
+        [
+          "oewn-02003608-n"
+        ],
+        [
+          "oewn-02137623-n"
+        ],
+        [
+          "oewn-02332053-n"
+        ],
+        [
+          "oewn-02397129-n"
+        ],
+        [
+          "oewn-02443957-n"
+        ],
+        [
+          "oewn-02472545-n"
+        ],
+        [
+          "oewn-02655298-n"
+        ],
+        [
+          "oewn-02694015-n"
+        ],
+        [
+          "oewn-02719116-n"
+        ],
+        [
+          "oewn-02728292-n"
+        ],
+        [
+          "oewn-03007334-n"
+        ],
+        [
+          "oewn-03269047-n"
+        ],
+        [
+          "oewn-03283159-n"
+        ],
+        [
+          "oewn-03410175-n"
+        ],
+        [
+          "oewn-03513107-n"
+        ],
+        [
+          "oewn-03551520-n"
+        ],
+        [
+          "oewn-03834005-n"
+        ],
+        [
+          "oewn-03851070-n"
+        ],
+        [
+          "oewn-04021598-n"
+        ],
+        [
+          "oewn-04147147-n"
+        ],
+        [
+          "oewn-04173614-n"
+        ],
+        [
+          "oewn-04467365-n"
+        ],
+        [
+          "oewn-04538393-n"
+        ],
+        [
+          "oewn-04630470-n"
+        ],
+        [
+          "oewn-04834883-n"
+        ],
+        [
+          "oewn-04940721-n"
+        ],
+        [
+          "oewn-05277400-n"
+        ],
+        [
+          "oewn-05341325-n"
+        ],
+        [
+          "oewn-05414462-n"
+        ],
+        [
+          "oewn-05426061-n"
+        ],
+        [
+          "oewn-05433820-n"
+        ],
+        [
+          "oewn-05633248-n"
+        ],
+        [
+          "oewn-05668113-n"
+        ],
+        [
+          "oewn-05902523-n"
+        ],
+        [
+          "oewn-06009578-n"
+        ],
+        [
+          "oewn-06030848-n"
+        ],
+        [
+          "oewn-06631935-n"
+        ],
+        [
+          "oewn-06919215-n"
+        ],
+        [
+          "oewn-06950308-n"
+        ],
+        [
+          "oewn-06959259-n"
+        ],
+        [
+          "oewn-06991674-n"
+        ],
+        [
+          "oewn-07120141-n"
+        ],
+        [
+          "oewn-07196595-n"
+        ],
+        [
+          "oewn-07219061-n"
+        ],
+        [
+          "oewn-07576677-n"
+        ],
+        [
+          "oewn-07596911-n"
+        ],
+        [
+          "oewn-07644479-n"
+        ],
+        [
+          "oewn-07825072-n"
+        ],
+        [
+          "oewn-08070328-n"
+        ],
+        [
+          "oewn-08120743-n"
+        ],
+        [
+          "oewn-08324519-n"
+        ],
+        [
+          "oewn-08354251-n"
+        ],
+        [
+          "oewn-08651532-n"
+        ],
+        [
+          "oewn-08714745-n"
+        ],
+        [
+          "oewn-09456346-n"
+        ],
+        [
+          "oewn-09601643-n"
+        ],
+        [
+          "oewn-09650650-n"
+        ],
+        [
+          "oewn-09653829-n"
+        ],
+        [
+          "oewn-09700747-n"
+        ],
+        [
+          "oewn-09867135-n"
+        ],
+        [
+          "oewn-09958771-n"
+        ],
+        [
+          "oewn-09966436-n"
+        ],
+        [
+          "oewn-09970753-n"
+        ],
+        [
+          "oewn-10003828-n"
+        ],
+        [
+          "oewn-10303761-n"
+        ],
+        [
+          "oewn-10359679-n"
+        ],
+        [
+          "oewn-10776101-n"
+        ],
+        [
+          "oewn-11551644-n"
+        ],
+        [
+          "oewn-11555128-n"
+        ],
+        [
+          "oewn-11565975-n"
+        ],
+        [
+          "oewn-11574626-n"
+        ],
+        [
+          "oewn-11575864-n"
+        ],
+        [
+          "oewn-11611234-n"
+        ],
+        [
+          "oewn-11612597-n"
+        ],
+        [
+          "oewn-11921038-n"
+        ],
+        [
+          "oewn-11964665-n"
+        ],
+        [
+          "oewn-12266749-n"
+        ],
+        [
+          "oewn-12288763-n"
+        ],
+        [
+          "oewn-12432427-n"
+        ],
+        [
+          "oewn-13013628-n"
+        ],
+        [
+          "oewn-13103783-n"
+        ],
+        [
+          "oewn-13129421-n"
+        ],
+        [
+          "oewn-13142303-n"
+        ],
+        [
+          "oewn-13365086-n"
+        ],
+        [
+          "oewn-13381671-n"
+        ],
+        [
+          "oewn-13479774-n"
+        ],
+        [
+          "oewn-13603216-n"
+        ],
+        [
+          "oewn-13684295-n"
+        ],
+        [
+          "oewn-13996244-n"
+        ],
+        [
+          "oewn-14077199-n"
+        ],
+        [
+          "oewn-14145535-n"
+        ],
+        [
+          "oewn-14228432-n"
+        ],
+        [
+          "oewn-14403878-n"
+        ],
+        [
+          "oewn-14645624-n"
+        ],
+        [
+          "oewn-14686753-n"
+        ],
+        [
+          "oewn-14876637-n"
+        ],
+        [
+          "oewn-14956017-n"
+        ],
+        [
+          "oewn-15208263-n"
+        ],
+        [
+          "oewn-15264376-n"
+        ],
+        [
+          "oewn-00905257-n"
+        ],
+        [
+          "oewn-02319359-n"
+        ],
+        [
+          "oewn-07596347-n"
+        ],
+        [
+          "oewn-08526463-n"
+        ],
+        [
+          "oewn-14315592-n"
+        ],
+        [
+          "oewn-14486250-n"
+        ]
+      ],
+      "dropped_test_members": {
+        "oewn-00905257-n": [
+          "ivp"
+        ],
+        "oewn-08526463-n": [
+          "buffer"
+        ],
+        "oewn-14486250-n": [
+          "blister",
+          "bug",
+          "fault",
+          "flaw",
+          "hole",
+          "wart"
+        ]
+      },
+      "fractions": [
+        0.8235294117647058,
+        0.17647058823529413,
+        0.0
+      ],
+      "seed": 375599538641704015,
+      "sha256": "7e2fad311bcf43ad7293a76dee8605b668d74d15e7e2426a9d56b320757de478"
+    },
+    "variant": "base",
+    "variant_index": 0
+  }
+]

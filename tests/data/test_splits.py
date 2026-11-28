@@ -204,3 +204,20 @@ def test_pooled_split_raises_when_pool_too_small_and_reports_near_duplicates():
     for members in split.dropped_test_members.values():
         flat.update(members)
     assert ("crake" in flat) == (split.assignment["d1"] in ("train", "val"))
+
+
+def test_pooled_split_exact_fit_uses_every_confirmatory_category_once():
+    """The draft v2 design uses 38 x 6 = 228 test categories, i.e. the whole pool exactly."""
+    import pytest
+
+    from baleen.data.splits import pooled_category_split
+
+    dev = _pool("d", 20)
+    conf = _pool("c", 228)
+    seen: list[str] = []
+    for p in range(38):
+        split = pooled_category_split(dev, conf, partition=p, test_per_partition=6, seed=500 + p, slice_seed=11)
+        seen.extend(split.categories("test"))
+    assert len(seen) == 228 and set(seen) == set(conf)
+    with pytest.raises(ValueError):
+        pooled_category_split(dev, conf, partition=38, test_per_partition=6, seed=1, slice_seed=11)

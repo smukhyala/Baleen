@@ -1,19 +1,22 @@
 # DRAFT pre-registration v2: does search add value beyond a letter-frequency prior?
 
-> **Status: DRAFT for review. NOT registered, and no test-split run is permitted under it.**
-> Registration requires the user's sign-off, a commit of the final version, and only then the
-> confirmatory run. Every input below comes from session 1, which is exploratory and on a
-> burned split. Sources: `docs/results/session1.md`, `results/power/power_v2.md`,
-> `docs/review_session1.md`.
+> **Status: DRAFT for review. NOT registered, and no confirmatory run is permitted under it.**
+> Registration requires the user's sign-off on the decisions listed at the end. After that we
+> commit the final version with fresh seeds, and only then run on the sealed pool. Every input
+> below comes from session 1, which is exploratory and on a burned split, or from **dev-pool-only**
+> pilots. The sealed confirmatory pool has never been queried.
 
 ## Question
 
-Session 1 found three things:
+Session 1 found that:
+
 - Evolution beats *uniform* random search (pre-registered H2).
 - Evolution loses to *frequency-weighted* random search.
-- With a larger budget there are mixed, post-hoc signs that surrogate-assisted evolution beats that prior (Exp-1b).
+- With a larger budget, there are mixed post-hoc signs that surrogate-assisted evolution seeded with
+  the frequency prior beats that prior (Exp-1b).
 
-The confirmatory question: **with an equal discovery budget, does input-space search improve held-out reward over a simple English letter-frequency prior?**
+The confirmatory question: **with an equal discovery budget, does input-space search improve
+held-out reward over a simple English letter-frequency prior?**
 
 ## Design: 2×2 plus baseline
 
@@ -23,80 +26,155 @@ The confirmatory question: **with an equal discovery budget, does input-space se
 | E-us | uniform | on (logreg) |
 | E-fu | frequency-weighted | off |
 | E-fs | frequency-weighted | on |
-| **baseline** | `random_search` with `freq_weighted` generator | — |
+| **baseline** | `random_search` with the `freq_weighted` generator | — |
 
-- **Fixed settings:** evolution params `pop 16, offspring 32, immigrants 0.25` (frozen in session 1); deployment order `pool_diversity_radius = 1`.
-- **Budgets:** D = 8000 for every arm.
-- **Static regime:** K = 5 is primary; K = 20 is a guard.
+- Evolution params are `pop 16, offspring 32, immigrants 0.25`, frozen in session 1.
+- Deployment order uses `pool_diversity_radius = 1`.
+- The static regime is used throughout.
 
-## Primary endpoint (single contrast, no multiplicity)
+## Primary endpoint (one contrast)
 
-- **Contrast:** Δ = episode_score(E-fs) − episode_score(baseline), K = 5, D = 8000, on **f3_mixed**.
-  - **Why f3_mixed alone:** it is the only family with adequate power under conservative assumptions (`results/power/power_v2.md`).
-- **Test:** two-sided one-sample t-test on per-partition mean paired differences (df = partitions − 1).
-  - The partitions will now be **independent**, because each has disjoint test categories (below).
-  - Also report the hierarchical cluster bootstrap CI and an exact or Monte-Carlo sign-flip p.
+- **Contrast:** Δ = episode_score(E-fs) − episode_score(baseline), at K = 5, D = 8000, on **f3_mixed**.
+  - The matcher is hidden and drawn per environment, which makes this the closest synthetic analogue
+    of an unknown real system.
+- **Unit of analysis:** the partition.
+  - Each partition's paired difference is averaged over its 16 discovery seeds × 10 test
+    environments × 6 test categories.
+- **Test:** a two-sided one-sample t-test on the 38 per-partition means (df = 37), at **α = 0.05**.
+  - Also reported: the hierarchical cluster bootstrap CI and a Monte-Carlo sign-flip p.
 - **Decision:**
   - **supported** if p < 0.05 and Δ > 0
   - **contradicted** if p < 0.05 and Δ < 0
   - otherwise **inconclusive**
-- **Guard:** report the same contrast at K = 20. If it is significantly negative (p < 0.05), the conclusion must say the effect depends on K.
+- **Guard:** the same contrast at K = 20. If that is significantly negative (p < 0.05), the conclusion
+  must say the effect depends on K.
 
-## Secondary analyses (Holm-corrected as one family)
+## Secondary analyses (Holm-corrected as one family; exploratory status otherwise)
 
-- The other 2×2 contrasts on f3_mixed: the main effects of initialization and surrogate, and their interaction.
-- The primary contrast on f1_fuzzy and on the redesigned f4. These are **underpowered by design**; see the power table.
-- D ∈ {2000, 8000} budget dependence.
+1. 2×2 effects on f3_mixed at K = 5, D = 8000: the initialization main effect, the surrogate main
+   effect, and their interaction.
+2. The primary contrast at D = 2000 (budget dependence). The pilots show ≈ 0 or negative at D = 2000.
+3. The primary contrast on **f1_fuzzy v2**, run separately on the same confirmatory pool with its own
+   seeds. It is not independent of the primary, because it uses the same test categories.
 
-## Data and splits (all new)
+The redesigned f4 is **exploratory only**, for the reasons in the pilot section.
+
+## Data and splits
 
 - **Lexicon:** v2 (`data/lexicons/oewn_categories_v2.jsonl`, 439 categories, sha256 `d73122c3…`).
 - **Family:** `f3_mixed` with params `{lexicon: v2, category_pool: all, salt_question_ids: true}`.
-- **Split:** `split_mode: pooled`, using the sealed pools file `data/lexicons/v2_pools.json`. Its hashes are verified on load.
-  - **Train/val categories** come from the **dev** pool (211). The dev pool contains the 60 burned v1 categories; that is allowed, because they are training data.
-  - **Test categories** for partition p are a **disjoint** slice of the **confirmatory** pool (228; no member shared with v1). The slices come from one fixed shuffle on the test-seed branch, so partitions are **independent clusters**.
-- **Size: 25 partitions × 9 test categories = 225 of 228.**
-  - **Planning effect:** 0.75 × the dev-only pilot effect.
-    - The 0.75 factor allows for regression to the mean, and for confirmatory categories being smaller and harder. Random-string acceptance on f3 is 0.97% on the confirmatory pool vs. 2.0% on the dev pool, per Agent A3's calibration.
-    - That effect is 0.42 points/question; the pilot SD is 0.64.
-  - **Power** at α = 0.025, a conservative choice since a single primary contrast needs only α = 0.05:
-
-    | Assumed effect | Power |
-    |---|---|
-    | Full pilot effect | 0.97 |
-    | Planning effect (0.75×) | **0.81** |
-    | Half the pilot effect | 0.43 |
-
-    If the true effect is half the pilot's, this design is **underpowered**; that is a stated risk.
-- **Budgets and K:**
-  - D = 8000.
-  - K = 5 is primary. K = 20 is the guard; the pilot found ≈ 0 there (+0.007).
-- **Seeds:** a new `root_seed` and `test_seed`, chosen at registration and never used before. The pilot seeds 777001/777002 are excluded.
+- **Split:** `split_mode: pooled`, using the sealed `data/lexicons/v2_pools.json` (its hashes are
+  verified on load).
+  - Train/val categories come from the **dev** pool (211).
+  - The test categories for partition p are a **disjoint** 6-category slice of the **confirmatory**
+    pool (228, with no member shared with v1).
+  - **38 partitions × 6 = all 228 confirmatory categories, each used exactly once**
+    (pinned by `tests/data/test_splits.py::test_pooled_split_exact_fit_uses_every_confirmatory_category_once`).
+  - Partitions share no test category. They do draw train/val from the same dev pool, so they are
+    not fully independent (see Limitations).
+- **Replication:** 16 discovery seeds per (partition, arm, D), and 10 test environments per
+  partition. `n_envs: {train: 10, val: 5, test: 10}`.
+- **Budgets and K:** D ∈ {2000, 8000}, K ∈ {5, 20}.
+- **Seeds:** a new `root_seed` and `test_seed`, chosen at registration. Seeds that must never be used:
+  - 20261127 and 31415926 (session 1)
+  - 777001/777002 (first pilot)
+  - 7771xx/7772xx (f3 pilot replicates)
+  - 7773xx/7774xx (secondary pilots)
 - **Leakage defenses:**
   - `salt_question_ids: true`
   - `near_duplicate_against: [train, val]`
-  - the firewall and taint tests unchanged
+  - firewall and taint tests unchanged
+- **Compute:** 38 partitions × 5 arms × 16 seeds × 2 budgets = 6,080 discovery units. The pilots ran
+  320 units in about 80 s on 6 workers, so this is roughly 25–30 minutes.
 
 ## Evidence behind the numbers (dev pool only; the sealed pool was never touched)
 
-**Dev-only pilot.** `configs/pilot_v2_f3.yaml` → `results/pilot_v2/run/`, manifest clean at `c173927`.
-- Both pseudo-pools come from the v2 **dev** pool (`results/pilot_v2/pools_dev_only.json`).
-- Pilot seeds were used, with 14 independent partitions × 6 test categories, D = 8000, 2 discovery seeds.
+All pilot results are committed under `results/pilot_v2/` and `results/pilot_v2_secondary/`,
+produced by `scripts/pilot_v2.py`. Every pilot manifest is clean (`dirty: false`) and reports 0
+validation errors. Pseudo-pools are carved from the **dev** pool only. The `size_matched` mode reads
+only the confirmatory pool's member **counts**, so that its pseudo-test categories match the real
+test difficulty (mean 22.1 vs 22.2 members; dev mean 51.5).
 
-| Contrast | K | Δ per question | t p | clusters |
-|---|---|---|---|---|
-| E_fs − random_freq | 5 | +0.564 | 0.006 | 14 |
-| E_fs − random_freq | 20 | +0.007 | 0.98 | 14 |
-| E_uu − random_freq | 5 | −0.073 | 0.72 | 14 |
-| E_fs − E_uu | 5 | +0.637 | 0.003 | 14 |
+**1. The first pilot was an optimistic draw.**
+- The first pilot (`configs/pilot_v2_f3.yaml`; random pseudo-pools; 14 partitions; seeds 0–1)
+  estimated +0.564 (p = 0.006). The previous draft planned on 0.75× that.
+- Six fresh replicates (16 partitions × 6 categories, 2 seeds; `results/pilot_v2/replicates.csv`)
+  gave, for E_fs − random_freq at K = 5, D = 8000:
 
-- Between-cluster SD of the primary contrast on independent partitions: **0.64**, about 1.6× the estimate from session-1's overlapping partitions.
-- Full table: `results/power/power_v2_pilot.csv`.
+  | Pseudo-pools | Replicate effects | Mean | Pooled between-cluster SD | Replicates with p < 0.05 |
+  |---|---|---|---|---|
+  | random | +0.080, +0.204, +0.408 | +0.231 | 0.65 | 1 of 3 |
+  | size-matched | +0.304, +0.193, +0.174 | +0.224 | 0.45 | 1 of 3 |
 
-## Open items before this can be registered
+**2. Almost all of the variance is discovery randomness** (`size_matched_r0_wide`: the r0 superset
+with 30 test environments and 4 discovery seeds).
+- The (10 envs, 2 seeds) subset reproduces `size_matched_r0` exactly: 7,680 rows, 0 mismatches.
+- **Per-seed effects** (`variance_per_seed.csv`): +0.42, +0.11, −0.04, +0.03.
+- **Between-cluster SD** (`variance_levers.csv`):
+  - It falls from 0.42 to 0.22 when going from 2 to 4 seeds.
+  - It barely moves when going from 10 to 30 test environments (0.42 → 0.39).
+- The within-partition seed variance is 0.424. The implied between-partition component is about 0
+  (`design_power_inputs.json`).
+- So more discovery seeds, which cost no confirmatory categories, is the lever that matters.
+  The seed-0 runs in every early pilot explain much of the optimism.
 
-1. ~~Runner support for separate category pools with disjoint per-partition test slices.~~ **Done**: `split_mode: pooled` (`87e1344`).
-2. ~~Final v2 counts.~~ **Done**: 228 confirmatory categories (`4c6ccbb`).
-3. ~~Re-estimate between-cluster SD on independent partitions from a dev-pool pilot.~~ **Done** (above).
-4. ~~Redesigned f4.~~ Available: `dose_mode: replace`, `match_lengths`, `base_language: random`, and runner `seed_scope: partition` for paired doses (`4c6ccbb`, `6b78bba`). **Not** used in the primary endpoint.
-5. **User review and sign-off** on the contrast, the family, the 25 × 9 size, the planning effect, and the K = 20 guard. Then commit the final version with the new seeds *before* any confirmatory run.
+**3. Planning effect: 0.15.** The seed-weighted mean of all size-matched estimates is +0.158.
+
+**4. Power** (`results/pilot_v2/design_power.csv`, α = 0.05, two-sided):
+
+| Design | SD assumption | Power at Δ = 0.15 | Power at Δ = 0.10 |
+|---|---|---|---|
+| 25 × 9, 2 seeds (previous draft) | seed-scaled, floor 0.10 | 0.33 | 0.17 |
+| 38 × 6, 8 seeds | seed-scaled, floor 0.10 | 0.95 | 0.67 |
+| **38 × 6, 16 seeds (proposed)** | seed-scaled, floor 0.10 | **0.997** | **0.88** |
+| 38 × 6, 16 seeds | most conservative: observed 4-seed SD 0.257, no further scaling | 0.94 | 0.65 |
+
+**5. Guard and budget.**
+- **K = 20:** size-matched effects were +0.135, +0.056, +0.105 with 2 seeds, and +0.108 with 4 seeds.
+  None is negative.
+- **D = 2000:** +0.174, +0.005, +0.047, i.e. search needs budget.
+
+**6. Secondary families** (`results/pilot_v2/secondary_families.csv`).
+- **f1_fuzzy v2** (size-matched, 3 replicates): +0.307 (p = 0.008), +0.366 (p = 0.013),
+  +0.145 (p = 0.31).
+- **Redesigned f4** (`dose_mode: replace`, `match_lengths`, paired doses via `seed_scope: partition`):
+  - The planted dose **lowers** both methods' scores (random_freq −0.69 at K = 5, p = 0.046).
+  - The search-vs-prior gap does not move with the dose (+0.13, p = 0.78).
+  - The between-cluster SD is 1.2–3.0.
+  - It is unsuitable for confirmatory use. The dose effect probably reflects within-category
+    crowding: shared morphemes make answers collide. That is a property of the environment design,
+    not of the agent.
+
+## Limitations
+
+- **Partitions are not fully independent.**
+  - Partitions share no test category, but their train/val categories come from the same dev pool,
+    so discovery runs see overlapping training categories.
+  - The t-test treats partitions as independent. The bootstrap and sign-flip analyses share this
+    assumption.
+- **The pilot replicates are not independent of one another.**
+  - The size-matched replicates reuse many of the same small dev categories, so the spread across
+    replicates understates the real uncertainty.
+  - The planning effect therefore sits slightly below the pooled estimate, and power is also
+    reported at 0.10.
+- **The seed-scaling SD model assumes seed noise is independent.**
+  - We assume an extra floor of 0.10 for the between-partition component.
+  - The most conservative row does not scale with seeds at all.
+- **Synthetic results do not establish anything about the real game** (spec §2.11).
+
+## Decisions needed from the user before registration
+
+1. **Primary family.** We recommend **f3_mixed alone**, as specified above. The alternatives:
+   - f1_fuzzy alone: its pilot effect is slightly larger, but it has a single fixed matcher.
+   - f1 and f3 as co-primaries with Holm at α = 0.025 each. At 16 seeds, f3's power is then
+     0.99 at Δ = 0.15 and 0.81 at Δ = 0.10.
+2. **Size:** 38 × 6 with 16 discovery seeds, using all 228 confirmatory categories (recommended),
+   or something smaller.
+3. **Planning effect** of 0.15, and the K = 20 guard rule.
+4. Then commit the final version with the new seeds, **before** any confirmatory run.
+
+Items already done:
+- `split_mode: pooled` (`87e1344`)
+- the v2 pools (`4c6ccbb`)
+- `seed_scope: partition` (`6b78bba`)
+- the dev-only pilots (`d00a00b`, `c08b5c5`, `b4dc203`, and this revision)
