@@ -439,8 +439,28 @@ def design() -> None:
         print(out)
 
 
+def rehearsal() -> None:
+    """Does the 16-seed dress rehearsal's between-cluster SD match the power model's prediction?"""
+    inputs = json.loads((OUT / "design_power_inputs.json").read_text())
+    df = pl.read_csv(OUT / "rehearsal_16seeds" / "episodes.csv", infer_schema_length=20000)
+    rows = []
+    for K in (5, 20):
+        means = cluster_means(df, df["variant"][0], K)
+        diffs = []
+        for p in sorted(means):
+            diffs.append(means[p]["E_fs"] - means[p]["random_freq"])
+        rows.append({"K": K, **describe("E_fs - random_freq (16 seeds)", diffs)})
+    out = pl.DataFrame(rows).with_columns(
+        pl.lit(round(math.sqrt(inputs["within_partition_seed_variance"] / 16), 12)).alias("predicted_sd_floor0_K5"),
+        pl.lit(round(math.sqrt(inputs["within_partition_seed_variance"] / 16 + 0.01), 12)).alias("predicted_sd_floor0.10_K5"),
+    )
+    out.write_csv(OUT / "rehearsal_check.csv")
+    with pl.Config(tbl_width_chars=220, tbl_cols=12):
+        print(out)
+
+
 def main() -> None:
-    commands = {"make": make, "analyze": analyze, "secondary": secondary, "variance": variance, "design": design}
+    commands = {"make": make, "analyze": analyze, "secondary": secondary, "variance": variance, "design": design, "rehearsal": rehearsal}
     if len(sys.argv) < 2 or sys.argv[1] not in commands:
         raise SystemExit("usage: pilot_v2.py make|analyze|secondary|variance")
     commands[sys.argv[1]]()

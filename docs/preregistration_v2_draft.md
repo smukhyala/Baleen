@@ -145,6 +145,24 @@ with 30 test environments and 4 discovery seeds).
     crowding: shared morphemes make answers collide. That is a property of the environment design,
     not of the agent.
 
+**7. Dress rehearsal of the proposed design** (`configs/pilot_v2/rehearsal_16seeds.yaml`).
+- **Setup:** 16 partitions × 6 size-matched dev categories, 16 discovery seeds, all 5 arms, new pilot
+  seeds. Clean at `1ea7097`; 0 validation errors; 15 minutes on 6 workers. It ran through the
+  pre-registered analysis code, `scripts/analyze_confirm_v2.py`. Output is in
+  `results/pilot_v2/rehearsal_16seeds/analysis/` and `results/pilot_v2/rehearsal_check.csv`.
+- **The power model holds out of sample.** The observed between-cluster SD at 16 seeds is **0.177**,
+  inside the predicted 0.163 (floor 0) to 0.191 (floor 0.10).
+- **Results** (dev only, not a confirmatory result):
+  - **Primary:** +0.273 [95% CI +0.172, +0.380], t p = 1.9e-5, 16/16 partitions positive.
+  - **K = 20 guard:** +0.011, p = 0.87.
+  - **Secondaries:**
+    - init main effect +0.231 (Holm p = 0.001)
+    - surrogate main effect +0.122 (Holm p = 0.005)
+    - interaction +0.045 (Holm p = 0.78)
+    - D = 2000: +0.039 (Holm p = 0.78)
+- **The planning effect stays at 0.15.** This pseudo-pool overlaps the earlier size-matched
+  replicates. Raising the plan after a favourable draw is the error that the first pilot exposed.
+
 ## Limitations
 
 - **Partitions are not fully independent.**
