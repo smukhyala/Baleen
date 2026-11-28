@@ -206,12 +206,49 @@ def exp2b() -> None:
     (ANALYSIS / "exp02b_summary.md").write_text("\n".join(text) + "\n")
 
 
+# ------------------------------------------------------------------------- Exp-6 (masked rewards)
+def exp6() -> None:
+    masked = load("exp06_masked_f1")
+    full = load("exp01_f1_fuzzy")
+    if masked is None or full is None:
+        return
+    keep = ["random_uniform", "random_freq", "evolution", "evolution_surrogate"]
+    masked = masked.filter(pl.col("method").is_in(keep) & (pl.col("D") == 2000)).with_columns((pl.col("method") + "@masked").alias("arm"))
+    full = full.filter(pl.col("method").is_in(keep) & (pl.col("D") == 2000)).with_columns((pl.col("method") + "@revealed").alias("arm"))
+    both = pl.concat([masked, full], how="diagonal_relaxed")
+    rows = []
+    for K in (1, 5, 20):
+        sub = both.filter(pl.col("K") == K)
+        for method in keep:
+            rows.append({"K": K, "question": f"{method}: masked vs revealed rewards", "a": f"{method}@masked", "b": f"{method}@revealed", **contrast(sub, f"{method}@masked", f"{method}@revealed", "arm")})
+        for a in ("evolution", "evolution_surrogate", "random_freq"):
+            rows.append({"K": K, "question": f"masked: {a} vs random_uniform", "a": f"{a}@masked", "b": "random_uniform@masked", **contrast(sub, f"{a}@masked", "random_uniform@masked", "arm")})
+    out = pl.DataFrame(rows)
+    out = out.with_columns(pl.Series("p_holm", holm(out["p_cluster_t"].fill_nan(1.0).to_list())))
+    out.write_csv(ANALYSIS / "exp06_contrasts.csv")
+    manifest = RESULTS / "exp06_masked_f1" / "manifest.json"
+    errors = "–"
+    if manifest.exists():
+        import json
+
+        errors = str(json.loads(manifest.read_text()).get("validation", {}).get("errors"))
+    text = [
+        "Purpose: exercise the masked-reward code paths in a real experiment (review m9). Same seeds and test instances as Exp-1 f1_fuzzy; "
+        "each submission's reward is revealed with probability 0.5 during discovery AND test. Discovery fitness and the surrogate exclude "
+        f"masked rewards (never impute 0); evaluation uses the truth table. Observation-log validation errors (incl. masked-but-imputed checks): {errors}. "
+        "Holm across Exp-6 contrasts (cluster-level t-test p).\n",
+        md_table(with_ci(out.sort(["K", "question"])), ["K", "question", "delta_ci", "p_holm"], ["K", "contrast", "Δ [95% CI]", "p (Holm)"]),
+    ]
+    (ANALYSIS / "exp06_summary.md").write_text("\n".join(text) + "\n")
+
+
 def main() -> None:
     ANALYSIS.mkdir(parents=True, exist_ok=True)
     exp5()
     exp1b()
     exp2b()
-    for name in ("exp05_h5_summary.md", "exp01b_summary.md", "exp02b_summary.md"):
+    exp6()
+    for name in ("exp05_h5_summary.md", "exp01b_summary.md", "exp02b_summary.md", "exp06_summary.md"):
         path = ANALYSIS / name
         print(f"{name}: {'written' if path.exists() else 'skipped (no results yet)'}")
 

@@ -597,7 +597,7 @@ def limitations(lines: list[str]) -> None:
         "- **The f4 dose axis is confounded.** `p_shared` also changes word length and the near-duplicate exclusion rate, and no method recovers the planted structure.\n"
         "- **Untuned bandit priors (Exp-2).** The HGB model-class ablation was interrupted for CPU oversubscription and rerun at lower parallelism; it is reported only if its CSVs exist.\n"
         "- **System ID scope.** It is evaluated only where anchors could be found, mostly loose and medium matchers. Its posterior is overconfident under misspecification.\n"
-        "- **Masked rewards untested in experiments.** Every experiment revealed rewards; the masked-reward code paths are exercised only by unit tests.\n\n"
+        "- **Masked rewards tested in one setting only.** Exp-6 (Section 10) exercises the masked-reward paths end to end on f1 only; all other experiments reveal rewards.\n\n"
         "**Leakage risks** (none found in use; see `docs/review_session1.md`)\n"
         "- **The firewall is cooperative, not adversarial.** It is now hardened against introspection and answer-database imports.\n"
         "- **`question_id` is the raw WordNet synset id.** No agent code uses it, and WordNet imports are banned; salting it is on the roadmap.\n"
@@ -687,6 +687,7 @@ def main() -> None:
     section_exp04(lines)
     section_markdown(lines, "exp05_h5_summary.md", "## 8. Exp-5: does system identification improve decisions? (H5, exploratory)\n")
     section_markdown(lines, "exp01b_summary.md", "## 9. Exp-1b: evolution seeded with the frequency prior (exploratory, post hoc)\n")
+    section_markdown(lines, "exp06_summary.md", "## 10. Exp-6: masked rewards end to end (exploratory)\n")
     limitations(lines)
     next_experiment(lines)
     manifests(lines)
