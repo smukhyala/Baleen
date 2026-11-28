@@ -101,6 +101,10 @@ def _format_value(value: Any) -> str:
     return json.dumps(value, sort_keys=True)
 
 
+# Fields added after pre-registration (commit 15dcf19) whose DEFAULT value is result-neutral.
+_HASH_NEUTRAL_DEFAULTS: dict[str, Any] = {"reward_model_phases": ["discovery"]}
+
+
 class ExperimentConfig(_Strict):
     name: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]*$")
     root_seed: int
@@ -164,8 +168,17 @@ class ExperimentConfig(_Strict):
         return ComponentSpec(name=self.family.name, params=params)
 
     def config_hash(self) -> str:
-        """sha256 of every result-relevant field (``n_workers`` excluded)."""
-        payload = json.dumps(self.model_dump(mode="json", exclude={"n_workers"}), sort_keys=True, separators=(",", ":"))
+        """sha256 of every result-relevant field (``n_workers`` excluded).
+
+        Fields added after the pre-registration commit are left out of the payload while they
+        hold their default value, so configs registered earlier keep their registered hashes.
+        A non-default value is always hashed.
+        """
+        data = self.model_dump(mode="json", exclude={"n_workers"})
+        for field, default in _HASH_NEUTRAL_DEFAULTS.items():
+            if field in data and data[field] == default:
+                del data[field]
+        payload = json.dumps(data, sort_keys=True, separators=(",", ":"))
         return hashlib.sha256(payload.encode("utf-8")).hexdigest()
 
     @classmethod
