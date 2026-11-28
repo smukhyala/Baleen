@@ -117,3 +117,8 @@ run's CSVs, never typed from memory.
     - dev-only sealing fixes (`3d30e19`);
     - the draft rewritten, with protocol, estimand, disclosure and corrected numbers.
   - **Not changed:** the sign-flip RNG convention (`stats.py`), because changing it would alter committed session-1 Monte-Carlo p-values. It is noted as deferred.
+- **Post-session (21:00–21:15).**
+  - **Protocol dry run** (`scripts/dryrun_confirm_v2.py`) on the exact confirmatory code path, with dev-only sealed-format pools.
+    - It found a protocol bug: regenerating the burned list burned the confirm_ configs' own seeds. This is fixed (`c428b75`).
+    - After the fix it passes end to end: all split ids are dev ids, the run is labelled NOT CONFIRMATORY, and the Holm family has 5 members (`94cfdbc`).
+  - **Answer-aware deployment** implemented as an opt-in rule (`29ff171`). The online run (clean at `29ff171`) reproduces the offline counterfactual exactly.

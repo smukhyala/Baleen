@@ -1,0 +1,94 @@
+name: pilot_v2_size_matched_r0_aware
+root_seed: 777110
+test_seed: 777210
+family:
+  name: f3_mixed
+  params:
+    lexicon: v2
+    category_pool: dev
+    salt_question_ids: true
+family_grid:
+- {}
+partitions: 16
+n_envs:
+  train: 10
+  val: 5
+  test: 10
+questions_per_env: null
+split_fractions:
+- 0.7
+- 0.15
+- 0.15
+discovery:
+  methods:
+  - name: random_search
+    params:
+      generator:
+        name: freq_weighted
+        params: {}
+    label: random_freq
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+    label: E_uu
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      surrogate:
+        name: logreg
+        params: {}
+    label: E_us
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      init_generator:
+        name: freq_weighted
+        params: {}
+    label: E_fu
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      init_generator:
+        name: freq_weighted
+        params: {}
+      surrogate:
+        name: logreg
+        params: {}
+    label: E_fs
+  budgets:
+  - 2000
+  - 8000
+  seeds: 2
+reward_model: null
+reward_model_phases:
+- discovery
+near_duplicate_against:
+- train
+- val
+split_mode: pooled
+seed_scope: variant
+category_pools: results/pilot_v2/pools/size_matched_r0.json
+test_categories_per_partition: 6
+regime: static
+policies: []
+K:
+- 5
+- 20
+n_workers: 8
+taint: false
+load_plugins: true
+plugin_modules: []
+pool_diversity_radius: 1
+pool_diversity_ngram: null
+deployment_rule: answer_aware
+oracles: true
+bootstrap_n: 2000
+report_top_n: 20

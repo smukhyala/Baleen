@@ -73,7 +73,8 @@ All of this ran on development or validation data only; the sealed confirmatory 
           - **f3 dev:** E_fs gains +0.053 per question pooled over D (p = 0.005). At the primary D = 8000 it is **+0.048 (p = 0.085)**. random_freq gains about 0, and the reranking-only control is exactly 0.
           - **f4 v3:** E_fs gains +0.36 (p ≤ 0.03).
           - The truth oracle's best 5 of 20 is about 2.5× higher, but that headroom is question-specific.
-          - **Next:** implement it as a deployment rule, then test it on the dev pool. It needs a documented answer-informed path.
+          - **Implemented** as the opt-in `deployment_rule: answer_aware` (`29ff171`; documented in CLAUDE.md as the second sanctioned answer-informed path). The online rule reproduces the offline counterfactual **exactly**: 0 mismatches over 320 units at K = 5 and 19,200 questions at K = 20 (`results/answer_aware/online_check.csv`).
+          - Using it in a confirmatory study is a user decision (decision 5 in the v2 draft).
       - Junction-conditioned planting, to remove the remaining confound.
 
 ## Next session, in priority order

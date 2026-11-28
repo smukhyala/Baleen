@@ -1,0 +1,6 @@
+check,value
+units compared at K=5,320.0
+K=5 units where online != offline aware,0.0
+K=20 questions compared,19200.0
+K=20 questions where online != original,0.0
+"mean online K=5 gain over deployment order (all arms, D)",0.011770833333
