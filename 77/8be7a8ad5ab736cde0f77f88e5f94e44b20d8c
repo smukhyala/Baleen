@@ -1,0 +1,33 @@
+scripts/answer_aware_selection.py
+  s_a4d3a866a2ccfe::t_c59bbb040b8b2a 1-210
+results/answer_aware/f4_v3_dose_units.csv
+  s_a4d3a866a2ccfe::t_e61e766159db87 1-481
+results/answer_aware/f4_v3_dose_summary.csv
+  s_a4d3a866a2ccfe::t_e61e766159db87 1-31
+results/answer_aware/f3_rehearsal_16seeds_summary.csv
+  s_a4d3a866a2ccfe::t_ce83e34aba104e 1-26
+results/answer_aware/f3_rehearsal_16seeds_units.csv
+  s_a4d3a866a2ccfe::t_ce83e34aba104e 1-2561
+CLAUDE.md
+  s_a4d3a866a2ccfe::t_e080358771fd4e 34-37
+docs/preregistration_v2_draft.md
+  s_a4d3a866a2ccfe::t_40b07fe00a9f2c 217-220
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_99a911c709542e 70-74
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "778be7a8ad5ab736cde0f77f88e5f94e44b20d8c",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "unknown"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
