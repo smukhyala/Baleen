@@ -417,3 +417,16 @@ def test_pooled_split_mode_gives_independent_test_partitions(tmp_path):
 def test_pooled_split_mode_requires_pools():
     with pytest.raises(ValueError):
         _config(split_mode="pooled")
+
+
+def test_seed_scope_partition_shares_worlds_and_instances_across_variants():
+    grid = [{"hidden_fraction": 0.75}, {"hidden_fraction": 0.5}]
+    independent = _config(family_grid=grid)
+    shared = _config(family_grid=grid, seed_scope="partition")
+    a0, a1 = build_split_environments(independent, 0, 0), build_split_environments(independent, 1, 0)
+    b0, b1 = build_split_environments(shared, 0, 0), build_split_environments(shared, 1, 0)
+    assert a0.world_seed != a1.world_seed
+    assert b0.world_seed == b1.world_seed
+    assert b0.split.assignment == b1.split.assignment
+    assert list(b0.instance_seeds.values()) == list(b1.instance_seeds.values())
+    assert list(a0.instance_seeds.values()) != list(a1.instance_seeds.values())

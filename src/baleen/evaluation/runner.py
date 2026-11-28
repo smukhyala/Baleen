@@ -155,6 +155,18 @@ def _choose_categories(pool: Sequence[str], k: int | None, rng: np.random.Genera
     return sorted(out)
 
 
+def seed_key(cfg: ExperimentConfig, label: str) -> str:
+    """The variant component of seed derivations.
+
+    ``seed_scope: variant`` (default, session 1) keys every RNG by the variant label, so variants
+    are independent draws. ``seed_scope: partition`` shares worlds, splits, environment instances
+    and discovery/test streams across variants (e.g. f4 doses), giving a paired dose comparison.
+    """
+    if cfg.seed_scope == "partition":
+        return "shared-across-variants"
+    return label
+
+
 def _pooled_split(cfg: ExperimentConfig, universe: dict[str, frozenset[str]], label: str, partition: int) -> SplitAssignment:
     """Dev-pool train/val plus a disjoint confirmatory-pool test slice for this partition."""
     pools = json.loads(Path(str(cfg.category_pools)).read_text())
@@ -173,8 +185,8 @@ def _pooled_split(cfg: ExperimentConfig, universe: dict[str, frozenset[str]], la
         partition=partition,
         test_per_partition=int(cfg.test_categories_per_partition or 0),
         train_val_fractions=(fractions[0], fractions[1]),
-        seed=derive_seed(cfg.root_seed, "split", label, partition),
-        slice_seed=derive_seed(cfg.test_seed, "test_slices", label),
+        seed=derive_seed(cfg.root_seed, "split", seed_key(cfg, label), partition),
+        slice_seed=derive_seed(cfg.test_seed, "test_slices", seed_key(cfg, label)),
         against=tuple(cfg.near_duplicate_against),
     )
 
@@ -183,7 +195,7 @@ def build_split_environments(cfg: ExperimentConfig, variant_index: int, partitio
     """Universe -> component category split -> independent environment instances per split."""
     label = cfg.variant_labels()[variant_index]
     family: EnvironmentFamily = FAMILIES.build(cfg.variant_family(variant_index))
-    world_seed = derive_seed(cfg.root_seed, "world", label, partition)
+    world_seed = derive_seed(cfg.root_seed, "world", seed_key(cfg, label), partition)
     universe = family.universe(world_seed)
     if cfg.split_mode == "pooled":
         split = _pooled_split(cfg, universe, label, partition)
@@ -191,7 +203,7 @@ def build_split_environments(cfg: ExperimentConfig, variant_index: int, partitio
         split = component_category_split(
             universe,
             cfg.split_fractions,
-            seed=derive_seed(cfg.root_seed, "split", label, partition),
+            seed=derive_seed(cfg.root_seed, "split", seed_key(cfg, label), partition),
             against=tuple(cfg.near_duplicate_against),
         )
     built: dict[str, list[Environment]] = {"train": [], "val": [], "test": []}
@@ -213,8 +225,8 @@ def build_split_environments(cfg: ExperimentConfig, variant_index: int, partitio
             raise ValueError(f"split '{split_name}' has no categories for variant {label!r}, partition {partition}")
         for i in range(count):
             env_id = f"v{variant_index}-p{partition}-{split_name}-{i:03d}"
-            instance_seed = derive_seed(branch_root, "instance", label, partition, split_name, i)
-            rng = make_rng(branch_root, "env_categories", label, partition, split_name, i)
+            instance_seed = derive_seed(branch_root, "instance", seed_key(cfg, label), partition, split_name, i)
+            rng = make_rng(branch_root, "env_categories", seed_key(cfg, label), partition, split_name, i)
             chosen = _choose_categories(split_categories, cfg.questions_per_env, rng)
             env = family.make_environment(
                 env_id=env_id,
@@ -395,11 +407,11 @@ def run_discovery_unit(
         envs.val,
         budget,
         capture,
-        make_rng(cfg.root_seed, "discovery_access", label, partition, budget, discovery_seed),
+        make_rng(cfg.root_seed, "discovery_access", seed_key(cfg, label), partition, budget, discovery_seed),
         run_key=f"{unit_id}/disc",
         taint=cfg.taint,
     )
-    result = instance.run(access, budget, make_rng(cfg.root_seed, "discovery_method", label, partition, budget, discovery_seed))
+    result = instance.run(access, budget, make_rng(cfg.root_seed, "discovery_method", seed_key(cfg, label), partition, budget, discovery_seed))
     answers = set()
     for query in capture.queries:
         if query.canonical_id is not None:
@@ -607,7 +619,7 @@ def run_static_test(
                 context.question_id,
                 k_max,
                 capture,
-                make_rng(cfg.test_seed, "episode", envs.variant_label, envs.partition, env.env_id, context.question_id),
+                make_rng(cfg.test_seed, "episode", seed_key(cfg, envs.variant_label), envs.partition, env.env_id, context.question_id),
                 episode_id=f"{unit.unit_id}/test/{STATIC_POLICY}/{env.env_id}/{context.question_id}",
                 phase="test",
                 taint=cfg.taint,
@@ -652,7 +664,7 @@ def run_static_test(
 def question_order(cfg: ExperimentConfig, envs: SplitEnvironments, env: Environment) -> list[Context]:
     """Seeded question order for a deployment run; identical across methods, policies and K."""
     contexts = env.contexts()
-    rng = make_rng(cfg.test_seed, "question_order", envs.variant_label, envs.partition, env.env_id)
+    rng = make_rng(cfg.test_seed, "question_order", seed_key(cfg, envs.variant_label), envs.partition, env.env_id)
     permutation = rng.permutation(len(contexts))
     out = []
     for index in permutation:
@@ -708,7 +720,7 @@ def run_adaptive_test(
         agent.begin_run(
             list(pool),
             model,
-            make_rng(cfg.test_seed, "policy", envs.variant_label, envs.partition, unit.budget, unit.discovery_seed, env.env_id),
+            make_rng(cfg.test_seed, "policy", seed_key(cfg, envs.variant_label), envs.partition, unit.budget, unit.discovery_seed, env.env_id),
         )
         for position, context in enumerate(question_order(cfg, envs, env)):
             capture = _Capture(recorder)
@@ -717,7 +729,7 @@ def run_adaptive_test(
                 context.question_id,
                 K,
                 capture,
-                make_rng(cfg.test_seed, "episode", envs.variant_label, envs.partition, env.env_id, context.question_id),
+                make_rng(cfg.test_seed, "episode", seed_key(cfg, envs.variant_label), envs.partition, env.env_id, context.question_id),
                 episode_id=f"{unit.unit_id}/test/{policy.display}/K{K}/{env.env_id}/{context.question_id}",
                 phase="test",
                 taint=cfg.taint,

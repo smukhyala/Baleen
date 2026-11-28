@@ -108,6 +108,7 @@ _HASH_NEUTRAL_DEFAULTS: dict[str, Any] = {
     "split_mode": "components",
     "category_pools": None,
     "test_categories_per_partition": None,
+    "seed_scope": "variant",
 }
 
 
@@ -127,6 +128,7 @@ class ExperimentConfig(_Strict):
     near_duplicate_against: list[Literal["train", "val"]] = Field(default_factory=lambda: ["train"], min_length=1)
     # "pooled": train/val from the dev pool, test = disjoint per-partition slices of a sealed pool
     split_mode: Literal["components", "pooled"] = "components"
+    seed_scope: Literal["variant", "partition"] = "variant"
     category_pools: str | None = None  # JSON with "dev" and "confirmatory" category-id lists
     test_categories_per_partition: int | None = Field(default=None, ge=1)
     regime: Literal["static", "adaptive"]
