@@ -83,3 +83,21 @@ A string is **universal** if both hold on validation environments:
 | exp01_f3_mixed | `140a0cea423b35c10085008fdc0ca76f46600a06b85841ee2af4b161bed775cc` |
 | exp01_f3_misspec | `66ca014cb02eec3e2aa99c8161d1f245c1d9dde05ccb31a705a427a9f5bcbcc7` |
 | exp01_f4_latent | `84104c4c61c09b5e095c57e6c983404dccf7dcb54f44e3071bc39a2e6bd063ae` |
+
+## Post-registration status (added after Exp-1; see `docs/review_session1.md`)
+
+- **The test split is burned for confirmatory use.** Test seed `31415926`, together with the category partitions derived from `root_seed 20261127`, has now been used:
+  - by the confirmatory Exp-1
+  - by exploratory Exp-2, 2b, 3, 4 and 5
+  - by Exp-1b, which was designed after seeing Exp-1
+  - by diagnostics
+
+  The next confirmatory test needs a **new test seed and unseen categories** (a larger category bank, or a disjoint held-out category set), registered beforehand.
+- **Deviations from the registered analysis**, all disclosed in the report:
+  1. The primary decision uses the registered bootstrap rule, unchanged. Cluster-level robustness checks (t-test with df = clusters − 1, exact sign-flip) were added after the independent review: f1 has only 6 overlapping category partitions, so the bootstrap is anti-conservative there.
+  2. **Secondary contrasts.**
+     - Multiplicity control uses cluster-level t-test p-values in place of bootstrap p-values, which cannot resolve below 0.001.
+     - A second, post-hoc Holm family against `random_freq` (the strongest observed baseline) was added after seeing Exp-1.
+     - `fixed_known` contrasts at K > 3 were removed, because those comparisons are not equal-budget.
+  3. **Universal-string criterion.** The implementation uses one-sided Clopper–Pearson with Bonferroni across strings, not the Wilson bound stated above. It failed its null controls and is not used for claims.
+  4. **Exp-4 was rerun in a single pass with all discovery seeds.** The universal-string criterion was additionally applied on held-out test categories, because validation categories had been used for reranking.
