@@ -925,7 +925,7 @@ def execute_unit(task: UnitTask) -> UnitResult:
     checkpoint = None
     if model is not None:
         checkpoint = model.checkpoint_id()
-    pool = diversify_pool(outcome.result.pool, cfg.pool_diversity_radius)
+    pool = diversify_pool(outcome.result.pool, cfg.pool_diversity_radius, ngram=cfg.pool_diversity_ngram)
     rows: list[EpisodeRow] = []
     rank_stats: dict[int, RankStat] = {}
     if cfg.regime == "static":
