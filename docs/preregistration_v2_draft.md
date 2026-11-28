@@ -198,7 +198,16 @@ with 30 test environments and 4 discovery seeds).
 2. **Size:** 38 × 6 with 16 discovery seeds, using all 228 confirmatory categories (recommended),
    or something smaller.
 3. **Planning effect** of 0.15, and the K = 20 guard rule.
-4. Then commit the final version with the new seeds, **before** any confirmatory run.
+4. **Optional: universal-string claims.** This is not in the design above.
+   - If wanted, pre-specify criterion v2 with the **unigram** reference, scored on 40 pre-specified
+     confirmatory categories with a tested set of m = 20 (or 5). These categories are untouched by
+     any selection step.
+   - That is the only configuration that met both targets in Agent B4's synthetic power study:
+     oracle detection 0.83–0.93, every null ≤ 0.05 (`results/universal_v2_power/`,
+     `results/universal_v3_reference/`).
+   - It is synthetic evidence only (f4). Larger C inflates false claims, and the bigram reference
+     tried so far loses detection.
+5. Then commit the final version with the new seeds, **before** any confirmatory run.
 
 Items already done:
 - `split_mode: pooled` (`87e1344`)
