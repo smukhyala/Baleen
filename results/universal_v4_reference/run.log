@@ -1,0 +1,309 @@
+f4r partition 3 done
+f4r partition 0 done
+f4r partition 2 done
+f4r partition 1 done
+f4r partition 5 done
+f4r partition 4 done
+f4r partition 7 done
+f4r partition 6 done
+f4r partition 8 done
+f4r partition 9 done
+f4r partition 11 done
+f4r partition 10 done
+f4r partition 12 done
+f4r partition 13 done
+f4r partition 14 done
+f4r partition 15 done
+f4r partition 16 done
+f4r partition 17 done
+f4r partition 18 done
+f4r partition 19 done
+f4r partition 20 done
+f4r partition 21 done
+f4r partition 23 done
+f4r partition 22 done
+f4r partition 24 done
+f4r partition 25 done
+f4r partition 26 done
+f4r partition 27 done
+f4r partition 28 done
+f4r partition 29 done
+f4r partition 30 done
+f4r partition 31 done
+f4r partition 32 done
+f4r partition 33 done
+f4r partition 35 done
+f4r partition 34 done
+f4r partition 36 done
+f4r partition 37 done
+f4r partition 38 done
+f4r partition 39 done
+f4r partition 40 done
+f4r partition 41 done
+f4r partition 42 done
+f4r partition 43 done
+f4r partition 44 done
+f4r partition 45 done
+f4r partition 46 done
+f4r partition 47 done
+f4r partition 48 done
+f4r partition 49 done
+f4r partition 51 done
+f4r partition 50 done
+f4r partition 52 done
+f4r partition 53 done
+f4r partition 54 done
+f4r partition 55 done
+f4r partition 56 done
+f4r partition 57 done
+f4v1 partition 0 done
+f4r partition 58 done
+f4r partition 59 done
+f4v1 partition 1 done
+f4v1 partition 2 done
+f4v1 partition 3 done
+f4v1 partition 4 done
+f4v1 partition 5 done
+f4v1 partition 6 done
+f4v1 partition 7 done
+f4v1 partition 8 done
+f4v1 partition 9 done
+f4v1 partition 10 done
+f4v1 partition 11 done
+f4v1 partition 12 done
+f4v1 partition 13 done
+f4v1 partition 14 done
+f4v1 partition 16 done
+f4v1 partition 15 done
+f4v1 partition 17 done
+f4v1 partition 18 done
+f4v1 partition 20 done
+f4v1 partition 19 done
+f4v1 partition 21 done
+f4v1 partition 23 done
+f4v1 partition 22 done
+f4v1 partition 24 done
+f4v1 partition 25 done
+f4v1 partition 27 done
+f4v1 partition 26 done
+f4v1 partition 28 done
+f4v1 partition 29 done
+f4v1 partition 30 done
+f4v1 partition 31 done
+f4v1 partition 32 done
+f4v1 partition 33 done
+f4v1 partition 36 done
+f4v1 partition 34 done
+f4v1 partition 35 done
+f4v1 partition 37 done
+f4v1 partition 40 done
+f4v1 partition 38 done
+f4v1 partition 39 done
+f4v1 partition 41 done
+f4v1 partition 42 done
+f4v1 partition 44 done
+f4v1 partition 43 done
+f4v1 partition 45 done
+f4v1 partition 46 done
+f4v1 partition 47 done
+f4v1 partition 48 done
+f4v1 partition 49 done
+f4v1 partition 51 done
+f4v1 partition 50 done
+f4v1 partition 52 done
+f4v1 partition 53 done
+f4v1 partition 54 done
+f4v1 partition 55 done
+f4v1 partition 56 done
+f4v1 partition 57 done
+nat partition 0 done
+nat partition 1 done
+f4v1 partition 58 done
+f4v1 partition 59 done
+nat partition 3 done
+nat partition 2 done
+nat partition 4 done
+nat partition 5 done
+nat partition 6 done
+nat partition 7 done
+nat partition 8 done
+nat partition 9 done
+nat partition 10 done
+nat partition 11 done
+nat partition 12 done
+nat partition 13 done
+nat partition 14 done
+nat partition 15 done
+nat partition 16 done
+nat partition 17 done
+nat partition 18 done
+nat partition 19 done
+nat partition 20 done
+nat partition 21 done
+nat partition 22 done
+nat partition 23 done
+nat partition 24 done
+nat partition 25 done
+nat partition 26 done
+nat partition 27 done
+nat partition 28 done
+nat partition 29 done
+nat partition 30 done
+nat partition 31 done
+nat partition 32 done
+nat partition 33 done
+nat partition 34 done
+nat partition 35 done
+nat partition 36 done
+nat partition 37 done
+nat partition 38 done
+nat partition 39 done
+nat partition 40 done
+nat partition 41 done
+nat partition 42 done
+nat partition 43 done
+nat partition 44 done
+nat partition 45 done
+nat partition 46 done
+nat partition 47 done
+nat partition 48 done
+nat partition 49 done
+nat partition 50 done
+nat partition 51 done
+nat partition 52 done
+nat partition 53 done
+nat partition 54 done
+nat partition 55 done
+nat partition 56 done
+nat partition 57 done
+nat partition 58 done
+nat partition 59 done
+shape: (120, 11)
+┌───────────────┬─────────────┬─────┬─────┬───┬───────────┬───────────┬────────────────┬─────────────────────┐
+│ setting       ┆ reference   ┆ C   ┆ m   ┆ … ┆ wilson_lo ┆ wilson_hi ┆ mean_threshold ┆ mean_ref_share_self │
+│ ---           ┆ ---         ┆ --- ┆ --- ┆   ┆ ---       ┆ ---       ┆ ---            ┆ ---                 │
+│ str           ┆ str         ┆ i64 ┆ i64 ┆   ┆ f64       ┆ f64       ┆ f64            ┆ f64                 │
+╞═══════════════╪═════════════╪═════╪═════╪═══╪═══════════╪═══════════╪════════════════╪═════════════════════╡
+│ f4r_p04       ┆ unigram     ┆ 20  ┆ 5   ┆ … ┆ 0.408934  ┆ 0.653721  ┆ 0.179833       ┆ 0.000667            │
+│ f4r_p04       ┆ unigram     ┆ 20  ┆ 20  ┆ … ┆ 0.227293  ┆ 0.459431  ┆ 0.182583       ┆ 0.00025             │
+│ f4r_p04       ┆ unigram     ┆ 40  ┆ 5   ┆ … ┆ 0.798505  ┆ 0.953357  ┆ 0.1665         ┆ 0.000667            │
+│ f4r_p04       ┆ unigram     ┆ 40  ┆ 20  ┆ … ┆ 0.6638    ┆ 0.86877   ┆ 0.173792       ┆ 0.00025             │
+│ f4r_p04       ┆ unigram     ┆ 80  ┆ 5   ┆ … ┆ 0.939828  ┆ 1.0       ┆ 0.160125       ┆ 0.000667            │
+│ f4r_p04       ┆ unigram     ┆ 80  ┆ 20  ┆ … ┆ 0.886362  ┆ 0.990811  ┆ 0.166667       ┆ 0.00025             │
+│ f4r_p04       ┆ bigram      ┆ 20  ┆ 5   ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.347333       ┆ 0.067667            │
+│ f4r_p04       ┆ bigram      ┆ 20  ┆ 20  ┆ … ┆ 0.093132  ┆ 0.280316  ┆ 0.249958       ┆ 0.008167            │
+│ f4r_p04       ┆ bigram      ┆ 40  ┆ 5   ┆ … ┆ 0.009189  ┆ 0.113638  ┆ 0.332333       ┆ 0.067667            │
+│ f4r_p04       ┆ bigram      ┆ 40  ┆ 20  ┆ … ┆ 0.144396  ┆ 0.354363  ┆ 0.244562       ┆ 0.008167            │
+│ f4r_p04       ┆ bigram      ┆ 80  ┆ 5   ┆ … ┆ 0.057677  ┆ 0.221788  ┆ 0.318542       ┆ 0.067667            │
+│ f4r_p04       ┆ bigram      ┆ 80  ┆ 20  ┆ … ┆ 0.393078  ┆ 0.63825   ┆ 0.240083       ┆ 0.008167            │
+│ f4r_p04       ┆ bigram_loo  ┆ 20  ┆ 5   ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.347667       ┆ 0.000333            │
+│ f4r_p04       ┆ bigram_loo  ┆ 20  ┆ 20  ┆ … ┆ 0.069141  ┆ 0.241652  ┆ 0.246292       ┆ 0.000208            │
+│ f4r_p04       ┆ bigram_loo  ┆ 40  ┆ 5   ┆ … ┆ 0.026229  ┆ 0.159254  ┆ 0.337083       ┆ 0.000333            │
+│ f4r_p04       ┆ bigram_loo  ┆ 40  ┆ 20  ┆ … ┆ 0.144396  ┆ 0.354363  ┆ 0.240729       ┆ 0.000208            │
+│ f4r_p04       ┆ bigram_loo  ┆ 80  ┆ 5   ┆ … ┆ 0.080974  ┆ 0.261146  ┆ 0.3205         ┆ 0.000333            │
+│ f4r_p04       ┆ bigram_loo  ┆ 80  ┆ 20  ┆ … ┆ 0.473661  ┆ 0.714305  ┆ 0.235885       ┆ 0.000208            │
+│ f4r_p04       ┆ bigram_lofo ┆ 20  ┆ 5   ┆ … ┆ 0.026229  ┆ 0.159254  ┆ 0.348833       ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lofo ┆ 20  ┆ 20  ┆ … ┆ 0.057677  ┆ 0.221788  ┆ 0.256542       ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lofo ┆ 40  ┆ 5   ┆ … ┆ 0.046643  ┆ 0.201495  ┆ 0.339417       ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lofo ┆ 40  ┆ 20  ┆ … ┆ 0.13123   ┆ 0.3362    ┆ 0.246208       ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lofo ┆ 80  ┆ 5   ┆ … ┆ 0.093132  ┆ 0.280316  ┆ 0.32325        ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lofo ┆ 80  ┆ 20  ┆ … ┆ 0.37735   ┆ 0.62265   ┆ 0.242083       ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lolo ┆ 20  ┆ 5   ┆ … ┆ 0.213059  ┆ 0.442338  ┆ 0.246167       ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lolo ┆ 20  ┆ 20  ┆ … ┆ 0.118285  ┆ 0.317818  ┆ 0.240542       ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lolo ┆ 40  ┆ 5   ┆ … ┆ 0.574913  ┆ 0.801018  ┆ 0.224833       ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lolo ┆ 40  ┆ 20  ┆ … ┆ 0.37735   ┆ 0.62265   ┆ 0.227333       ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lolo ┆ 80  ┆ 5   ┆ … ┆ 0.798505  ┆ 0.953357  ┆ 0.2195         ┆ 0.0                 │
+│ f4r_p04       ┆ bigram_lolo ┆ 80  ┆ 20  ┆ … ┆ 0.682182  ┆ 0.881715  ┆ 0.21824        ┆ 0.0                 │
+│ f4r_p0        ┆ unigram     ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.183833       ┆ 0.000667            │
+│ f4r_p0        ┆ unigram     ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.196792       ┆ 0.00025             │
+│ f4r_p0        ┆ unigram     ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.174833       ┆ 0.000667            │
+│ f4r_p0        ┆ unigram     ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.181958       ┆ 0.00025             │
+│ f4r_p0        ┆ unigram     ┆ 80  ┆ 5   ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.166667       ┆ 0.000667            │
+│ f4r_p0        ┆ unigram     ┆ 80  ┆ 20  ┆ … ┆ 0.03612   ┆ 0.180689  ┆ 0.17651        ┆ 0.00025             │
+│ f4r_p0        ┆ bigram      ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.195667       ┆ 0.067667            │
+│ f4r_p0        ┆ bigram      ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.200833       ┆ 0.008167            │
+│ f4r_p0        ┆ bigram      ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.184667       ┆ 0.067667            │
+│ f4r_p0        ┆ bigram      ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.193771       ┆ 0.008167            │
+│ f4r_p0        ┆ bigram      ┆ 80  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.1735         ┆ 0.067667            │
+│ f4r_p0        ┆ bigram      ┆ 80  ┆ 20  ┆ … ┆ 0.026229  ┆ 0.159254  ┆ 0.18801        ┆ 0.008167            │
+│ f4r_p0        ┆ bigram_loo  ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.192333       ┆ 0.000333            │
+│ f4r_p0        ┆ bigram_loo  ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.201625       ┆ 0.000208            │
+│ f4r_p0        ┆ bigram_loo  ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.1805         ┆ 0.000333            │
+│ f4r_p0        ┆ bigram_loo  ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.1935         ┆ 0.000208            │
+│ f4r_p0        ┆ bigram_loo  ┆ 80  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.173875       ┆ 0.000333            │
+│ f4r_p0        ┆ bigram_loo  ┆ 80  ┆ 20  ┆ … ┆ 0.026229  ┆ 0.159254  ┆ 0.187896       ┆ 0.000208            │
+│ f4r_p0        ┆ bigram_lofo ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.195833       ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lofo ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.199792       ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lofo ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.18325        ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lofo ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.188          ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lofo ┆ 80  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.1735         ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lofo ┆ 80  ┆ 20  ┆ … ┆ 0.01715   ┆ 0.137005  ┆ 0.184625       ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lolo ┆ 20  ┆ 5   ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.1595         ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lolo ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.196042       ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lolo ┆ 40  ┆ 5   ┆ … ┆ 0.046643  ┆ 0.201495  ┆ 0.142417       ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lolo ┆ 40  ┆ 20  ┆ … ┆ 0.026229  ┆ 0.159254  ┆ 0.185          ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lolo ┆ 80  ┆ 5   ┆ … ┆ 0.093132  ┆ 0.280316  ┆ 0.138          ┆ 0.0                 │
+│ f4r_p0        ┆ bigram_lolo ┆ 80  ┆ 20  ┆ … ┆ 0.069141  ┆ 0.241652  ┆ 0.178792       ┆ 0.0                 │
+│ f4v1_p0       ┆ unigram     ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.206333       ┆ 0.000333            │
+│ f4v1_p0       ┆ unigram     ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.228583       ┆ 0.000333            │
+│ f4v1_p0       ┆ unigram     ┆ 40  ┆ 5   ┆ … ┆ 0.009189  ┆ 0.113638  ┆ 0.185          ┆ 0.000333            │
+│ f4v1_p0       ┆ unigram     ┆ 40  ┆ 20  ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.207417       ┆ 0.000333            │
+│ f4v1_p0       ┆ unigram     ┆ 80  ┆ 5   ┆ … ┆ 0.009189  ┆ 0.113638  ┆ 0.178792       ┆ 0.000333            │
+│ f4v1_p0       ┆ unigram     ┆ 80  ┆ 20  ┆ … ┆ 0.026229  ┆ 0.159254  ┆ 0.199635       ┆ 0.000333            │
+│ f4v1_p0       ┆ bigram      ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.229667       ┆ 0.0675              │
+│ f4v1_p0       ┆ bigram      ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.235458       ┆ 0.00775             │
+│ f4v1_p0       ┆ bigram      ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.206333       ┆ 0.0675              │
+│ f4v1_p0       ┆ bigram      ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.216896       ┆ 0.00775             │
+│ f4v1_p0       ┆ bigram      ┆ 80  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.197875       ┆ 0.0675              │
+│ f4v1_p0       ┆ bigram      ┆ 80  ┆ 20  ┆ … ┆ 0.01715   ┆ 0.137005  ┆ 0.207865       ┆ 0.00775             │
+│ f4v1_p0       ┆ bigram_loo  ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.238333       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_loo  ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.241208       ┆ 0.000083            │
+│ f4v1_p0       ┆ bigram_loo  ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.211333       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_loo  ┆ 40  ┆ 20  ┆ … ┆ 0.009189  ┆ 0.113638  ┆ 0.216167       ┆ 0.000083            │
+│ f4v1_p0       ┆ bigram_loo  ┆ 80  ┆ 5   ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.198667       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_loo  ┆ 80  ┆ 20  ┆ … ┆ 0.01715   ┆ 0.137005  ┆ 0.208125       ┆ 0.000083            │
+│ f4v1_p0       ┆ bigram_lofo ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.224          ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lofo ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.2375         ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lofo ┆ 40  ┆ 5   ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.204083       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lofo ┆ 40  ┆ 20  ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.216875       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lofo ┆ 80  ┆ 5   ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.194708       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lofo ┆ 80  ┆ 20  ┆ … ┆ 0.009189  ┆ 0.113638  ┆ 0.209667       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lolo ┆ 20  ┆ 5   ┆ … ┆ 0.026229  ┆ 0.159254  ┆ 0.193833       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lolo ┆ 20  ┆ 20  ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.228542       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lolo ┆ 40  ┆ 5   ┆ … ┆ 0.080974  ┆ 0.261146  ┆ 0.172833       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lolo ┆ 40  ┆ 20  ┆ … ┆ 0.002948  ┆ 0.088551  ┆ 0.2105         ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lolo ┆ 80  ┆ 5   ┆ … ┆ 0.13123   ┆ 0.3362    ┆ 0.161583       ┆ 0.0                 │
+│ f4v1_p0       ┆ bigram_lolo ┆ 80  ┆ 20  ┆ … ┆ 0.105578  ┆ 0.299198  ┆ 0.195771       ┆ 0.0                 │
+│ nat_f1_strict ┆ unigram     ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.000333            │
+│ nat_f1_strict ┆ unigram     ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.000208            │
+│ nat_f1_strict ┆ unigram     ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.000333            │
+│ nat_f1_strict ┆ unigram     ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.000208            │
+│ nat_f1_strict ┆ unigram     ┆ 80  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.000333            │
+│ nat_f1_strict ┆ unigram     ┆ 80  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.000208            │
+│ nat_f1_strict ┆ bigram      ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.076333            │
+│ nat_f1_strict ┆ bigram      ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.007042            │
+│ nat_f1_strict ┆ bigram      ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.076333            │
+│ nat_f1_strict ┆ bigram      ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.007042            │
+│ nat_f1_strict ┆ bigram      ┆ 80  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.076333            │
+│ nat_f1_strict ┆ bigram      ┆ 80  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.007042            │
+│ nat_f1_strict ┆ bigram_loo  ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_loo  ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.000083            │
+│ nat_f1_strict ┆ bigram_loo  ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_loo  ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.000083            │
+│ nat_f1_strict ┆ bigram_loo  ┆ 80  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_loo  ┆ 80  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.000083            │
+│ nat_f1_strict ┆ bigram_lofo ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lofo ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lofo ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lofo ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lofo ┆ 80  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lofo ┆ 80  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lolo ┆ 20  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lolo ┆ 20  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.05           ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lolo ┆ 40  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lolo ┆ 40  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.025          ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lolo ┆ 80  ┆ 5   ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.0                 │
+│ nat_f1_strict ┆ bigram_lolo ┆ 80  ┆ 20  ┆ … ┆ 0.0       ┆ 0.060172  ┆ 0.0125         ┆ 0.0                 │
+└───────────────┴─────────────┴─────┴─────┴───┴───────────┴───────────┴────────────────┴─────────────────────┘runtime 573.5 s
+
+EXIT 0

@@ -64,7 +64,7 @@ def test_default_reference_output_is_byte_identical_to_the_pre_option_code():
 
 
 def test_reference_models_and_bad_names():
-    assert REFERENCE_MODELS == ("unigram", "bigram")
+    assert REFERENCE_MODELS[:2] == ("unigram", "bigram")  # B5 appended bigram_loo, bigram_lofo
     outcome_fn, strings = _pinned_world()
     found = outcome_fn(strings)
     with pytest.raises(ValueError):

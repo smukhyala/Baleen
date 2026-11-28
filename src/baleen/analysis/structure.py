@@ -732,6 +732,10 @@ def universal_claim_table_v2(
     letter-bigram Markov model with start/end states fitted to the found strings, sampled at
     exactly each found string's length. It also absorbs letter-PAIR advantages (e.g. English
     bigrams), not only single-letter frequencies.
+    ``reference_model="bigram_loo"`` (opt-in) fits each found string's reference on the OTHER
+    found strings only (``bigram_loo_reference``), so a short string cannot be copied by its own
+    model; ``"bigram_lofo"`` also leaves out found strings within ``LOFO_RADIUS`` edits of it;
+    ``"bigram_lolo"`` also leaves out every found string of the same length (no same-length copies).
 
     **Threshold.** For a string of length L, ``ref_threshold`` is the ``ref_quantile`` quantile
     (``method="higher"``, an observed rate) of the per-category rates ``k/n`` of the reference
@@ -1033,9 +1037,116 @@ def bigram_matched_reference(
     return out
 
 
+# --- leave-one-out bigram reference (Agent B5; opt-in ``reference_model="bigram_loo"``) -----
+
+LOFO_RADIUS = 2
+"""Edit radius of ``reference_model="bigram_lofo"``: a string's family is every tested string within it."""
+
+
+def _draw_bigram_string(transitions: np.ndarray, weights: list[np.ndarray], length: int, rng: np.random.Generator) -> str:
+    """One string of exactly ``length`` from the chain ``transitions`` (backward-conditioned)."""
+    chars = []
+    previous = _BIGRAM_START
+    for position in range(length):
+        probs = transitions[previous, : len(ALPHABET)] * weights[position]
+        total = float(probs.sum())
+        if total <= 0.0:
+            raise ValueError(f"the bigram model cannot produce a string of length {length}")
+        pick = int(rng.choice(len(ALPHABET), p=probs / total))
+        chars.append(ALPHABET[pick])
+        previous = pick
+    return "".join(chars)
+
+
+def bigram_loo_reference(
+    strings: Sequence[str],
+    rng: np.random.Generator,
+    per_string: int = 20,
+    pseudocount: float = 0.5,
+    prior_strength: float = 1.0,
+    family_radius: int | None = None,
+    leave_length_out: bool = False,
+) -> list[str]:
+    """Leave-one-out ``bigram_matched_reference``: no string's reference is fitted on itself.
+
+    For each distinct input string s (in sorted order), the bigram model is
+    ``bigram_transitions(others, pseudocount, prior_strength)``, fitted on the OTHER input strings
+    only, and ``per_string`` strings of exactly ``len(s)`` are drawn from it (the same exact
+    backward conditioning and unigram-backoff smoothing as ``bigram_matched_reference``). So a
+    3-4 letter tested string cannot be reproduced from its own 2-3 letter pairs; the reference
+    still absorbs letter-pair structure shared ACROSS the tested strings.
+
+    ``family_radius`` (``None`` = leave-one-out) also leaves out every input string within that
+    many edits of s (leave-one-family-out, ``reference_model="bigram_lofo"`` uses
+    ``LOFO_RADIUS``), so near-variants of s (e.g. one morpheme in several discovered strings) do
+    not leak its pairs either.
+
+    Known limitation: the v2 threshold pools ALL reference draws of a length, so with LOO/LOFO a
+    tested string is still copied by the draws of OTHER same-length strings, whose models contain
+    it. ``leave_length_out=True`` (``reference_model="bigram_lolo"``, B5 post-hoc) closes that
+    route: every draw of length L is fitted only on tested strings of other lengths (and, with
+    ``family_radius``, outside the string's family). When nothing is left, the model is the smoothed backoff alone
+    (uniform letters and END, since ``pseudocount > 0``). Duplicates in the output are kept.
+    """
+    if rng is None:
+        raise ValueError("pass an explicit rng (all randomness must be seeded)")
+    if per_string < 1:
+        raise ValueError(f"per_string must be >= 1, got {per_string}")
+    if family_radius is not None and family_radius < 0:
+        raise ValueError(f"family_radius must be >= 0 or None, got {family_radius}")
+    ordered = sorted(strings)
+    distinct = _unique(ordered)
+    distances: np.ndarray | None = None
+    if family_radius is not None and len(distinct) > 0:
+        distances = edit_distance_matrix(distinct, distinct)
+    position: dict[str, int] = {}
+    for i, s in enumerate(distinct):
+        position[s] = i
+    out: list[str] = []
+    for s in ordered:
+        i = position[s]
+        others: list[str] = []
+        for j, t in enumerate(distinct):
+            if j == i:
+                continue
+            if leave_length_out and len(t) == len(s):
+                continue
+            if distances is not None and int(distances[i, j]) <= family_radius:
+                continue
+            others.append(t)
+        transitions = bigram_transitions(others, pseudocount, prior_strength)
+        weights = _backward_weights(transitions, len(s))
+        for _ in range(per_string):
+            out.append(_draw_bigram_string(transitions, weights, len(s), rng))
+    return out
+
+
+def bigram_lofo_reference(
+    strings: Sequence[str],
+    rng: np.random.Generator,
+    per_string: int = 20,
+    pseudocount: float = 0.5,
+) -> list[str]:
+    """``bigram_loo_reference`` with ``family_radius=LOFO_RADIUS`` (leave-one-family-out)."""
+    return bigram_loo_reference(strings, rng, per_string, pseudocount, family_radius=LOFO_RADIUS)
+
+
+def bigram_lolo_reference(
+    strings: Sequence[str],
+    rng: np.random.Generator,
+    per_string: int = 20,
+    pseudocount: float = 0.5,
+) -> list[str]:
+    """Leave-length-and-family-out: ``bigram_loo_reference`` fitted on other-length strings outside ``LOFO_RADIUS``."""
+    return bigram_loo_reference(strings, rng, per_string, pseudocount, family_radius=LOFO_RADIUS, leave_length_out=True)
+
+
 _REFERENCE_SAMPLERS: dict[str, Callable[..., list[str]]] = {
     "unigram": frequency_matched_reference,
     "bigram": bigram_matched_reference,
+    "bigram_loo": bigram_loo_reference,
+    "bigram_lofo": bigram_lofo_reference,
+    "bigram_lolo": bigram_lolo_reference,
 }
-REFERENCE_MODELS: tuple[str, ...] = ("unigram", "bigram")
+REFERENCE_MODELS: tuple[str, ...] = ("unigram", "bigram", "bigram_loo", "bigram_lofo", "bigram_lolo")
 """Generated-reference models of the v2 criterion; ``"unigram"`` is the default."""

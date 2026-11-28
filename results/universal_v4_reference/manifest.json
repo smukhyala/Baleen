@@ -1,0 +1,88 @@
+{
+  "script": "scripts/universal_v4_reference.py",
+  "git_sha": "98e7eaca16acbc699419d46e03d9e6c7996044f3",
+  "dirty": true,
+  "dirty_paths": [
+    "M src/baleen/analysis/structure.py",
+    "?? scripts/universal_v4_reference.py"
+  ],
+  "script_sha256": "20d7112bf20b00825824c17071bc4b7b7774e11a7f237648bda9af92416a02b8",
+  "structure_py_sha256": "8b309f493268a122e910509bd5e77b14bffccc4c77a4ffcf657fa80ddac63711",
+  "packages": {
+    "baleen": "0.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "polars": "2.2.0",
+    "pydantic": "2.14.4",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "rapidfuzz": "3.14.6",
+    "jellyfish": "1.3.0",
+    "wordfreq": "3.1.1",
+    "wn": "1.1.1"
+  },
+  "test_environments_built": 0,
+  "sealed_confirmatory_pool_read": false,
+  "seeds": {
+    "F4_ROOT": 3316624,
+    "F4_TEST": 3316625,
+    "NAT_ROOT": 3605551,
+    "NAT_TEST": 3605552,
+    "SEED": 4123105
+  },
+  "natural_pools": "results/pilot_v2/pools/size_matched_r0.json",
+  "f4": {
+    "n_categories": 114,
+    "split_train_val_scoring": [
+      28,
+      6,
+      80
+    ],
+    "groups": {
+      "f4r": {
+        "dose_mode": "replace",
+        "match_lengths": true,
+        "n_categories": 114
+      },
+      "f4v1": {
+        "n_categories": 114
+      }
+    }
+  },
+  "C_values": [
+    20,
+    40,
+    80
+  ],
+  "m_values": [
+    5,
+    20
+  ],
+  "references": {
+    "unigram": "frequency_matched_reference (v2 default)",
+    "bigram": "bigram_matched_reference (pseudocount 0.5, prior_strength 1.0)",
+    "bigram_loo": "bigram_loo_reference: fitted on the other tested strings (pseudocount 0.5, prior_strength 1.0)",
+    "bigram_lofo": "bigram_loo_reference with family_radius 2 (leave-one-family-out)",
+    "bigram_lolo": "bigram_loo_reference with family_radius 2 and leave_length_out (POST-HOC)"
+  },
+  "predeclared_references": [
+    "unigram",
+    "bigram",
+    "bigram_loo",
+    "bigram_lofo"
+  ],
+  "post_hoc_references": [
+    "bigram_lolo"
+  ],
+  "n_instances_per_category": 5,
+  "R": 60,
+  "oracle": "positive tested strings are hidden planted morphemes (evaluator-side power reference only)",
+  "targets": {
+    "null_false_claim_rate_max": 0.05,
+    "oracle_detection_min": 0.8
+  },
+  "tuning": "none: every constant was fixed before the first run",
+  "workers": 4,
+  "runtime_seconds": 573.5
+}
