@@ -1,0 +1,66 @@
+f1_fuzzy partition 0 done
+f1_fuzzy partition 1 done
+f1_fuzzy partition 2 done
+f1_fuzzy partition 3 done
+f1_fuzzy partition 4 done
+f1_fuzzy partition 5 done
+f3_mixed partition 0 done
+f3_mixed partition 1 done
+f3_mixed partition 2 done
+f3_mixed partition 3 done
+f3_mixed partition 4 done
+f3_mixed partition 5 done
+f4_p04 partition 0 done
+f4_p04 partition 1 done
+f4_p04 partition 2 done
+f4_p04 partition 3 done
+f4_p04 partition 4 done
+f4_p04 partition 5 done
+f4_p04 partition 6 done
+f4_p04 partition 7 done
+f4_p04 partition 8 done
+f4_p04 partition 9 done
+shape: (15, 8)
+┌──────────┬──────────────────┬─────────────┬─────────────┬──────────┬──────────┬──────────┬─────────────┐
+│ setting  ┆ method           ┆ top5_reward ┆ oracle_top5 ┆ auc      ┆ log_loss ┆ ece      ┆ n_questions │
+│ ---      ┆ ---              ┆ ---         ┆ ---         ┆ ---      ┆ ---      ┆ ---      ┆ ---         │
+│ str      ┆ str              ┆ f64         ┆ f64         ┆ f64      ┆ f64      ┆ f64      ┆ u32         │
+╞══════════╪══════════════════╪═════════════╪═════════════╪══════════╪══════════╪══════════╪═════════════╡
+│ f1_fuzzy ┆ ensemble_logreg  ┆ 0.323704    ┆ 2.308148    ┆ 0.691321 ┆ 0.163302 ┆ 0.041344 ┆ 270         │
+│ f1_fuzzy ┆ fixed_ranking    ┆ 0.232593    ┆ 2.308148    ┆ null     ┆ null     ┆ null     ┆ 270         │
+│ f1_fuzzy ┆ hgb              ┆ 0.291111    ┆ 2.308148    ┆ 0.663279 ┆ 0.291397 ┆ 0.069464 ┆ 270         │
+│ f1_fuzzy ┆ logreg           ┆ 0.231852    ┆ 2.308148    ┆ 0.694073 ┆ 0.162337 ┆ 0.042576 ┆ 270         │
+│ f1_fuzzy ┆ logreg_nocontext ┆ 0.297037    ┆ 2.308148    ┆ 0.690174 ┆ 0.161296 ┆ 0.043067 ┆ 270         │
+│ f3_mixed ┆ ensemble_logreg  ┆ 0.647407    ┆ 3.199259    ┆ 0.68194  ┆ 0.290979 ┆ 0.07271  ┆ 270         │
+│ f3_mixed ┆ fixed_ranking    ┆ 0.494074    ┆ 3.199259    ┆ null     ┆ null     ┆ null     ┆ 270         │
+│ f3_mixed ┆ hgb              ┆ 0.497778    ┆ 3.199259    ┆ 0.635235 ┆ 0.461936 ┆ 0.087822 ┆ 270         │
+│ f3_mixed ┆ logreg           ┆ 0.554074    ┆ 3.199259    ┆ 0.679145 ┆ 0.285044 ┆ 0.072821 ┆ 270         │
+│ f3_mixed ┆ logreg_nocontext ┆ 0.679259    ┆ 3.199259    ┆ 0.674186 ┆ 0.273249 ┆ 0.074362 ┆ 270         │
+│ f4_p04   ┆ ensemble_logreg  ┆ 0.965333    ┆ 4.622       ┆ 0.683    ┆ 0.35012  ┆ 0.145452 ┆ 300         │
+│ f4_p04   ┆ fixed_ranking    ┆ 0.870667    ┆ 4.622       ┆ null     ┆ null     ┆ null     ┆ 300         │
+│ f4_p04   ┆ hgb              ┆ 0.912667    ┆ 4.622       ┆ 0.657795 ┆ 0.414023 ┆ 0.162676 ┆ 300         │
+│ f4_p04   ┆ logreg           ┆ 0.936       ┆ 4.622       ┆ 0.679031 ┆ 0.354441 ┆ 0.147773 ┆ 300         │
+│ f4_p04   ┆ logreg_nocontext ┆ 0.974667    ┆ 4.622       ┆ 0.674747 ┆ 0.352379 ┆ 0.153378 ┆ 300         │
+└──────────┴──────────────────┴─────────────┴─────────────┴──────────┴──────────┴──────────┴─────────────┘
+shape: (15, 9)
+┌──────────┬─────────────────┬──────────────────┬───────────┬───┬────────────┬────────────────┬────────────┬────────┐
+│ setting  ┆ a               ┆ b                ┆ diff      ┆ … ┆ p_signflip ┆ n_clusters_pos ┆ n_clusters ┆ p_holm │
+│ ---      ┆ ---             ┆ ---              ┆ ---       ┆   ┆ ---        ┆ ---            ┆ ---        ┆ ---    │
+│ str      ┆ str             ┆ str              ┆ f64       ┆   ┆ f64        ┆ i64            ┆ i64        ┆ f64    │
+╞══════════╪═════════════════╪══════════════════╪═══════════╪═══╪════════════╪════════════════╪════════════╪════════╡
+│ f1_fuzzy ┆ logreg          ┆ fixed_ranking    ┆ -0.000741 ┆ … ┆ 1.0        ┆ 3              ┆ 6          ┆ 1.0    │
+│ f1_fuzzy ┆ hgb             ┆ fixed_ranking    ┆ 0.058519  ┆ … ┆ 0.125      ┆ 4              ┆ 6          ┆ 1.0    │
+│ f1_fuzzy ┆ ensemble_logreg ┆ fixed_ranking    ┆ 0.091111  ┆ … ┆ 0.375      ┆ 3              ┆ 6          ┆ 1.0    │
+│ f1_fuzzy ┆ hgb             ┆ logreg           ┆ 0.059259  ┆ … ┆ 0.21875    ┆ 5              ┆ 6          ┆ 1.0    │
+│ f1_fuzzy ┆ logreg          ┆ logreg_nocontext ┆ -0.065185 ┆ … ┆ 0.25       ┆ 0              ┆ 6          ┆ 1.0    │
+│ f3_mixed ┆ logreg          ┆ fixed_ranking    ┆ 0.06      ┆ … ┆ 0.9375     ┆ 2              ┆ 6          ┆ 1.0    │
+│ f3_mixed ┆ hgb             ┆ fixed_ranking    ┆ 0.003704  ┆ … ┆ 0.96875    ┆ 3              ┆ 6          ┆ 1.0    │
+│ f3_mixed ┆ ensemble_logreg ┆ fixed_ranking    ┆ 0.153333  ┆ … ┆ 0.46875    ┆ 3              ┆ 6          ┆ 1.0    │
+│ f3_mixed ┆ hgb             ┆ logreg           ┆ -0.056296 ┆ … ┆ 0.6875     ┆ 3              ┆ 6          ┆ 1.0    │
+│ f3_mixed ┆ logreg          ┆ logreg_nocontext ┆ -0.125185 ┆ … ┆ 0.0625     ┆ 1              ┆ 6          ┆ 1.0    │
+│ f4_p04   ┆ logreg          ┆ fixed_ranking    ┆ 0.065333  ┆ … ┆ 0.378906   ┆ 5              ┆ 10         ┆ 1.0    │
+│ f4_p04   ┆ hgb             ┆ fixed_ranking    ┆ 0.042     ┆ … ┆ 0.572266   ┆ 6              ┆ 10         ┆ 1.0    │
+│ f4_p04   ┆ ensemble_logreg ┆ fixed_ranking    ┆ 0.094667  ┆ … ┆ 0.214844   ┆ 6              ┆ 10         ┆ 1.0    │
+│ f4_p04   ┆ hgb             ┆ logreg           ┆ -0.023333 ┆ … ┆ 0.734375   ┆ 4              ┆ 10         ┆ 1.0    │
+│ f4_p04   ┆ logreg          ┆ logreg_nocontext ┆ -0.038667 ┆ … ┆ 0.375      ┆ 2              ┆ 10         ┆ 1.0    │
+└──────────┴─────────────────┴──────────────────┴───────────┴───┴────────────┴────────────────┴────────────┴────────┘

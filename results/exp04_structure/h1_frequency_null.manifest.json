@@ -1,0 +1,7 @@
+{
+  "script": "h1_frequency_null.py",
+  "git_sha": "377d0406fa3823aea9346c8d5b5a4125853053b8",
+  "dirty": false,
+  "per_string_reference": 20,
+  "lineage": "edit<=2 families per run, dedup across runs"
+}

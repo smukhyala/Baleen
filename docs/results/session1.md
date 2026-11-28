@@ -8,25 +8,31 @@ All numbers are computed from the result CSVs. Experiments other than the primar
 
 - **Pre-registered H2 (evolution > *uniform* random search, K = 5, D = 2000):** f1_fuzzy Δ = 0.51 [0.21, 0.79], registered Holm p = 0.002 → **supported**; cluster-level t p = 0.022 (5/6 clusters positive); f4_latent Δ = 0.79 [0.45, 1.13], registered Holm p = 0.002 → **supported**; cluster-level t p = <1e-4 (24/30 clusters positive).
 - **The win is against the weakest baseline only.** Frequency-weighted random search (random strings drawn from English letter frequencies, no search) beats evolution in 7 of 7 non-null settings at the registered D and K (post-hoc comparison; 3 significant after Holm on cluster-level tests).
-- **The strict-matcher null control behaves:** on f1_strict every method is within 0.05 points per question of uniform random search (K = 5, D = 2000).
+- **f1_strict (strict matcher) has near-zero signal.** No method separates from uniform random search, not even the zero-query `no_discovery`: max |Δ| = 0.05 per question at K = 5, D = 2000. This is a low-power control. It shows no spurious wins, and little else.
 - **Selection inflates apparent reward twice.** In f1, `random_freq`'s top strings earn 1.75 per question on the 8 validation queries they were selected on. On fresh instances of the same categories they earn 1.01 (winner's curse), and on held-out categories 0.60 (category-level selection). Unselected random strings show no category gap (0.081 vs 0.084), so the test categories are not intrinsically harder.
-- **Adaptive exploration (H4) did not beat a fixed validation ranking:** of 60 adaptive-vs-fixed contrasts, 0 were significantly positive and 2 significantly negative (Holm, cluster-level). The comparison has known confounds (Section 4).
-- **System identification is fast when the hypothesis space is right.** On f3_mixed, EIG probing reached ≥ 0.9 posterior mass on the true matcher class in 100% of analyzed environments, with a median of 3 probes. Random probing reached it in 80%, with a median of 9. It only applies where the agent could find accepted inputs: 2 of 29 strict-matcher environments could be analyzed.
-- **System identification barely changed decisions (H5, exploratory):** of 45 contrasts between system-ID deduplication and its base policy, 0 were significantly positive and 0 significantly negative. The largest point estimate was 0.51 points per question.
-- **Search beyond the prior is possible at larger budgets (exploratory, burned test split).** Frequency-seeded evolution with a surrogate model vs. frequency-weighted random search, K = 5, D = 8000: f1_fuzzy base: 0.69 [-0.28, 2.11], 4/6 clusters positive, Holm p = 1; f3_mixed base: 0.75 [0.41, 1.06], 6/6 clusters positive, Holm p = 0.396; f4_latent p_shared=0.0: 1.25 [0.72, 1.85], 25/30 clusters positive, Holm p = 0.0068; f4_latent p_shared=0.4: 0.51 [0.05, 1.00], 22/30 clusters positive, Holm p = 1.
+- **Adaptive exploration (H4): inconclusive.** Of 60 adaptive-vs-fixed contrasts, 0 were significantly positive and 2 significantly negative (Holm, cluster-level; the negatives come from Thompson). The bandit priors were never tuned, and deployment runs are short (Section 4).
+- **System identification is fast when the hypothesis space is right** (well-specified, loose or medium matchers). On f3_mixed, EIG probing reached ≥ 0.9 posterior mass on the true matcher class in 100% of analyzed environments, with a median of 3 probes. Random probing reached it in 80%, with a median of 9. It only applies where the agent could find accepted inputs: 2 of 29 strict-matcher environments could be analyzed.
+- **System ID → decisions (H5, exploratory): no significant gain.** Of 45 contrasts between system-ID deduplication and its base policy, 0 were significantly positive and 0 significantly negative (Holm). Point estimates are mostly positive in the well-specified families; the largest is 0.51 points per question. Deduplication works mechanically: repeated answers fall from up to 5.4% of the base policies' submissions to at most 0.09%. But that small headroom caps the gain. Exp-5 did not test the misspecified case.
+- **Can search beat the prior? Mixed (exploratory, post hoc, burned test split).** At D = 8000, surrogate-assisted evolution vs. frequency-weighted random search:
+  - At K = 5: 2 of 8 contrasts are significantly positive and 0 significantly negative. The frequency-seeded variant survives Holm only in: f4_latent p_shared=0.0. (f4 p_shared = 0 is the planted-structure *null* world, so a gain there is not about planted structure.)
+  - At K = 20: 0 positive and 1 negative.
+  - Without the frequency seed, uniform-seeded surrogate evolution is significantly positive in 1 of 4 settings at K = 5, vs. 1 of 4 with the seed.
+
+  This is a hypothesis for a confirmatory test, not a finding.
+- **Learned reward models do not out-rank validation means (Exp-2c, offline).** Comparing the top-5 true reward of logistic, HGB and ensemble models against the validation ranking: 0 of 9 contrasts are significantly positive. Acceptance AUC ranges only 0.64–0.69. HGB ≈ logistic regression.
 - **No method found the planted f4 structure.** At p_shared = 0.4, the planted morphemes themselves would earn 2.04 per question (length-matched random strings: 0.27). Yet 0.0% of evolution's top strings contain one, against a chance rate of 0.2%.
 
 ## Hypothesis scorecard
 
 | hypothesis | status (session 1) |
 |---|---|
-| H1 non-uniform regions | Supported (exploratory), in a specific sense: the successful region is 'English-like'. In the clean test (selections of uniform random strings), 16 affixes are Holm-significantly enriched, mostly English word endings such as final -e. Successful strings are denser in edit space in 6 of 6 non-null settings, but not in the f1_strict null (Holm p = 0.511). Nothing here is specific to `bonos`-like strings. |
+| H1 non-uniform regions | Supported **at the letter-frequency level only** (exploratory). Successful strings have non-uniform, English-like letter distributions in 6 of 6 non-null settings, but not in the f1_strict null (chi-square p = 0.98). Against a frequency-matched null, with lineage control: 0 enriched affixes and 0 significant density effects in 14 cells. No structure beyond letter frequencies; nothing `bonos`-specific. |
 | H2 evolution > random (pre-registered) | Registered: f1_fuzzy: supported, f4_latent: supported (vs. uniform random). Weak on f1 (6 clusters). Reversed in direction vs. frequency-weighted random. |
-| H3 learned reward models help | Not supported in Exp-2 (confounded: the model lacked validation data). Exp-2b, with fair information: 0 positive and 0 negative significant of 9. |
-| H4 adaptive exploration helps | Not supported: 0 significantly positive and 2 significantly negative of 60 contrasts. Priors untuned. |
-| H5 system ID improves decisions | Not supported at this power: 0 significantly positive of 45. System ID itself works (Exp-3), but deduplication has little headroom and the predictive model is miscalibrated for unrevealed answers. |
+| H3 learned reward models help | Not supported. Exp-2 was confounded (the model lacked validation data). Exp-2b, with fair information: 0 positive and 0 negative significant of 9. Exp-2c (offline, no bandit priors): 0 of 9 model-vs-validation-ranking contrasts significantly positive. |
+| H4 adaptive exploration helps | Inconclusive (confounded): 0 significantly positive and 2 significantly negative of 60. The negatives are Thompson sampling with untuned priors. |
+| H5 system ID improves decisions | Not supported at this power: 0 significantly positive of 45. System ID itself works for well-specified, loose or medium matchers (Exp-3). Deduplication removes nearly all repeats, but repeats were only a few percent of submissions. The misspecified case is untested. |
 | H6 char-level generative models | Deferred: no generative model yet. |
-| H7 context conditioning | Preliminary: 0 positive and 0 negative significant of 30 with/without-context contrasts. |
+| H7 context conditioning | Preliminary, no support: 0 positive and 0 negative significant of 30 with/without-context contrasts (Exp-2). Offline (Exp-2c), context features point negative in 3 of 3 settings, with none significant. |
 | H8 synthetic ≠ real | Untestable without real observations. Ingestion and frozen-manifest tooling exist. |
 
 ## 1. Pre-registered primary endpoint (H2)
@@ -38,7 +44,7 @@ All numbers are computed from the result CSVs. Experiments other than the primar
 - Holm correction across the two families
 - registered in `docs/hypotheses.md` at commit `15dcf19`, 9 s before the first test-split run (verified independently)
 
-The *decision* column applies the registered rule unchanged. The remaining columns are robustness checks added after the independent review. f1 has only 6 top-level clusters, and they overlap: category partitions share categories. With so few clusters the bootstrap's p-value is not calibrated, and 0.001 is just its resolution floor.
+The *decision* column applies the registered rule unchanged. The remaining columns are robustness checks added after the independent review. f1 has only 6 top-level clusters, and they overlap: category partitions share categories. With so few clusters the bootstrap's p-value is not calibrated, and 0.001 is just its resolution floor. The cluster t-test and sign-flip test assume independent clusters; overlapping partitions make them optimistic too.
 
 | family | variant | Δ [95% CI] | registered p (Holm) | decision | cluster t p | cluster t p (Holm) | sign-flip p | clusters with Δ > 0 | test envs |
 |---|---|---|---|---|---|---|---|---|---|
@@ -308,7 +314,7 @@ This diagnostic uses each method's top-5 deployed strings from every Exp-1 pool 
 
 ![f4_latent adaptive](figures/exp02_f4_latent_evolution_policies.png)
 
-## 7. Exp-2b: adaptive deployment with fair model information (exploratory)
+## 7. Exp-2b: adaptive deployment with fair model information (exploratory; bandit priors still untuned)
 
 Fairness fix for Exp-2: the reward model is fit on discovery (train) AND rerank (validation) evaluations (`reward_model_phases: [discovery, rerank]`), so model-based policies see the same validation information that `fixed_ranking` uses. Holm across all Exp-2b contrasts (cluster-level t-test p).
 
@@ -360,6 +366,46 @@ Fairness fix for Exp-2: the reward model is fit on discovery (train) AND rerank 
 | f4_latent | 20 | H4: Thompson vs fixed ranking | -1.93 [-2.5, -1.39] | 0.000837 |
 | f4_latent | 20 | model fit on train+val vs train only | 0.62 [-0.03, 1.22] | 1 |
 
+
+## 7b. Exp-2c: offline reward-model comparison (exploratory)
+
+This replaces the adaptive HGB arm of Exp-2, which made ~18k ensemble predictions per unit and could not finish. Models are fit on discovery + rerank evaluations of an evolution pool (D = 2000, seed 0). Each pool string is scored on every question of 5 held-out test environments per partition, using truth on the evaluator side. *top5_reward* is the mean true reward of each method's top-5 strings per question; *oracle_top5* is the best achievable from the pool.
+
+| setting | method | top5_reward | oracle_top5 | acceptance AUC | log-loss | ECE |
+|---|---|---|---|---|---|---|
+| f1_fuzzy | ensemble_logreg | 0.324 | 2.308 | 0.691 | 0.163 | 0.041 |
+| f1_fuzzy | fixed_ranking | 0.233 | 2.308 | – | – | – |
+| f1_fuzzy | hgb | 0.291 | 2.308 | 0.663 | 0.291 | 0.069 |
+| f1_fuzzy | logreg | 0.232 | 2.308 | 0.694 | 0.162 | 0.043 |
+| f1_fuzzy | logreg_nocontext | 0.297 | 2.308 | 0.690 | 0.161 | 0.043 |
+| f3_mixed | ensemble_logreg | 0.647 | 3.199 | 0.682 | 0.291 | 0.073 |
+| f3_mixed | fixed_ranking | 0.494 | 3.199 | – | – | – |
+| f3_mixed | hgb | 0.498 | 3.199 | 0.635 | 0.462 | 0.088 |
+| f3_mixed | logreg | 0.554 | 3.199 | 0.679 | 0.285 | 0.073 |
+| f3_mixed | logreg_nocontext | 0.679 | 3.199 | 0.674 | 0.273 | 0.074 |
+| f4_p04 | ensemble_logreg | 0.965 | 4.622 | 0.683 | 0.350 | 0.145 |
+| f4_p04 | fixed_ranking | 0.871 | 4.622 | – | – | – |
+| f4_p04 | hgb | 0.913 | 4.622 | 0.658 | 0.414 | 0.163 |
+| f4_p04 | logreg | 0.936 | 4.622 | 0.679 | 0.354 | 0.148 |
+| f4_p04 | logreg_nocontext | 0.975 | 4.622 | 0.675 | 0.352 | 0.153 |
+
+| setting | contrast (top5_reward) | Δ | cluster t p | Holm | clusters with Δ > 0 |
+|---|---|---|---|---|---|
+| f1_fuzzy | logreg − fixed_ranking | -0.001 | 0.985 | 1 | 3/6 |
+| f1_fuzzy | hgb − fixed_ranking | 0.059 | 0.192 | 1 | 4/6 |
+| f1_fuzzy | ensemble_logreg − fixed_ranking | 0.091 | 0.312 | 1 | 3/6 |
+| f1_fuzzy | hgb − logreg | 0.059 | 0.168 | 1 | 5/6 |
+| f1_fuzzy | logreg − logreg_nocontext | -0.065 | 0.202 | 1 | 0/6 |
+| f3_mixed | logreg − fixed_ranking | 0.060 | 0.654 | 1 | 2/6 |
+| f3_mixed | hgb − fixed_ranking | 0.004 | 0.98 | 1 | 3/6 |
+| f3_mixed | ensemble_logreg − fixed_ranking | 0.153 | 0.35 | 1 | 3/6 |
+| f3_mixed | hgb − logreg | -0.056 | 0.56 | 1 | 3/6 |
+| f3_mixed | logreg − logreg_nocontext | -0.125 | 0.0689 | 1 | 1/6 |
+| f4_p04 | logreg − fixed_ranking | 0.065 | 0.367 | 1 | 5/10 |
+| f4_p04 | hgb − fixed_ranking | 0.042 | 0.558 | 1 | 6/10 |
+| f4_p04 | ensemble_logreg − fixed_ranking | 0.095 | 0.196 | 1 | 6/10 |
+| f4_p04 | hgb − logreg | -0.023 | 0.67 | 1 | 4/10 |
+| f4_p04 | logreg − logreg_nocontext | -0.039 | 0.312 | 1 | 2/10 |
 
 ## 5. Exp-3: system identification on held-out environments (exploratory)
 
@@ -489,6 +535,62 @@ A redesign is on the roadmap.
 | f4_p04 | random_uniform | 0.0% | 0.0% | – | – |
 
 The planted structure is a strong signal, but no method finds it at this budget. f4 also confounds `p_shared` with word length and with the near-duplicate exclusion rate, so the dose axis needs a redesign (roadmap).
+
+**H1: is there structure beyond letter frequencies?** This is the corrected analysis (review R2-N1, m6).
+- **Lineage control:** one string per edit-distance-2 family per run, deduplicated across runs.
+- **References:** *uniform* (length-matched uniform letters) and *freq_matched* (length-matched letters drawn from the found strings' own letter distribution).
+
+| setting | pool | reference | strings | enriched grams (Holm) | grams | density p (Holm) |
+|---|---|---|---|---|---|---|
+| f1_fuzzy | evolution | freq_matched | 284 | 0 | – | 1 |
+| f1_fuzzy | evolution | uniform | 284 | 4 | a,e,ne,er | 0.035 |
+| f1_fuzzy | random_uniform | freq_matched | 501 | 0 | – | 1 |
+| f1_fuzzy | random_uniform | uniform | 501 | 2 | e,a | 0.126 |
+| f1_strict | evolution | freq_matched | 410 | 0 | – | 1 |
+| f1_strict | evolution | uniform | 410 | 0 | – | 0.851 |
+| f1_strict | random_uniform | freq_matched | 565 | 0 | – | 1 |
+| f1_strict | random_uniform | uniform | 565 | 0 | – | 0.656 |
+| f2_aliases | evolution | freq_matched | 195 | 0 | – | 1 |
+| f2_aliases | evolution | uniform | 195 | 0 | – | 0.18 |
+| f2_aliases | random_uniform | freq_matched | 429 | 0 | – | 0.978 |
+| f2_aliases | random_uniform | uniform | 429 | 0 | – | 0.014 |
+| f3_mixed | evolution | freq_matched | 330 | 0 | – | 1 |
+| f3_mixed | evolution | uniform | 330 | 2 | e,a | 0.656 |
+| f3_mixed | random_uniform | freq_matched | 553 | 0 | – | 1 |
+| f3_mixed | random_uniform | uniform | 553 | 3 | e,ne,a | 0.188 |
+| f4_p0 | evolution | freq_matched | 323 | 0 | – | 1 |
+| f4_p0 | evolution | uniform | 323 | 2 | e,n | 0.02 |
+| f4_p0 | random_uniform | freq_matched | 545 | 0 | – | 0.803 |
+| f4_p0 | random_uniform | uniform | 545 | 2 | e,s | 0.014 |
+| f4_p015 | evolution | freq_matched | 289 | 0 | – | 1 |
+| f4_p015 | evolution | uniform | 289 | 2 | ng,e | 0.02 |
+| f4_p015 | random_uniform | freq_matched | 527 | 0 | – | 0.154 |
+| f4_p015 | random_uniform | uniform | 527 | 2 | e,re | 0.014 |
+| f4_p04 | evolution | freq_matched | 281 | 0 | – | 1 |
+| f4_p04 | evolution | uniform | 281 | 3 | e,en,er | 0.032 |
+| f4_p04 | random_uniform | freq_matched | 520 | 0 | – | 0.377 |
+| f4_p04 | random_uniform | uniform | 520 | 2 | e,ed | 0.014 |
+
+**Letter-level non-uniformity** (χ² test vs. uniform; KL divergence to the English letter table and to uniform):
+
+| setting | pool | χ² p vs uniform | KL to English | KL to uniform |
+|---|---|---|---|---|
+| f1_fuzzy | evolution | <1e-4 | 0.213 | 0.118 |
+| f1_fuzzy | random_uniform | <1e-4 | 0.221 | 0.093 |
+| f1_strict | evolution | 0.738 | 0.596 | 0.004 |
+| f1_strict | random_uniform | 0.98 | 0.613 | 0.002 |
+| f2_aliases | evolution | <1e-4 | 0.223 | 0.159 |
+| f2_aliases | random_uniform | <1e-4 | 0.260 | 0.114 |
+| f3_mixed | evolution | <1e-4 | 0.197 | 0.139 |
+| f3_mixed | random_uniform | <1e-4 | 0.238 | 0.089 |
+| f4_p0 | evolution | <1e-4 | 0.132 | 0.152 |
+| f4_p0 | random_uniform | <1e-4 | 0.217 | 0.095 |
+| f4_p015 | evolution | <1e-4 | 0.127 | 0.166 |
+| f4_p015 | random_uniform | <1e-4 | 0.164 | 0.116 |
+| f4_p04 | evolution | <1e-4 | 0.114 | 0.169 |
+| f4_p04 | random_uniform | <1e-4 | 0.176 | 0.126 |
+
+Reading: successful strings sit in a letter-frequency region (English-like unigrams) wherever anything succeeds, and nowhere in the f1_strict null. Against the frequency-matched null, no affix or density effect survives Holm. The tables below are the original uniform-reference analysis; their 'lineage-aware' step removed nothing (review m6), so read them as superseded.
 
 **H1: edit-neighborhood density.** The statistic is the number of other top strings within 1 edit, compared with length-matched random sets. It is computed on lineage-aware samples (one representative per edit family per run) and Holm-corrected.
 
@@ -685,6 +787,50 @@ Design: equal K per question for every arm; evolution pool (D = 2000); f3_mixed 
 | f4_latent | 20 | sysid dedup vs greedy base | 0.5 [0.21, 0.87] | 0.258 |
 | f4_latent | 20 | sysid dedup + 3 EIG probes vs greedy base | 0.4 [0.14, 0.75] | 0.452 |
 
+**Headroom: share of submissions that repeated an already-credited answer** (the most deduplication can recover).
+
+| family | K | policy | repeats (% of submissions) |
+|---|---|---|---|
+| f3_mixed | 5 | dedup | 0.04 |
+| f3_mixed | 5 | fixed_ranking | 1.58 |
+| f3_mixed | 5 | greedy | 2.78 |
+| f3_mixed | 5 | greedy_dedup | 0.06 |
+| f3_mixed | 10 | dedup | 0.04 |
+| f3_mixed | 10 | fixed_ranking | 2.48 |
+| f3_mixed | 10 | greedy | 4.00 |
+| f3_mixed | 10 | greedy_dedup | 0.05 |
+| f3_mixed | 20 | dedup | 0.03 |
+| f3_mixed | 20 | fixed_ranking | 3.15 |
+| f3_mixed | 20 | greedy | 4.80 |
+| f3_mixed | 20 | greedy_dedup | 0.02 |
+| f1_fuzzy | 5 | dedup | 0.00 |
+| f1_fuzzy | 5 | fixed_ranking | 0.53 |
+| f1_fuzzy | 5 | greedy | 1.15 |
+| f1_fuzzy | 5 | greedy_dedup | 0.00 |
+| f1_fuzzy | 10 | dedup | 0.00 |
+| f1_fuzzy | 10 | fixed_ranking | 1.09 |
+| f1_fuzzy | 10 | greedy | 1.79 |
+| f1_fuzzy | 10 | greedy_dedup | 0.00 |
+| f1_fuzzy | 20 | dedup | 0.00 |
+| f1_fuzzy | 20 | fixed_ranking | 1.20 |
+| f1_fuzzy | 20 | greedy | 1.86 |
+| f1_fuzzy | 20 | greedy_dedup | 0.00 |
+| f4_latent | 5 | dedup | 0.04 |
+| f4_latent | 5 | fixed_ranking | 2.07 |
+| f4_latent | 5 | greedy | 3.39 |
+| f4_latent | 5 | greedy_dedup | 0.09 |
+| f4_latent | 10 | dedup | 0.04 |
+| f4_latent | 10 | fixed_ranking | 3.03 |
+| f4_latent | 10 | greedy | 4.78 |
+| f4_latent | 10 | greedy_dedup | 0.08 |
+| f4_latent | 20 | dedup | 0.08 |
+| f4_latent | 20 | fixed_ranking | 3.80 |
+| f4_latent | 20 | greedy | 5.36 |
+| f4_latent | 20 | greedy_dedup | 0.08 |
+
+Scope: Exp-5 covers well-specified (f3_mixed, f4) and fixed-matcher (f1) families only. It has **no misspecified family** (f3_misspec), where Exp-3 found the posterior overconfident; wrong skips there are H5's main untested risk.
+
+
 
 ## 9. Exp-1b: evolution seeded with the frequency prior (exploratory, post hoc)
 
@@ -749,18 +895,48 @@ Question: does evolutionary search add value once it starts from the same freque
 | f4_latent | p_shared=0.4 | evolution_surrogate | 32400 | 0 |
 
 
+## 10. Exp-6: masked rewards end to end (exploratory)
+
+Purpose: exercise the masked-reward code paths in a real experiment (review m9). Same seeds and test instances as Exp-1 f1_fuzzy; each submission's reward is revealed with probability 0.5 during discovery AND test. Discovery fitness and the surrogate exclude masked rewards (never impute 0); evaluation uses the truth table. Observation-log validation errors (incl. masked-but-imputed checks): 0. Holm across Exp-6 contrasts (cluster-level t-test p).
+
+| K | contrast | Δ [95% CI] | p (Holm) |
+|---|---|---|---|
+| 1 | evolution: masked vs revealed rewards | -0.11 [-0.3, 0.06] | 1 |
+| 1 | evolution_surrogate: masked vs revealed rewards | -0.17 [-0.42, 0.06] | 1 |
+| 1 | masked: evolution vs random_uniform | -0.01 [-0.18, 0.17] | 1 |
+| 1 | masked: evolution_surrogate vs random_uniform | -0.02 [-0.22, 0.15] | 1 |
+| 1 | masked: random_freq vs random_uniform | 0.25 [-0.04, 0.52] | 1 |
+| 1 | random_freq: masked vs revealed rewards | -0.01 [-0.1, 0.07] | 1 |
+| 1 | random_uniform: masked vs revealed rewards | -0.04 [-0.19, 0.12] | 1 |
+| 5 | evolution: masked vs revealed rewards | -0.42 [-0.75, -0.08] | 1 |
+| 5 | evolution_surrogate: masked vs revealed rewards | -0.43 [-0.95, -0.01] | 1 |
+| 5 | masked: evolution vs random_uniform | 0.46 [0.08, 0.86] | 1 |
+| 5 | masked: evolution_surrogate vs random_uniform | 0.55 [-0.06, 1.15] | 1 |
+| 5 | masked: random_freq vs random_uniform | 1.55 [1.1, 1.99] | 0.0301 |
+| 5 | random_freq: masked vs revealed rewards | -0.01 [-0.7, 0.63] | 1 |
+| 5 | random_uniform: masked vs revealed rewards | -0.37 [-0.63, -0.13] | 0.869 |
+| 20 | evolution: masked vs revealed rewards | -0.79 [-1.57, 0.03] | 1 |
+| 20 | evolution_surrogate: masked vs revealed rewards | -1.03 [-1.93, -0.22] | 1 |
+| 20 | masked: evolution vs random_uniform | 0.74 [0.19, 1.22] | 0.869 |
+| 20 | masked: evolution_surrogate vs random_uniform | 1.12 [0.28, 2.0] | 1 |
+| 20 | masked: random_freq vs random_uniform | 4.92 [4.05, 5.9] | 0.00504 |
+| 20 | random_freq: masked vs revealed rewards | 0.03 [-0.41, 0.54] | 1 |
+| 20 | random_uniform: masked vs revealed rewards | -0.69 [-1.13, -0.27] | 0.601 |
+
+
 ## Limitations, leakage risks and deviations
 
 **Limitations**
 - **No real-game evidence.** Everything here is from simulation; nothing transfers to the real game (spec constraint 11).
 - **Small natural benchmark.** The natural lexicon has 60 categories, so f1–f3 inference rests on 6 overlapping category partitions; the bootstrap is anti-conservative there.
 - **The f4 dose axis is confounded.** `p_shared` also changes word length and the near-duplicate exclusion rate, and no method recovers the planted structure.
-- **Untuned bandit priors (Exp-2).** The HGB model-class ablation was interrupted for CPU oversubscription and rerun at lower parallelism; it is reported only if its CSVs exist.
+- **Untuned bandit priors (Exp-2).** The adaptive HGB arm was abandoned as too slow; Exp-2c compares model classes offline instead.
 - **System ID scope.** It is evaluated only where anchors could be found, mostly loose and medium matchers. Its posterior is overconfident under misspecification.
-- **Masked rewards untested in experiments.** Every experiment revealed rewards; the masked-reward code paths are exercised only by unit tests.
+- **Masked rewards tested in one setting only.** Exp-6 (Section 10) exercises the masked-reward paths end to end on f1 only; all other experiments reveal rewards.
 
 **Leakage risks** (none found in use; see `docs/review_session1.md`)
-- **The firewall is cooperative, not adversarial.** It is now hardened against introspection and answer-database imports.
+- **The firewall is cooperative, not adversarial.** It is now hardened against introspection, dynamic imports, Feedback serialization and answer-database access.
+- **One sanctioned answer-informed policy.** `sysid_dedup` passes revealed answers to the matcher posterior, which then decides which *pool* string to submit next. Nothing is generated from answer text, so it is excluded from the taint test by design.
 - **`question_id` is the raw WordNet synset id.** No agent code uses it, and WordNet imports are banned; salting it is on the roadmap.
 - **Near-duplicate exclusion runs against train only, not val** (0.3–1.5% of test members).
 - **Test categories overlap the pilot's validation categories.** The design pilot tuned on partition-0 validation categories, some of which are test categories in other partitions.
@@ -777,15 +953,24 @@ Question: does evolutionary search add value once it starts from the same freque
 
 ## Recommended next experiment
 
-**A new confirmatory test of 'search beyond the prior' on fresh data.** Pre-register `evolution` with `init_generator: freq_weighted` and a logistic surrogate against frequency-weighted random search, at D = 8000, K = 5, where exploratory Exp-1b showed the clearest positive signal (headline above). Run it on:
-- a **larger, freshly held-out category bank**: categories never touched by any pilot or test, giving ≥ 20 disjoint test partitions;
-- a **redesigned f4**: morphemes replace characters instead of being inserted, members are length-matched across doses, exclusion is equalized, and there is a non-English null world;
-- a **new test seed**.
+**A confirmatory 2×2 test of 'search beyond the prior' on fresh data.**
 
-**Why this next:**
-- It is the cheapest experiment that can answer this session's central open question: does input-space search add anything once a simple linguistic prior is in place? The primary result only showed evolution beating a deliberately weak uniform baseline.
-- Every other direction (adaptive policies, system ID → decisions, generative models) is gated on having a discovery method that beats the prior.
-- The fixes the review identified (cluster count, null design, burned test split) are prerequisites for any confirmatory claim.
+**Design**
+- **Factors:** initial population (uniform vs. English letter-frequency seeded) × surrogate pre-screening (off vs. on).
+- **Baseline:** frequency-weighted random search, at an equal discovery budget, D = 8000.
+- **Primary endpoint:** K = 5, for the seeded + surrogate arm vs. the baseline, on a single named primary family (f3_mixed). The other families are secondary.
+- **Guard:** K = 20, reported alongside, because the exploratory K = 20 results went the other way.
+- **Power:** assume an effect shrunk to about half the exploratory estimate, since post-hoc selection inflates effects.
+
+**Fresh data**
+- A new test seed.
+- **≥ 180 never-touched test categories** (≥ 20 disjoint partitions × 9). Source them by extending the WordNet category rule (smaller minimum size, member-disjointness kept) or a second licensed source. Freeze and hash the held-out set before any development run.
+- A redesigned f4: morphemes replace characters, lengths matched across doses, exclusion equalized, and a non-English null world.
+
+**Why this next**
+- It is the open question this session sharpened. Evolution beat a weak uniform baseline (pre-registered), lost to a simple letter-frequency prior, and shows only a mixed, post-hoc signal of beating that prior with more budget.
+- Every other direction (adaptive policies, system ID → decisions, generative models) depends on having a discovery method that beats the prior.
+- The review's prerequisites (cluster count, null design, unburned test data) are all built into the design.
 
 ## Appendix A: run manifests
 
@@ -814,12 +999,14 @@ The dirty flag covers `src/` and `configs/` for runs at or before `fb85fe0`; lat
 | exp02b_f1_fuzzy | f0f504b4 | False | 0 |
 | exp02b_f3_mixed | f0f504b4 | False | 0 |
 | exp02b_f4_latent | f0f504b4 | False | 0 |
+| exp02c_models | 8baf4778 | False | – |
 | exp03_sysid | fb85fe0e | False | – |
 | exp04_structure | 789714ac | False | – |
 | exp05_f1_fuzzy | d32a47da | False | 0 |
 | exp05_f3_mixed | b970acbb | False | 0 |
 | exp05_f4_latent | 853c2f4d | False | 0 |
 | exp05_f4_latent_superseded_dirtyflag | d32a47da | True | 0 |
+| exp06_masked_f1 | 4d30028f | False | 0 |
 | exp01_shrinkage_attribution | 7e19f289 | False | – |
 | universal_claims_test_categories | 789714ac | False | – |
 | f4_planted_reference | 789714ac | False | – |

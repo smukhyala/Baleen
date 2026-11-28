@@ -55,3 +55,15 @@ run's CSVs, never typed from memory.
 - **Exploratory, post hoc:**
   - Exp-5 (H5, sysid dedup), Exp-1b (frequency-seeded evolution) and Exp-2b (model fit on train + val) ran from integration commits `b970acb`/`d32a47d` with 6 workers.
   - **All use the now-burned test split.**
+- **HGB adaptive arm (Exp-2) abandoned at 16:58.** At 4 workers only 4 of 36 f1 units finished in 25 minutes (each unit makes about 18k HGB ensemble predictions). It is replaced by **Exp-2c**, an offline reward-model comparison (`scripts/model_comparison.py`, `results/exp02c_models/`, at commit `8baf477`). The partial `results/exp02_f1_fuzzy_hgb/` directory is incomplete and is not used or committed.
+- **`exp05_f4_latent` rerun clean** at `853c2f4`. The original run's manifest showed `dirty=True` from an additive, uncommitted `stats.py` edit made in its worktree.
+  - `episodes.csv` and `discovery.csv` were byte-identical between the two runs; `summary.csv` differed only in the last ulp.
+  - The original is kept as `exp05_f4_latent_superseded_dirtyflag/`.
+  - This led to rounding in the runner's summaries, and later to order-independent aggregation in `stats.py`. All 23 analysis CSVs are now byte-identical across reruns (`fa626a1`).
+- **Exp-6 (masked rewards, review m9)** ran at `4d30028`: 0 validation errors, so masked rewards were never imputed.
+- **Independent review round 2** is appended to `docs/review_session1.md`. Fixes:
+  - H1 re-analyzed against a frequency-matched null with a real lineage control (`scripts/h1_frequency_null.py`).
+  - Report wording corrected (Exp-1b, f1_strict, H4, H5, Exp-2b).
+  - Firewall closed against `importlib`, `__import__`, `__getattribute__`, Feedback serialization and indirect `wordfreq` access.
+  - `sysid_dedup` documented as the one answer-informed policy.
+- **Final state:** 941 tests pass; ruff is clean.

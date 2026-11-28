@@ -67,3 +67,47 @@ Design: equal K per question for every arm; evolution pool (D = 2000); f3_mixed 
 | f4_latent | 20 | distance-aware vs constant pi_new | -0.0 [-0.02, 0.0] | 1 |
 | f4_latent | 20 | sysid dedup vs greedy base | 0.5 [0.21, 0.87] | 0.258 |
 | f4_latent | 20 | sysid dedup + 3 EIG probes vs greedy base | 0.4 [0.14, 0.75] | 0.452 |
+
+**Headroom: share of submissions that repeated an already-credited answer** (the most deduplication can recover).
+
+| family | K | policy | repeats (% of submissions) |
+|---|---|---|---|
+| f3_mixed | 5 | dedup | 0.04 |
+| f3_mixed | 5 | fixed_ranking | 1.58 |
+| f3_mixed | 5 | greedy | 2.78 |
+| f3_mixed | 5 | greedy_dedup | 0.06 |
+| f3_mixed | 10 | dedup | 0.04 |
+| f3_mixed | 10 | fixed_ranking | 2.48 |
+| f3_mixed | 10 | greedy | 4.00 |
+| f3_mixed | 10 | greedy_dedup | 0.05 |
+| f3_mixed | 20 | dedup | 0.03 |
+| f3_mixed | 20 | fixed_ranking | 3.15 |
+| f3_mixed | 20 | greedy | 4.80 |
+| f3_mixed | 20 | greedy_dedup | 0.02 |
+| f1_fuzzy | 5 | dedup | 0.00 |
+| f1_fuzzy | 5 | fixed_ranking | 0.53 |
+| f1_fuzzy | 5 | greedy | 1.15 |
+| f1_fuzzy | 5 | greedy_dedup | 0.00 |
+| f1_fuzzy | 10 | dedup | 0.00 |
+| f1_fuzzy | 10 | fixed_ranking | 1.09 |
+| f1_fuzzy | 10 | greedy | 1.79 |
+| f1_fuzzy | 10 | greedy_dedup | 0.00 |
+| f1_fuzzy | 20 | dedup | 0.00 |
+| f1_fuzzy | 20 | fixed_ranking | 1.20 |
+| f1_fuzzy | 20 | greedy | 1.86 |
+| f1_fuzzy | 20 | greedy_dedup | 0.00 |
+| f4_latent | 5 | dedup | 0.04 |
+| f4_latent | 5 | fixed_ranking | 2.07 |
+| f4_latent | 5 | greedy | 3.39 |
+| f4_latent | 5 | greedy_dedup | 0.09 |
+| f4_latent | 10 | dedup | 0.04 |
+| f4_latent | 10 | fixed_ranking | 3.03 |
+| f4_latent | 10 | greedy | 4.78 |
+| f4_latent | 10 | greedy_dedup | 0.08 |
+| f4_latent | 20 | dedup | 0.08 |
+| f4_latent | 20 | fixed_ranking | 3.80 |
+| f4_latent | 20 | greedy | 5.36 |
+| f4_latent | 20 | greedy_dedup | 0.08 |
+
+Scope: Exp-5 covers well-specified (f3_mixed, f4) and fixed-matcher (f1) families only. It has **no misspecified family** (f3_misspec), where Exp-3 found the posterior overconfident; wrong skips there are H5's main untested risk.
+

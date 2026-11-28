@@ -1,0 +1,12 @@
+{
+  "script": "model_comparison.py",
+  "git_sha": "8baf47783c0fbcc2453646d45cedc37665b359e0",
+  "dirty": false,
+  "models": [
+    "logreg",
+    "logreg_nocontext",
+    "hgb",
+    "ensemble_logreg"
+  ],
+  "top": 5
+}

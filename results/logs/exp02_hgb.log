@@ -1,1 +1,4 @@
 === exp02_f1_fuzzy_hgb 16:32:13
+/Users/sanjay/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+HGB adaptive runs stopped at 16:57:34 (too slow: 4/36 units in 25 min)
