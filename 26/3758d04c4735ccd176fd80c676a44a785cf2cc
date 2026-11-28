@@ -1,0 +1,51 @@
+results/universal_v2/positive_control.csv
+  s_a4d3a866a2ccfe::t_22ba91206dd147 1-3
+scripts/calibrate_universal_v2.py
+  s_a4d3a866a2ccfe::t_a5448771afc151 1-43,59-75,77-81,83-95,98-226,228-331,439-443,445-447,453-471,474-503
+  s_a4d3a866a2ccfe::t_b9a9d5e3eaa517 76,82,96-97,227,332-353,448-449,472-473
+  s_a4d3a866a2ccfe::t_6bd0e4e61ab459 44-49
+  s_a4d3a866a2ccfe::t_8e36722259558f 50-58
+  s_a4d3a866a2ccfe::t_5c480923b08b1a 354-438,444,450-452
+results/universal_v2/positive_control_runs.csv
+  s_a4d3a866a2ccfe::t_22ba91206dd147 1-61
+results/universal_v2/positive_control.manifest.json
+  s_a4d3a866a2ccfe::t_22ba91206dd147 1-29
+tests/analysis/test_universal_v2.py
+  s_a4d3a866a2ccfe::t_96d3efb69644eb 1-286,288-357
+  s_a4d3a866a2ccfe::t_834ceb86eeb8e6 287
+src/baleen/analysis/structure.py
+  s_a4d3a866a2ccfe::t_f5d571892ad138 669-670
+  s_a4d3a866a2ccfe::t_79331b918a7a59 533-668,671-864
+results/universal_v2/calibration.csv
+  s_636a9553b9c999::t_7a5d18921c1672 1-37
+results/universal_v2/claims.csv
+  s_636a9553b9c999::t_f2ac897917e9f1 1-3
+results/universal_v2/manifest.json
+  s_636a9553b9c999::t_454e8316e1910f 1-152
+results/universal_v2/runs.csv
+  s_636a9553b9c999::t_cc5c80a02f50e5 1-3241
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "263758d04c4735ccd176fd80c676a44a785cf2cc",
+  "prompts": {},
+  "sessions": {
+    "s_636a9553b9c999": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "agent-a9f2d8563d4ce5c91",
+        "model": "unknown"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    },
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
