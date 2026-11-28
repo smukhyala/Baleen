@@ -1,0 +1,49 @@
+tests/analysis/test_universal_v2_bigram.py
+  s_a4d3a866a2ccfe::t_4db5f92b7c1412 1-77,79-86,90-103,106-109,111,113-296
+  s_a4d3a866a2ccfe::t_c138c3b5e2b0cb 78,87-89,104-105,110,112
+results/universal_v3_reference/manifest.json
+  s_a4d3a866a2ccfe::t_a7f679f42cf9bc 1-80
+results/universal_v3_reference/oracle_extrapolation.csv
+  s_a4d3a866a2ccfe::t_a7f679f42cf9bc 1-65
+scripts/universal_v3_reference.py
+  s_a4d3a866a2ccfe::t_0ff5f91bde8383 1-584
+src/baleen/analysis/structure.py
+  s_a4d3a866a2ccfe::t_37838cecd49d33 914-921,923-925,938-940,943-946,949-956,958-959,962,967,971,973-995,997-1000,1003-1012,1014-1041
+  s_a4d3a866a2ccfe::t_b9378fee594835 713
+  s_a4d3a866a2ccfe::t_c138c3b5e2b0cb 996,1001-1002,1013
+  s_a4d3a866a2ccfe::t_62dadb11a661da 730-734
+  s_a4d3a866a2ccfe::t_27865c312f651a 776-777,788
+  s_a4d3a866a2ccfe::t_119d9a788b44a2 672
+  s_a4d3a866a2ccfe::t_710606b97209d7 922,926-937,941-942,947-948,957,960-961,963-966,968-970,972
+  s_a4d3a866a2ccfe::t_0cac8a63afa286 660
+  s_a4d3a866a2ccfe::t_2176214da1e7c8 851,869
+results/universal_v3_reference/run.log
+  s_a4d3a866a2ccfe::t_3b5ae5da5f7d31 1-24
+  s_a4d3a866a2ccfe::t_d3d29d0394c45c 57-59
+  s_a4d3a866a2ccfe::t_e579629b555f3e 63-143
+  s_a4d3a866a2ccfe::t_d9815f3c340d42 26
+  s_a4d3a866a2ccfe::t_a7f679f42cf9bc 148-237
+  s_a4d3a866a2ccfe::t_754b16a687e537 29-48
+  s_a4d3a866a2ccfe::t_6cf3351ed74213 49-52
+  s_a4d3a866a2ccfe::t_e380bf12e19127 25,27-28,53-56,60-62,144-147
+results/universal_v3_reference/oracle_summary.csv
+  s_a4d3a866a2ccfe::t_a7f679f42cf9bc 1-49
+results/universal_v3_reference/oracle_runs.csv
+  s_a4d3a866a2ccfe::t_a7f679f42cf9bc 1-2881
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5021f06329752d4e4a49a88f96d737e750bb4e3c",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
