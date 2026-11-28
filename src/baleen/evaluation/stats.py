@@ -197,7 +197,10 @@ def cluster_level_test(
     n_random: int = 100_000,
     seed: int = 0,
 ) -> ClusterTestResult:
-    """Calibrated test with few top-level clusters (e.g. 6 overlapping category partitions).
+    """Cluster-level test for few top-level clusters (e.g. 6 category partitions).
+
+    Both tests treat clusters as independent. Overlapping partitions (shared categories) violate
+    this, which makes them optimistic too. Report them as robustness checks, not exact p-values.
 
     Leaves (all ``clusters`` columns) are averaged first, paired (a - b), then averaged within
     the TOP-level cluster (``clusters[0]``). The cluster means are tested with a one-sample

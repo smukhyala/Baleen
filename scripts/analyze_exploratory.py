@@ -114,6 +114,22 @@ def exp5() -> None:
     out.write_csv(ANALYSIS / "exp05_contrasts.csv")
     mean_df = pl.DataFrame(means)
     mean_df.write_csv(ANALYSIS / "exp05_means.csv")
+    # Headroom (review R2-N9): share of submissions that were repeats of an already-credited
+    # answer (accepted submissions minus distinct answers), per family / K / policy.
+    head_rows = []
+    for family in ("f3_mixed", "f1_fuzzy", "f4_latent"):
+        df = load(f"exp05_{family}")
+        if df is None:
+            continue
+        df = df.with_columns((pl.col("acceptance_rate") * pl.col("n_submissions")).round(0).alias("_accepted"))
+        agg = df.group_by(["K", "policy"]).agg(
+            (pl.col("_accepted") - pl.col("n_distinct_answers")).sum().alias("repeats"),
+            pl.col("n_submissions").sum().alias("submissions"),
+        )
+        for r in agg.sort(["K", "policy"]).iter_rows(named=True):
+            head_rows.append({"family": family, "K": r["K"], "policy": r["policy"], "repeat_share": r["repeats"] / max(r["submissions"], 1), "submissions": r["submissions"]})
+    headroom = pl.DataFrame(head_rows)
+    headroom.write_csv(ANALYSIS / "exp05_headroom.csv")
     text = [
         "Design: equal K per question for every arm; evolution pool (D = 2000); f3_mixed (matcher drawn per env from H54) is the target family; "
         "f1_fuzzy (fixed matcher) and f4_latent (p_shared = 0.4) are included as additional settings. "
@@ -122,6 +138,14 @@ def exp5() -> None:
         "Holm across all Exp-5 contrasts (cluster-level t-test p; clusters = category partitions or worlds).\n",
         "**Contrasts (Δ episode score per question, [95% CI]).**\n",
         md_table(with_ci(out.sort(["family", "K"])), ["family", "K", "question", "delta_ci", "p_holm"], ["family", "K", "contrast", "Δ [95% CI]", "p (Holm)"]),
+        "\n**Headroom: share of submissions that repeated an already-credited answer** (the most deduplication can recover).\n",
+        md_table(
+            headroom.filter(pl.col("policy").is_in(["fixed_ranking", "dedup", "greedy", "greedy_dedup"])).with_columns((pl.col("repeat_share") * 100).round(2).alias("repeat_pct")),
+            ["family", "K", "policy", "repeat_pct"],
+            ["family", "K", "policy", "repeats (% of submissions)"],
+        ),
+        "\nScope: Exp-5 covers well-specified (f3_mixed, f4) and fixed-matcher (f1) families only. It has **no misspecified family** "
+        "(f3_misspec), where Exp-3 found the posterior overconfident; wrong skips there are H5's main untested risk.\n",
     ]
     (ANALYSIS / "exp05_h5_summary.md").write_text("\n".join(text) + "\n")
 

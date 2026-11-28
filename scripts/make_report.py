@@ -110,7 +110,10 @@ def headline(lines: list[str]) -> None:
         )
         null = sec.filter((pl.col("family") == "f1_strict") & (pl.col("D") == 2000) & (pl.col("K") == 5) & (pl.col("b") == "random_uniform"))
         if null.height:
-            out.append(f"**The strict-matcher null control behaves:** on f1_strict every method is within {num(float(null['diff'].abs().max()))} points per question of uniform random search (K = 5, D = 2000).")
+            out.append(
+                f"**f1_strict (strict matcher) has near-zero signal.** No method separates from uniform random search, not even the zero-query `no_discovery`: max |Δ| = {num(float(null['diff'].abs().max()))} per question at K = 5, D = 2000. "
+                "This is a low-power control. It shows no spurious wins, and little else."
+            )
     attrib = read(ANALYSIS / "exp01_shrinkage_attribution.csv")
     if attrib is not None:
         r_rr = first(attrib, setting="f1_fuzzy", method="random_freq", env_set="rerank_contexts")
@@ -127,10 +130,11 @@ def headline(lines: list[str]) -> None:
     e2 = read(ANALYSIS / "exp02_contrasts.csv")
     if e2 is not None:
         h4 = e2.filter((pl.col("pool") == "evolution") & pl.col("question").str.starts_with("H4") & pl.col("question").str.contains("vs fixed ranking"))
+        negatives = h4.filter((pl.col("p_holm") < 0.05) & (pl.col("diff") < 0))
+        who = ", ".join(sorted({q.split(" ")[1] for q in negatives["question"].to_list()})) or "none"
         out.append(
-            f"**Adaptive exploration (H4) did not beat a fixed validation ranking:** of {h4.height} adaptive-vs-fixed contrasts, "
-            f"{count_sig(h4, 'p_holm', True)} were significantly positive and {count_sig(h4, 'p_holm', False)} significantly negative (Holm, cluster-level). "
-            "The comparison has known confounds (Section 4)."
+            f"**Adaptive exploration (H4): inconclusive.** Of {h4.height} adaptive-vs-fixed contrasts, {count_sig(h4, 'p_holm', True)} were significantly positive and {count_sig(h4, 'p_holm', False)} significantly negative "
+            f"(Holm, cluster-level; the negatives come from {who}). The bandit priors were never tuned, and deployment runs are short (Section 4)."
         )
     reach = read(ANALYSIS / "exp03_probes_to_090.csv")
     sel = read(ANALYSIS / "exp03_selection_by_threshold.csv")
@@ -143,27 +147,48 @@ def headline(lines: list[str]) -> None:
             strict_text = f" It only applies where the agent could find accepted inputs: {int(strict['n_analyzed'].sum())} of {int(strict['n_envs'].sum())} strict-matcher environments could be analyzed."
         if r and rr:
             out.append(
-                f"**System identification is fast when the hypothesis space is right.** On f3_mixed, EIG probing reached ≥ 0.9 posterior mass on the true matcher class in "
+                f"**System identification is fast when the hypothesis space is right** (well-specified, loose or medium matchers). On f3_mixed, EIG probing reached ≥ 0.9 posterior mass on the true matcher class in "
                 f"{num(100 * r['share_reaching_090'], 0)}% of analyzed environments, with a median of {num(r['median_probes_to_090'], 0)} probes. Random probing reached it in "
                 f"{num(100 * rr['share_reaching_090'], 0)}%, with a median of {num(rr['median_probes_to_090'], 0)}." + strict_text
             )
     e5 = read(ANALYSIS / "exp05_contrasts.csv")
     if e5 is not None:
         h5 = e5.filter(pl.col("a").str.contains("dedup") & pl.col("b").is_in(["fixed_ranking", "greedy"]))
+        head = read(ANALYSIS / "exp05_headroom.csv")
+        head_text = ""
+        if head is not None:
+            base_max = float(head.filter(pl.col("policy").is_in(["fixed_ranking", "greedy"]))["repeat_share"].max())
+            dedup_max = float(head.filter(pl.col("policy").is_in(["dedup", "greedy_dedup"]))["repeat_share"].max())
+            head_text = f" Deduplication works mechanically: repeated answers fall from up to {num(100 * base_max, 1)}% of the base policies' submissions to at most {num(100 * dedup_max, 2)}%. But that small headroom caps the gain."
         out.append(
-            f"**System identification barely changed decisions (H5, exploratory):** of {h5.height} contrasts between system-ID deduplication and its base policy, "
-            f"{count_sig(h5, 'p_holm', True)} were significantly positive and {count_sig(h5, 'p_holm', False)} significantly negative. "
-            f"The largest point estimate was {num(float(h5['diff'].max()))} points per question."
+            f"**System ID → decisions (H5, exploratory): no significant gain.** Of {h5.height} contrasts between system-ID deduplication and its base policy, "
+            f"{count_sig(h5, 'p_holm', True)} were significantly positive and {count_sig(h5, 'p_holm', False)} significantly negative (Holm). Point estimates are mostly positive in the well-specified families; "
+            f"the largest is {num(float(h5['diff'].max()))} points per question." + head_text + " Exp-5 did not test the misspecified case."
         )
     e1b = read(ANALYSIS / "exp01b_contrasts.csv")
     if e1b is not None:
-        x = e1b.filter((pl.col("K") == 5) & (pl.col("D") == 8000) & (pl.col("a") == "evolution_freqinit_surrogate") & (pl.col("b") == "random_freq"))
-        parts = []
-        for r in x.sort(["family", "variant"]).iter_rows(named=True):
-            parts.append(f"{r['family']} {r['variant']}: {ci(r['diff'], r['lo'], r['hi'])}, {r['n_clusters_pos']}/{r['n_clusters']} clusters positive, Holm p = {pval(r['p_holm'])}")
+        surr = e1b.filter((pl.col("D") == 8000) & pl.col("a").is_in(["evolution_freqinit_surrogate", "evolution_surrogate"]) & (pl.col("b") == "random_freq"))
+        k5 = surr.filter(pl.col("K") == 5)
+        k20 = surr.filter(pl.col("K") == 20)
+        fs5 = k5.filter(pl.col("a") == "evolution_freqinit_surrogate")
+        sig_where = ", ".join(f"{r['family']} {r['variant']}" for r in fs5.filter((pl.col("p_holm") < 0.05) & (pl.col("diff") > 0)).iter_rows(named=True)) or "none"
         out.append(
-            "**Search beyond the prior is possible at larger budgets (exploratory, burned test split).** "
-            "Frequency-seeded evolution with a surrogate model vs. frequency-weighted random search, K = 5, D = 8000: " + "; ".join(parts) + "."
+            "**Can search beat the prior? Mixed (exploratory, post hoc, burned test split).** At D = 8000, surrogate-assisted evolution vs. frequency-weighted random search:\n"
+            f"  - At K = 5: {count_sig(k5, 'p_holm', True)} of {k5.height} contrasts are significantly positive and {count_sig(k5, 'p_holm', False)} significantly negative. "
+            f"The frequency-seeded variant survives Holm only in: {sig_where}. (f4 p_shared = 0 is the planted-structure *null* world, so a gain there is not about planted structure.)\n"
+            f"  - At K = 20: {count_sig(k20, 'p_holm', True)} positive and {count_sig(k20, 'p_holm', False)} negative.\n"
+            f"  - Without the frequency seed, uniform-seeded surrogate evolution is significantly positive in {count_sig(k5.filter(pl.col('a') == 'evolution_surrogate'), 'p_holm', True)} of {k5.filter(pl.col('a') == 'evolution_surrogate').height} settings at K = 5, "
+            f"vs. {count_sig(fs5, 'p_holm', True)} of {fs5.height} with the seed.\n\n"
+            "  This is a hypothesis for a confirmatory test, not a finding."
+        )
+    models = read(RESULTS / "exp02c_models" / "contrasts.csv")
+    msum = read(RESULTS / "exp02c_models" / "summary.csv")
+    if models is not None and msum is not None:
+        vs_fixed = models.filter(pl.col("b") == "fixed_ranking")
+        aucs = msum.filter(pl.col("auc").is_not_null())["auc"]
+        out.append(
+            f"**Learned reward models do not out-rank validation means (Exp-2c, offline).** Comparing the top-5 true reward of logistic, HGB and ensemble models against the validation ranking: "
+            f"{count_sig(vs_fixed, 'p_holm', True)} of {vs_fixed.height} contrasts are significantly positive. Acceptance AUC ranges only {num(float(aucs.min()))}–{num(float(aucs.max()))}. HGB ≈ logistic regression."
         )
     planted = read(EXP04 / "f4_planted_reference_summary.csv")
     if planted is not None:
@@ -195,7 +220,7 @@ def section_primary(lines: list[str]) -> None:
         "- registered in `docs/hypotheses.md` at commit `15dcf19`, 9 s before the first test-split run (verified independently)\n\n"
         "The *decision* column applies the registered rule unchanged. The remaining columns are robustness checks added after the independent review. "
         "f1 has only 6 top-level clusters, and they overlap: category partitions share categories. With so few clusters the bootstrap's p-value is not calibrated, "
-        "and 0.001 is just its resolution floor.\n"
+        "and 0.001 is just its resolution floor. The cluster t-test and sign-flip test assume independent clusters; overlapping partitions make them optimistic too.\n"
     )
     rows = []
     for r in df.iter_rows(named=True):
@@ -478,6 +503,30 @@ def section_exp04(lines: list[str]) -> None:
             "The planted structure is a strong signal, but no method finds it at this budget. f4 also confounds `p_shared` with word length and with the near-duplicate exclusion rate, "
             "so the dose axis needs a redesign (roadmap).\n"
         )
+    fnull = read(EXP04 / "h1_frequency_null.csv")
+    letters = read(EXP04 / "h1_letter_nonuniformity.csv")
+    if fnull is not None and letters is not None:
+        lines.append(
+            "**H1: is there structure beyond letter frequencies?** This is the corrected analysis (review R2-N1, m6).\n"
+            "- **Lineage control:** one string per edit-distance-2 family per run, deduplicated across runs.\n"
+            "- **References:** *uniform* (length-matched uniform letters) and *freq_matched* (length-matched letters drawn from the found strings' own letter distribution).\n"
+        )
+        rows = []
+        for r in fnull.sort(["setting", "method", "reference"]).iter_rows(named=True):
+            rows.append([r["setting"], r["method"], r["reference"], str(r["n_strings"]), str(r["n_sig_grams"]), r["sig_grams"] or "–", pval(r["density_p_holm"])])
+        lines.append(table(["setting", "pool", "reference", "strings", "enriched grams (Holm)", "grams", "density p (Holm)"], rows))
+        lines.append("")
+        rows = []
+        for r in letters.sort(["setting", "method"]).iter_rows(named=True):
+            rows.append([r["setting"], r["method"], pval(r["chi2_p_vs_uniform"]), num(r["kl_to_english"], 3), num(r["kl_to_uniform"], 3)])
+        lines.append("**Letter-level non-uniformity** (χ² test vs. uniform; KL divergence to the English letter table and to uniform):\n")
+        lines.append(table(["setting", "pool", "χ² p vs uniform", "KL to English", "KL to uniform"], rows))
+        lines.append("")
+        lines.append(
+            "Reading: successful strings sit in a letter-frequency region (English-like unigrams) wherever anything succeeds, and nowhere in the f1_strict null. "
+            "Against the frequency-matched null, no affix or density effect survives Holm. "
+            "The tables below are the original uniform-reference analysis; their 'lineage-aware' step removed nothing (review m6), so read them as superseded.\n"
+        )
     density = read(EXP04 / "h1_neighborhood_density.csv")
     enrich = read(EXP04 / "h1_affix_enrichment.csv")
     if density is not None:
@@ -522,6 +571,30 @@ def section_exp04(lines: list[str]) -> None:
     lines.append(f"![dose response]({FIG}/exp04_dose_response.png)\n")
 
 
+def section_models(lines: list[str]) -> None:
+    summary = read(RESULTS / "exp02c_models" / "summary.csv")
+    contrasts = read(RESULTS / "exp02c_models" / "contrasts.csv")
+    if summary is None or contrasts is None:
+        return
+    lines.append("## 7b. Exp-2c: offline reward-model comparison (exploratory)\n")
+    lines.append(
+        "This replaces the adaptive HGB arm of Exp-2, which made ~18k ensemble predictions per unit and could not finish. "
+        "Models are fit on discovery + rerank evaluations of an evolution pool (D = 2000, seed 0). "
+        "Each pool string is scored on every question of 5 held-out test environments per partition, using truth on the evaluator side. "
+        "*top5_reward* is the mean true reward of each method's top-5 strings per question; *oracle_top5* is the best achievable from the pool.\n"
+    )
+    rows = []
+    for r in summary.iter_rows(named=True):
+        rows.append([r["setting"], r["method"], num(r["top5_reward"], 3), num(r["oracle_top5"], 3), num(r["auc"], 3), num(r["log_loss"], 3), num(r["ece"], 3)])
+    lines.append(table(["setting", "method", "top5_reward", "oracle_top5", "acceptance AUC", "log-loss", "ECE"], rows))
+    lines.append("")
+    rows = []
+    for r in contrasts.iter_rows(named=True):
+        rows.append([r["setting"], f"{r['a']} − {r['b']}", num(r["diff"], 3), pval(r["p_cluster_t"]), pval(r["p_holm"]), f"{r['n_clusters_pos']}/{r['n_clusters']}"])
+    lines.append(table(["setting", "contrast (top5_reward)", "Δ", "cluster t p", "Holm", "clusters with Δ > 0"], rows))
+    lines.append("")
+
+
 def section_markdown(lines: list[str], name: str, title: str) -> None:
     path = ANALYSIS / name
     if path.exists():
@@ -538,10 +611,24 @@ def scorecard(lines: list[str]) -> None:
     if primary is not None:
         decisions = ", ".join(f"{r['family']}: {r['decision']}" for r in primary.iter_rows(named=True))
         h2 = f"Registered: {decisions} (vs. uniform random). Weak on f1 (6 clusters). Reversed in direction vs. frequency-weighted random."
+    fnull = read(EXP04 / "h1_frequency_null.csv")
+    letters = read(EXP04 / "h1_letter_nonuniformity.csv")
     enrich = read(EXP04 / "h1_affix_enrichment.csv")
     density = read(EXP04 / "h1_neighborhood_density.csv")
     h1 = "–"
-    if enrich is not None and density is not None:
+    if fnull is not None and letters is not None:
+        clean = letters.filter(pl.col("method") == "random_uniform")
+        nonnull = clean.filter(pl.col("setting") != "f1_strict")
+        n_letter = nonnull.filter(pl.col("chi2_p_vs_uniform") < 0.05).height
+        strict = first(clean, setting="f1_strict")
+        fm = fnull.filter(pl.col("reference") == "freq_matched")
+        h1 = (
+            f"Supported **at the letter-frequency level only** (exploratory). Successful strings have non-uniform, English-like letter distributions in {n_letter} of {nonnull.height} non-null settings, "
+            f"but not in the f1_strict null (chi-square p = {pval(strict['chi2_p_vs_uniform']) if strict else '–'}). "
+            f"Against a frequency-matched null, with lineage control: {int(fm['n_sig_grams'].sum())} enriched affixes and {fm.filter(pl.col('density_p_holm') < 0.05).height} significant density effects in {fm.height} cells. "
+            "No structure beyond letter frequencies; nothing `bonos`-specific."
+        )
+    elif enrich is not None and density is not None:
         n_rand = enrich.filter((pl.col("method") == "random_uniform") & (pl.col("p_holm") < 0.05)).height
         clean = density.filter(pl.col("method") == "random_uniform")
         non_null = clean.filter(pl.col("setting") != "f1_strict")
@@ -556,26 +643,34 @@ def scorecard(lines: list[str]) -> None:
         )
     e2 = read(ANALYSIS / "exp02_contrasts.csv")
     e2b = read(ANALYSIS / "exp02b_contrasts.csv")
-    h3 = "Not supported in Exp-2 (confounded: the model lacked validation data)."
+    h3 = "Not supported. Exp-2 was confounded (the model lacked validation data)."
     if e2b is not None:
         fair = e2b.filter(pl.col("question").str.starts_with("H3"))
         h3 += f" Exp-2b, with fair information: {count_sig(fair, 'p_holm', True)} positive and {count_sig(fair, 'p_holm', False)} negative significant of {fair.height}."
+    models_c = read(RESULTS / "exp02c_models" / "contrasts.csv")
+    if models_c is not None:
+        vs_fixed = models_c.filter(pl.col("b") == "fixed_ranking")
+        h3 += f" Exp-2c (offline, no bandit priors): {count_sig(vs_fixed, 'p_holm', True)} of {vs_fixed.height} model-vs-validation-ranking contrasts significantly positive."
     h4 = "–"
     if e2 is not None:
         x = e2.filter((pl.col("pool") == "evolution") & pl.col("question").str.starts_with("H4") & pl.col("question").str.contains("vs fixed ranking"))
-        h4 = f"Not supported: {count_sig(x, 'p_holm', True)} significantly positive and {count_sig(x, 'p_holm', False)} significantly negative of {x.height} contrasts. Priors untuned."
+        h4 = f"Inconclusive (confounded): {count_sig(x, 'p_holm', True)} significantly positive and {count_sig(x, 'p_holm', False)} significantly negative of {x.height}. The negatives are Thompson sampling with untuned priors."
     e5 = read(ANALYSIS / "exp05_contrasts.csv")
     h5 = "–"
     if e5 is not None:
         x = e5.filter(pl.col("a").str.contains("dedup") & pl.col("b").is_in(["fixed_ranking", "greedy"]))
         h5 = (
             f"Not supported at this power: {count_sig(x, 'p_holm', True)} significantly positive of {x.height}. "
-            "System ID itself works (Exp-3), but deduplication has little headroom and the predictive model is miscalibrated for unrevealed answers."
+            "System ID itself works for well-specified, loose or medium matchers (Exp-3). Deduplication removes nearly all repeats, but repeats were only a few percent of submissions. "
+            "The misspecified case is untested."
         )
     h7 = "–"
     if e2 is not None:
         x = e2.filter((pl.col("pool") == "evolution") & pl.col("question").str.starts_with("H7"))
-        h7 = f"Preliminary: {count_sig(x, 'p_holm', True)} positive and {count_sig(x, 'p_holm', False)} negative significant of {x.height} with/without-context contrasts."
+        h7 = f"Preliminary, no support: {count_sig(x, 'p_holm', True)} positive and {count_sig(x, 'p_holm', False)} negative significant of {x.height} with/without-context contrasts (Exp-2)."
+        if models_c is not None:
+            ctx = models_c.filter(pl.col("b") == "logreg_nocontext")
+            h7 += f" Offline (Exp-2c), context features point negative in {ctx.filter(pl.col('diff') < 0).height} of {ctx.height} settings, with none significant."
     rows.append(["H1 non-uniform regions", h1])
     rows.append(["H2 evolution > random (pre-registered)", h2])
     rows.append(["H3 learned reward models help", h3])
@@ -595,11 +690,11 @@ def limitations(lines: list[str]) -> None:
         "- **No real-game evidence.** Everything here is from simulation; nothing transfers to the real game (spec constraint 11).\n"
         "- **Small natural benchmark.** The natural lexicon has 60 categories, so f1–f3 inference rests on 6 overlapping category partitions; the bootstrap is anti-conservative there.\n"
         "- **The f4 dose axis is confounded.** `p_shared` also changes word length and the near-duplicate exclusion rate, and no method recovers the planted structure.\n"
-        "- **Untuned bandit priors (Exp-2).** The HGB model-class ablation was interrupted for CPU oversubscription and rerun at lower parallelism; it is reported only if its CSVs exist.\n"
+        "- **Untuned bandit priors (Exp-2).** The adaptive HGB arm was abandoned as too slow; Exp-2c compares model classes offline instead.\n"
         "- **System ID scope.** It is evaluated only where anchors could be found, mostly loose and medium matchers. Its posterior is overconfident under misspecification.\n"
         "- **Masked rewards tested in one setting only.** Exp-6 (Section 10) exercises the masked-reward paths end to end on f1 only; all other experiments reveal rewards.\n\n"
         "**Leakage risks** (none found in use; see `docs/review_session1.md`)\n"
-        "- **The firewall is cooperative, not adversarial.** It is now hardened against introspection and answer-database imports.\n"
+        "- **The firewall is cooperative, not adversarial.** It is now hardened against introspection, dynamic imports, Feedback serialization and answer-database access.\n- **One sanctioned answer-informed policy.** `sysid_dedup` passes revealed answers to the matcher posterior, which then decides which *pool* string to submit next. Nothing is generated from answer text, so it is excluded from the taint test by design.\n"
         "- **`question_id` is the raw WordNet synset id.** No agent code uses it, and WordNet imports are banned; salting it is on the roadmap.\n"
         "- **Near-duplicate exclusion runs against train only, not val** (0.3–1.5% of test members).\n"
         "- **Test categories overlap the pilot's validation categories.** The design pilot tuned on partition-0 validation categories, some of which are test categories in other partitions.\n"
@@ -618,16 +713,21 @@ def limitations(lines: list[str]) -> None:
 def next_experiment(lines: list[str]) -> None:
     lines.append("## Recommended next experiment\n")
     lines.append(
-        "**A new confirmatory test of 'search beyond the prior' on fresh data.** Pre-register `evolution` with `init_generator: freq_weighted` and a logistic surrogate against frequency-weighted random search, "
-        "at D = 8000, K = 5, where exploratory Exp-1b showed the clearest positive signal (headline above). Run it on:\n"
-        "- a **larger, freshly held-out category bank**: categories never touched by any pilot or test, giving ≥ 20 disjoint test partitions;\n"
-        "- a **redesigned f4**: morphemes replace characters instead of being inserted, members are length-matched across doses, exclusion is equalized, and there is a non-English null world;\n"
-        "- a **new test seed**.\n\n"
-        "**Why this next:**\n"
-        "- It is the cheapest experiment that can answer this session's central open question: does input-space search add anything once a simple linguistic prior is in place? "
-        "The primary result only showed evolution beating a deliberately weak uniform baseline.\n"
-        "- Every other direction (adaptive policies, system ID → decisions, generative models) is gated on having a discovery method that beats the prior.\n"
-        "- The fixes the review identified (cluster count, null design, burned test split) are prerequisites for any confirmatory claim.\n"
+        "**A confirmatory 2×2 test of 'search beyond the prior' on fresh data.**\n\n"
+        "**Design**\n"
+        "- **Factors:** initial population (uniform vs. English letter-frequency seeded) × surrogate pre-screening (off vs. on).\n"
+        "- **Baseline:** frequency-weighted random search, at an equal discovery budget, D = 8000.\n"
+        "- **Primary endpoint:** K = 5, for the seeded + surrogate arm vs. the baseline, on a single named primary family (f3_mixed). The other families are secondary.\n"
+        "- **Guard:** K = 20, reported alongside, because the exploratory K = 20 results went the other way.\n"
+        "- **Power:** assume an effect shrunk to about half the exploratory estimate, since post-hoc selection inflates effects.\n\n"
+        "**Fresh data**\n"
+        "- A new test seed.\n"
+        "- **≥ 180 never-touched test categories** (≥ 20 disjoint partitions × 9). Source them by extending the WordNet category rule (smaller minimum size, member-disjointness kept) or a second licensed source. Freeze and hash the held-out set before any development run.\n"
+        "- A redesigned f4: morphemes replace characters, lengths matched across doses, exclusion equalized, and a non-English null world.\n\n"
+        "**Why this next**\n"
+        "- It is the open question this session sharpened. Evolution beat a weak uniform baseline (pre-registered), lost to a simple letter-frequency prior, and shows only a mixed, post-hoc signal of beating that prior with more budget.\n"
+        "- Every other direction (adaptive policies, system ID → decisions, generative models) depends on having a discovery method that beats the prior.\n"
+        "- The review's prerequisites (cluster count, null design, unburned test data) are all built into the design.\n"
     )
 
 
@@ -682,7 +782,8 @@ def main() -> None:
     section_exp01(lines)
     section_shrinkage(lines)
     section_exp02(lines)
-    section_markdown(lines, "exp02b_summary.md", "## 7. Exp-2b: adaptive deployment with fair model information (exploratory)\n")
+    section_markdown(lines, "exp02b_summary.md", "## 7. Exp-2b: adaptive deployment with fair model information (exploratory; bandit priors still untuned)\n")
+    section_models(lines)
     section_exp03(lines)
     section_exp04(lines)
     section_markdown(lines, "exp05_h5_summary.md", "## 8. Exp-5: does system identification improve decisions? (H5, exploratory)\n")

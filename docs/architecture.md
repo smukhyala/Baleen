@@ -47,7 +47,10 @@ construction. Two tests enforce this:
 
 - `tests/test_firewall.py`: static AST rules over every module.
 - `tests/test_taint.py`: the dynamic check. With `taint=True`, every answer text is swapped for
-  random letters of equal length. Every non-sysid method must then submit byte-identical sequences.
+  random letters, with the length also randomized. Every non-sysid method must then submit
+  byte-identical sequences.
+- **Exception:** `sysid_dedup` is the one policy that may *select among pool strings* using the
+  matcher posterior, which reads revealed answer text. It never generates strings from answers.
 
 ## Two budgets, two regimes
 

@@ -30,6 +30,7 @@ high-scoring answers) using only black-box feedback.
 - `baleen.generators.fixed_baseline` may be imported only by `evaluation/` and `plugins.py`.
 - Hidden accessors (`_resolve`, `_answer_pool`, `_hidden_spec`) only in `core/`, `environments/`, `evaluation/`.
 - Agent components may not import `baleen.evaluation` or `baleen.data`.
+- **One sanctioned answer-informed policy:** `policies/sysid.py` (`sysid_dedup`) passes whole `Feedback` objects to `identification.HypothesisPosterior`, whose duplicate prediction uses revealed answer text to choose *which pool string* to submit (never to generate one). It is excluded from `tests/test_taint.py` by design. Any new answer-informed path must be documented here.
 
 ## Conventions
 
