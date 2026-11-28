@@ -1,0 +1,112 @@
+results/pilot_v2_radius/size_matched_r0_rad2/splits.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-8423
+results/pilot_v2_radius/size_matched_r0_rad2/config.yaml
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-92
+results/pilot_v2_radius/f4_v3_dose_rad2/manifest.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-426
+results/pilot_v2_radius/f4_v3_dose_rad3/environments.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-1001
+results/pilot_v2_radius/f4_v3_dose_rad0/environments.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-1001
+results/pilot_v2_radius/size_matched_r0_rad0/summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-21
+results/pilot_v2_radius/size_matched_r0_rad3/splits.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-8423
+results/pilot_v2_radius/size_matched_r0_rad2/manifest.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-208
+results/pilot_v2_radius/f4_v3_dose_rad2/config.yaml
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-74
+results/pilot_v2_radius/f4_v3_dose_rad3/observations_summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-4
+results/pilot_v2_radius/size_matched_r0_rad0/manifest.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-208
+results/pilot_v2_radius/size_matched_r0_rad0/observations_summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-4
+results/pilot_v2_radius/size_matched_r0_rad3/environments.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-401
+results/pilot_v2_radius/f4_v3_dose_rad2/environments.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-1001
+results/pilot_v2_radius/size_matched_r0_rad3/observations_summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-4
+results/pilot_v2_radius/f4_v3_dose_rad3/config.yaml
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-74
+results/pilot_v2_radius/size_matched_r0_rad0/environments.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-401
+results/pilot_v2_radius/size_matched_r0_rad3/config.yaml
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-92
+results/pilot_v2_radius/f4_v3_dose_rad0/summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-13
+results/pilot_v2_radius/f4_v3_dose_rad2/summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-13
+results/pilot_v2_radius/size_matched_r0_rad3/manifest.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-208
+results/pilot_v2_radius/size_matched_r0_rad3/summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-21
+results/pilot_v2_radius/size_matched_r0_rad0/config.yaml
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-92
+results/pilot_v2_radius/f4_v3_dose_rad0/observations_summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-4
+results/pilot_v2_radius/discovery_identity.csv
+  s_a4d3a866a2ccfe::t_67f5df41b5d89d 2-7
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1
+results/pilot_v2_radius/size_matched_r0_rad2/environments.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-401
+results/pilot_v2_radius/f4_v3_dose_rad0/manifest.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-426
+results/pilot_v2_radius/f4_v3_dose_rad3/splits.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-16168
+results/pilot_v2_radius/f4_v3_dose_rad3/manifest.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-426
+results/pilot_v2_radius/size_matched_r0_rad2/summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-21
+scripts/diversity_radius.py
+  s_a4d3a866a2ccfe::t_142bf493ce174d 77-78,82-101
+results/pilot_v2_radius/size_matched_r0_rad2/observations_summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-4
+results/pilot_v2_radius/f4_v3_dose_rad0/splits.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-16168
+results/pilot_v2_radius/f4_v3_dose_rad0/config.yaml
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-74
+results/pilot_v2_radius/f4_v3_dose_rad2/observations_summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-4
+results/pilot_v2_radius/f4_v3_dose_rad2/splits.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-16168
+results/pilot_v2_radius/size_matched_r0_rad0/splits.json
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-8423
+results/pilot_v2_radius/f4_v3_dose_rad3/summary.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-13
+results/pilot_v2_radius/radius_contrasts.csv
+  s_a4d3a866a2ccfe::t_5cf600a8f2ca73 1-51
+docs/preregistration_v2_draft.md
+  s_a4d3a866a2ccfe::t_e4690293fd8e66 175-180
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_d76dce259c40a3 66-67
+results/logs/pilot_v2_radius_f4_v3_dose_rad3.log
+  s_a4d3a866a2ccfe::t_7fe0ce9bc10e8e 1-2
+results/logs/pilot_v2_radius_f4_v3_dose_rad0.log
+  s_a4d3a866a2ccfe::t_374ea8ef9ac7a1 1-2
+results/logs/pilot_v2_radius_f4_v3_dose_rad2.log
+  s_a4d3a866a2ccfe::t_c6e6d58efea8ca 1-2
+results/logs/pilot_v2_radius_size_matched_r0_rad0.log
+  s_a4d3a866a2ccfe::t_eec1199a27557d 1-2
+results/logs/pilot_v2_radius_size_matched_r0_rad2.log
+  s_a4d3a866a2ccfe::t_d5b300e32a2ca3 1-2
+results/logs/pilot_v2_radius_size_matched_r0_rad3.log
+  s_a4d3a866a2ccfe::t_2f075bc5a00316 1-2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0e3a014c967312c2df5a600cf0bf5678d5180bb8",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
