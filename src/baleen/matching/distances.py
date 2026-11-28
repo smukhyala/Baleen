@@ -235,6 +235,26 @@ class Metric(ABC):
             return False
         return raw <= self.bound(level, self.length_basis(a, b)) + _EPS
 
+    def bound_ratio(self, raw: float, a: str, b: str, level: str) -> float:
+        """The fraction of the acceptance bound an accepted pair uses, clipped to ``[0, 1]``.
+
+        ``d / tau`` with ``d`` the quantity ``accepts`` tests (raw cost here) and ``tau`` the
+        bound for this pair. 0 for an exact match, 1 on the bound; 0 when the bound is 0
+        (then only exact matches are accepted). Diagnostic only: matching never uses it.
+        """
+        return _clipped_ratio(raw, self.bound(level, self.length_basis(a, b)))
+
+
+def _clipped_ratio(value: float, bound: float) -> float:
+    if bound <= 0.0:
+        return 0.0
+    ratio = value / bound
+    if ratio < 0.0:
+        return 0.0
+    if ratio > 1.0:
+        return 1.0
+    return ratio
+
 
 class _FractionBoundMixin:
     """Edit-unit bound ``floor(n * num / den)`` in exact integer arithmetic."""
@@ -387,6 +407,10 @@ class PartialMetric(Metric):
         if _blank(a) or _blank(b):
             return False
         return self.normalized(raw, a, b) <= self.bound(level, self.length_basis(a, b)) + _EPS
+
+    def bound_ratio(self, raw: float, a: str, b: str, level: str) -> float:
+        """Partial tests the NORMALIZED cost against its bound, so the ratio uses it too."""
+        return _clipped_ratio(self.normalized(raw, a, b), self.bound(level, self.length_basis(a, b)))
 
     def search(self, query: str, choices: Sequence[str], lengths: np.ndarray, level: str) -> list[tuple[int, float]]:
         if _blank(query) or len(choices) == 0:

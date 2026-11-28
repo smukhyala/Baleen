@@ -53,6 +53,13 @@ context.question_id``. Every observed ``Feedback``, probes included, updates it.
 never reads the answer text itself: whole ``Feedback`` objects are handed to the posterior
 (``identification/`` may read it; ``policies/`` may not, see ``tests/test_firewall.py``).
 
+**Duplicate model** (``pi_new_mode``). ``"constant"`` (default) is the posterior's own constant
+pi_new: under a hypothesis that maps ``s`` to a known answer, an unrevealed answer still catches
+``s`` with probability 0.1. ``"distance"`` makes that probability grow with how much of the
+hypothesis' threshold the match uses (``identification.inference.distance_pi_new``, params
+``pi0`` and ``gamma``): exact repeats after normalization stay likely repeats, matches near the
+threshold do not, because in large pools an unrevealed answer is often at least as close.
+
 Run-level counters for analysis: ``n_probes``, ``n_skips``, ``n_fallbacks``, ``probe_question``.
 """
 
@@ -68,7 +75,13 @@ from baleen.core.interfaces import Policy, RewardModel
 from baleen.core.registry import POLICIES, PROBE_STRATEGIES
 from baleen.core.types import Action, ComponentSpec, Context, Feedback, PoolEntry
 from baleen.identification.hypotheses import hypothesis_grid
-from baleen.identification.inference import HypothesisPosterior
+from baleen.identification.inference import (
+    DISTANCE_GAMMA,
+    DISTANCE_PI0,
+    PI_NEW_MODES,
+    HypothesisPosterior,
+    distance_pi_new,
+)
 from baleen.identification.probes import CandidateProbe, ProbeStrategy, diagnostic_probes
 
 DEFAULT_BASE: dict[str, Any] = {"name": "fixed_ranking", "params": {}}
@@ -89,6 +102,9 @@ class SysidDedupPolicy(Policy):
     - ``max_skips`` (64): skips allowed per ``select`` before falling back
     - ``probes`` (0): diagnostic-probe submissions spent once per run
     - ``probe_strategy`` ("eig"): a ``PROBE_STRATEGIES`` name (``eig``, ``random``, ``battery``)
+    - ``pi_new_mode`` ("constant"): how ``duplicate_probability`` models an unrevealed answer
+      catching the string; ``"distance"`` makes it grow with the match's ``d / tau``
+    - ``pi0``, ``gamma``: parameters of the ``"distance"`` mode (ignored by ``"constant"``)
     """
 
     name = "sysid_dedup"
@@ -100,9 +116,15 @@ class SysidDedupPolicy(Policy):
         max_skips: int = 64,
         probes: int = 0,
         probe_strategy: str = "eig",
+        pi_new_mode: str = "constant",
+        pi0: float = DISTANCE_PI0,
+        gamma: float = DISTANCE_GAMMA,
     ) -> None:
         if dedup_threshold < 0.0 or dedup_threshold > 1.0:
             raise ValueError("dedup_threshold must be in [0, 1]")
+        if pi_new_mode not in PI_NEW_MODES:
+            raise ValueError(f"unknown pi_new_mode '{pi_new_mode}'. Known: {list(PI_NEW_MODES)}")
+        distance_pi_new(0.0, pi0, gamma)  # validates pi0 and gamma
         if max_skips < 0:
             raise ValueError("max_skips must be non-negative")
         if probes < 0:
@@ -115,6 +137,9 @@ class SysidDedupPolicy(Policy):
         self.max_skips = int(max_skips)
         self.probes = int(probes)
         self.probe_strategy = probe_strategy
+        self.pi_new_mode = pi_new_mode
+        self.pi0 = float(pi0)
+        self.gamma = float(gamma)
         # run state
         self.posterior: HypothesisPosterior | None = None
         self.probe_rng: np.random.Generator | None = None
@@ -185,7 +210,7 @@ class SysidDedupPolicy(Policy):
                 return action
             proposal = action.string
             if proposal not in self._submitted:
-                if posterior.duplicate_probability(proposal, self._key()) <= self.dedup_threshold:
+                if self._duplicate_probability(posterior, proposal) <= self.dedup_threshold:
                     return self._submit(proposal, "base")
                 self._deferred.append(proposal)
             skips += 1
@@ -215,6 +240,13 @@ class SysidDedupPolicy(Policy):
         self.base.end_run()
 
     # ------------------------------------------------------------------ helpers
+    def _duplicate_probability(self, posterior: HypothesisPosterior, string: str) -> float:
+        if self.pi_new_mode == "constant":
+            return posterior.duplicate_probability(string, self._key())
+        return posterior.duplicate_probability(
+            string, self._key(), self.pi_new_mode, self.pi0, self.gamma
+        )
+
     def _submit(self, string: str, source: Source) -> Action:
         self._submitted.add(string)
         self._last = source
@@ -227,7 +259,7 @@ class SysidDedupPolicy(Policy):
         best = 0
         best_value = np.inf
         for i, string in enumerate(self._deferred):
-            value = posterior.duplicate_probability(string, self._key())
+            value = self._duplicate_probability(posterior, string)
             if value < best_value:
                 best = i
                 best_value = value

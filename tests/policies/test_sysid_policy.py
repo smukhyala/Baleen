@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -481,3 +482,94 @@ def test_constructor_validates_and_builds_from_yaml_params():
 def test_sysid_module_respects_the_firewall():
     assert scan_source("policies/sysid.py", SYSID_SOURCE.read_text()) == []
     assert "answer_text" not in SYSID_SOURCE.read_text().replace("answer text", "")
+
+
+# ------------------------------------------------------------------------- pi_new modes
+
+# (score, blake2b-8 of "env/qid/string/reward|..." for K = 6, seed 11, 2 dup envs), produced by
+# the code at commit 29f1306, before pi_new_mode existed.
+GOLDEN_CONSTANT_RUNS = {
+    ("fixed_ranking", 0): (42.0, "473aaae6f74d3c06"),
+    ("fixed_ranking", 3): (42.0, "faaf79b315cd9b55"),
+    ("greedy", 0): (58.0, "b649fe7dd52c7cca"),
+    ("greedy", 3): (42.0, "c6e71e12a6d5824c"),
+    ("thompson", 0): (72.0, "85cfac06bc65dc89"),
+    ("thompson", 3): (37.0, "810936002f85d445"),
+}
+
+
+def _digest(log) -> str:
+    parts = []
+    for env_id, qid, string, feedback in log:
+        parts.append(f"{env_id}/{qid}/{string}/{feedback.reward}")
+    return hashlib.blake2b("|".join(parts).encode(), digest_size=8).hexdigest()
+
+
+@pytest.mark.parametrize("key", sorted(GOLDEN_CONSTANT_RUNS))
+def test_constant_mode_reproduces_the_pre_option_runs_bit_for_bit(key):
+    base, probes = key
+    pool = make_pool(DUP_POOL_STRINGS)
+    for extra in (
+        {},
+        {"pi_new_mode": "constant"},
+        {"pi_new_mode": "constant", "pi0": 0.3, "gamma": 7.0},
+    ):
+        policy = _sysid(base={"name": base}, probes=probes, **extra)
+        log, score = _deploy(policy, _dup_envs(2), pool, 6, 11)
+        assert (score, _digest(log)) == GOLDEN_CONSTANT_RUNS[key], extra
+
+
+@pytest.mark.parametrize("label", ["fixed_ranking", "thompson"])
+def test_distance_mode_is_transparent_at_threshold_one(label):
+    pool = make_pool(DUP_POOL_STRINGS)
+    base_log, _ = _deploy(POLICIES.build(ComponentSpec(**BASES[label])), _dup_envs(2), pool, 7, 3)
+    log, _ = _deploy(
+        _sysid(base=BASES[label], dedup_threshold=1.0, pi_new_mode="distance"),
+        _dup_envs(2),
+        pool,
+        7,
+        3,
+    )
+    assert _strings(log) == _strings(base_log)
+
+
+def test_distance_mode_still_skips_exact_repeats_but_not_near_threshold_variants():
+    """After "lemon" is credited, "LEMON" repeats it exactly under every case-folding hypothesis
+    (d = 0) and is skipped; "lemmn"/"lemen" sit ON the strict bound (d / tau = 1) and, while
+    the posterior is still broad, are no longer predicted repeats (they are in this tiny pool)."""
+    pool = make_pool(DUP_POOL_STRINGS)
+    base_log, _ = _deploy(
+        POLICIES.build(ComponentSpec(name="fixed_ranking")), _dup_envs(1), pool, 4, 0
+    )
+    policy = _sysid(pi_new_mode="distance", pi0=0.05, gamma=2.0)
+    log, _ = _deploy(policy, _dup_envs(1), pool, 4, 0)
+    base_q0 = []
+    for _e, qid, string, _fb in base_log:
+        if qid == "q0":
+            base_q0.append(string)
+    q0 = []
+    for _e, qid, string, _fb in log:
+        if qid == "q0":
+            q0.append(string)
+    assert base_q0 == ["lemon", "lemmn", "LEMON", "lemen"]
+    assert q0 == ["lemon", "lemmn", "lemen", "mango"]
+    assert policy.n_skips >= 1
+
+
+def test_distance_mode_is_deterministic_and_validated():
+    pool = make_pool(DUP_POOL_STRINGS)
+    params = {
+        "base": BASES["thompson"],
+        "probes": 3,
+        "probe_strategy": "random",
+        "pi_new_mode": "distance",
+    }
+    first, _ = _deploy(_sysid(**params), _dup_envs(2), pool, 6, 21)
+    second, _ = _deploy(_sysid(**params), _dup_envs(2), pool, 6, 21)
+    assert _strings(first) == _strings(second)
+    with pytest.raises(ValueError):
+        _sysid(pi_new_mode="nope")
+    with pytest.raises(ValueError):
+        _sysid(pi_new_mode="distance", pi0=1.0)
+    with pytest.raises(ValueError):
+        _sysid(pi_new_mode="distance", gamma=-0.5)
