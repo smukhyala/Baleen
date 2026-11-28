@@ -67,3 +67,9 @@ run's CSVs, never typed from memory.
   - Firewall closed against `importlib`, `__import__`, `__getattribute__`, Feedback serialization and indirect `wordfreq` access.
   - `sysid_dedup` documented as the one answer-informed policy.
 - **Final state:** 941 tests pass; ruff is clean.
+- **Post-session (17:30–18:15).**
+  - Benchmark v2 built (Agent A3).
+  - Bandit priors tuned on validation (Agent C2).
+  - Runner gained pooled splits and `seed_scope`.
+  - Dev-only v2 pilot (`configs/pilot_v2_f3.yaml`, pilot seeds 777001/777002, clean at `c173927`): 84 units, 0 validation errors.
+  - DRAFT v2 pre-registration written. It is **not registered**, and no confirmatory run was made.

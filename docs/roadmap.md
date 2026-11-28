@@ -19,8 +19,31 @@ Session-1 evidence is in `docs/results/session1.md`; the independent audit is in
 - **f4 does not yet test discovery of latent structure.** No method recovers the planted morphemes, even though submitting them directly would earn about 7× as much as length-matched random strings.
 - **The universal-string criterion failed its null controls.**
 
+## Progress after session 1 (same day, 17:30–18:15)
+
+All of this ran on development or validation data only; the sealed confirmatory pool was never touched.
+
+- **Benchmark v2** (`4c6ccbb`, Agent A3):
+  - 439-category lexicon.
+  - Sealed pools: 211 dev and 228 confirmatory, with no member shared with v1.
+  - Opt-in salted question ids.
+  - Redesigned f4 options: `dose_mode: replace`, `match_lengths`, `base_language: random`.
+  - Session-1 environments are bit-identical (pinned test).
+- **Runner features:**
+  - `split_mode: pooled`, with independent per-partition test slices from a sealed pool (`87e1344`).
+  - `seed_scope: partition`, for paired dose comparisons; session-1 f4 doses had used different worlds (`6b78bba`).
+  - `near_duplicate_against: [train, val]` (`8f3218d`).
+- **Bandit prior tuning** (validation only, `477fb44`, Agent C2):
+  - Tuned priors remove the session-1 Thompson and UCB artifacts.
+  - But no adaptive policy beats `fixed_ranking` on held-out validation instances, because the policies start from the model prior, which itself ranks worse than validation means. **A fair H4 test must seed policies with the validation prior.**
+- **Dev-only pilot on independent partitions** (`d00a00b`):
+  - E_fs − random_freq = +0.56 per question at K = 5 (t p = 0.006, 14 partitions), and ≈ 0 at K = 20.
+  - Between-cluster SD is 0.64.
+  - The DRAFT confirmatory design follows from this: `docs/preregistration_v2_draft.md`, 25 × 9 partitions, power 0.81 at 0.75× the pilot effect. **It awaits user sign-off.**
+- **Universal-string criterion v2** (Agent B3): see its calibration in `results/universal_v2/` once committed.
+
 ## Next session, in priority order
-1. **Confirmatory benchmark v2: build first, then pre-register.**
+1. **Confirmatory benchmark v2: built (see above); register after user review of the draft.**
    - **A larger category bank** (for example a deeper WordNet traversal, or a second licensed source). Hold out a disjoint set of categories that no pilot, development run or test has touched, for ≥ 20 disjoint test partitions.
    - **A new test seed.** Declare the session-1 test split burned (done in `docs/hypotheses.md`).
    - **Redesigned f4:**
@@ -35,7 +58,7 @@ Session-1 evidence is in `docs/results/session1.md`; the independent audit is in
      - add a minimum-threshold floor;
      - require ≤ 5% false claims on null worlds *before* using it.
 2. **The next confirmatory question: search beyond the prior.** Pre-register frequency-seeded evolution (with and without a surrogate) against frequency-weighted random search, using Exp-1b only to choose the budget. See the report's "Recommended next experiment".
-3. **Adaptive deployment, done fairly.**
+3. **Adaptive deployment, done fairly.** Priors are tuned (`results/tuning/`); next, seed the policies with the validation prior.
    - Fit reward models on train + validation (Exp-2b already does this).
    - Tune bandit priors on validation pilots.
    - Use longer deployment runs, since about 9 questions is short.
