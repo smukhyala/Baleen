@@ -1,0 +1,45 @@
+configs/pilot_v2/size_matched_r1.yaml
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-28
+scripts/pilot_v2.py
+  s_a4d3a866a2ccfe::t_6d79fa64249f23 1-269
+configs/pilot_v2/random_r0.yaml
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-28
+configs/pilot_v2/random_r2.yaml
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-28
+results/pilot_v2/pools/pool_sizes.csv
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-8
+results/pilot_v2/pools/random_r0.json
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-221
+results/pilot_v2/pools/random_r1.json
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-221
+results/pilot_v2/pools/random_r2.json
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-221
+results/pilot_v2/pools/size_matched_r1.json
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-221
+results/pilot_v2/pools/size_matched_r2.json
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-221
+results/pilot_v2/pools/size_matched_r0.json
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-221
+configs/pilot_v2/size_matched_r0.yaml
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-28
+configs/pilot_v2/size_matched_r2.yaml
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-28
+configs/pilot_v2/random_r1.yaml
+  s_a4d3a866a2ccfe::t_38551655902ddf 1-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ec87925b6898a626b297559ea683bfcf21b4f37b",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
