@@ -1,0 +1,55 @@
+data/lexicons/v2_pools.manifest.json
+  s_a4d3a866a2ccfe::t_fd1b5d4285d364 1-28
+src/baleen/environments/synthetic.py
+  s_a4d3a866a2ccfe::t_8d62cd91cb0f70 55-57,61
+  s_a4d3a866a2ccfe::t_360f7c2f931327 80-82
+  s_a4d3a866a2ccfe::t_b1dc59a179bbb4 325-327,335-338
+  s_a4d3a866a2ccfe::t_05e372c961c522 328-334,339-345
+  s_a4d3a866a2ccfe::t_a6eb13fcd560f9 118-119
+  s_a4d3a866a2ccfe::t_fca9fbfad79f5f 63-79,83-93
+  s_a4d3a866a2ccfe::t_17ca5c39257bf5 62
+  s_a4d3a866a2ccfe::t_c1d50105aa642e 58-60
+  s_a4d3a866a2ccfe::t_fa8f43046f9d88 42-48
+  s_a4d3a866a2ccfe::t_052bb946e95825 117
+  s_a4d3a866a2ccfe::t_449e0e5cc0b16f 36-38,214-309,346
+  s_a4d3a866a2ccfe::t_d6d0fca50a40d5 23-35,39-41,49-54,114-116,141-165,200-213,310-324,347-355,367-369,376-496
+data/lexicons/LICENSE.md
+  s_a4d3a866a2ccfe::t_9e40e988e2bac3 32-43,50
+src/baleen/environments/families.py
+  s_a4d3a866a2ccfe::t_d73bcb35c18d41 6-7
+  s_a4d3a866a2ccfe::t_fce1dba1c0e3b2 29-43,66-73,75,100-101,105-109,191-197,244,249,265,278-280,296-304,306-317,320-340
+  s_a4d3a866a2ccfe::t_91257fafffcdcb 451-461,468-470,487-489,493-496,501-506,509-512,514-522,529-534,536-540
+src/baleen/environments/lexicon.py
+  s_a4d3a866a2ccfe::t_802c414c7975e8 22-36,41,43,51,55-63,105-111,117-120,263-264,328-346,351-448
+  s_a4d3a866a2ccfe::t_7a69af01889327 347-350
+tests/environments/test_v1_reproducibility.py
+  s_a4d3a866a2ccfe::t_7deb965f1803cf 46-134,238
+  s_a4d3a866a2ccfe::t_3467c134c5350f 1-45,135-237,239-259
+data/lexicons/v2_pools.json
+  s_a4d3a866a2ccfe::t_fd1b5d4285d364 1-449
+tests/environments/test_benchmark_v2.py
+  s_a4d3a866a2ccfe::t_5ff26554e557f7 1-336,339-342,347,350-357,359,361-416,418-423,425,448-507
+  s_a4d3a866a2ccfe::t_fa8f43046f9d88 337-338,343-346,348-349,358,360,417,424,426-447
+scripts/build_lexicon.py
+  s_a4d3a866a2ccfe::t_b49e5ee82b4036 3,8-17,24,30,33-34,39-44,47-49,140-303,305
+data/lexicons/oewn_categories_v2.jsonl
+  s_a4d3a866a2ccfe::t_fd1b5d4285d364 1-439
+data/lexicons/oewn_categories_v2.meta.json
+  s_a4d3a866a2ccfe::t_fd1b5d4285d364 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4c6ccbb4ef893adc42555cc15fff985b9db63a69",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
