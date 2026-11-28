@@ -36,6 +36,25 @@ import polars as pl
 
 from baleen.evaluation.stats import cluster_bootstrap_test, cluster_level_test, holm
 
+# Registration pins (Agent E2 review 4.3). EMPTY until the user signs off: at registration, set
+# these to the config hashes of the committed confirmatory configs. Only a run whose manifest
+# hash is listed here, and which uses the sealed pools file, is labelled CONFIRMATORY.
+REGISTERED_CONFIG_HASHES: frozenset[str] = frozenset()
+SEALED_POOLS_PATH = "data/lexicons/v2_pools.json"
+# The registered secondary family set (review 4.2): a confirmatory analysis must include exactly these.
+REGISTERED_EXTRA_FAMILIES: tuple[str, ...] = ("f1_fuzzy",)
+
+
+
+def run_status(name: str, category_pools: str | None, config_hash: str | None, registered: frozenset[str] = REGISTERED_CONFIG_HASHES) -> str:
+    """``rehearsal`` for pilot runs; ``confirmatory`` only for a registered sealed-pool run; else ``unregistered``."""
+    if name.startswith("pilot_"):
+        return "rehearsal"
+    if category_pools == SEALED_POOLS_PATH and config_hash in registered:
+        return "confirmatory"
+    return "unregistered"
+
+
 ALPHA = 0.05
 PRIMARY_K = 5
 GUARD_K = 20
@@ -60,6 +79,72 @@ PRIMARY = Contrast("E_fs - random_freq", (("E_fs", 1.0), ("random_freq", -1.0)))
 INIT_MAIN = Contrast("init main effect", (("E_fu", 0.5), ("E_fs", 0.5), ("E_uu", -0.5), ("E_us", -0.5)))
 SURROGATE_MAIN = Contrast("surrogate main effect", (("E_us", 0.5), ("E_fs", 0.5), ("E_uu", -0.5), ("E_fu", -0.5)))
 INTERACTION = Contrast("interaction", (("E_fs", 1.0), ("E_uu", 1.0), ("E_fu", -1.0), ("E_us", -1.0)))
+
+
+@dataclass(frozen=True)
+class GridSpec:
+    """The registered run grid; the analysis refuses any run that deviates from it."""
+
+    partitions: int
+    test_envs: int
+    arms: tuple[str, ...]
+    seeds: int
+    budgets: tuple[int, ...]
+    ks: tuple[int, ...]
+
+
+KEY = ("partition", "env_id", "question_id", "method", "discovery_seed", "D", "K")
+SINGLE_VALUED = ("variant", "regime", "policy")
+
+
+def _sorted_unique(df: pl.DataFrame, column: str) -> list:
+    return sorted(df[column].unique().to_list())
+
+
+def check_complete(df: pl.DataFrame, expected: GridSpec | None = None) -> None:
+    """Raise ValueError unless ``df`` is one complete, uncorrupted run (Agent E2 review 4.1).
+
+    Data-only checks (always): no null or NaN scores; one row per key; a single variant, regime
+    and policy; contiguous partitions 0..P-1; and a balanced grid, so every
+    (partition, env, question) has every (arm, seed, D, K) cell exactly once. With ``expected``
+    (the registered grid), the partitions, test environments per partition, arms, seeds, budgets
+    and K values must also match it exactly.
+    """
+    for column in KEY:
+        if column not in df.columns:
+            raise ValueError(f"incomplete run: column {column} is missing")
+    scores = df["episode_score"]
+    if scores.null_count() > 0 or scores.is_nan().sum() > 0:
+        raise ValueError(f"incomplete run: {scores.null_count()} null and {int(scores.is_nan().sum())} NaN episode scores")
+    if df.select(list(KEY)).is_duplicated().any():
+        raise ValueError("corrupt run: duplicated rows for the same (partition, env, question, arm, seed, D, K)")
+    for column in SINGLE_VALUED:
+        if column in df.columns and df[column].n_unique() > 1:
+            raise ValueError(f"mixed run: {df[column].n_unique()} distinct values of {column}")
+    partitions = _sorted_unique(df, "partition")
+    if partitions != list(range(len(partitions))):
+        raise ValueError(f"incomplete run: partitions are not contiguous from 0 ({partitions[:5]}...)")
+    n_cells = 1
+    for column in ("method", "discovery_seed", "D", "K"):
+        n_cells *= df[column].n_unique()
+    per_question = df.group_by(["partition", "env_id", "question_id"]).agg(pl.len().alias("n"))
+    short = per_question.filter(pl.col("n") != n_cells)
+    if short.height > 0:
+        raise ValueError(f"incomplete run: {short.height} questions lack some (arm, seed, D, K) cells (expected {n_cells} each)")
+    if expected is not None:
+        if partitions != list(range(expected.partitions)):
+            raise ValueError(f"incomplete run: {len(partitions)} partitions, registered {expected.partitions}")
+        envs = df.group_by("partition").agg(pl.col("env_id").n_unique().alias("n"))
+        if envs.filter(pl.col("n") != expected.test_envs).height > 0:
+            raise ValueError(f"incomplete run: some partitions lack test environments (registered {expected.test_envs})")
+        if _sorted_unique(df, "method") != sorted(expected.arms):
+            raise ValueError(f"incomplete run: arms {_sorted_unique(df, 'method')}, registered {sorted(expected.arms)}")
+        if _sorted_unique(df, "discovery_seed") != list(range(expected.seeds)):
+            raise ValueError(f"incomplete run: discovery seeds differ from the registered 0..{expected.seeds - 1}")
+        if _sorted_unique(df, "D") != sorted(expected.budgets):
+            raise ValueError(f"incomplete run: budgets {_sorted_unique(df, 'D')}, registered {sorted(expected.budgets)}")
+        if _sorted_unique(df, "K") != sorted(expected.ks):
+            raise ValueError(f"incomplete run: K values {_sorted_unique(df, 'K')}, registered {sorted(expected.ks)}")
 
 
 @dataclass(frozen=True)
@@ -146,8 +231,27 @@ def evaluate_contrast(df: pl.DataFrame, contrast: Contrast, *, K: int, D: int, s
     )
 
 
-def analyze(df: pl.DataFrame, *, seed: int, n_boot: int = 10_000, extra_families: dict[str, pl.DataFrame] | None = None) -> ConfirmatoryReport:
-    """The full pre-registered analysis of one primary-family run (plus optional extra families)."""
+def analyze(
+    df: pl.DataFrame,
+    *,
+    seed: int,
+    n_boot: int = 10_000,
+    extra_families: dict[str, pl.DataFrame] | None = None,
+    expected: GridSpec | None = None,
+    expected_extra: dict[str, GridSpec] | None = None,
+) -> ConfirmatoryReport:
+    """The full pre-registered analysis of one primary-family run (plus optional extra families).
+
+    Every input run is first checked with ``check_complete`` (against its registered grid when
+    given) and the analysis refuses incomplete or corrupt runs.
+    """
+    check_complete(df, expected)
+    if extra_families is not None:
+        for family in sorted(extra_families):
+            grid = None
+            if expected_extra is not None:
+                grid = expected_extra.get(family)
+            check_complete(extra_families[family], grid)
     primary = evaluate_contrast(df, PRIMARY, K=PRIMARY_K, D=PRIMARY_D, seed=seed, n_boot=n_boot)
     guard = evaluate_contrast(df, PRIMARY, K=GUARD_K, D=PRIMARY_D, seed=seed, n_boot=n_boot)
     secondary_results = []

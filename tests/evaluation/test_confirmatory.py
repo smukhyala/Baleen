@@ -12,6 +12,7 @@ from baleen.evaluation.confirmatory import (
     INTERACTION,
     PRIMARY,
     ContrastResult,
+    GridSpec,
     analyze,
     decide,
     evaluate_contrast,
@@ -23,6 +24,13 @@ ARMS = ("random_freq", "E_uu", "E_us", "E_fu", "E_fs")
 def _episodes(arm_offsets: dict[str, list[float]] | dict[str, float], *, partitions: int = 20, envs: int = 3, seeds: int = 2, questions: int = 4, noise: float = 0.3, seed: int = 0, budgets=(2000, 8000), ks=(5, 20)) -> pl.DataFrame:
     """Rows with a per-partition base score; each arm adds an offset (scalar, or one per partition)."""
     rng = np.random.default_rng(seed)
+    per_partition: dict[str, list[float]] = {}
+    for arm in ARMS:
+        value = arm_offsets.get(arm, 0.0)
+        if hasattr(value, "__len__"):
+            per_partition[arm] = list(value)
+        else:
+            per_partition[arm] = [float(value)] * partitions
     rows = []
     for p in range(partitions):
         base = 2.0 + float(rng.normal(0, 0.5))
@@ -33,9 +41,7 @@ def _episodes(arm_offsets: dict[str, list[float]] | dict[str, float], *, partiti
                         for q in range(questions):
                             shared = float(rng.normal(0, noise))
                             for arm in ARMS:
-                                offset = arm_offsets.get(arm, 0.0)
-                                if not isinstance(offset, float):
-                                    offset = offset[p]
+                                offset = per_partition[arm][p]
                                 rows.append({
                                     "partition": p,
                                     "env_id": f"v0-p{p}-test-{e:03d}",
@@ -141,3 +147,50 @@ def test_extra_family_joins_the_secondary_holm_family():
     assert alone.primary == report.primary
     extra_result, extra_holm = report.secondary[-1]
     assert abs(extra_result.mean - 0.4) < 0.1 and extra_holm >= extra_result.t_p
+
+
+def _grid(partitions: int = 20) -> GridSpec:
+    return GridSpec(partitions=partitions, test_envs=3, arms=ARMS, seeds=2, budgets=(2000, 8000), ks=(5, 20))
+
+
+def test_complete_grid_passes_the_check():
+    df = _episodes({"E_fs": 0.5})
+    report = analyze(df, seed=1, n_boot=100, expected=_grid())
+    assert report.primary_decision == "supported"
+
+
+@pytest.mark.parametrize(
+    "case",
+    ["missing_partition", "missing_seed", "missing_question", "nan_score", "null_score", "duplicate_row"],
+)
+def test_incomplete_or_corrupt_runs_are_refused(case):
+    """Agent E2 review 4.1: each of these previously produced a decision silently."""
+    df = _episodes({"E_fs": 0.5})
+    if case == "missing_partition":
+        broken = df.filter(pl.col("partition") != 19)
+    elif case == "missing_seed":
+        broken = df.filter(~((pl.col("partition") == 4) & (pl.col("method") == "E_fs") & (pl.col("discovery_seed") == 1)))
+    elif case == "missing_question":
+        broken = df.filter(~((pl.col("partition") == 4) & (pl.col("method") == "random_freq") & (pl.col("question_id") == "q2") & (pl.col("env_id") == "v0-p4-test-000")))
+    elif case == "nan_score":
+        broken = df.with_columns(pl.when(pl.int_range(pl.len()) == 7).then(float("nan")).otherwise(pl.col("episode_score")).alias("episode_score"))
+    elif case == "null_score":
+        broken = df.with_columns(pl.when(pl.int_range(pl.len()) == 7).then(None).otherwise(pl.col("episode_score")).alias("episode_score"))
+    else:
+        broken = pl.concat([df, df.head(5)])
+    with pytest.raises(ValueError):
+        analyze(broken, seed=1, n_boot=100, expected=_grid())
+    if case != "missing_partition":
+        # the data-only checks (no config) must also catch these
+        with pytest.raises(ValueError):
+            analyze(broken, seed=1, n_boot=100)
+
+
+def test_run_status_labels():
+    from baleen.evaluation.confirmatory import SEALED_POOLS_PATH, run_status
+
+    assert run_status("pilot_v2_x", SEALED_POOLS_PATH, "abc", frozenset({"abc"})) == "rehearsal"
+    assert run_status("confirm_v2_f3", SEALED_POOLS_PATH, "abc", frozenset({"abc"})) == "confirmatory"
+    assert run_status("confirm_v2_f3", SEALED_POOLS_PATH, "abc", frozenset()) == "unregistered"
+    assert run_status("confirm_v2_f3", "results/pilot_v2/pools/x.json", "abc", frozenset({"abc"})) == "unregistered"
+    assert run_status("h4v2_size_matched_r1", None, "abc") == "unregistered"
