@@ -214,7 +214,10 @@ with 30 test environments and 4 discovery seeds).
      `results/universal_v3_reference/`).
    - It is synthetic evidence only (f4). Larger C inflates false claims, and the bigram reference
      tried so far loses detection.
-5. Then commit the final version with the new seeds, **before** any confirmatory run.
+5. **Deployment rule.** The design fixes the session-1 rule (`pool_diversity_radius = 1`, validation-mean order).
+   - Answer-aware static selection, which uses validation answer ids to avoid answer collisions, adds about +0.05 per question to E_fs on f3 dev and about 0 to random_freq (`results/answer_aware/`). It would therefore *widen* the primary contrast.
+   - Keep the fixed rule (recommended: it leaves the estimand unchanged), or pre-specify the answer-aware rule as a secondary analysis.
+6. Then commit the final version with the new seeds, **before** any confirmatory run.
 
 Items already done:
 - `split_mode: pooled` (`87e1344`)

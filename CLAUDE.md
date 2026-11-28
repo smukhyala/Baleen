@@ -31,6 +31,10 @@ high-scoring answers) using only black-box feedback.
 - Hidden accessors (`_resolve`, `_answer_pool`, `_hidden_spec`) only in `core/`, `environments/`, `evaluation/`.
 - Agent components may not import `baleen.evaluation` or `baleen.data`.
 - **One sanctioned answer-informed policy:** `policies/sysid.py` (`sysid_dedup`) passes whole `Feedback` objects to `identification.HypothesisPosterior`, whose duplicate prediction uses revealed answer text to choose *which pool string* to submit (never to generate one). It is excluded from `tests/test_taint.py` by design. Any new answer-informed path must be documented here.
+- **Offline answer-aware selection analysis** (`scripts/answer_aware_selection.py`) is analysis code, not agent code.
+  - It simulates choosing K deployed strings using opaque *validation* answer ids, which the real game also reveals. It uses them to pick among pool strings, never to generate one.
+  - It reads test truth only to evaluate.
+  - If it becomes a policy, document it here like `sysid_dedup`.
 
 ## Conventions
 

@@ -67,6 +67,11 @@ All of this ran on development or validation data only; the sealed confirmatory 
         - Morpheme-sharing strings can be more than 3 edits apart.
         - **Substring-aware diversity is no better** (`pool_diversity_ngram`, `d8121f5`). Shared-3-gram deferral *hurts* in the planted world (f4 v3 p = 0.4, K = 5: −0.31, p = 0.008), because it pushes the best, morpheme-bearing strings out of the top 5. Shared-4-gram deferral changes nothing significant.
         - **Conclusion:** input-space diversity heuristics cannot fix collisions that happen in answer space. The remaining levers need answer-level information: the adaptive regime's revealed answers (`sysid_dedup`), or a model of P(same answer | string pair).
+        - **Answer-aware static selection works, modestly** (`scripts/answer_aware_selection.py`, `results/answer_aware/`). This is an offline counterfactual, exact on 182,400 test questions: the baseline reproduces the runner with 0 mismatches.
+          - It greedily picks K = 5 of the deployed top 20, discounting validation answers already covered.
+          - Results: E_fs gains +0.053 per question on f3 dev (p = 0.005, about 5%) and +0.36 on f4 v3 (p ≤ 0.03). random_freq gains about 0 on f3, and the reranking-only control is exactly 0.
+          - The truth oracle's best 5 of 20 is about 2.5× higher, but that headroom is question-specific.
+          - **Next:** implement it as a deployment rule, then test it on the dev pool. It needs a documented answer-informed path.
       - Junction-conditioned planting, to remove the remaining confound.
 
 ## Next session, in priority order
