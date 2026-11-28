@@ -40,7 +40,7 @@ def _validate_clusters(clusters: Sequence[str]) -> None:
 def _leaf_frame(df: pl.DataFrame, metric: str, keys: list[str]) -> pl.DataFrame:
     clean = df.with_columns(pl.col(metric).cast(pl.Float64).fill_nan(None).alias(metric))
     # Sort first so each group's floating-point summation order is fixed (byte-stable outputs).
-    ordered = clean.sort(keys, maintain_order=True)
+    ordered = clean.sort([*keys, metric], nulls_last=True, maintain_order=True)
     return ordered.group_by(keys, maintain_order=True).agg(pl.col(metric).mean().alias(metric)).filter(pl.col(metric).is_not_null())
 
 
