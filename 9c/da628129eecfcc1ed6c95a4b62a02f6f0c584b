@@ -1,0 +1,25 @@
+docs/preregistration_v2_draft.md
+  s_a4d3a866a2ccfe::t_d59a55b009d110 144-150
+results/pilot_v2/f4_dose_mechanism.csv
+  s_a4d3a866a2ccfe::t_1f51833ffe8d6f 1-9
+scripts/pilot_v2.py
+  s_a4d3a866a2ccfe::t_9e937055890497 321-328
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_b76394f34530e7 46-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9cda628129eecfcc1ed6c95a4b62a02f6f0c584b",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
