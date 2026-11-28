@@ -69,6 +69,7 @@ from baleen.data.store import (
     truth_frame,
 )
 from baleen.data.validation import validate
+from baleen.environments.lexicon import file_sha256, load_category_pools
 from baleen.evaluation import oracle
 from baleen.evaluation.config import ExperimentConfig, LabeledSpec
 from baleen.evaluation.metrics import (
@@ -167,9 +168,25 @@ def seed_key(cfg: ExperimentConfig, label: str) -> str:
     return label
 
 
+def load_verified_pools(path: str | Path) -> dict[str, Any]:
+    """Read a pools file and verify it (Agent E2 review 5.1/3.4).
+
+    - The sealed format (``dev_sha256``, ``confirmatory_sha256`` and ``lexicon_sha256``) goes
+      through ``load_category_pools``. That checks the id hashes, the lexicon hash, sortedness and
+      that every id is in the lexicon.
+    - Any pools file must also have disjoint ``dev`` and ``confirmatory`` lists.
+    """
+    body = json.loads(Path(str(path)).read_text())
+    if "dev_sha256" in body and "confirmatory_sha256" in body and "lexicon_sha256" in body:
+        load_category_pools(path)
+    if set(body["dev"]) & set(body["confirmatory"]):
+        raise ValueError(f"{path}: dev and confirmatory pools overlap")
+    return body
+
+
 def _pooled_split(cfg: ExperimentConfig, universe: dict[str, frozenset[str]], label: str, partition: int) -> SplitAssignment:
     """Dev-pool train/val plus a disjoint confirmatory-pool test slice for this partition."""
-    pools = json.loads(Path(str(cfg.category_pools)).read_text())
+    pools = load_verified_pools(str(cfg.category_pools))
     dev: dict[str, frozenset[str]] = {}
     for cid in pools["dev"]:
         if cid in universe:
@@ -1266,6 +1283,7 @@ class RunManifest(BaseModel):
     budget: BudgetSummary
     splits: list[dict[str, Any]]
     outputs: list[str]
+    category_pools_sha256: str | None = None  # sha256 of the pools file actually read (review 5.1)
 
 
 def _now() -> str:
@@ -1396,8 +1414,12 @@ def run_experiment(
         if result.queries_metered > max_metered:
             max_metered = result.queries_metered
 
+    pools_digest = None
+    if cfg.category_pools is not None:
+        pools_digest = file_sha256(str(cfg.category_pools))
     manifest = RunManifest(
         experiment=cfg.name,
+        category_pools_sha256=pools_digest,
         config_hash=cfg.config_hash(),
         git=git,
         packages=package_versions(),

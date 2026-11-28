@@ -267,7 +267,8 @@ def pooled_category_split(
 
     The confirmatory pool is shuffled once with ``slice_seed`` (the same for every partition),
     and partition ``p`` takes items ``[p * k, (p + 1) * k)``. Different partitions therefore
-    have DISJOINT test categories, i.e. independent clusters. Train and val are a component split
+    have DISJOINT test categories: exchangeable clusters, conditionally independent given the fixed
+    dev pool (Agent E2 review 2.3). Train and val are a component split
     of the dev pool, seeded per partition. Test members within edit distance 1 of any member of
     the ``against`` splits are reported in ``dropped_test_members``.
     """
@@ -280,6 +281,9 @@ def pooled_category_split(
         seed=seed,
         against=("train",),
     )
+    overlap = set(dev) & set(confirmatory)
+    if overlap:
+        raise ValueError(f"dev and confirmatory pools overlap in {len(overlap)} categories")
     pool = sorted(confirmatory)
     rng = make_rng(slice_seed, "pooled_category_split")
     order = rng.permutation(len(pool))

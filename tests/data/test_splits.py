@@ -221,3 +221,15 @@ def test_pooled_split_exact_fit_uses_every_confirmatory_category_once():
     assert len(seen) == 228 and set(seen) == set(conf)
     with pytest.raises(ValueError):
         pooled_category_split(dev, conf, partition=38, test_per_partition=6, seed=1, slice_seed=11)
+
+
+def test_pooled_split_refuses_overlapping_pools():
+    import pytest
+
+    from baleen.data.splits import pooled_category_split
+
+    dev = _pool("d", 20)
+    conf = dict(_pool("c", 30))
+    conf["d000"] = dev["d000"]
+    with pytest.raises(ValueError):
+        pooled_category_split(dev, conf, partition=0, test_per_partition=6, seed=1, slice_seed=2)

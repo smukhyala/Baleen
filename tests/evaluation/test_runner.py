@@ -430,3 +430,27 @@ def test_seed_scope_partition_shares_worlds_and_instances_across_variants():
     assert b0.split.assignment == b1.split.assignment
     assert list(b0.instance_seeds.values()) == list(b1.instance_seeds.values())
     assert list(a0.instance_seeds.values()) != list(a1.instance_seeds.values())
+
+
+def test_pooled_split_verifies_sealed_pools_and_refuses_overlap(tmp_path):
+    """Agent E2 review 5.1/3.4: the run path must verify the sealed pools file and refuse overlaps."""
+    import json
+
+    import pytest
+
+    from baleen.environments.lexicon import V2_POOLS_PATH
+    from baleen.evaluation.runner import load_verified_pools
+
+    body = load_verified_pools(V2_POOLS_PATH)  # the real sealed file passes its hash checks
+    assert len(body["dev"]) == 211 and len(body["confirmatory"]) == 228
+    tampered = json.loads(V2_POOLS_PATH.read_text())
+    tampered["confirmatory"] = sorted(tampered["confirmatory"])[1:]
+    path = tmp_path / "tampered.json"
+    path.write_text(json.dumps(tampered))
+    with pytest.raises(ValueError):
+        load_verified_pools(path)
+    overlapping = {"dev": ["a", "b"], "confirmatory": ["b", "c"]}
+    path2 = tmp_path / "overlap.json"
+    path2.write_text(json.dumps(overlapping))
+    with pytest.raises(ValueError):
+        load_verified_pools(path2)
