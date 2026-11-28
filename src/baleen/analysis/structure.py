@@ -530,3 +530,335 @@ def universal_claim_test(
         if universal:
             out.append(s)
     return out
+
+
+# --- universal-claim test, v2 (review M5) -------------------------------------------
+#
+# v1 (above) is kept unchanged because session-1 results depend on it. It failed its null
+# controls: it counted instances of one category as independent trials, compared against
+# UNIFORM random strings (so English-like letters alone produced claims), and its threshold
+# could be 0 (so a single acceptance qualified).
+
+CategoryOutcomes = Mapping[str, Sequence[bool | None]]
+"""One string's per-instance acceptance outcomes, keyed by category id (``None`` = unobserved)."""
+
+OutcomeFn = Callable[[list[str]], Mapping[str, CategoryOutcomes]]
+"""Evaluator-supplied scorer: distinct strings -> ``CategoryOutcomes`` per string."""
+
+
+def letter_distribution(strings: Sequence[str], pseudocount: float = 0.5) -> np.ndarray:
+    """Smoothed a-z letter distribution of ``strings``, in ``ALPHABET`` order.
+
+    Every letter gets ``pseudocount`` (default 0.5, Jeffreys) added before normalizing, so a
+    letter absent from ``strings`` keeps a small positive probability.
+    """
+    if pseudocount < 0.0:
+        raise ValueError(f"pseudocount must be >= 0, got {pseudocount}")
+    index: dict[str, int] = {}
+    for i, letter in enumerate(ALPHABET):
+        index[letter] = i
+    counts = np.full(len(ALPHABET), float(pseudocount))
+    for s in strings:
+        for ch in s:
+            if ch not in index:
+                raise ValueError(f"letter {ch!r} of {s!r} is outside {ALPHABET}")
+            counts[index[ch]] += 1.0
+    total = float(counts.sum())
+    if total <= 0.0:
+        raise ValueError("no letters and pseudocount 0: the letter distribution is undefined")
+    return counts / total
+
+
+def frequency_matched_reference(
+    strings: Sequence[str],
+    rng: np.random.Generator,
+    per_string: int = 20,
+    pseudocount: float = 0.5,
+) -> list[str]:
+    """Length-matched reference strings with letters i.i.d. from ``strings``' own distribution.
+
+    For each input string (in sorted order, so the output does not depend on input order),
+    ``per_string`` strings of the same length are drawn, each letter independently from
+    ``letter_distribution(strings, pseudocount)``. Duplicates are kept: each draw is one
+    reference observation. Against this reference, a pure unigram letter-frequency advantage
+    (e.g. English-like letters) is not evidence of universality.
+    """
+    if rng is None:
+        raise ValueError("pass an explicit rng (all randomness must be seeded)")
+    if per_string < 1:
+        raise ValueError(f"per_string must be >= 1, got {per_string}")
+    probs = letter_distribution(strings, pseudocount)
+    out: list[str] = []
+    for s in sorted(strings):
+        for _ in range(per_string):
+            picks = rng.choice(len(ALPHABET), size=len(s), p=probs)
+            chars = []
+            for i in picks:
+                chars.append(ALPHABET[int(i)])
+            out.append("".join(chars))
+    return out
+
+
+def category_acceptance(
+    instance_outcomes: Sequence[bool | None], share_cut: float = 0.5
+) -> tuple[float | None, bool | None]:
+    """``(share, outcome)`` of one string in one category.
+
+    ``share`` is the fraction of observed instances (``None`` excluded) that accept the
+    string; ``outcome`` is ``share > share_cut`` (default: strict majority, so a tie is not an
+    acceptance). Both are ``None`` when no instance was observed.
+    """
+    accepted = 0
+    observed = 0
+    for outcome in instance_outcomes:
+        if outcome is None:
+            continue
+        observed += 1
+        if outcome:
+            accepted += 1
+    if observed == 0:
+        return None, None
+    share = accepted / observed
+    return share, share > share_cut
+
+
+def _category_counts(per_category: CategoryOutcomes, share_cut: float) -> tuple[int, int, float | None]:
+    """``(k, n, mean_share)``: categories accepted, categories observed, mean per-category share."""
+    k = 0
+    n = 0
+    share_sum = 0.0
+    for category in sorted(per_category):
+        share, outcome = category_acceptance(per_category[category], share_cut)
+        if outcome is None or share is None:
+            continue
+        n += 1
+        share_sum += share
+        if outcome:
+            k += 1
+    mean_share = share_sum / n if n > 0 else None
+    return k, n, mean_share
+
+
+def _observed_categories(found: Mapping[str, CategoryOutcomes], share_cut: float) -> int:
+    categories: set[str] = set()
+    for s in found:
+        per_category = found[s]
+        for category in per_category:
+            _share, outcome = category_acceptance(per_category[category], share_cut)
+            if outcome is not None:
+                categories.add(str(category))
+    return len(categories)
+
+
+def _reference_items(
+    found: Mapping[str, CategoryOutcomes],
+    reference: Mapping[str, CategoryOutcomes] | None,
+    outcome_fn: OutcomeFn | None,
+    rng: np.random.Generator | None,
+    per_string: int,
+    pseudocount: float,
+) -> list[tuple[str, CategoryOutcomes]]:
+    """Reference observations as (string, outcomes) pairs; generated ones count per draw."""
+    items: list[tuple[str, CategoryOutcomes]] = []
+    if reference is not None:
+        for s in sorted(reference):
+            items.append((s, reference[s]))
+        return items
+    if len(found) == 0:
+        return items
+    if outcome_fn is None or rng is None:
+        raise ValueError("without a caller-supplied reference, pass outcome_fn and rng to score a frequency-matched one")
+    strings = frequency_matched_reference(sorted(found), rng, per_string, pseudocount)
+    distinct = _unique(strings)
+    scored = outcome_fn(distinct)
+    for s in strings:
+        if s not in scored:
+            raise ValueError(f"outcome_fn returned no outcomes for reference string {s!r}")
+        items.append((s, scored[s]))
+    return items
+
+
+_V2_SCHEMA = {
+    "string": pl.String,
+    "length": pl.Int64,
+    "k": pl.Int64,
+    "n": pl.Int64,
+    "rate": pl.Float64,
+    "mean_share": pl.Float64,
+    "lower": pl.Float64,
+    "ref_threshold": pl.Float64,
+    "floor": pl.Float64,
+    "threshold": pl.Float64,
+    "n_ref": pl.Int64,
+    "level": pl.Float64,
+    "p_value": pl.Float64,
+    "universal": pl.Boolean,
+}
+
+
+def universal_claim_table_v2(
+    found: Mapping[str, CategoryOutcomes],
+    reference: Mapping[str, CategoryOutcomes] | None = None,
+    *,
+    outcome_fn: OutcomeFn | None = None,
+    rng: np.random.Generator | None = None,
+    alpha: float = 0.05,
+    ref_quantile: float = 0.95,
+    min_ref: int = 20,
+    min_threshold: float | None = None,
+    share_cut: float = 0.5,
+    per_string: int = 20,
+    pseudocount: float = 0.5,
+) -> pl.DataFrame:
+    """Per-string details of the v2 universal-string criterion (review M5).
+
+    **Inputs.** ``found`` maps each tested string to its ``CategoryOutcomes``: category id ->
+    acceptance on each instance of that category (``None`` = unobserved, excluded).
+
+    **Per-category counting.** A string's outcome in category c is 1 iff the share of c's
+    observed instances accepting it exceeds ``share_cut`` (default 0.5, a strict majority).
+    ``k`` is the number of categories accepted and ``n`` the number of categories observed.
+    Instances never count as separate trials.
+
+    **Reference.** By default the reference is ``frequency_matched_reference(found)``:
+    ``per_string`` length-matched strings per found string, with letters i.i.d. from the found
+    strings' own letter distribution. ``outcome_fn`` (with ``rng``) scores them on the same
+    categories and instances. Pass ``reference`` instead to supply your own (then ``outcome_fn``
+    and ``rng`` are ignored). Reference strings use the same per-category rule.
+
+    **Threshold.** For a string of length L, ``ref_threshold`` is the ``ref_quantile`` quantile
+    (``method="higher"``, an observed rate) of the per-category rates ``k/n`` of the reference
+    strings of length L, if at least ``min_ref`` of them have data. The effective ``threshold``
+    is ``max(ref_threshold, floor)``. ``floor`` is ``min_threshold`` when given (must be in
+    (0, 1]), else ``1/C``, where C is the number of distinct categories observed for any found
+    string. The floor stops the threshold collapsing to 0, where one acceptance would qualify.
+    Strings without a usable length-matched reference cannot be claimed.
+
+    **Decision.** With m the number of strings that have a threshold and ``n > 0``, a string is
+    ``universal`` iff the one-sided Clopper-Pearson lower bound of ``k/n`` at level ``alpha/m``
+    (Bonferroni over strings) exceeds its threshold. ``p_value`` is the exact binomial tail
+    ``P(X >= k)`` for ``X ~ Binomial(n, threshold)``; the decision is equivalent to
+    ``p_value < level`` up to floating-point ties.
+
+    **Error control.** Let ``p_s`` be the probability that string s is accepted (per-category
+    outcome 1) in a category drawn from the category population. The stated null for s is
+    ``H0_s: p_s <= threshold_s``.
+    - The guarantee assumes that, given the string, its per-category outcomes are independent
+      Bernoulli(``p_s``) draws. Categories must be independent draws, and no instance-level
+      randomness may be shared across categories (e.g. one matcher draw serving every category
+      of an environment).
+    - If each threshold is held fixed, the exact Clopper-Pearson bound gives
+      ``P(lower_s > threshold_s) <= alpha/m`` for each true null. Bonferroni then bounds the
+      family-wise false-claim rate by ``alpha``, under any dependence between strings.
+    - The guarantee is conditional on the thresholds. It does not average over the reference's
+      own sampling noise.
+    - The guarantee is relative to the reference. A string that truly beats the
+      frequency-matched reference for reasons beyond unigram letter frequencies (e.g. English
+      bigram structure) is a correct rejection of ``H0_s`` even in a world with no planted
+      structure. Whether a null world produces claims is an empirical question, settled by
+      ``scripts/calibrate_universal_v2.py``.
+
+    Output: one row per found string, sorted by ``lower`` (descending), then ``string``.
+    """
+    if not 0.0 < alpha < 1.0:
+        raise ValueError(f"alpha must be in (0, 1), got {alpha}")
+    if not 0.0 < ref_quantile <= 1.0:
+        raise ValueError(f"ref_quantile must be in (0, 1], got {ref_quantile}")
+    if min_threshold is not None and not 0.0 < min_threshold <= 1.0:
+        raise ValueError(f"min_threshold must be in (0, 1] (a positive floor), got {min_threshold}")
+
+    n_categories = _observed_categories(found, share_cut)
+    if min_threshold is not None:
+        floor = float(min_threshold)
+    elif n_categories > 0:
+        floor = 1.0 / n_categories
+    else:
+        floor = 1.0
+
+    ref_rates: dict[int, list[float]] = {}
+    for s, per_category in _reference_items(found, reference, outcome_fn, rng, per_string, pseudocount):
+        k, n, _share = _category_counts(per_category, share_cut)
+        if n > 0:
+            ref_rates.setdefault(len(s), []).append(k / n)
+    ref_thresholds: dict[int, float] = {}
+    for length in sorted(ref_rates):
+        rates = ref_rates[length]
+        if len(rates) >= min_ref:
+            ref_thresholds[length] = float(np.quantile(np.asarray(rates), ref_quantile, method="higher"))
+
+    names = sorted(found)
+    counts: dict[str, tuple[int, int, float | None]] = {}
+    m = 0
+    for s in names:
+        counts[s] = _category_counts(found[s], share_cut)
+        if len(s) in ref_thresholds and counts[s][1] > 0:
+            m += 1
+    level = alpha / max(m, 1)
+
+    rows: dict[str, list] = {}
+    for column in _V2_SCHEMA:
+        rows[column] = []
+    for s in names:
+        k, n, mean_share = counts[s]
+        ref_threshold = ref_thresholds.get(len(s))
+        threshold: float | None = None
+        if ref_threshold is not None:
+            threshold = max(ref_threshold, floor)
+        lower = clopper_pearson_lower(k, n, level)
+        p_value: float | None = None
+        if threshold is not None and n > 0:
+            p_value = float(stats.binom.sf(k - 1, n, threshold))
+        rows["string"].append(s)
+        rows["length"].append(len(s))
+        rows["k"].append(k)
+        rows["n"].append(n)
+        rows["rate"].append(k / n if n > 0 else None)
+        rows["mean_share"].append(mean_share)
+        rows["lower"].append(lower)
+        rows["ref_threshold"].append(ref_threshold)
+        rows["floor"].append(floor)
+        rows["threshold"].append(threshold)
+        rows["n_ref"].append(len(ref_rates.get(len(s), [])))
+        rows["level"].append(level)
+        rows["p_value"].append(p_value)
+        rows["universal"].append(threshold is not None and n > 0 and lower > threshold)
+    table = pl.DataFrame(rows, schema=_V2_SCHEMA)
+    return table.sort(["lower", "string"], descending=[True, False])
+
+
+def universal_claim_test_v2(
+    found: Mapping[str, CategoryOutcomes],
+    reference: Mapping[str, CategoryOutcomes] | None = None,
+    *,
+    outcome_fn: OutcomeFn | None = None,
+    rng: np.random.Generator | None = None,
+    alpha: float = 0.05,
+    ref_quantile: float = 0.95,
+    min_ref: int = 20,
+    min_threshold: float | None = None,
+    share_cut: float = 0.5,
+    per_string: int = 20,
+    pseudocount: float = 0.5,
+) -> list[str]:
+    """Strings meeting the v2 criterion (``universal_claim_table_v2``), best lower bound first.
+
+    An empty list is a valid, expected result: most settings should produce no claims.
+    """
+    table = universal_claim_table_v2(
+        found,
+        reference,
+        outcome_fn=outcome_fn,
+        rng=rng,
+        alpha=alpha,
+        ref_quantile=ref_quantile,
+        min_ref=min_ref,
+        min_threshold=min_threshold,
+        share_cut=share_cut,
+        per_string=per_string,
+        pseudocount=pseudocount,
+    )
+    out = []
+    for s, universal in zip(table["string"].to_list(), table["universal"].to_list(), strict=True):
+        if universal:
+            out.append(s)
+    return out

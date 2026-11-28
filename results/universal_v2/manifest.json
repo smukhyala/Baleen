@@ -1,0 +1,152 @@
+{
+  "script": "scripts/calibrate_universal_v2.py",
+  "git_sha": "87e1344389cf1385639a884fcf05659a825f488c",
+  "dirty": true,
+  "dirty_paths": [
+    "M scripts/build_lexicon.py",
+    "M src/baleen/analysis/structure.py",
+    "M src/baleen/environments/families.py",
+    "M src/baleen/environments/lexicon.py",
+    "M src/baleen/environments/synthetic.py",
+    "?? configs/pilot_v2_f3.yaml",
+    "?? scripts/calibrate_universal_v2.py",
+    "?? scripts/tune_bandit_priors.py"
+  ],
+  "imported_source": {
+    "package_dir": "/private/tmp/claude-501/-Users-sanjay-projects-ProjOTW-Baleen/13017fdc-b840-4d82-8b3c-d0e93593fce6/scratchpad/snapshot/src/baleen",
+    "tree_sha256": "3ef3b1b4ab3fc31a854da5cf9f38d27a5c737df62488209f242e2c3bd6b0d9e4",
+    "differs_from_HEAD": [
+      "src/baleen/analysis/structure.py"
+    ]
+  },
+  "script_sha256": "1406951998fe3bc12a565b6b020ed696c23f9fdd594d00f8f67ddca4248f683b",
+  "packages": {
+    "baleen": "0.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "polars": "2.2.0",
+    "pydantic": "2.14.4",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "rapidfuzz": "3.14.6",
+    "jellyfish": "1.3.0",
+    "wordfreq": "3.1.1",
+    "wn": "1.1.1"
+  },
+  "validation_only": true,
+  "test_environments_built": 0,
+  "D": 2000,
+  "top_n": 20,
+  "n_instances_per_category": 5,
+  "instances": "one single-category environment per (validation category, instance)",
+  "methods": [
+    "random_uniform",
+    "evolution"
+  ],
+  "modes": [
+    "val_unreranked",
+    "val_all",
+    "val_all_trainonly"
+  ],
+  "criterion": {
+    "function": "baleen.analysis.structure.universal_claim_table_v2",
+    "alpha": 0.05,
+    "ref_quantile": 0.95,
+    "min_ref": 20,
+    "floor": "1 / n_categories",
+    "per_category_rule": "strict majority of observed instances (share > 0.5)",
+    "reference": "frequency-matched, 20 length-matched strings per tested string, letter pseudocount 0.5",
+    "multiplicity": "Bonferroni over tested strings (alpha / m)"
+  },
+  "target": "claim rate <= 0.05 on null settings",
+  "tuning": "none: every parameter above was fixed before the first calibration run",
+  "settings": [
+    {
+      "setting": "f1_strict",
+      "role": "null",
+      "config": "configs/exp01_f1_strict.yaml",
+      "variant_index": 0,
+      "variant_label": "base",
+      "discovery_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "setting": "f4_p0",
+      "role": "null",
+      "config": "configs/exp01_f4_latent.yaml",
+      "variant_index": 0,
+      "variant_label": "p_shared=0.0",
+      "discovery_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "setting": "f1_fuzzy",
+      "role": "non_null",
+      "config": "configs/exp01_f1_fuzzy.yaml",
+      "variant_index": 0,
+      "variant_label": "base",
+      "discovery_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "setting": "f4_p04",
+      "role": "non_null",
+      "config": "configs/exp01_f4_latent.yaml",
+      "variant_index": 2,
+      "variant_label": "p_shared=0.4",
+      "discovery_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+setting,tested_set,n_worlds,n_worlds_with_claim,claim_rate,wilson_lo,wilson_hi,mean_n_tested,n_claimed_strings,share_worlds_claim_possible
+f4_p0,"planted morphemes, length >= 3 (oracle)",30,0,0.000000,0.000000,0.113513,7.833333,0,0.466667
+f4_p04,"planted morphemes, length >= 3 (oracle)",30,1,0.033333,0.005909,0.166704,7.433333,1,0.733333

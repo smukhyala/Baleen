@@ -1,0 +1,29 @@
+{
+  "script": "scripts/calibrate_universal_v2.py --part positive_control",
+  "git_sha": "87e1344389cf1385639a884fcf05659a825f488c",
+  "dirty": true,
+  "dirty_paths": [
+    "M scripts/build_lexicon.py",
+    "M src/baleen/analysis/structure.py",
+    "M src/baleen/environments/families.py",
+    "M src/baleen/environments/lexicon.py",
+    "M src/baleen/environments/synthetic.py",
+    "?? configs/pilot_v2_f3.yaml",
+    "?? scripts/calibrate_universal_v2.py",
+    "?? scripts/tune_bandit_priors.py"
+  ],
+  "imported_source": {
+    "package_dir": "/private/tmp/claude-501/-Users-sanjay-projects-ProjOTW-Baleen/13017fdc-b840-4d82-8b3c-d0e93593fce6/scratchpad/snapshot/src/baleen",
+    "tree_sha256": "3ef3b1b4ab3fc31a854da5cf9f38d27a5c737df62488209f242e2c3bd6b0d9e4",
+    "differs_from_HEAD": [
+      "src/baleen/analysis/structure.py"
+    ]
+  },
+  "script_sha256": "1406951998fe3bc12a565b6b020ed696c23f9fdd594d00f8f67ddca4248f683b",
+  "validation_only": true,
+  "test_environments_built": 0,
+  "oracle": "tested strings are hidden planted morphemes (evaluator-side power reference only)",
+  "n_instances_per_category": 5,
+  "criterion": "universal_claim_table_v2 defaults (as in manifest.json)",
+  "tuning": "none: designed before it was run; criterion parameters unchanged"
+}
