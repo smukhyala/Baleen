@@ -135,6 +135,20 @@ All secondaries are reported regardless of outcome. The redesigned f4 is **explo
   0.345 s per unit on 6 workers, so this is about **35 minutes**. The f1 run adds 38 × 2 × 16 =
   1,216 units.
 
+## Clarification, 2026-11-29 (after the registration commit, before the beacon exists)
+
+- **The push.** The registration commit is `057b084f6fa4a2407711c19421577012b516dd4c`.
+- **The push time.** The public events API (`gh api repos/smukhyala/Baleen/events`) returned no
+  events when checked at 2026-11-29T18:24Z. The repository activity API
+  (`gh api repos/smukhyala/Baleen/activity`) records the push of `b70e035..057b084` to
+  `refs/heads/main` at **2026-11-29T18:21:34Z**. That timestamp is the registered push time.
+- **The beacon round,** from `scripts/beacon_round.py --push-time 2026-11-29T18:21:34Z`, is
+  **quicknet round 34419844**, published at 2026-11-30T18:21:36Z. Its URL is
+  `https://api.drand.sh/52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971/public/34419844`.
+- **Fixed now.** The round is fixed here, before it exists, so no later choice of time source
+  remains. The seeds are still derived from the registration commit's blob of this file, so this
+  note does not change them.
+
 ## Seeds (non-choosable; review E2 2.1, round-2 N3)
 
 - **Derivation.** In the final pre-registration text, the `root_seed` and `test_seed` fields read
