@@ -34,6 +34,21 @@ fraction ``V2_CONFIRMATORY_FRACTION``: position ``i`` is confirmatory iff
 ``floor((i + 1) f + u) > floor(i f + u)`` with a seeded offset ``u``. This stratifies the split
 by lexfile and size. The rest go to ``dev``. ``load_category_pools`` re-checks the stored
 hashes and the v2 lexicon hash on every load, so an edited pool file fails loudly.
+
+**v3 rule** (benchmark v3, ``--version v3``; ``V3_RULE`` + ``V3_FRESH``; rule ``R3-10`` of
+``scripts/v3_feasibility.py``, chosen there by a criterion fixed before any count). The v2
+candidates and greedy order are kept, with ``min_lemmas = min_members = 10``, and EVERY v1 and v2
+category is burned:
+
+- Every member sharing any normalized surface with any v1 or v2 category is dropped before the
+  floor applies (``select_fresh_categories`` with ``member_burn``).
+- A candidate whose question text equals a v1 or v2 question text is skipped.
+
+The v2 rule unchanged yields 0 fresh categories, and a whole-category burn needs a floor of 7
+(member counts 7-11). So v3 categories are natural hyponym categories minus their burned members.
+No v3 surface, id or question text appears in v1 or v2. The v3 pools use the v2 split with seed
+``V3_POOL_SEED`` and rng label ``V3_POOLS_LABEL``. Nothing is burned within v3, so all v3
+categories are eligible.
 """
 
 from __future__ import annotations
@@ -57,10 +72,17 @@ DEFAULT_LEXICON_PATH = LEXICON_DIR / "oewn_categories.jsonl"
 V2_LEXICON_PATH = LEXICON_DIR / "oewn_categories_v2.jsonl"
 V2_POOLS_PATH = LEXICON_DIR / "v2_pools.json"
 V2_POOLS_MANIFEST_PATH = LEXICON_DIR / "v2_pools.manifest.json"
-LEXICON_PATHS: dict[str, Path] = {"v1": DEFAULT_LEXICON_PATH, "v2": V2_LEXICON_PATH}
+V3_LEXICON_PATH = LEXICON_DIR / "oewn_categories_v3.jsonl"
+V3_POOLS_PATH = LEXICON_DIR / "v3_pools.json"
+V3_POOLS_MANIFEST_PATH = LEXICON_DIR / "v3_pools.manifest.json"
+LEXICON_PATHS: dict[str, Path] = {"v1": DEFAULT_LEXICON_PATH, "v2": V2_LEXICON_PATH, "v3": V3_LEXICON_PATH}
+POOLS_PATHS: dict[str, Path] = {"v2": V2_POOLS_PATH, "v3": V3_POOLS_PATH}
 POOL_NAMES: tuple[str, ...] = ("dev", "confirmatory")
 V2_POOL_SEED = 271828
 V2_CONFIRMATORY_FRACTION = 0.6
+V3_POOL_SEED = 314159
+V3_CONFIRMATORY_FRACTION = 0.6
+V3_POOLS_LABEL = "v3_pools"
 
 _VALID_LEMMA = re.compile(r"[a-z ]+")
 _ZIPF_DIGITS = 4
@@ -118,6 +140,7 @@ class CategoryRule:
 
 
 V2_RULE = CategoryRule(min_lemmas=12, max_lemmas=400, max_categories=100_000, min_members=12)
+V3_RULE = CategoryRule(min_lemmas=10, max_lemmas=400, max_categories=100_000, min_members=10)
 
 
 @dataclass(frozen=True)
@@ -231,17 +254,15 @@ def _member_surfaces(members: Sequence[dict[str, Any]]) -> frozenset[str]:
     return frozenset(out)
 
 
-def select_categories(
-    graph: LemmaGraph,
-    rule: CategoryRule | None = None,
-    frequency: Callable[[str], float] = phrase_zipf,
-) -> list[dict[str, Any]]:
-    """Apply the deterministic category rule; returns JSON-ready category records."""
-    if rule is None:
-        rule = CategoryRule()
+def _valid_map(graph: LemmaGraph, rule: CategoryRule) -> dict[str, list[str]]:
     valid: dict[str, list[str]] = {}
     for sid in sorted(graph.lemmas):
         valid[sid] = _valid_lemmas(graph.lemmas[sid], rule)
+    return valid
+
+
+def _candidate_list(graph: LemmaGraph, rule: CategoryRule, valid: dict[str, list[str]]) -> list[tuple[int, str, list[str]]]:
+    """Candidates ``(closure lemma count, synset id, closure)`` in the greedy order."""
     candidates: list[tuple[int, str, list[str]]] = []
     for sid in sorted(graph.lemmas):
         if not valid[sid] or not graph.children.get(sid):
@@ -254,6 +275,19 @@ def select_categories(
             continue
         candidates.append((n_lemmas, sid, closure))
     candidates.sort(key=_candidate_order)
+    return candidates
+
+
+def select_categories(
+    graph: LemmaGraph,
+    rule: CategoryRule | None = None,
+    frequency: Callable[[str], float] = phrase_zipf,
+) -> list[dict[str, Any]]:
+    """Apply the deterministic category rule; returns JSON-ready category records."""
+    if rule is None:
+        rule = CategoryRule()
+    valid = _valid_map(graph, rule)
+    candidates = _candidate_list(graph, rule, valid)
     selected: list[dict[str, Any]] = []
     used: set[str] = set()
     for n_lemmas, sid, closure in candidates:
@@ -283,6 +317,115 @@ def select_categories(
 
 def _candidate_order(candidate: tuple[int, str, list[str]]) -> tuple[int, str]:
     return (-candidate[0], candidate[1])
+
+
+@dataclass(frozen=True)
+class FreshRule:
+    """How a fresh (v3) lexicon avoids earlier lexicons (see ``select_fresh_categories``).
+
+    ``member_burn`` False excludes a candidate with any burned surface whole (the v2 treatment
+    of v1). True drops each burned member and applies ``CategoryRule.min_members`` to the rest.
+    ``question_template`` formats the root's head; ``cid_suffix`` namespaces non-hyponym ids.
+    """
+
+    member_burn: bool = False
+    question_template: str = "Name a kind of {head}"
+    cid_suffix: str = ""
+
+
+V3_FRESH = FreshRule(member_burn=True)
+
+
+def category_candidates(graph: LemmaGraph, rule: CategoryRule) -> list[tuple[int, str, list[str]]]:
+    """The candidates of ``rule`` in greedy order: ``(closure lemma count, synset id, closure)``.
+
+    A list computed for a lower ``min_lemmas`` can be passed to ``select_fresh_categories`` for
+    a higher one (it re-applies ``min_lemmas``), so a floor sweep computes closures once.
+    """
+    return _candidate_list(graph, rule, _valid_map(graph, rule))
+
+
+def _surfaces_normalized(members: Sequence[dict[str, Any]]) -> frozenset[str]:
+    out: set[str] = set()
+    for surface in _member_surfaces(members):
+        out.add(_normalize_surface(surface))
+    return frozenset(out)
+
+
+def select_fresh_categories(
+    graph: LemmaGraph,
+    rule: CategoryRule,
+    fresh: FreshRule,
+    burned_surfaces: frozenset[str],
+    burned_questions: frozenset[str],
+    frequency: Callable[[str], float] = phrase_zipf,
+    candidates: list[tuple[int, str, list[str]]] | None = None,
+    report: dict[str, int] | None = None,
+) -> list[dict[str, Any]]:
+    """The category rule with earlier lexicons burned (benchmark v3).
+
+    The candidate set and greedy order are those of ``select_categories``. In addition, a
+    candidate whose question text is in ``burned_questions`` is skipped, and no accepted member
+    surface is in ``burned_surfaces``: a candidate touching them is skipped whole, or, with
+    ``fresh.member_burn``, its burned members are dropped first. Accepted categories stay
+    member-disjoint. ``candidates`` may pass a precomputed ``_candidate_list`` for ``rule``.
+
+    ``report``, if given, receives AGGREGATE counts only: ``skipped_question`` (candidates),
+    and over accepted categories ``natural_members``, ``dropped_members`` and
+    ``pruned_categories``.
+    """
+    burned: set[str] = set()
+    for surface in burned_surfaces:
+        burned.add(_normalize_surface(surface))
+    valid = _valid_map(graph, rule)
+    if candidates is None:
+        candidates = _candidate_list(graph, rule, valid)
+    totals = {"skipped_question": 0, "natural_members": 0, "dropped_members": 0, "pruned_categories": 0}
+    selected: list[dict[str, Any]] = []
+    used: set[str] = set()
+    for n_lemmas, sid, closure in candidates:
+        if len(selected) >= rule.max_categories:
+            break
+        if n_lemmas < rule.min_lemmas:
+            continue
+        head = _most_frequent(valid[sid], frequency)
+        question = fresh.question_template.format(head=head)
+        if question in burned_questions:
+            totals["skipped_question"] += 1
+            continue
+        natural = _members(closure, valid[sid], valid, frequency)
+        members = natural
+        if fresh.member_burn:
+            kept: list[dict[str, Any]] = []
+            for member in natural:
+                if not _surfaces_normalized([member]) & burned:
+                    kept.append(member)
+            members = kept
+        if len(members) < rule.min_members:
+            continue
+        surfaces = _surfaces_normalized(members)
+        if not surfaces or surfaces & used or surfaces & burned:
+            continue
+        totals["natural_members"] += len(natural)
+        totals["dropped_members"] += len(natural) - len(members)
+        if len(members) < len(natural):
+            totals["pruned_categories"] += 1
+        selected.append(
+            {
+                "cid": sid + fresh.cid_suffix,
+                "head": head,
+                "question_text": question,
+                "lexfile": graph.lexfiles.get(sid, ""),
+                "n_lemmas": n_lemmas,
+                "members": members,
+            }
+        )
+        for surface in surfaces:
+            used.add(surface)
+    if report is not None:
+        for key, value in totals.items():
+            report[key] = report.get(key, 0) + value
+    return selected
 
 
 def records_to_jsonl(records: Sequence[dict[str, Any]]) -> str:
@@ -356,10 +499,12 @@ def partition_pools(
     *,
     seed: int = V2_POOL_SEED,
     confirmatory_fraction: float = V2_CONFIRMATORY_FRACTION,
+    label: str = "v2_pools",
 ) -> dict[str, list[str]]:
     """Split categories into ``dev`` and ``confirmatory`` (see the module docstring).
 
     Returns sorted id lists ``dev``, ``confirmatory`` and ``burned`` (burned ids are in dev).
+    ``label`` names the rng stream, ``make_rng(seed, label)``; v3 uses ``"v3_pools"``.
     """
     if not 0.0 <= confirmatory_fraction <= 1.0:
         raise ValueError("confirmatory_fraction must be in [0, 1]")
@@ -373,7 +518,7 @@ def partition_pools(
             burned.append(record["cid"])
         else:
             eligible.append(record)
-    rng = make_rng(seed, "v2_pools")
+    rng = make_rng(seed, label)
     keys = rng.random(len(eligible))
     offset = float(rng.random())
     keyed: list[tuple[str, int, float, str]] = []
@@ -421,10 +566,28 @@ def _load_pools_cached(pools_path: str, lexicon_path: str) -> dict[str, frozense
     return out
 
 
+def pools_lexicon_path(pools_path: str | Path) -> Path:
+    """The lexicon a sealed pools file names (its ``lexicon`` field, a file in ``LEXICON_DIR``).
+
+    Files without the field resolve to the v2 lexicon, as before v3.
+    """
+    body = json.loads(Path(pools_path).read_text(encoding="utf-8"))
+    name = body.get("lexicon")
+    if not name:
+        return V2_LEXICON_PATH
+    return LEXICON_DIR / Path(str(name)).name
+
+
 def load_category_pools(
-    pools_path: str | Path = V2_POOLS_PATH, lexicon_path: str | Path = V2_LEXICON_PATH
+    pools_path: str | Path = V2_POOLS_PATH, lexicon_path: str | Path | None = None
 ) -> dict[str, frozenset[str]]:
-    """The sealed v2 pools, ``{"dev": ids, "confirmatory": ids}``, verified against their hashes."""
+    """Sealed pools, ``{"dev": ids, "confirmatory": ids}``, verified against their hashes.
+
+    ``lexicon_path`` defaults to the lexicon the pools file names (``pools_lexicon_path``), so
+    ``v2_pools.json`` is checked against the v2 lexicon and ``v3_pools.json`` against v3.
+    """
+    if lexicon_path is None:
+        lexicon_path = pools_lexicon_path(pools_path)
     return _load_pools_cached(str(Path(pools_path).resolve()), str(Path(lexicon_path).resolve()))
 
 
@@ -442,7 +605,7 @@ def _pooled_cached(lexicon_path: str, pools_path: str, pool: str) -> Lexicon:
 def load_pooled_lexicon(
     pool: str, lexicon_path: str | Path = V2_LEXICON_PATH, pools_path: str | Path = V2_POOLS_PATH
 ) -> Lexicon:
-    """The v2 lexicon restricted to one sealed pool (``dev`` or ``confirmatory``)."""
+    """A lexicon (default v2) restricted to one sealed pool (``dev`` or ``confirmatory``)."""
     if pool not in POOL_NAMES:
         raise ValueError(f"unknown category pool '{pool}'; expected one of {POOL_NAMES}")
     return _pooled_cached(str(Path(lexicon_path).resolve()), str(Path(pools_path).resolve()), pool)

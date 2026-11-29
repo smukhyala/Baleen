@@ -70,6 +70,7 @@ from baleen.environments.base import HiddenAnswer, HiddenQuestion, SimEnvironmen
 from baleen.environments.lexicon import (
     LEXICON_PATHS,
     POOL_NAMES,
+    POOLS_PATHS,
     Lexicon,
     Member,
     load_natural_lexicon,
@@ -319,9 +320,10 @@ class _NaturalFamily(_BaseFamily):
             raise ValueError(f"unknown category_pool '{category_pool}'; expected one of {CATEGORY_POOLS}")
         if lexicon_path is not None and lexicon != "v1":
             raise ValueError("pass either lexicon_path or lexicon, not both")
-        if category_pool != "all" and (lexicon != "v2" or lexicon_path is not None):
-            raise ValueError("category pools are defined over the committed v2 lexicon only (lexicon='v2')")
+        if category_pool != "all" and (lexicon not in POOLS_PATHS or lexicon_path is not None):
+            raise ValueError("category pools are defined over the committed v2 and v3 lexicons only (lexicon='v2' or 'v3')")
         self._path = Path(lexicon_path) if lexicon_path is not None else LEXICON_PATHS[lexicon]
+        self._pools_path = POOLS_PATHS.get(lexicon)
         self._lexicon_version = lexicon
         self._category_pool = category_pool
         self._salt_question_ids = bool(salt_question_ids)
@@ -329,7 +331,7 @@ class _NaturalFamily(_BaseFamily):
     def _lexicon(self, world_seed: int) -> Lexicon:
         if self._category_pool == "all":
             return load_natural_lexicon(self._path)
-        return load_pooled_lexicon(self._category_pool, lexicon_path=self._path)
+        return load_pooled_lexicon(self._category_pool, lexicon_path=self._path, pools_path=self._pools_path)
 
     def _question_id(self, category_id: str) -> str:
         if self._salt_question_ids:
