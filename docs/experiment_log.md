@@ -136,3 +136,16 @@ run's CSVs, never typed from memory.
 - **Post-session (21:25–22:00).**
   - **A5:** f4 `junction: conditioned` cuts the residual English-likeness confound by about 58%, but not to zero. Its clean rerun is byte-identical (`6fc94e4`).
   - **B5:** leave-one-out bigram references for criterion v2 leave C = 80 unusable, because the pooled-threshold leak persists. A clean rerun is in progress.
+
+## 2026-11-29: v2 registration
+
+- **Sign-off.** The user signed off on all six decisions, each as recommended: f3_mixed alone; 38 × 6 × 16; planning effect 0.15, smallest effect of interest 0.10, K = 20 guard; no universal-string claims; the session-1 deployment rule. They approved pushing to the public `origin`.
+- **Registration commit** `057b084`, pushed at 2026-11-29T18:21:34Z. That time comes from the repository activity API; the events API listed nothing.
+  - The beacon is drand quicknet round **34419844**, published 2026-11-30T18:21:36Z. It was pinned in `1a3cc8a`, before it existed.
+- **Completion rehearsal.** It ran in a throwaway clone with a fake beacon, and nothing was pushed.
+  - `docs/preregistration_v2_configs/complete_registration.py` wrote both configs and the pins. The full suite passed (1,109, plus 1 OEWN skip in the fresh clone), and the diff against `057b084` touched only the completion paths.
+  - Synthetic runs with the registered grid shape were labelled CONFIRMATORY, with a Holm family of 5.
+  - `--missing-family` entered f1 with p = 1.
+  - These were refused: f3 alone, a non-registered f1 config, a run commit that changes `stats.py`, and relaunching after the manifests were burned.
+  - **No sealed category was read, and no environment was built.**
+- **Frozen until the run.** Nothing under `src/`, `configs/` or `scripts/` changes on `main` until the confirmatory run, except the completion commit itself. Exploratory work goes on a separate branch.
