@@ -1,4 +1,4 @@
-"""The pre-registered v2 confirmatory analysis (docs/preregistration_v2_draft.md).
+"""The pre-registered v2 confirmatory analysis (docs/preregistration_v2.md).
 
 It is written and tested BEFORE any confirmatory data exists, so that the registered analysis is
 code. It reads only an episodes frame: truth-table metrics computed by the runner.
@@ -37,7 +37,7 @@ import polars as pl
 from baleen.evaluation.stats import cluster_bootstrap_test, cluster_level_test, holm
 
 # Registration pins (E2 review 4.3; round-2 review N5, N7, N8). These are EMPTY until the completion
-# commit (see the protocol in docs/preregistration_v2_draft.md), which sets:
+# commit (see the protocol in docs/preregistration_v2.md), which sets:
 # - REGISTERED_ROLES: the config hash for each role;
 # - REGISTRATION_COMMIT: the sha of the registration commit.
 # A run is CONFIRMATORY only if all of these hold:

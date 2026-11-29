@@ -71,3 +71,24 @@ def test_template_seeds_remain_placeholders():
     for path in sorted(Path(REPO_ROOT / "docs/preregistration_v2_configs").glob("*.template")):
         raw = yaml.safe_load(path.read_text())
         assert raw["root_seed"] == "SET_AT_REGISTRATION" and raw["test_seed"] == "SET_AT_REGISTRATION"
+
+
+def test_target_beacon_round_is_the_first_quicknet_round_at_least_24h_after_the_push():
+    from baleen.evaluation.registration import (
+        QUICKNET_GENESIS,
+        QUICKNET_PERIOD,
+        beacon_round_time,
+        target_beacon_round,
+    )
+
+    assert (QUICKNET_GENESIS, QUICKNET_PERIOD) == (1692803367, 3)
+    assert beacon_round_time(1) == QUICKNET_GENESIS
+    push = QUICKNET_GENESIS + 1000
+    r = target_beacon_round(push)
+    assert beacon_round_time(r) >= push + 86400
+    assert beacon_round_time(r - 1) < push + 86400
+    # A push exactly on a round boundary maps to the round exactly 24 h later.
+    on_boundary = beacon_round_time(5000) - 86400
+    assert beacon_round_time(target_beacon_round(on_boundary)) == on_boundary + 86400
+    with pytest.raises(ValueError):
+        target_beacon_round(QUICKNET_GENESIS - 86400 - 10)

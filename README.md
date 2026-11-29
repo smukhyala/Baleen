@@ -64,7 +64,7 @@ Post-session work gets a v2 benchmark ready for a confirmatory test. It never to
   python scripts/pilot_v2.py variance
   python scripts/pilot_v2.py design
   ```
-- **DRAFT pre-registration:** `docs/preregistration_v2_draft.md`. It is **not registered**; it needs user sign-off.
+- **Pre-registration (REGISTERED 2026-11-29):** `docs/preregistration_v2.md`. The confirmatory run waits for the completion commit (seeds from a drand beacon at least 24 h after the push).
 - **Config templates:** `docs/preregistration_v2_configs/`. They are unrunnable until fresh seeds are filled in at registration.
 - **Pre-registered analysis,** written and tested before any confirmatory data exists:
   ```bash

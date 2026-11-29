@@ -51,12 +51,34 @@ def check_launch_seeds(name: str, category_pools: str | None, root_seed: int, te
         raise ValueError(f"refusing to launch {name}: it uses a burned seed (data/burned_seeds.txt; review E2 2.1)")
 
 
+# The registered beacon: drand League of Entropy mainnet "quicknet" (https://api.drand.sh/chains;
+# chain info fetched 2026-11-29). Round r is published at QUICKNET_GENESIS + (r - 1) * QUICKNET_PERIOD.
+QUICKNET_CHAIN = "52db9ba70e0cc0f6eaf7803dd07447a1f5477735fd3f661792ba94600c84e971"
+QUICKNET_GENESIS = 1692803367
+QUICKNET_PERIOD = 3
+BEACON_DELAY_SECONDS = 86_400
+
+
+def beacon_round_time(round_number: int) -> int:
+    """Unix time at which quicknet round ``round_number`` is published."""
+    return QUICKNET_GENESIS + (round_number - 1) * QUICKNET_PERIOD
+
+
+def target_beacon_round(push_unix_time: int, delay: int = BEACON_DELAY_SECONDS) -> int:
+    """The first quicknet round whose time is at least ``delay`` seconds after the push."""
+    target = push_unix_time + delay
+    if target < QUICKNET_GENESIS:
+        raise ValueError("push time precedes the quicknet genesis")
+    elapsed = target - QUICKNET_GENESIS
+    periods = -(-elapsed // QUICKNET_PERIOD)  # ceiling division
+    return int(periods) + 1
+
+
 def registration_seeds(text: bytes, burned: frozenset[int], beacon: str) -> tuple[int, int, int]:
     """``(root_seed, test_seed, attempt)`` from the committed text's sha256 AND a public beacon value.
 
     ``beacon`` is public randomness that does not exist when the text is committed (round-2 review
-    N3). For example, the drand mainnet randomness of the first round at least 24 h after the
-    registration commit is pushed. Grinding the text before the commit therefore cannot choose the
+    N3): the ``randomness`` hex of the drand quicknet round ``target_beacon_round(push time)``. Grinding the text before the commit therefore cannot choose the
     seeds.
     """
     if not beacon:

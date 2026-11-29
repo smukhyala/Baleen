@@ -1,4 +1,4 @@
-# TEMPLATE for the v2 CONFIRMATORY f1 secondary run (docs/preregistration_v2_draft.md). NOT RUNNABLE:
+# TEMPLATE for the v2 CONFIRMATORY f1 secondary run (docs/preregistration_v2.md). NOT RUNNABLE:
 # the seeds below fail validation on purpose. Follow the draft's 'Registration and run protocol':
 #   1. registration commit: the final pre-registration text, with its seed fields reading DERIVED;
 #   2. completion commit: derive the seeds with scripts/registration_seeds.py --commit <registration sha>

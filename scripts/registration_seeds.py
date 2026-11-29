@@ -3,9 +3,10 @@
     python scripts/registration_seeds.py --commit <registration sha> --path docs/preregistration_v2.md --beacon <value>
     python scripts/registration_seeds.py ... --suffix f1     # the f1 secondary run
 
-The beacon is public randomness that does not exist at commit time. Use the drand mainnet
-randomness of the first round at least 24 h after the registration commit is pushed; the user
-fetches it manually and records the round in the completion commit. The text is read from the
+The beacon is public randomness that does not exist at commit time: the ``randomness`` field of
+the drand quicknet round given by ``scripts/beacon_round.py`` (the first round at least 24 h after
+the registration commit is pushed). The user fetches it manually and records the round in the
+completion commit. The text is read from the
 committed blob (``git show <sha>:<path>``), never from the working tree. Run this once, then fill
 in the seeds in the confirm_ configs. The derivation is
 ``baleen.evaluation.registration.registration_seeds``.

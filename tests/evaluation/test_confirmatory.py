@@ -1,4 +1,4 @@
-"""The pre-registered v2 analysis (docs/preregistration_v2_draft.md), tested on synthetic episodes."""
+"""The pre-registered v2 analysis (docs/preregistration_v2.md), tested on synthetic episodes."""
 
 from __future__ import annotations
 

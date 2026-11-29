@@ -58,7 +58,7 @@ All of this ran on development or validation data only; the sealed confirmatory 
   - The pre-registered analysis code (`baleen.evaluation.confirmatory`) and unrunnable config templates are committed.
   - The independent review (`docs/review_postsession.md`) found 3 blockers and 7 majors. All were addressed: the seed rule, the run protocol, completeness checks, registration pins, pools verification, the power correction and the sealing disclosure.
   - A round-2 review (`docs/review_postsession_round2.md`, Agent E3) found 4 more majors: unpinned contexts, no output anchors, grindable seeds, and a non-executable step 7. All were fixed and re-verified by **protocol dry run v2**, which passed end to end.
-  - **Ready for user sign-off; no confirmatory run has been made.**
+  - **Registered 2026-11-29 after user sign-off; no confirmatory run has been made yet.**
 - **Redesigned f4:** the planted dose lowers *acceptance*; it is not crowding (`results/pilot_v2/f4_dose_mechanism.csv`).
   - **Cause:** morphemes are sampled from unigram letter frequencies, so planted answers have un-English letter pairs. They score −3.05 vs −2.64 nats per transition (`results/pilot_v2/f4_english_likeness.csv`).
   - **f4 v3** (`74da441`, Agent A4): `morpheme_source: bigram` halves the English-likeness confound. The remainder comes from the splice junctions.
@@ -82,7 +82,7 @@ All of this ran on development or validation data only; the sealed confirmatory 
         - **Next:** position weighting by morpheme fit, a design change to the uniform position rule.
 
 ## Next session, in priority order
-1. **Confirmatory benchmark v2: built (see above); register after user review of the draft.**
+1. **Confirmatory benchmark v2: built and registered (2026-11-29).** Remaining: the completion commit (beacon at least 24 h after the push), the single run, and the analysis.
    - *Done in v2 (above):* the larger category bank, sealed pools and burned-seed handling. The items below are the session-1 plan, kept for the record.
    - **A new test seed.** Declare the session-1 test split burned (done in `docs/hypotheses.md`).
    - **Redesigned f4:**
@@ -96,7 +96,7 @@ All of this ran on development or validation data only; the sealed confirmatory 
      - use a frequency-matched reference;
      - add a minimum-threshold floor;
      - require ≤ 5% false claims on null worlds *before* using it.
-2. **The next confirmatory question: search beyond the prior.** Pre-register frequency-seeded evolution (with and without a surrogate) against frequency-weighted random search, using Exp-1b only to choose the budget. See the report's "Recommended next experiment". **Now drafted with dev-only pilots, analysis code and config templates:** `docs/preregistration_v2_draft.md`. It awaits user sign-off.
+2. **The next confirmatory question: search beyond the prior.** Pre-register frequency-seeded evolution (with and without a surrogate) against frequency-weighted random search, using Exp-1b only to choose the budget. See the report's "Recommended next experiment". **Registered 2026-11-29** (user sign-off on all six decisions, as recommended): `docs/preregistration_v2.md`. Next: the completion commit once the drand beacon round exists, then one run.
 3. **Adaptive deployment, done fairly.** Priors are tuned (`results/tuning/`). The validation-prior test has also run (`d741986`, Agent C3, dev only) and is **inconclusive**:
    - With the prior aligned to the deployed pool order (`empirical_mean: pool_rank`), tuned adaptive policies are +0.06 to +0.09 per question vs `fixed_ranking` at K = 5 on held-out replicates (best Holm p = 0.12).
    - The raw prior's losses at large K were an ordering artifact. Diversity reordering moves near-duplicates, so the raw prior and `fixed_ranking` disagree.
