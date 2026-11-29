@@ -1,0 +1,46 @@
+tests/evaluation/test_registration.py
+  s_a4d3a866a2ccfe::t_445545a9e82e6a 74-76,83-94
+  s_a4d3a866a2ccfe::t_b0381dd8e0f391 77-82
+docs/preregistration_v2_configs/confirm_v2_f3.yaml.template
+  s_a4d3a866a2ccfe::t_364ef5a4049417 1
+README.md
+  s_a4d3a866a2ccfe::t_364ef5a4049417 67
+tests/evaluation/test_confirmatory.py
+  s_a4d3a866a2ccfe::t_364ef5a4049417 1
+src/baleen/evaluation/registration.py
+  s_a4d3a866a2ccfe::t_96448b3414e716 54-76
+  s_a4d3a866a2ccfe::t_8ae5e8420c2ffa 81
+docs/hypotheses.md
+  s_a4d3a866a2ccfe::t_364ef5a4049417 120
+docs/preregistration_v2_configs/confirm_v2_f1.yaml.template
+  s_a4d3a866a2ccfe::t_364ef5a4049417 1
+docs/preregistration_v2.md
+  s_a4d3a866a2ccfe::t_2ac69d9b7e35ac 1-408
+  s_a4d3a866a2ccfe::t_364ef5a4049417 409
+scripts/beacon_round.py
+  s_a4d3a866a2ccfe::t_60fef0cbbe3bda 1-35
+scripts/registration_seeds.py
+  s_a4d3a866a2ccfe::t_8ae5e8420c2ffa 6-9
+src/baleen/evaluation/confirmatory.py
+  s_a4d3a866a2ccfe::t_364ef5a4049417 1,40
+docs/preregistration_v2_draft.md
+  s_a4d3a866a2ccfe::t_364ef5a4049417 1,3-4
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_2f803ae655c363 61,85,99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "057b084f6fa4a2407711c19421577012b516dd4c",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
