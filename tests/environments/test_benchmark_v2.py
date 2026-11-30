@@ -247,9 +247,9 @@ def test_category_pool_filters_universe_and_environments(name, pools):
 
 def test_invalid_natural_options_raise():
     with pytest.raises(ValueError):
-        _family("f1_fuzzy", category_pool="dev")  # pools exist only for v2
+        _family("f1_fuzzy", category_pool="dev")  # pools exist only for v2 and v3
     with pytest.raises(ValueError):
-        _family("f1_fuzzy", lexicon="v3")
+        _family("f1_fuzzy", lexicon="v4")
     with pytest.raises(ValueError):
         _family("f1_fuzzy", lexicon="v2", category_pool="test")
     with pytest.raises(ValueError):

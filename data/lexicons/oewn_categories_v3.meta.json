@@ -1,0 +1,31 @@
+{
+  "frequency_license": "CC-BY-SA-4.0",
+  "multiword_penalty": 1.5,
+  "n_aliases": 7027,
+  "n_categories": 393,
+  "n_members": 11815,
+  "rule": {
+    "burn": "member: every member sharing ANY normalized surface (canonical or alias) with ANY v1 or v2 category (dev or confirmatory) is dropped before min_members; a candidate whose question text equals a v1 or v2 question text is skipped",
+    "feasibility_rule": "R3-10 (scripts/v3_feasibility.py, data/lexicons/v3_feasibility.csv)",
+    "lemma_charset": "[a-z ]",
+    "lemma_length": [
+      3,
+      20
+    ],
+    "max_categories": 100000,
+    "max_lemmas": 400,
+    "min_lemmas": 10,
+    "min_members": 10,
+    "relations": [
+      "hyponym",
+      "instance_hyponym"
+    ],
+    "selection": "closure lemma count desc, synset id; members sharing a surface with v1/v2 dropped, then min_members; question text not in v1/v2; member surfaces disjoint"
+  },
+  "sha256": "2e71b5b2585f6f462d8d6ffa6ead679222992a58142b81a6988f3ab923ba0f9b",
+  "source": "oewn:2024",
+  "source_license": "CC-BY-4.0",
+  "version": "v3",
+  "wn_version": "1.1.1",
+  "wordfreq_version": "3.1.1"
+}

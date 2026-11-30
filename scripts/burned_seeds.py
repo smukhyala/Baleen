@@ -23,6 +23,7 @@ SCRIPT_SEEDS = {
     31415926: "session-1 test seed (burned for confirmatory use)",
     555: "scripts/pilot.py PILOT_TEST_SEED",
     271828: "v2 pools builder (scripts/build_lexicon.py)",
+    314159: "v3 pools builder (scripts/build_lexicon.py V3_POOL_SEED)",
     424242: "scripts/pilot_v2.py pseudo-pool carving",
     424243: "scripts/f4_dose_diagnostic.py",
     27182818: "scripts/tune_bandit_priors.py EVAL_SEED",

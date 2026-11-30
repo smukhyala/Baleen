@@ -1,0 +1,48 @@
+{
+  "confirmatory_fraction": 0.6,
+  "confirmatory_near_v1": {
+    "n_categories_with_edit1_neighbor": 169,
+    "n_surfaces_within_edit1": 678
+  },
+  "confirmatory_near_v1_v2dev": {
+    "n_categories_with_edit1_neighbor": 180,
+    "n_surfaces_within_edit1": 845
+  },
+  "confirmatory_sha256": "ada0a4b3b06aa14e5131bb212dadd02b7d364e82cb9b31e10c54ba438f20ebb1",
+  "dev_sha256": "bed912ba4bd65389d2a578ef12b958e4a873912c08b8f1e420cca12761d0e78d",
+  "exclusion_check": {
+    "candidates_skipped_for_question_text": 587,
+    "disclosure": "The committed v1 and v2 lexicon files, including the sealed v2 confirmatory pool, were read to form three sets: member surfaces, question texts and category ids. They were used only for set-membership exclusion, plus the aggregate counts below. No v2-confirmatory string, id or per-category quantity is written to any v3 file. No environment was built and no reward, acceptance or matcher statistic was computed on any v2 or v3 category.",
+    "members_dropped_as_burned": 3107,
+    "n_burned_ids": 439,
+    "n_burned_question_texts": 431,
+    "n_burned_surfaces": 26781,
+    "natural_members_of_v3_categories": 14922,
+    "v3_categories_sharing_a_surface_with_v1_v2": 0,
+    "v3_categories_with_dropped_members": 349,
+    "v3_ids_in_v1_v2": 0,
+    "v3_question_texts_in_v1_v2": 0
+  },
+  "hash_rule": "sha256 of the sorted ids, each followed by a newline",
+  "lexicon": "oewn_categories_v3.jsonl",
+  "lexicon_sha256": "2e71b5b2585f6f462d8d6ffa6ead679222992a58142b81a6988f3ab923ba0f9b",
+  "n_burned": 0,
+  "n_categories": 393,
+  "n_confirmatory": 236,
+  "n_dev": 157,
+  "n_members_confirmatory": 7153,
+  "n_members_dev": 4662,
+  "pools_file_sha256": "80e58667d594aa952b3de166c677ca398c12fff16c5823dc1561dd7f02d56d66",
+  "rule": {
+    "burned": "none within v3: every v3 category is disjoint from every v1 and v2 category by construction (oewn_categories_v3.meta.json rule.burn), so all are eligible",
+    "rng": "baleen.core.seeding.make_rng(seed, 'v3_pools'): keys = rng.random(n_eligible), then u = rng.random()",
+    "split": "eligible categories ordered by (lexfile, member count, seeded uniform key); seeded systematic sampling: position i is confirmatory iff floor((i+1)f + u) > floor(i f + u)"
+  },
+  "seed": 314159,
+  "v1_lexicon": "oewn_categories.jsonl",
+  "v1_lexicon_sha256": "b334705d112445b74ebf1ff74be5979070417fa93e3708d115e6fe7a28d08320",
+  "v1_meta_sha256": "b334705d112445b74ebf1ff74be5979070417fa93e3708d115e6fe7a28d08320",
+  "v2_lexicon": "oewn_categories_v2.jsonl",
+  "v2_lexicon_sha256": "d73122c31a52c841503d73532fc7031a17a4a2b4a6046e8b9e2fe1134551bc59",
+  "v2_pools_file_sha256": "d12927578398b0f3e5ec0a677d9a5a3c0424e5ad06041c0662c349c5cf67430e"
+}

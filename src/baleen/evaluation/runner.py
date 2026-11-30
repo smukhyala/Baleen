@@ -69,7 +69,12 @@ from baleen.data.store import (
     truth_frame,
 )
 from baleen.data.validation import validate
-from baleen.environments.lexicon import V2_POOLS_PATH, file_sha256, load_category_pools
+from baleen.environments.lexicon import (
+    V2_POOLS_PATH,
+    V3_POOLS_PATH,
+    file_sha256,
+    load_category_pools,
+)
 from baleen.evaluation import oracle
 from baleen.evaluation.config import ExperimentConfig, LabeledSpec
 from baleen.evaluation.metrics import (
@@ -79,7 +84,7 @@ from baleen.evaluation.metrics import (
     episode_metrics,
     regret_vs,
 )
-from baleen.evaluation.registration import check_launch_seeds
+from baleen.evaluation.registration import check_launch_seeds, sealed_confirmatory_ids
 from baleen.evaluation.selection import answer_aware_order, diversify_pool
 from baleen.evaluation.stats import cluster_bootstrap_mean
 
@@ -176,11 +181,22 @@ def load_verified_pools(path: str | Path) -> dict[str, Any]:
       through ``load_category_pools``. That checks the id hashes, the lexicon hash, sortedness and
       that every id is in the lexicon.
     - Any pools file must also have disjoint ``dev`` and ``confirmatory`` lists.
+    - A sealed pools file (v2 or v3), or any file listing a sealed confirmatory id (a copy), must
+      carry its hash fields, so a stripped copy cannot skip verification (round-2 review N8).
     """
     body = json.loads(Path(str(path)).read_text())
     sealed_keys = "dev_sha256" in body and "confirmatory_sha256" in body and "lexicon_sha256" in body
-    if Path(str(path)).resolve() == V2_POOLS_PATH.resolve() and not sealed_keys:
-        raise ValueError(f"{path} is the sealed pools path but lacks its hash fields (round-2 review N8)")
+    if not sealed_keys:
+        resolved = Path(str(path)).resolve()
+        is_sealed = False
+        for sealed_path in (V2_POOLS_PATH, V3_POOLS_PATH):
+            if resolved == sealed_path.resolve():
+                is_sealed = True
+        listed = set(body.get("dev", [])) | set(body.get("confirmatory", []))
+        if listed & sealed_confirmatory_ids():
+            is_sealed = True
+        if is_sealed:
+            raise ValueError(f"{path} is or copies a sealed pools file but lacks its hash fields (round-2 review N8)")
     if sealed_keys:
         load_category_pools(path)
     if set(body["dev"]) & set(body["confirmatory"]):
