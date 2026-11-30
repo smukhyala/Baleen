@@ -1,0 +1,44 @@
+tests/analysis/test_universal_v5_corpus.py
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-347
+scripts/universal_v5_reference.py
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-1023
+results/universal_v5_reference/corpus_pools.csv
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-15361
+scripts/burned_seeds.py
+  s_a4d3a866a2ccfe::t_01d58768edf799 42-58
+results/universal_v5_reference/criterion.csv
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-61
+results/universal_v5_reference/oracle_runs.csv
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-6145
+results/universal_v5_reference/found_summary.csv
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-33
+results/universal_v5_reference/manifest.json
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-95
+src/baleen/analysis/structure.py
+  s_a4d3a866a2ccfe::t_01d58768edf799 661,673-678,720,746-750,792-797,808,872,891,1171-1325
+results/universal_v5_reference/found_runs.csv
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-3073
+data/burned_seeds.txt
+  s_a4d3a866a2ccfe::t_95d678c320f211 35-36,40-41
+  s_a4d3a866a2ccfe::t_01d58768edf799 45-54,57-58,65-69
+results/universal_v5_reference/oracle_summary.csv
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-65
+results/universal_v5_reference/run.log
+  s_a4d3a866a2ccfe::t_01d58768edf799 1-741
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "69f049c4f07e03a1b61cb0298e4af671202d5135",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
