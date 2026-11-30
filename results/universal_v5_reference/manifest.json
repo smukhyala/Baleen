@@ -1,0 +1,99 @@
+{
+  "script": "scripts/universal_v5_reference.py",
+  "git_sha": "c1f9f04ede5fe12409cc1778750269d86ae644d0",
+  "dirty": true,
+  "dirty_paths": [
+    "M scripts/burned_seeds.py",
+    "M src/baleen/analysis/structure.py",
+    "?? scripts/universal_v5_reference.py"
+  ],
+  "script_sha256": "ce84326f75bb453c1e02548ff673b2235e11d5cff0f717cf410f3c57f107b5f4",
+  "structure_py_sha256": "731e1d7b851d35cf5c7392b5e2a5e7fa4ce63b63387967d21ba8e2338884c8f6",
+  "packages": {
+    "baleen": "0.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "polars": "2.2.0",
+    "pydantic": "2.14.4",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "rapidfuzz": "3.14.6",
+    "jellyfish": "1.3.0",
+    "wordfreq": "3.1.1",
+    "wn": "1.1.1"
+  },
+  "test_environments_built": 0,
+  "sealed_confirmatory_categories_used": false,
+  "natural_category_pool": "dev (the v2 lexicon restricted to the DEV ids; scoring = the DEV pseudo-pool's confirmatory key)",
+  "seeds": {
+    "F4_ROOT": 779101,
+    "F4_TEST": 779102,
+    "NAT_ROOT": 779201,
+    "NAT_TEST": 779202,
+    "SEED": 779301
+  },
+  "natural_pools": "results/pilot_v2/pools/size_matched_r0.json",
+  "f4": {
+    "n_categories": 114,
+    "split_train_val_scoring": [
+      28,
+      6,
+      80
+    ],
+    "groups": {
+      "f4r": {
+        "dose_mode": "replace",
+        "match_lengths": true,
+        "n_categories": 114
+      },
+      "f4v1": {
+        "n_categories": 114
+      }
+    }
+  },
+  "C_values": [
+    40,
+    80
+  ],
+  "m_values": [
+    5,
+    20
+  ],
+  "R": 96,
+  "corpus": {
+    "methods": [
+      "random_freq",
+      "E_fs"
+    ],
+    "D": 2000,
+    "discovery_seed": 0,
+    "top": 20,
+    "diversity_radius": 1,
+    "n_corpus_partitions": 20,
+    "rule": "partitions (r + 1 .. r + n_corpus) mod R of the same setting; duplicates kept; r never in its own corpus"
+  },
+  "references": {
+    "unigram": "frequency_matched_reference fitted on the tested strings (v2 default; comparator)",
+    "corpus_bigram": "PRIMARY: corpus_ngram_reference order 2 (bigram_transitions on the corpus; pseudocount 0.5, prior_strength 1.0)",
+    "corpus_unigram": "secondary: corpus_ngram_reference order 1 (corpus letter distribution)",
+    "corpus_trigram": "secondary: corpus_ngram_reference order 3 (trigram backing off to the corpus bigram)"
+  },
+  "found_references": [
+    "unigram",
+    "corpus_bigram"
+  ],
+  "run_size_note": "R cut 120 -> 100 and found references cut to unigram + corpus_bigram on compute alone (timing-only smoke); then R 100 -> 96 because the natural pooled split supports at most 96 partitions (first launch stopped in phase 1). No outcome was seen before either change.",
+  "n_instances_per_category": 5,
+  "per_string": 20,
+  "oracle": "positive tested strings are hidden planted morphemes (evaluator-side power reference only)",
+  "criterion": {
+    "reference": "corpus_bigram",
+    "nulls": "every null setting ['f4r_p0', 'f4v1_p0', 'nat_f1_strict'], C [40, 80], m [5, 20]: false-claim rate <= 0.05",
+    "detection": "f4r_p04 oracle detection at C = 80 >= 0.8 for m = 5 and m = 20"
+  },
+  "tuning": "none: every constant was fixed before the first run",
+  "workers": 4,
+  "phase1_seconds": 872.5,
+  "runtime_seconds": 15221.3
+}
