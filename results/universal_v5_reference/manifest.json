@@ -1,12 +1,8 @@
 {
   "script": "scripts/universal_v5_reference.py",
-  "git_sha": "c1f9f04ede5fe12409cc1778750269d86ae644d0",
-  "dirty": true,
-  "dirty_paths": [
-    "M scripts/burned_seeds.py",
-    "M src/baleen/analysis/structure.py",
-    "?? scripts/universal_v5_reference.py"
-  ],
+  "git_sha": "7aa0705db2fa5af558a1b80846980c04a46a4112",
+  "dirty": false,
+  "dirty_paths": [],
   "script_sha256": "ce84326f75bb453c1e02548ff673b2235e11d5cff0f717cf410f3c57f107b5f4",
   "structure_py_sha256": "731e1d7b851d35cf5c7392b5e2a5e7fa4ce63b63387967d21ba8e2338884c8f6",
   "packages": {
@@ -94,6 +90,6 @@
   },
   "tuning": "none: every constant was fixed before the first run",
   "workers": 4,
-  "phase1_seconds": 872.5,
-  "runtime_seconds": 15221.3
+  "phase1_seconds": 145.8,
+  "runtime_seconds": 1724.5
 }
