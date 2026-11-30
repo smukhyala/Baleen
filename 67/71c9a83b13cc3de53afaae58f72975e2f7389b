@@ -1,0 +1,21 @@
+results/h4_powered/size_matched_r1/manifest.json
+  s_a4d3a866a2ccfe::t_1992a558323f47 6-8,51-52,231
+results/h4_powered/size_matched_r2/manifest.json
+  s_a4d3a866a2ccfe::t_c3dd26237d699f 6-8,51-52,231
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6771c9a83b13cc3de53afaae58f72975e2f7389b",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "unknown"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
