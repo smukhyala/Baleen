@@ -56,6 +56,8 @@ SCRIPT_SEEDS = {
     779911: "scripts/universal_v5_reference.py smoke NAT_ROOT",
     779912: "scripts/universal_v5_reference.py smoke NAT_TEST",
     779921: "scripts/universal_v5_reference.py smoke SEED",
+    2026112941: "scripts/v2_exploratory.py X4_SEED (used on the confirmatory runs, 2026-11-30)",
+    2026112946: "scripts/v2_exploratory.py X6_SEED (used on the confirmatory runs, 2026-11-30)",
 }
 
 

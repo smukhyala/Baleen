@@ -74,6 +74,8 @@
 20261127  # configs/exp01_f1_fuzzy.yaml (+55 more)
 27182818  # scripts/tune_bandit_priors.py EVAL_SEED
 31415926  # configs/exp01_f1_fuzzy.yaml (+54 more)
+2026112941  # scripts/v2_exploratory.py X4_SEED (used on the confirmatory runs, 2026-11-30)
+2026112946  # scripts/v2_exploratory.py X6_SEED (used on the confirmatory runs, 2026-11-30)
 872097536786500358  # results/confirm_v2_f3
 2017445346012512033  # results/dryrun_v2/confirm_dryrun_f3
 2059678993300888930  # results/dryrun_v2/confirm_dryrun2_f3

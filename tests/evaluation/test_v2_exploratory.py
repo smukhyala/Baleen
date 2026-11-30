@@ -556,12 +556,14 @@ def test_a_file_that_disagrees_with_its_manifest_anchor_is_refused(mod, runs, tm
         mod.main(["--f3", str(f3), "--out", str(tmp_path / "o"), "--only", "X1"])
 
 
-def test_seed_constants_are_not_burned(mod):
-    burned = set()
+def test_seed_constants_are_burned_after_use(mod):
+    # Before X1-X6 ran (2026-11-29) this asserted the two seeds were fresh. They were used once on
+    # the confirmatory runs on 2026-11-30, so they must now be in the burned list.
+    burned: dict[int, str] = {}
     for line in (REPO_ROOT / "data" / "burned_seeds.txt").read_text().splitlines():
         token = line.split("#")[0].strip()
         if token:
-            burned.add(int(token))
-    unlisted = {3316624, 3316625, 3605551, 3605552, 4123105, 880441, 880442}  # prereg clarification 2026-11-29
+            burned[int(token)] = line
     for seed in (mod.X4_SEED, mod.X6_SEED):
-        assert seed not in burned and seed not in unlisted
+        assert seed in burned
+        assert "scripts/v2_exploratory.py" in burned[seed]
