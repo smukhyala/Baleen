@@ -286,3 +286,17 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
       - Before launch, each worktree was checked to import `baleen` from its own `src/` (`PYTHONPATH=<worktree>/src`). Launch logs show one start per config.
       - The worktrees were removed after the outputs had been copied and hash-verified, so this rests on the session record and on determinism.
     - **n8.** The v3 builder read v2 sealed strings as an exclusion set after registration. *Disclosed* in `docs/preregistration_v2.md` (post-run note). It touched no v2 code or config.
+
+## 2026-11-30: frozen real-game test v1 (lists frozen; no real data yet)
+
+- **Protocol** `docs/realgame_frozen_v1.md`. The config, pools file, selection rule and code were committed and pushed before the list-building run (`0b42c1d`).
+- **Simulator run** `results/realgame_frozen_v1`:
+  - clean at `0b42c1d`, 32 units, 0 validation errors;
+  - v2 dev categories only.
+- **Frozen lists.** Each arm's list is the best seed by mean validation reward of its deployed top 5:
+  - **A (E_fs, seed 7):** `aerota, aeritsa, aeritl, aerian, aearina`. All five come from one lineage (`aer…`), so they may hit the same answers.
+  - **B (random_freq, seed 13):** `afise, nahi, icone, nerota, ikon`.
+- **Freeze.** The manifest is `data/real/realgame_v1/predictions/predictions_20261130T214340Z_08a9dffdaebd3d20.json` and the play sheet is `data/real/realgame_v1/dive_TEMPLATE.csv`. Both were committed and pushed before any real question was played.
+- **Next:**
+  1. The user plays dives by hand and logs them to `data/real/realgame_v1/log/<date>.csv`.
+  2. `scripts/realgame_frozen.py analyze` gives an anytime-valid result: reject "no difference" at e ≥ 20.

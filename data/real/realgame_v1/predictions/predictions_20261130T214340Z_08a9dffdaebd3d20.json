@@ -1,0 +1,161 @@
+{
+  "candidates": [
+    {
+      "cid": "95f9c614aed03f68",
+      "origin": "realgame_v1:A:E_fs:seed7",
+      "parent_ids": [],
+      "rank": 0,
+      "score": 3.125,
+      "string": "aerota"
+    },
+    {
+      "cid": "d6606c84507046db",
+      "origin": "realgame_v1:A:E_fs:seed7",
+      "parent_ids": [],
+      "rank": 1,
+      "score": 3.0,
+      "string": "aeritsa"
+    },
+    {
+      "cid": "92308a955c55fa35",
+      "origin": "realgame_v1:A:E_fs:seed7",
+      "parent_ids": [],
+      "rank": 2,
+      "score": 3.0,
+      "string": "aeritl"
+    },
+    {
+      "cid": "6a1b4a0ec24893db",
+      "origin": "realgame_v1:A:E_fs:seed7",
+      "parent_ids": [],
+      "rank": 3,
+      "score": 2.75,
+      "string": "aerian"
+    },
+    {
+      "cid": "8cd03ded56d31515",
+      "origin": "realgame_v1:A:E_fs:seed7",
+      "parent_ids": [],
+      "rank": 4,
+      "score": 2.625,
+      "string": "aearina"
+    },
+    {
+      "cid": "d6c43296a1e660a9",
+      "origin": "realgame_v1:B:random_freq:seed13",
+      "parent_ids": [],
+      "rank": 5,
+      "score": 2.875,
+      "string": "afise"
+    },
+    {
+      "cid": "9400f46b13e58c22",
+      "origin": "realgame_v1:B:random_freq:seed13",
+      "parent_ids": [],
+      "rank": 6,
+      "score": 2.75,
+      "string": "nahi"
+    },
+    {
+      "cid": "422bee0ae35023c4",
+      "origin": "realgame_v1:B:random_freq:seed13",
+      "parent_ids": [],
+      "rank": 7,
+      "score": 2.625,
+      "string": "icone"
+    },
+    {
+      "cid": "1b565ff6d2d7e958",
+      "origin": "realgame_v1:B:random_freq:seed13",
+      "parent_ids": [],
+      "rank": 8,
+      "score": 2.375,
+      "string": "nerota"
+    },
+    {
+      "cid": "7dc08c9833476ff6",
+      "origin": "realgame_v1:B:random_freq:seed13",
+      "parent_ids": [],
+      "rank": 9,
+      "score": 2.25,
+      "string": "ikon"
+    }
+  ],
+  "checkpoint_hash": "a506966ccd2b789220268da700df5ec25b6d4b8279705f0dfd1bb387334dbffd",
+  "created_at": "2026-11-30T21:43:40.093491+00:00",
+  "metadata": {
+    "D": 8000,
+    "K": 5,
+    "config_hash": "a506966ccd2b789220268da700df5ec25b6d4b8279705f0dfd1bb387334dbffd",
+    "discovery_sha256": "37491a8d5f7fb216158d670eff7eb926d0a69b0e374a25a2eb51813af9b88251",
+    "lists": {
+      "A": [
+        "aerota",
+        "aeritsa",
+        "aeritl",
+        "aerian",
+        "aearina"
+      ],
+      "B": [
+        "afise",
+        "nahi",
+        "icone",
+        "nerota",
+        "ikon"
+      ]
+    },
+    "protocol": "docs/realgame_frozen_v1.md",
+    "run": "results/realgame_frozen_v1",
+    "run_git_sha": "0b42c1ddb767e796aae8c02a205b9280775b3f2a",
+    "selection": {
+      "A": {
+        "discovery_seed": 7,
+        "method": "E_fs",
+        "val_score": 2.9,
+        "val_score_by_seed": {
+          "0": 1.225,
+          "1": 1.5,
+          "2": 2.15,
+          "3": 2.275,
+          "4": 1.35,
+          "5": 2.15,
+          "6": 2.05,
+          "7": 2.9,
+          "8": 2.775,
+          "9": 2.075,
+          "10": 1.175,
+          "11": 1.475,
+          "12": 1.125,
+          "13": 1.675,
+          "14": 2.2,
+          "15": 1.775
+        }
+      },
+      "B": {
+        "discovery_seed": 13,
+        "method": "random_freq",
+        "val_score": 2.575,
+        "val_score_by_seed": {
+          "0": 1.675,
+          "1": 2.375,
+          "2": 1.375,
+          "3": 1.275,
+          "4": 1.5,
+          "5": 1.3,
+          "6": 1.45,
+          "7": 1.775,
+          "8": 2.1,
+          "9": 1.675,
+          "10": 1.8,
+          "11": 1.175,
+          "12": 1.95,
+          "13": 2.575,
+          "14": 1.075,
+          "15": 1.025
+        }
+      }
+    }
+  },
+  "schema": "baleen.prediction_manifest/v1",
+  "sha256": "08a9dffdaebd3d20020044ce44cc5bacfad5d4e2153398cadbaabc85a2ff6e2c"
+}
