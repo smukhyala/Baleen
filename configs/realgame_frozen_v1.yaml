@@ -1,0 +1,27 @@
+# Frozen real-game test v1 (docs/realgame_frozen_v1.md). Simulator discovery on v2 DEV categories only,
+# with the confirmed v2 procedure for the two arms that the frozen lists come from (E_fs: method; random_freq:
+# control). The simulated test slice is 6 dev categories and is irrelevant: the real questions are the test.
+# Committed and pushed BEFORE the run, so the lists cannot be chosen by rerunning with other seeds.
+name: realgame_frozen_v1
+root_seed: 2026113021
+test_seed: 2026113022
+family:
+  name: f3_mixed
+  params: {lexicon: v2, category_pool: all, salt_question_ids: true}
+partitions: 1
+n_envs: {train: 10, val: 5, test: 10}
+split_mode: pooled
+category_pools: data/real/realgame_v1/pools.json
+test_categories_per_partition: 6
+near_duplicate_against: [train, val]
+discovery:
+  methods:
+    - {name: random_search, params: {generator: {name: freq_weighted, params: {}}}, label: random_freq}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, init_generator: {name: freq_weighted, params: {}}, surrogate: {name: logreg, params: {}}}, label: E_fs}
+  budgets: [8000]
+  seeds: 16
+reward_model: null
+regime: static
+K: [5]
+pool_diversity_radius: 1
+n_workers: 6

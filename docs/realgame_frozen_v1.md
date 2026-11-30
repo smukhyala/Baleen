@@ -1,0 +1,81 @@
+# Frozen real-game test v1 (protocol)
+
+Status: **written 2026-11-30, before the simulator run that builds the lists, and before any real question is seen.** Spec §11, frozen-model track.
+
+This test is an exploratory external-validity check, not a confirmatory study. Nothing here contacts the game. The user types every string by hand (spec §2.10), and no historical answer list is used (spec §2.2).
+
+## Question
+
+Does a short list of strings found by the method on the simulator score more in the real game than an equally sized list from the frequency-weighted random control?
+
+The real autocorrect rule is unknown. Only typing strings into the game reveals it, so the comparison rests on manual observations.
+
+## The two lists (fixed before they exist)
+
+**Simulator run.** The run is `configs/realgame_frozen_v1.yaml`, with these settings:
+- the confirmed v2 procedure for the two primary arms: f3_mixed, D = 8000, K = 5, deployment diversity radius 1, 16 discovery seeds;
+- training and validation on **v2 dev categories only** (`data/real/realgame_v1/pools.json`, built by `scripts/realgame_frozen.py pools`);
+- six dev categories carved out as the simulated test slice, which plays no role in the lists.
+
+**Before the run.** The config, pools file, selection rule and this protocol are committed and pushed before the run. The run is deterministic, so anyone can check that the lists come from it.
+
+**Selection rule** (validation data only, the same for both arms):
+- For each arm, take each discovery seed's deployed top 5 (ranks 0–4 in `discovery.csv`).
+- Score each seed by the mean raw validation reward of those 5 strings, counting a missing value as 0.
+- Use the seed with the highest score. Ties go to the lowest seed.
+
+**The lists:**
+- **List A** is the E_fs (method) list.
+- **List B** is the random_freq (control) list.
+
+If the two lists share a string, the freeze step stops. This protocol has no rule for that case.
+
+**Freeze.** `scripts/realgame_frozen.py freeze` writes three things:
+- an immutable, sha256-named prediction manifest in `data/real/realgame_v1/predictions/`;
+- the play sheet `data/real/realgame_v1/dive_TEMPLATE.csv`;
+- the selected seeds, with every seed's score.
+
+The freeze is committed and pushed **before the user plays any question**.
+
+## Playing (the user, by hand)
+
+1. For every question in a dive, type all 10 strings **before any guesses of your own**, in the order of `dive_TEMPLATE.csv`.
+   - The lists are interleaved, A first on odd questions and B first on even ones.
+   - Don't skip strings. If you skip a question, skip it entirely: log no rows for it.
+2. For each string, copy what the game shows: the answer in `answer_shown` and its points in `points_shown`. Leave both blank when the game rejects the string.
+3. Save each dive as `data/real/realgame_v1/log/<dive date>.csv`, for example `2026-12-01.csv`. Past dives are allowed **if they are played by hand in the game itself**, because the lists never used any question.
+4. **Never automate any part of the game, and never look strings up in answer lists to fill the log.**
+
+## Scoring
+
+Krillion allows unlimited guesses, and a repeat answer still shows its points (both confirmed by the user on 2026-11-30). So both lists go on every question, and each list is scored on its own.
+
+- **Per question and list:** the score is the sum of points over the **distinct** answers that list's strings hit.
+  - An answer's points are those the game showed.
+  - Answer names are compared case- and whitespace-insensitively.
+  - If both lists hit the same answer, it counts for both.
+- **Per dive:** D_t = Σ over the dive's questions of (A − B). The dive is the unit of analysis, because questions within one dive may be dependent (spec §11).
+
+## Analysis (anytime-valid; no fixed end)
+
+The user can check at any time (`scripts/realgame_frozen.py analyze`), and checking does not inflate false positives.
+
+- **H0:** given earlier dives, each dive's A − B total is symmetric about 0. Informally, neither list is better.
+- **Betting terms:** x_t = sign(D_t) · |D_t| / (|D_t| + s_t), where s_t is the median |D| of earlier dives (1 for the first dive, or when that median is 0). Under H0, E[x_t | past] = 0.
+- **E-value:** the average over λ ∈ {±0.15, ±0.3, ±0.5, ±0.8} of Π(1 + λ x_t). This is a nonnegative test martingale under H0.
+- **Decision:**
+  - Reject "no difference" the first time the e-value reaches **20** (α = 0.05, by Ville's inequality). The direction is the sign of the mean A − B.
+  - Until then, the result is "not yet".
+  - Stopping without reaching 20 is **not** evidence that the lists are equal.
+- **Also reported** (descriptive): mean score per question for each list, and accepted strings per question for each list.
+
+## What to expect
+
+- **A small effect will likely go undetected.** If the real effect is about as small as the simulator's (+0.13 points per question at K = 5), this test will very likely never reach 20 in any realistic number of dives.
+- **A large effect will show quickly.** If the method's strings behave like `bonos` (hitting obscure, high-value answers across categories), it should show within a few weeks of dives.
+- **One list per arm.** The test measures one frozen list per arm, a single draw of each procedure, not the procedures' averages.
+- **No claim about the simulator.** Whatever happens, this says nothing about the simulator results, and the simulator results say nothing about this.
+
+## Deviations
+
+Any deviation, such as a mis-typed string, a changed game rule, or a skipped dive, is added below as a dated note, before the next analysis is read.
