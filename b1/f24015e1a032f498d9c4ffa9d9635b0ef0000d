@@ -1,0 +1,51 @@
+results/v2_exploratory_dryrun/x1_calibration.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-12
+results/v2_exploratory_dryrun/x4_env_specs.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-161
+results/v2_exploratory_dryrun/x6_join_check.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-15
+results/v2_exploratory_dryrun/x6_categories.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-97
+results/v2_exploratory_dryrun/x5_lengths.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-13
+results/v2_exploratory_dryrun/x3_kd_profile.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-21
+results/v2_exploratory_dryrun/x2_answer_aware_summary.csv
+  s_a4d3a866a2ccfe::t_7a242034f85953 1-51
+results/v2_exploratory_dryrun/x2_answer_aware.csv
+  s_a4d3a866a2ccfe::t_7a242034f85953 1-3
+results/v2_exploratory_dryrun/x6_paired.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-2
+results/v2_exploratory_dryrun/x5_cv_patterns.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-701
+results/v2_exploratory_dryrun/x1_partition_means.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-17
+results/v2_exploratory_dryrun/x2_answer_aware_units.csv
+  s_a4d3a866a2ccfe::t_7a242034f85953 1-641
+results/v2_exploratory_dryrun/README.md
+  s_a4d3a866a2ccfe::t_2e7ebc94030961 8
+  s_a4d3a866a2ccfe::t_7a242034f85953 7,15-17,37
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-6,9-14,18-36,38-41
+results/v2_exploratory_dryrun/x4_heterogeneity.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-11
+results/v2_exploratory_dryrun/x5_affix_enrichment.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-1659
+results/v2_exploratory_dryrun/x5_summary.csv
+  s_a4d3a866a2ccfe::t_784e9904a65ae6 1-3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b1f24015e1a032f498d9c4ffa9d9635b0ef0000d",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
