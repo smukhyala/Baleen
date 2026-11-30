@@ -1,0 +1,35 @@
+data/real/realgame_v1/dive_TEMPLATE.csv
+  s_a4d3a866a2ccfe::t_2659f207349a69 1-71
+data/real/realgame_v1/predictions/predictions_20261130T214340Z_08a9dffdaebd3d20.json
+  s_a4d3a866a2ccfe::t_2659f207349a69 1-161
+results/realgame_frozen_v1/manifest.json
+  s_a4d3a866a2ccfe::t_8be762c1632f14 1-99
+results/realgame_frozen_v1/splits.json
+  s_a4d3a866a2ccfe::t_8be762c1632f14 1-885
+results/realgame_frozen_v1/observations_summary.csv
+  s_a4d3a866a2ccfe::t_8be762c1632f14 1-4
+results/realgame_frozen_v1/summary.csv
+  s_a4d3a866a2ccfe::t_8be762c1632f14 1-3
+results/realgame_frozen_v1/environments.csv
+  s_a4d3a866a2ccfe::t_8be762c1632f14 1-26
+results/realgame_frozen_v1/config.yaml
+  s_a4d3a866a2ccfe::t_8be762c1632f14 1-68
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_8413c80d23e39b 289-302
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "91387626458df8d40c65209e7e4952574757bc18",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
