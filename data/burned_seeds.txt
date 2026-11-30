@@ -46,11 +46,15 @@
 20261127  # configs/exp01_f1_fuzzy.yaml (+55 more)
 27182818  # scripts/tune_bandit_priors.py EVAL_SEED
 31415926  # configs/exp01_f1_fuzzy.yaml (+54 more)
+872097536786500358  # results/confirm_v2_f3
 2017445346012512033  # results/dryrun_v2/confirm_dryrun_f3
 2059678993300888930  # results/dryrun_v2/confirm_dryrun2_f3
+2121913605955450523  # results/confirm_v2_f1
 3616228757891344995  # results/dryrun_v2/confirm_dryrun_f1
 3686672030032123037  # results/dryrun_v2/confirm_dryrun2_f3
+5331804096266120241  # results/confirm_v2_f1
 5468546064979580720  # results/dryrun_v2/confirm_dryrun_f3
 6178007194290589061  # results/dryrun_v2/confirm_dryrun2_f1
 6390460444206299261  # results/dryrun_v2/confirm_dryrun_f1
 6625026346612625855  # results/dryrun_v2/confirm_dryrun2_f1
+9196414729618331739  # results/confirm_v2_f3
