@@ -126,7 +126,8 @@ All of this ran on development or validation data only; the sealed confirmatory 
 - **Universal criterion: no usable reference at C = 80 yet.**
   - The independent-corpus bigram is too strict, with detection 0.64–0.67. The unigram reference is too lax (nulls up to 0.115).
   - Keep C ≤ 40, or try a corpus of *unoptimised* accepted strings (`explore/universal-v5`).
-- **Benchmark v3 sealed pool built:** 236 confirmatory and 157 dev categories (`explore/v3-benchmark`). Before any v3 study, extend the two sealed-pool guards to the v3 path.
+- **Benchmark v3 sealed pool built:** 236 confirmatory and 157 dev categories (`explore/v3-benchmark`). The sealed-pool guards now cover v3 (`83fdce7`).
+- **X1–X6 exploratory analysis code is ready:** `explore/v2-exploratory` (`640f08b`), fixed before any confirmatory data. Run it once, after `decision.md`.
 
 ## Engineering debt (from the review; deferred deliberately)
 - **Salt `question_id`.** It currently equals the WordNet synset id. Agent code cannot use it, because WordNet imports are banned, but salting removes the channel. This changes RNG draws, so it waits for benchmark v2.

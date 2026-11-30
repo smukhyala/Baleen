@@ -28,3 +28,7 @@ New code runs on a branch, never on `main`'s frozen `src/`, `configs/` or `scrip
 - No new contrasts on the confirmatory data are presented as confirmatory.
 - No re-analysis with different K, D, seeds or deployment rules is presented as a test.
 - There is no reuse of the sealed categories for further method development. All 228 are used once.
+
+**Implementation (2026-11-29, before the beacon round exists).** The code is `scripts/v2_exploratory.py`
+on branch `explore/v2-exploratory`, at commit `640f08b`, and was tested only on synthetic fixtures and the
+DEV dry run. Its docstring and `docs/experiment_log.md` record how it reads each row above.

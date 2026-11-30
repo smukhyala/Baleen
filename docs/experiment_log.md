@@ -183,3 +183,29 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
   - **Reproducibility:** the clean rerun at `7aa0705` gives byte-identical CSVs.
   - **Seed gap:** this track also found 7 used seeds missing from `data/burned_seeds.txt`. They are disclosed in the pre-registration (`2793244`); the generator fix is on the branch.
 - **Unexplained pytest process.** A pytest process in the C4 worktree stayed at 100% CPU for about 3 h after its session had ended (207 s). It was not reproducible. Watch for lingering processes after the confirmatory run.
+
+## 2026-11-29 (evening): exploratory analysis code fixed before the beacon; v3 guards; cleanup
+
+- **X1–X6 implemented** (`explore/v2-exploratory`).
+  - **Code:** `scripts/v2_exploratory.py` and `tests/evaluation/test_v2_exploratory.py` (19 tests), committed at `640f08b` before the beacon round exists and before any confirmatory data. That fixes the code of `docs/v2_exploratory_plan.md` in advance.
+  - **Guards:** it refuses to run before `<f3>/analysis/decision.md` exists. Every input is checked against its manifest sha256 anchor, and every output row is EXPLORATORY.
+  - **Tested on:** synthetic fixtures and the DEV dry run (`results/dryrun_v2/confirm_dryrun2_{f3,f1}`, 211 v2-dev categories, 0 sealed). The clean-commit rerun reproduces all 15 dry-run CSVs byte-identically (`b1f2401`, `results/v2_exploratory_dryrun/`).
+  - **Interpretations of the plan** (recorded in the script docstring):
+    - X1 adds a seed-scaled power-model band and a chi-square CI.
+    - X4 re-draws each test matcher from `instance_seed`. The draw was verified against all 160 built dry-run environments, and it reports pooled means per level.
+    - X5 compares each arm's deployed top-20 against the other arm's.
+    - X6 pairs by category id. Its category bootstrap ignores partition clustering, which the output notes.
+  - **Seeds:** X4 2026112941 and X6 2026112946. They are not burned. Add them to `data/burned_seeds.txt` after the run.
+  - **Run after the registered decision:**
+    ```
+    PYTHONPATH=<explore/v2-exploratory checkout>/src POLARS_MAX_THREADS=1 python scripts/v2_exploratory.py --f3 <abs>/results/confirm_v2_f3 --f1 <abs>/results/confirm_v2_f1 --out results/v2_exploratory
+    ```
+    The large inputs are gitignored and exist only in the checkout that ran the study. X2 needs about 10–15 GB of RAM at full size.
+  - **Dev dry-run observation (not a result):**
+    - The between-partition SD of the primary contrast was 0.514 at 4 seeds, against 0.370–0.383 predicted by the registered power model at 4 seeds. The 95% CI is [0.380, 0.796], 16 partitions.
+    - If the confirmatory run shows the same excess, its power is below the design value. X1 reports exactly this.
+- **Sealed-pool guards extended to v3** (`explore/v3-benchmark` at `83fdce7`). This closes the open item above.
+  - The burned-seed launch guard and the hash-field check now cover v2 and v3, any spelling of their paths, and any pools file that lists a sealed confirmatory id, i.e. a copy.
+  - `confirmatory.SEALED_POOLS_PATH` still pins v2 only, by design.
+  - Tests: 1124 passed, 2 skipped (OEWN download). Ruff is clean.
+- **Cleanup.** 7 old worktrees and 10 redundant branches were removed after checking that every commit is on `main` or an explore branch. Only regenerable ignored data was lost: H4 raw output and an OEWN download.
