@@ -101,9 +101,9 @@ All of this ran on development or validation data only; the sealed confirmatory 
      - require ≤ 5% false claims on null worlds *before* using it.
 2. **The next confirmatory question: search beyond the prior.** Pre-register frequency-seeded evolution (with and without a surrogate) against frequency-weighted random search, using Exp-1b only to choose the budget. See the report's "Recommended next experiment". **Registered 2026-11-29** (user sign-off on all six decisions, as recommended): `docs/preregistration_v2.md`.
    - **Done 2026-11-30: supported on f3_mixed at K = 5, D = 8000.**
-   - The f1_fuzzy replication is just significant (Holm p = 0.045).
-   - There is no advantage at D = 2000, and no detectable one at K = 20.
-   - **Open:** whether the gain survives at larger K, and on v3.
+   - The f1_fuzzy secondary (same test categories, not independent) is borderline (Holm p = 0.045).
+   - The gain is confined to K = 5, D = 8000. There is none at K = 5, D = 2000, and none detectable at K = 20, D = 8000. At K = 20, D = 2000 the method is clearly worse than the prior (−0.369, p = 1.6e-06, post hoc; audit M1).
+   - **Open:** why search loses at small D and large K. Candidates: a narrower deployed pool than random search, and answer collisions. Does the K = 5, D = 8000 gain hold on v3?
 3. **Adaptive deployment, done fairly.** Priors are tuned (`results/tuning/`). The validation-prior test has also run (`d741986`, Agent C3, dev only) and is **inconclusive**:
    - With the prior aligned to the deployed pool order (`empirical_mean: pool_rank`), tuned adaptive policies are +0.06 to +0.09 per question vs `fixed_ranking` at K = 5 on held-out replicates (best Holm p = 0.12).
    - The raw prior's losses at large K were an ordering artifact. Diversity reordering moves near-duplicates, so the raw prior and `fixed_ranking` disagree.
@@ -142,3 +142,7 @@ All of this ran on development or validation data only; the sealed confirmatory 
 - **Run a masked-reward experiment variant** (`reward_reveal: random`) so the masked code paths are exercised outside unit tests.
 - ~~Extend the determinism test to the adaptive regime with an ensemble model on f4.~~ Done (`248d737`).
 - **Speed up HGB ensembles,** which are slow under multiprocessing, before using them at scale.
+- **Harden the confirmatory analysis before v3** (audit `docs/review_v2_confirmatory.md`, m3 and m5):
+  - verify all of each run's manifest anchors, not only config, episodes and environments;
+  - recompute the config hash from `config.yaml`;
+  - rehash the pools file and check the test categories against the sealed list, instead of trusting the manifest's self-report.

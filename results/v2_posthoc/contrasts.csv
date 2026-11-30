@@ -1,0 +1,8 @@
+label,contrast,K,D,mean,t_p,clusters,clusters_positive,why,run
+POST-HOC,E_fs - random_freq,5,8000,0.131688596491,0.0000995508393196,38,28,"the registered primary cell, for reference",confirm_v2_f3
+POST-HOC,E_fs - random_freq,5,2000,-0.039117324561,0.124819448735,38,14,"registered secondary cell, for reference",confirm_v2_f3
+POST-HOC,E_fs - random_freq,20,8000,-0.009018640351,0.89814602862,38,16,"the registered guard cell, for reference",confirm_v2_f3
+POST-HOC,E_fs - random_freq,20,2000,-0.369407894737,1.61682957355e-6,38,5,audit M1: the unreported fourth K x D cell,confirm_v2_f3
+POST-HOC,E_fu - random_freq,5,8000,0.071134868421,0.023139488307,38,25,audit m2: evolution without surrogate vs the prior,confirm_v2_f3
+POST-HOC,E_fs - E_fu,5,8000,0.06055372807,0.0334311069838,38,27,audit m2: surrogate given frequency init,confirm_v2_f3
+POST-HOC,E_us - E_uu,5,8000,0.213322368421,1.98879799531e-9,38,33,audit m2: surrogate given uniform init,confirm_v2_f3

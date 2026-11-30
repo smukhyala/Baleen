@@ -438,3 +438,10 @@ Items already done:
 - the pre-registered analysis code with completeness checks, registration pins and integrity anchors (`f3e4bc0`, `0c506e6`)
 - the dev-only pilots (`d00a00b` → `0a6977c`)
 - the beacon round helper (`scripts/beacon_round.py`, `registration.target_beacon_round`; registration commit)
+
+## Post-run disclosure, 2026-11-30 (after the confirmatory run and analysis; found by the independent audit)
+
+- **What happened.** On 2026-11-29 at 20:45Z, after registration and before the run, the benchmark v3 builder (`427e038`, `scripts/build_lexicon.py` `_burn_sets`) read the v2 confirmatory categories' normalized member surfaces, question texts and ids.
+- **Why it read them.** Only as a set-membership exclusion list, so that v3 shares nothing with v1 or v2. It printed and wrote nothing derived per category.
+- **Why it was not disclosed earlier.** It is missing from the "Sealed-pool disclosure" above, which predates it.
+- **Effect on v2: none.** It changed no v2 code, config or data, and no v2 confirmatory run or analysis read its output. See `docs/review_v2_confirmatory.md`, note n8.

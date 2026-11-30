@@ -8,7 +8,7 @@ EXP05 := exp05_f3_mixed exp05_f1_fuzzy exp05_f4_latent
 EXP01B := exp01b_f1_fuzzy exp01b_f3_mixed exp01b_f4_latent
 EXP02B := exp02b_f1_fuzzy exp02b_f3_mixed exp02b_f4_latent
 
-.PHONY: setup test lint lexicon smoke pilot exp01 exp02 exp03 exp04 exp05 exp01b exp02b analysis report
+.PHONY: setup test lint lexicon smoke pilot exp01 exp02 exp03 exp04 exp05 exp01b exp02b analysis report report-v2
 
 setup:
 	uv venv --python $(ARM64_PY) .venv
@@ -69,3 +69,6 @@ analysis:
 
 report:
 	$(PY) scripts/make_report.py
+
+report-v2:
+	PYTHONPATH=src $(PY) scripts/make_report_v2.py

@@ -240,7 +240,7 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
     | surrogate main effect | +0.137 | 5.2e-08 | yes |
     | interaction | −0.153 | 0.0012 | yes |
     | D = 2000 primary contrast | −0.039 | 0.125 | no |
-    | f1_fuzzy replication | +0.089 | 0.045 | yes |
+    | f1_fuzzy secondary (same test categories, so not independent) | +0.089 | 0.045 (borderline) | yes |
 
   - **Scope:** a synthetic benchmark (OEWN categories, simulated hidden matchers). It says nothing about the real game.
 - **Exploratory X1–X6** (`fa2de61` on `explore/v2-exploratory`, now merged). They ran once, after `decision.md`, from code identical to `640f08b`. Every row is EXPLORATORY.
@@ -252,7 +252,7 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
     - random_freq: +0.016 (p = 0.29).
   - **X3** (score by arm, K = 5, D = 8000):
     - E_fs 1.008, E_fu 0.948, E_us 0.888, random_freq 0.877, E_uu 0.674.
-    - At K = 20 the arms are close: E_fu 2.73, random_freq 2.70, E_fs 2.69.
+    - At K = 20, D = 8000 the arms are close: E_fu 2.73, random_freq 2.70, E_fs 2.69. At K = 20, D = 2000 they are not: random_freq 2.39 vs E_fs 2.02 (see the audit, M1).
   - **X4** (by hidden matcher, descriptive): loose +0.23, medium +0.09, strict +0.07. By metric: osa +0.16, levenshtein +0.14, partial +0.10.
   - **X5:**
     - Deployed-order check: 0 mismatches.
@@ -262,3 +262,27 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
 - **After the run:**
   - `explore/{v2-exploratory, v3-benchmark, h4-powered, universal-v5}` were merged into `main`. They merged without conflicts, except `data/burned_seeds.txt`, which was regenerated: its 87 seeds are exactly the union of all branches.
   - X4/X6 seeds were burned (89 seeds, `757367a`).
+- **Independent audit** (Agent E4, fresh context, read-only; `docs/review_v2_confirmatory.md`).
+  - **Verdict:** the registered conclusion stands. No blocker, 1 major, 5 minor, 13 notes.
+  - **What it reproduced:**
+    - the primary and all secondaries, with code that does not import `baleen` (within 5e-13);
+    - the registered analysis, byte for byte, on copies of the run directories;
+    - the seeds, by hand and with the frozen code;
+    - all 18 output anchors.
+  - **Responses** (all post-run, none changes the registered decision):
+    - **M1 (major).** The write-ups omitted the K = 20, D = 2000 cell. *Accepted.*
+      - Recomputed with the registered leaf and cluster code (`scripts/v2_posthoc.py`, `results/v2_posthoc/contrasts.csv`, labelled POST-HOC): E_fs − random_freq = −0.369, p = 1.6e-06, 5/38 partitions positive. This matches the audit.
+      - The gain is confined to K = 5, D = 8000. The X3 bullet above now states D, and the roadmap and `docs/results/v2_confirmatory.md` carry the full K × D profile.
+    - **m1.** f1_fuzzy is a non-independent secondary, not a replication. *Accepted;* reworded. Its Holm p of 0.045 is borderline.
+    - **m2.** The interaction was not interpreted. *Accepted.* Post hoc:
+      - E_fs − E_fu = +0.061 (p = 0.033) and E_us − E_uu = +0.213 (p = 2e-09). The surrogate adds about +0.06 on top of the frequency prior.
+      - E_fu − random_freq = +0.071 (p = 0.023).
+    - **m3.** The analysis script checks 3 of the 9 anchors. *Accepted.*
+      - All 9 were verified after the copy (this entry) and by the audit.
+      - Hardening is deferred to the v3 analysis code; the v2 script stays as registered.
+    - **m4.** X5's lineage dedup removed nothing, and its p-values are pseudo-replicated. *Accepted.* The caveat is in the report; the committed X5 outputs are left as written.
+    - **m5.** The CONFIRMATORY label trusts the manifest's self-reported config hash and pools digest. *Accepted for v3 hardening.* Here both were recomputed independently by the audit, and the manifests were pushed before analysis.
+    - **n4/n5** (single execution; editable install).
+      - Before launch, each worktree was checked to import `baleen` from its own `src/` (`PYTHONPATH=<worktree>/src`). Launch logs show one start per config.
+      - The worktrees were removed after the outputs had been copied and hash-verified, so this rests on the session record and on determinism.
+    - **n8.** The v3 builder read v2 sealed strings as an exclusion set after registration. *Disclosed* in `docs/preregistration_v2.md` (post-run note). It touched no v2 code or config.
