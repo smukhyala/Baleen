@@ -1,0 +1,50 @@
+shape: (29, 8)
+┌──────────────┬─────────────────────┬─────┬───────────────────────┬─────────┬─────────────────────────────────┬────────────────────┬───────────────┐
+│ stage        ┆ policy              ┆ K   ┆ mean_seconds_per_unit ┆ n_units ┆ source                          ┆ workers_concurrent ┆ timing_wall_s │
+│ ---          ┆ ---                 ┆ --- ┆ ---                   ┆ ---     ┆ ---                             ┆ ---                ┆ ---           │
+│ str          ┆ str                 ┆ i64 ┆ f64                   ┆ u32     ┆ str                             ┆ i32                ┆ f64           │
+╞══════════════╪═════════════════════╪═════╪═══════════════════════╪═════════╪═════════════════════════════════╪════════════════════╪═══════════════╡
+│ deployment   ┆ fixed_ranking       ┆ 5   ┆ 0.009164              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ fixed_ranking       ┆ 10  ┆ 0.014685              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ fixed_ranking       ┆ 20  ┆ 0.027053              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ greedy_rank_tuned   ┆ 5   ┆ 0.051724              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ greedy_rank_tuned   ┆ 10  ┆ 0.087435              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ greedy_rank_tuned   ┆ 20  ┆ 0.162353              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ greedy_raw_tuned    ┆ 5   ┆ 0.049333              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ greedy_raw_tuned    ┆ 10  ┆ 0.08978               ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ greedy_raw_tuned    ┆ 20  ┆ 0.174836              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ random_pool         ┆ 5   ┆ 0.009114              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ random_pool         ┆ 10  ┆ 0.016038              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ random_pool         ┆ 20  ┆ 0.029171              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ thompson_rank_tuned ┆ 5   ┆ 0.054609              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ thompson_rank_tuned ┆ 10  ┆ 0.095866              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ thompson_rank_tuned ┆ 20  ┆ 0.179283              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ thompson_raw_tuned  ┆ 5   ┆ 0.053967              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ thompson_raw_tuned  ┆ 10  ┆ 0.095218              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ thompson_raw_tuned  ┆ 20  ┆ 0.191687              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ ucb_rank_tuned      ┆ 5   ┆ 0.048745              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ ucb_rank_tuned      ┆ 10  ┆ 0.087025              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ ucb_rank_tuned      ┆ 20  ┆ 0.165013              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ ucb_raw_tuned       ┆ 5   ┆ 0.050388              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ ucb_raw_tuned       ┆ 10  ┆ 0.086542              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ ucb_raw_tuned       ┆ 20  ┆ 0.159612              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ val_frozen_rank     ┆ 5   ┆ 0.018782              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ val_frozen_rank     ┆ 10  ┆ 0.027015              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ deployment   ┆ val_frozen_rank     ┆ 20  ┆ 0.051687              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ discovery    ┆                     ┆ 0   ┆ 4.395544              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+│ environments ┆                     ┆ 0   ┆ 0.451752              ┆ 8       ┆ timing on C3 tuning replicate … ┆ 4                  ┆ 16.5          │
+└──────────────┴─────────────────────┴─────┴───────────────────────┴─────────┴─────────────────────────────────┴────────────────────┴───────────────┘
+shape: (5, 4)
+┌─────────────────┬───────┬──────────────────┬───────────────────┐
+│ replicate       ┆ units ┆ projected_wall_s ┆ cumulative_wall_s │
+│ ---             ┆ ---   ┆ ---              ┆ ---               │
+│ str             ┆ i64   ┆ f64              ┆ f64               │
+╞═════════════════╪═══════╪══════════════════╪═══════════════════╡
+│ size_matched_r1 ┆ 256   ┆ 443.7            ┆ 443.7             │
+│ size_matched_r2 ┆ 256   ┆ 443.7            ┆ 887.5             │
+│ random_r0       ┆ 256   ┆ 443.7            ┆ 1331.2            │
+│ random_r1       ┆ 256   ┆ 443.7            ┆ 1775.0            │
+│ random_r2       ┆ 256   ┆ 443.7            ┆ 2218.7            │
+└─────────────────┴───────┴──────────────────┴───────────────────┘
+mean seconds per unit (sum of stages, 4 concurrent): 6.93; limit 6000 s
+compute rule -> run: size_matched_r1 size_matched_r2 random_r0 random_r1 random_r2 (projected 37.0 min)

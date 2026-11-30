@@ -32,6 +32,16 @@
 777412  # configs/pilot_v2_secondary/f1_fuzzy_size_matched_r2.yaml (+1 more)
 777420  # configs/pilot_v2_secondary/f4_redesigned.yaml (+1 more)
 777430  # configs/pilot_v2_radius/f4_v3_dose_ng3.yaml (+11 more)
+778011  # configs/h4_powered/size_matched_r1.yaml
+778012  # configs/h4_powered/size_matched_r2.yaml
+778020  # configs/h4_powered/random_r0.yaml
+778021  # configs/h4_powered/random_r1.yaml
+778022  # configs/h4_powered/random_r2.yaml
+778111  # configs/h4_powered/size_matched_r1.yaml
+778112  # configs/h4_powered/size_matched_r2.yaml
+778120  # configs/h4_powered/random_r0.yaml
+778121  # configs/h4_powered/random_r1.yaml
+778122  # configs/h4_powered/random_r2.yaml
 880341  # scripts/f4_v3_check.py ROOT_SEED
 880342  # scripts/f4_v3_check.py TEST_SEED
 1414213  # scripts/universal_v2_power.py POWER_SEED

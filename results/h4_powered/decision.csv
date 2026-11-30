@@ -1,0 +1,4 @@
+policy,K5_diff,C2_K20_not_worse,K5_ci95_lo,K5_ci95_hi,K5_holm_p,K20_diff,K20_t_p,C1_effect,C3_replicates_positive,C4_relevance_ge_0.05,effect_ge_0.05_ruled_out,meets_C1_C3_C4,C2_guard_family,verdict
+greedy_rank_tuned,0.008821614583,true,-0.022502313448,0.040145542614,1.000000000000,0.056738281250,0.002347434944,false,true,false,true,false,true,DROP
+ucb_rank_tuned,0.005273437500,true,-0.031746242888,0.042293117888,1.000000000000,0.046451822917,0.052712749373,false,false,false,true,false,true,DROP
+thompson_rank_tuned,-0.004947916667,true,-0.042329387169,0.032433553835,1.000000000000,0.020019531250,0.237890497958,false,false,false,true,false,true,DROP
