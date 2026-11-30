@@ -1,0 +1,62 @@
+src/baleen/analysis/structure.py
+  s_a4d3a866a2ccfe::t_078e70679b1bf8 1171-1325
+  s_a4d3a866a2ccfe::t_67e4ae13dad758 808
+  s_a4d3a866a2ccfe::t_f10a8ba756d908 872,891
+  s_a4d3a866a2ccfe::t_20abdec83ddaa9 746-750
+  s_a4d3a866a2ccfe::t_5eb7e183ec4567 661,673-678
+  s_a4d3a866a2ccfe::t_c64c2a329a2f49 720
+  s_a4d3a866a2ccfe::t_15780a648eb159 792-797
+data/burned_seeds.txt
+  s_a4d3a866a2ccfe::t_308a57dc87403d 34-43,46-47,54-58
+scripts/universal_v5_reference.py
+  s_a4d3a866a2ccfe::t_7b6eb6e8e9f5f4 165
+  s_a4d3a866a2ccfe::t_cb2009dc21941b 75
+  s_a4d3a866a2ccfe::t_3cec83bbe61b4a 136-142
+  s_a4d3a866a2ccfe::t_6421bf4edbbefd 998-1002
+  s_a4d3a866a2ccfe::t_52f7b59844c059 175
+  s_a4d3a866a2ccfe::t_2db747f3f8a768 74,76-84
+  s_a4d3a866a2ccfe::t_605801826bf425 707
+  s_a4d3a866a2ccfe::t_a7b3778cf64565 716-717
+  s_a4d3a866a2ccfe::t_342b22444453bf 788
+  s_a4d3a866a2ccfe::t_e673b832afaaa1 997
+  s_a4d3a866a2ccfe::t_cdcb4b771d9fec 66-67
+  s_a4d3a866a2ccfe::t_e270427cc8e109 636-644,648
+  s_a4d3a866a2ccfe::t_be230fbfcc8d3a 1-65,68-73,85-135,143-164,166-174,176-635,645-647,649-706,708-715,718-787,789-996,1003-1023
+scripts/burned_seeds.py
+  s_a4d3a866a2ccfe::t_d0125aea08ddb5 43-57
+  s_a4d3a866a2ccfe::t_85856d7d6fd2cb 41-42
+tests/analysis/test_universal_v5_corpus.py
+  s_a4d3a866a2ccfe::t_909d9204f1445a 1-347
+results/universal_v5_reference/corpus_pools.csv
+  s_a4d3a866a2ccfe::t_86218832ef1a4c 1-15361
+results/universal_v5_reference/criterion.csv
+  s_a4d3a866a2ccfe::t_0428a8c1b86871 1-61
+results/universal_v5_reference/found_runs.csv
+  s_a4d3a866a2ccfe::t_18ff022f9092af 1-3073
+results/universal_v5_reference/found_summary.csv
+  s_a4d3a866a2ccfe::t_8f3e043316787b 1-33
+results/universal_v5_reference/manifest.json
+  s_a4d3a866a2ccfe::t_20a279b2612b0c 1-99
+results/universal_v5_reference/oracle_runs.csv
+  s_a4d3a866a2ccfe::t_15610e9e9685ad 1-6145
+results/universal_v5_reference/oracle_summary.csv
+  s_a4d3a866a2ccfe::t_9579e06e750f00 1-65
+results/universal_v5_reference/run.log
+  s_a4d3a866a2ccfe::t_aef105ea3224fb 1-741
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7aa0705db2fa5af558a1b80846980c04a46a4112",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
