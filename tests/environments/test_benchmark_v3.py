@@ -315,3 +315,23 @@ def test_v3_build_is_deterministic_and_matches_committed_files():
     assert len(outputs) == 4
     for path, text in outputs.items():
         assert path.read_text(encoding="utf-8") == text, path.name
+
+
+def test_v3_sealed_path_and_stripped_copies_need_hash_fields(tmp_path, monkeypatch):
+    """Round-2 review N8, extended to v3 and to copies: a pools file that is (or copies) a sealed
+    file must carry its hash fields, so a stripped copy cannot skip verification."""
+    from baleen.evaluation import runner
+
+    stripped = json.loads(V3_POOLS_PATH.read_text())
+    for key in ("dev_sha256", "confirmatory_sha256", "lexicon_sha256"):
+        stripped.pop(key)
+    fake = tmp_path / "v3_pools.json"
+    fake.write_text(json.dumps(stripped))
+    monkeypatch.setattr(runner, "V3_POOLS_PATH", fake)
+    with pytest.raises(ValueError, match="hash fields"):
+        runner.load_verified_pools(fake)
+    monkeypatch.undo()
+    elsewhere = tmp_path / "renamed.json"
+    elsewhere.write_text(json.dumps({"dev": stripped["dev"][:2], "confirmatory": stripped["confirmatory"][:3]}))
+    with pytest.raises(ValueError, match="hash fields"):
+        runner.load_verified_pools(elsewhere)

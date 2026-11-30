@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 from baleen.core.seeding import derive_seed
@@ -33,6 +34,39 @@ def load_burned_seeds(path: str | Path = BURNED_SEEDS_PATH) -> frozenset[int]:
 
 
 SEALED_POOLS_PATH = "data/lexicons/v2_pools.json"
+# Every sealed pools file: benchmark v2 (the v2 confirmatory study) and benchmark v3.
+SEALED_POOLS_PATHS: tuple[str, ...] = (SEALED_POOLS_PATH, "data/lexicons/v3_pools.json")
+
+
+def sealed_confirmatory_ids() -> frozenset[str]:
+    """The union of the confirmatory category ids of every sealed pools file present."""
+    out: set[str] = set()
+    for relative in SEALED_POOLS_PATHS:
+        path = REPO_ROOT / relative
+        if path.exists():
+            out.update(json.loads(path.read_text())["confirmatory"])
+    return frozenset(out)
+
+
+def uses_sealed_pools(category_pools: str | None) -> bool:
+    """True if ``category_pools`` is a sealed pools file, or a copy of one.
+
+    The path matches however it is spelled (``./``, ``..``, absolute). Any other pools file counts
+    as sealed if it lists a sealed confirmatory id, so copying or renaming a sealed file does not
+    escape the guard.
+    """
+    if not category_pools:
+        return False
+    given = Path(category_pools)
+    spellings = {given.resolve(), (REPO_ROOT / given).resolve()}
+    for relative in SEALED_POOLS_PATHS:
+        if (REPO_ROOT / relative).resolve() in spellings:
+            return True
+    if not given.is_file():
+        return False
+    body = json.loads(given.read_text())
+    listed = set(body.get("dev", [])) | set(body.get("confirmatory", []))
+    return bool(listed & sealed_confirmatory_ids())
 
 
 def check_launch_seeds(name: str, category_pools: str | None, root_seed: int, test_seed: int, burned: frozenset[int] | None = None) -> None:
@@ -41,9 +75,9 @@ def check_launch_seeds(name: str, category_pools: str | None, root_seed: int, te
     This is checked when a run starts, not when a config is validated. A completed confirm_ run
     burns its own seeds through its manifest, so relaunching it is refused (single execution),
     while its config still loads for audit. It applies to any config named ``confirm_*`` or using
-    the sealed pools file.
+    a sealed pools file, v2 or v3, or a copy of one (``uses_sealed_pools``).
     """
-    if not (name.startswith("confirm_") or category_pools == SEALED_POOLS_PATH):
+    if not (name.startswith("confirm_") or uses_sealed_pools(category_pools)):
         return
     if burned is None:
         burned = load_burned_seeds()

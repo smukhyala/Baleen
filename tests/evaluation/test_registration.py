@@ -92,3 +92,38 @@ def test_target_beacon_round_is_the_first_quicknet_round_at_least_24h_after_the_
     assert beacon_round_time(target_beacon_round(on_boundary)) == on_boundary + 86400
     with pytest.raises(ValueError):
         target_beacon_round(QUICKNET_GENESIS - 86400 - 10)
+
+
+def test_v3_respelled_and_copied_sealed_pools_are_guarded(tmp_path):
+    """The burned-seed launch guard covers every sealed pools file (v2 and v3), however the path
+    is spelled, and any pools file that lists a sealed confirmatory id (a copy)."""
+    import json
+
+    import pytest
+
+    from baleen.evaluation.registration import (
+        SEALED_POOLS_PATHS,
+        check_launch_seeds,
+        uses_sealed_pools,
+    )
+
+    burned = load_burned_seeds()
+    v3 = "data/lexicons/v3_pools.json"
+    assert v3 in SEALED_POOLS_PATHS
+    spellings = (v3, "./" + v3, str(REPO_ROOT / v3), "data/lexicons/../lexicons/v2_pools.json")
+    for spelling in spellings:
+        assert uses_sealed_pools(spelling), spelling
+        with pytest.raises(ValueError, match="burned"):
+            check_launch_seeds("any_name", spelling, 20261127, 987654321, burned)
+    body = json.loads((REPO_ROOT / v3).read_text())
+    copy = tmp_path / "copy.json"
+    copy.write_text(json.dumps({"dev": body["dev"][:2], "confirmatory": body["confirmatory"][:3]}))
+    assert uses_sealed_pools(str(copy))
+    with pytest.raises(ValueError, match="burned"):
+        check_launch_seeds("any_name", str(copy), 20261127, 987654321, burned)
+    dev_only = tmp_path / "dev_only.json"
+    dev_only.write_text(json.dumps({"dev": body["dev"][:2], "confirmatory": body["dev"][2:4]}))
+    assert not uses_sealed_pools(str(dev_only))
+    check_launch_seeds("pilot_reuse", str(dev_only), 20261127, 31415926, burned)
+    assert not uses_sealed_pools(None)
+    assert not uses_sealed_pools(str(tmp_path / "missing.json"))
