@@ -1,0 +1,25 @@
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_59fd782957c960 212-264
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_7d043db561b37f 88
+  s_a4d3a866a2ccfe::t_c553711c22858a 137
+  s_a4d3a866a2ccfe::t_5f0a2ec6c80301 61-64
+  s_a4d3a866a2ccfe::t_8a39f306a4cac4 102-106
+  s_a4d3a866a2ccfe::t_3f6d3b398c5e2f 129
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5f2c439fffe24814d7290dc77416408d169b84a8",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
