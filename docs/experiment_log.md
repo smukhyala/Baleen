@@ -149,3 +149,37 @@ run's CSVs, never typed from memory.
   - These were refused: f3 alone, a non-registered f1 config, a run commit that changes `stats.py`, and relaunching after the manifests were burned.
   - **No sealed category was read, and no environment was built.**
 - **Frozen until the run.** Nothing under `src/`, `configs/` or `scripts/` changes on `main` until the confirmatory run, except the completion commit itself. Exploratory work goes on a separate branch.
+
+## 2026-11-29: Exploratory tracks while waiting for the beacon (branches only)
+
+These are dev and synthetic only. Nothing touched the v2 sealed categories, and `main`'s `src/`, `configs/` and `scripts/` are unchanged. Each track was rerun from a clean commit and reproduced byte for byte. Merging waits until after the v2 confirmatory run.
+
+- **Benchmark v3 sealed category set** (Agent A6, `explore/v3-benchmark` at `427e038`).
+  - **Feasibility:** the v2 rule leaves 0 fresh OEWN categories (`data/lexicons/v3_feasibility.csv`). The pre-stated criterion chose "drop burned members, floor 10".
+  - **Result:** 393 categories, 236 confirmatory and 157 dev, seed 314159. They share 0 surfaces, ids or question texts with v1/v2.
+  - **Cost:** 21% of natural members were dropped. The size tail is heavier than v2 (p90 72 vs 37). 180 of 236 confirmatory categories sit within one edit of a v1 or v2-dev surface.
+  - **Reproducibility:** the clean-clone rebuild `--check` passes for v2 and v3, and the feasibility CSVs are byte-identical.
+  - **Open item:** two sealed-pool guards know only the v2 path (`runner.load_verified_pools` and `registration.SEALED_POOLS_PATH`). They need v3 before any v3 confirmatory study.
+- **H4 powered with 16 discovery seeds** (Agent C4, `explore/h4-powered` at `6771c9a`).
+  - **Design:** f3 v2 dev size-matched pools, 32 clusters × 16 seeds. The design was frozen before any run.
+  - **K = 5 vs `fixed_ranking`** (`results/h4_powered/tests.csv`):
+
+    | Rank-prior policy | Difference | 95% CI | Holm p |
+    |---|---|---|---|
+    | greedy | +0.009 | [−0.023, 0.040] | 1.0 |
+    | ucb | +0.005 | [−0.032, 0.042] | 1.0 |
+    | thompson | −0.005 | [−0.042, 0.032] | 1.0 |
+
+  - **Verdict: DROP** (`decision.csv`). An effect ≥ 0.05 is ruled out for all three.
+  - **Exploratory signal (not a test):** at K = 20 (the guard), greedy_rank is +0.057 [0.022, 0.092], t p = 0.002. Proposing it as a target is post-hoc.
+  - **Dropped replicates:** the secondary random-pool replicates were cut by the pre-set compute rule before any score was seen.
+  - **Reproducibility:** the clean rerun at `068305d` gives identical analysis CSVs and output anchors. `observations.parquet` differs only in wall-clock timestamps.
+- **Universal criterion v2 with an independent-corpus reference** (Agent B6, `explore/universal-v5` at `490cb51`).
+  - **Primary criterion FAILS** (`results/universal_v5_reference/criterion.csv`).
+    - `corpus_bigram` gives 0/96 false claims in all 12 null cells (Wilson upper 0.038).
+    - Its oracle detection at C = 80 is 0.635 (m = 5) and 0.667 (m = 20), against the pre-set 0.80.
+    - The unigram comparator detects (0.958 / 0.990) but fails the nulls, up to 0.115 (f4v1 p0, C = 80, m = 5).
+  - **Interpretation:** a reference built from optimised discovered strings is too strict.
+  - **Reproducibility:** the clean rerun at `7aa0705` gives byte-identical CSVs.
+  - **Seed gap:** this track also found 7 used seeds missing from `data/burned_seeds.txt`. They are disclosed in the pre-registration (`2793244`); the generator fix is on the branch.
+- **Unexplained pytest process.** A pytest process in the C4 worktree stayed at 100% CPU for about 3 h after its session had ended (207 s). It was not reproducible. Watch for lingering processes after the confirmatory run.

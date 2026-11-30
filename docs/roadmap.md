@@ -119,6 +119,15 @@ All of this ran on development or validation data only; the sealed confirmatory 
    - Freeze prediction manifests with `scripts/freeze_predictions.py`, and run frozen and prequential tracks.
    - **Never automate requests to the live game.**
 
+## Exploratory results of 2026-11-29 (branches; merge after the v2 run)
+- **H4: drop.**
+  - Rank-prior adaptive policies are about 0 vs `fixed_ranking` at K = 5 with 16 seeds, and an effect ≥ 0.05 is ruled out (`explore/h4-powered`).
+  - The only lead is greedy_rank at K = 20, at +0.057. Any future H4 study should target it, labelled as post-hoc.
+- **Universal criterion: no usable reference at C = 80 yet.**
+  - The independent-corpus bigram is too strict, with detection 0.64–0.67. The unigram reference is too lax (nulls up to 0.115).
+  - Keep C ≤ 40, or try a corpus of *unoptimised* accepted strings (`explore/universal-v5`).
+- **Benchmark v3 sealed pool built:** 236 confirmatory and 157 dev categories (`explore/v3-benchmark`). Before any v3 study, extend the two sealed-pool guards to the v3 path.
+
 ## Engineering debt (from the review; deferred deliberately)
 - **Salt `question_id`.** It currently equals the WordNet synset id. Agent code cannot use it, because WordNet imports are banned, but salting removes the channel. This changes RNG draws, so it waits for benchmark v2.
 - **Exclude near-duplicates against validation as well as train** (`against=("train", "val")`).
