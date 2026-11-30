@@ -1,0 +1,15 @@
+label,analysis,run,quantity,value
+EXPLORATORY,X6,f1:confirm_dryrun2_f1,partitions,16
+EXPLORATORY,X6,f1:confirm_dryrun2_f1,test categories (environments.csv),96
+EXPLORATORY,X6,f1:confirm_dryrun2_f1,test contexts (environments.csv),960
+EXPLORATORY,X6,f1:confirm_dryrun2_f1,"test contexts (episodes.csv, K=5, D=8000)",960
+EXPLORATORY,X6,f1:confirm_dryrun2_f1,context mismatches between environments.csv ids and episodes.csv question_id,0
+EXPLORATORY,X6,f3:confirm_dryrun2_f3,partitions,16
+EXPLORATORY,X6,f3:confirm_dryrun2_f3,test categories (environments.csv),96
+EXPLORATORY,X6,f3:confirm_dryrun2_f3,test contexts (environments.csv),960
+EXPLORATORY,X6,f3:confirm_dryrun2_f3,"test contexts (episodes.csv, K=5, D=8000)",960
+EXPLORATORY,X6,f3:confirm_dryrun2_f3,context mismatches between environments.csv ids and episodes.csv question_id,0
+EXPLORATORY,X6,both,categories in both runs,96
+EXPLORATORY,X6,both,categories only in f1:confirm_dryrun2_f1,0
+EXPLORATORY,X6,both,categories only in f3:confirm_dryrun2_f3,0
+EXPLORATORY,X6,both,common categories with the same question_id in both runs,96
