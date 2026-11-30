@@ -1,0 +1,24 @@
+scripts/realgame_frozen.py
+  s_a4d3a866a2ccfe::t_136dd842ac064b 27
+  s_a4d3a866a2ccfe::t_b225630cfa7a7a 402-500,507-509
+tests/data/test_realgame_frozen.py
+  s_a4d3a866a2ccfe::t_c411eab5413dd8 135-179
+docs/realgame_frozen_v1.md
+  s_a4d3a866a2ccfe::t_aaef254f2cd2c7 82-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e4782d02dbb8988997d4f44531dd9dd11f7d42e1",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
