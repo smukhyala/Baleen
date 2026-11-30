@@ -1,0 +1,123 @@
+name: h4p_size_matched_r1
+root_seed: 778011
+test_seed: 778111
+family:
+  name: f3_mixed
+  params:
+    lexicon: v2
+    category_pool: dev
+    salt_question_ids: true
+family_grid:
+- {}
+partitions: 16
+n_envs:
+  train: 10
+  val: 5
+  test: 10
+questions_per_env: null
+split_fractions:
+- 0.7
+- 0.15
+- 0.15
+discovery:
+  methods:
+  - name: evolution
+    params:
+      pop: 16
+      offspring: 32
+      immigrants: 0.25
+      init_generator:
+        name: freq_weighted
+        params: {}
+      surrogate:
+        name: logreg
+        params: {}
+    label: E_fs
+  budgets:
+  - 8000
+  seeds: 16
+reward_model: null
+reward_model_phases:
+- discovery
+near_duplicate_against:
+- train
+- val
+split_mode: pooled
+seed_scope: variant
+category_pools: results/pilot_v2/pools/size_matched_r1.json
+test_categories_per_partition: 6
+regime: adaptive
+policies:
+- name: fixed_ranking
+  params: {}
+  label: fixed_ranking
+- name: random_pool
+  params: {}
+  label: random_pool
+- name: greedy
+  params:
+    online: false
+    empirical_mean: pool_rank
+  label: val_frozen_rank
+- name: greedy
+  params:
+    empirical_mean: raw
+    ridge: 4.0
+    noise_std: 3.0
+    per_arm_tau: 0.5
+  label: greedy_raw_tuned
+- name: ucb
+  params:
+    empirical_mean: raw
+    noise_std: 1.0
+    per_arm_tau: 0.0
+    empirical_scale: 3.0
+    beta: 0.3
+    prior_std_floor: 0.0
+  label: ucb_raw_tuned
+- name: thompson
+  params:
+    empirical_mean: raw
+    noise_std: 1.0
+    per_arm_tau: 0.0
+    empirical_scale: 1.0
+    prior_std_floor: 0.0
+  label: thompson_raw_tuned
+- name: greedy
+  params:
+    empirical_mean: pool_rank
+    ridge: 16.0
+    noise_std: 3.0
+    per_arm_tau: 0.25
+  label: greedy_rank_tuned
+- name: ucb
+  params:
+    empirical_mean: pool_rank
+    noise_std: 3.0
+    per_arm_tau: 0.0
+    empirical_scale: 3.0
+    beta: 1.0
+    prior_std_floor: 0.0
+  label: ucb_rank_tuned
+- name: thompson
+  params:
+    empirical_mean: pool_rank
+    noise_std: 0.5
+    per_arm_tau: 0.0
+    empirical_scale: 1.0
+    prior_std_floor: 0.0
+  label: thompson_rank_tuned
+K:
+- 5
+- 10
+- 20
+n_workers: 4
+taint: false
+load_plugins: true
+plugin_modules: []
+pool_diversity_radius: 1
+pool_diversity_ngram: null
+deployment_rule: order
+oracles: false
+bootstrap_n: 2000
+report_top_n: 20

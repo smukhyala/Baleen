@@ -1,0 +1,5 @@
+size_matched_r1: 256 units, 6886400 observations, validation errors 0, 1335 s -> results/h4_powered/size_matched_r1
+size_matched_r2: 256 units, 6886400 observations, validation errors 0, 3674 s -> results/h4_powered/size_matched_r2
+/Users/sanjay/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+STOPPED by Agent C4 during random_r0 (no random_r0 output kept): compute rule of scripts/h4_powered.py. Measured primary wall-clock 1335 s + 3674 s (machine load 13-24 on 14 cores from other agents) = 83 min; any secondary replicate would push the projected total past the 100-min limit, so all secondary replicates (random_r0, r1, r2) were dropped. Decision used wall-clock only, before any score was looked at.

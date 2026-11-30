@@ -1,0 +1,6 @@
+replicate,units,projected_wall_s,cumulative_wall_s
+size_matched_r1,256,443.7,443.7
+size_matched_r2,256,443.7,887.5
+random_r0,256,443.7,1331.2
+random_r1,256,443.7,1775.0
+random_r2,256,443.7,2218.7

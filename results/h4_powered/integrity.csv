@@ -1,0 +1,17 @@
+replicate,check,value,ok
+size_matched_r1,validation_errors == 0,0,true
+size_matched_r1,duplicate observation ids == 0,0,true
+size_matched_r1,all units within budget,True,true
+size_matched_r1,n_units == partitions x seeds,256/256,true
+size_matched_r1,manifest seeds == design seeds,778011/778111,true
+size_matched_r1,dev-only pseudo-pool,results/pilot_v2/pools/size_matched_r1.json,true
+size_matched_r1,"balanced (unit, env, question) x policy x K",15360,true
+size_matched_r1,val_frozen_rank == fixed_ranking (every episode),"46080 rows, 0 mismatches",true
+size_matched_r2,validation_errors == 0,0,true
+size_matched_r2,duplicate observation ids == 0,0,true
+size_matched_r2,all units within budget,True,true
+size_matched_r2,n_units == partitions x seeds,256/256,true
+size_matched_r2,manifest seeds == design seeds,778012/778112,true
+size_matched_r2,dev-only pseudo-pool,results/pilot_v2/pools/size_matched_r2.json,true
+size_matched_r2,"balanced (unit, env, question) x policy x K",15360,true
+size_matched_r2,val_frozen_rank == fixed_ranking (every episode),"46080 rows, 0 mismatches",true
