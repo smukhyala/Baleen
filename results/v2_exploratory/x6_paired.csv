@@ -1,0 +1,2 @@
+label,analysis,contrast,K,D,n_categories,f3_mean,f1_mean,f1_minus_f3_mean,f1_minus_f3_sd,boot_lo,boot_hi,pearson_f3_f1,n_boot,seed,note,f3_run,f1_run
+EXPLORATORY,X6,E_fs - random_freq,5,8000,228,0.131688596491,0.088843201754,-0.042845394737,0.644132572007,-0.124223547149,0.042580180921,0.089834836281,2000,2026112946,"bootstrap resamples categories i.i.d.; categories sharing a partition share discovery pools, so the CI is optimistic",confirm_v2_f3,confirm_v2_f1

@@ -1,0 +1,3 @@
+label,analysis,method,D,top_n,n_units,n_deployed,n_unique_deployed,n_representatives,mean_length_deployed,mean_length_representatives,median_length_representatives,units_checked,submissions_checked,submissions_beyond_report_top_n,order_mismatches,deployed_order_check,run
+EXPLORATORY,X5,E_fs,8000,20,608,12160,11753,12160,5.720970394737,5.720970394737,6.0,1216,1459200,0,0,pass,confirm_v2_f3
+EXPLORATORY,X5,random_freq,8000,20,608,12160,11707,12160,5.3546875,5.3546875,5.0,1216,1459200,0,0,pass,confirm_v2_f3

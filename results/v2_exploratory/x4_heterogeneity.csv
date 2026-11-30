@@ -1,0 +1,11 @@
+label,analysis,factor,level,n_envs,n_partitions,mean,boot_lo,boot_hi,contrast,K,D,n_boot,seed,note,run
+EXPLORATORY,X4,all,all,380,38,0.131688596491,0.069649808114,0.20225191886,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
+EXPLORATORY,X4,metric,levenshtein,108,37,0.137538580247,0.040841419956,0.24206495098,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
+EXPLORATORY,X4,metric,osa,137,38,0.158683090024,0.08356390469,0.248074253008,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
+EXPLORATORY,X4,metric,partial,135,38,0.099614197531,-0.004232950504,0.197770759456,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
+EXPLORATORY,X4,threshold,loose,132,38,0.229561237374,0.093585675065,0.370222765004,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
+EXPLORATORY,X4,threshold,medium,116,37,0.085668103448,0.005854376845,0.165422510163,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
+EXPLORATORY,X4,threshold,strict,132,38,0.074258207071,0.030040961752,0.128294736842,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
+EXPLORATORY,X4,normalizers,case+whitespace,138,37,0.117678140097,0.024840412949,0.212459861705,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
+EXPLORATORY,X4,normalizers,case+whitespace+article+plural,111,38,0.161505255255,0.074722724403,0.254051324922,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
+EXPLORATORY,X4,normalizers,none,131,38,0.121183206107,0.030267735349,0.21712078168,E_fs - random_freq,5,8000,2000,2026112941,descriptive; no multiplicity correction,confirm_v2_f3
