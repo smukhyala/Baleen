@@ -1,0 +1,113 @@
+configs/h4_powered/random_r2.yaml
+  s_a4d3a866a2ccfe::t_9cce5be9526201 1-64
+data/burned_seeds.txt
+  s_a4d3a866a2ccfe::t_377d492db325c0 34-43
+configs/h4_powered/random_r0.yaml
+  s_a4d3a866a2ccfe::t_9cce5be9526201 1-64
+results/h4_powered/per_partition_seed.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-12289
+results/h4_powered/decision.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-4
+scripts/h4_powered.py
+  s_a4d3a866a2ccfe::t_2d5d5bb8cf44e2 149
+  s_a4d3a866a2ccfe::t_2543bff2f52ff5 895-898
+  s_a4d3a866a2ccfe::t_dfd216e00d1972 1022
+  s_a4d3a866a2ccfe::t_1e72458e9794eb 49-56
+  s_a4d3a866a2ccfe::t_c827b2980d8ad6 283-285,287-294,298-304,308-309
+  s_a4d3a866a2ccfe::t_3434741d3a83bf 710-713
+  s_a4d3a866a2ccfe::t_f19a075776010c 603,605-612
+  s_a4d3a866a2ccfe::t_63c29622aa91e6 114-117
+  s_a4d3a866a2ccfe::t_5da3b891b1be52 417
+  s_a4d3a866a2ccfe::t_de8311a5f65d8a 368
+  s_a4d3a866a2ccfe::t_6ae9ad93c85ab0 477,479-482
+  s_a4d3a866a2ccfe::t_9f9acfbb309c90 1-48,57-106,109-113,118-148,150-282,286,295-297,305-307,310-321,323-324,326-367,369-416,418-476,478,483-602,604,613-615,617-618,630-709,714-799,801,803-821,827-894,899-1021,1023-1080
+  s_a4d3a866a2ccfe::t_af5d7171b87ecc 322,325
+  s_a4d3a866a2ccfe::t_89b7af6635f0c0 822-826
+  s_a4d3a866a2ccfe::t_da727d7cfce82a 616,619-629
+  s_a4d3a866a2ccfe::t_39a4d2381f29bd 800,802
+  s_a4d3a866a2ccfe::t_fc004435dacf86 107-108
+results/h4_powered/compute_projection.csv
+  s_a4d3a866a2ccfe::t_22988b18e2b031 1-6
+results/h4_powered/per_partition.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-769
+results/h4_powered/power_required.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-433
+results/h4_powered/tests.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-73
+results/h4_powered/size_matched_r1/config.yaml
+  s_a4d3a866a2ccfe::t_22988b18e2b031 1-123
+results/h4_powered/compute_timing_runs.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-3
+tests/policies/test_h4_powered_script.py
+  s_a4d3a866a2ccfe::t_cd2cf21e799736 90-92
+  s_a4d3a866a2ccfe::t_3527a0c55b1b6e 24
+  s_a4d3a866a2ccfe::t_ce9fa6f747af79 7
+  s_a4d3a866a2ccfe::t_ec9a1092a6c174 1-6,8-23,25-89,93-100,110-279
+  s_a4d3a866a2ccfe::t_611b10265a3d80 101-109
+results/h4_powered/logs/h4_powered_analyze.log
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-79
+results/h4_powered/power.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-3025
+configs/h4_powered/size_matched_r1.yaml
+  s_a4d3a866a2ccfe::t_9cce5be9526201 1-64
+results/h4_powered/compute_timing.csv
+  s_a4d3a866a2ccfe::t_22988b18e2b031 1-30
+results/h4_powered/variance.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-73
+configs/h4_powered/size_matched_r2.yaml
+  s_a4d3a866a2ccfe::t_9cce5be9526201 1-64
+results/h4_powered/variance_levers.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-289
+results/h4_powered/logs/h4_powered_timing.log
+  s_a4d3a866a2ccfe::t_22988b18e2b031 1-50
+results/h4_powered/logs/h4_powered_run.log
+  s_a4d3a866a2ccfe::t_af0199f4e3d584 5
+  s_a4d3a866a2ccfe::t_b7c31d44073b0f 3-4
+  s_a4d3a866a2ccfe::t_0ff805b6bbc885 1-2
+results/h4_powered/cost.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-3
+results/h4_powered/means.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-82
+configs/h4_powered/random_r1.yaml
+  s_a4d3a866a2ccfe::t_9cce5be9526201 1-64
+results/h4_powered/integrity.csv
+  s_a4d3a866a2ccfe::t_9a0367b7ce7091 1-17
+results/h4_powered/size_matched_r2/environments.csv
+  s_a4d3a866a2ccfe::t_f1cc18a3c3b2b7 1-401
+results/h4_powered/size_matched_r2/splits.json
+  s_a4d3a866a2ccfe::t_06c7be012c33f4 1-8449
+results/h4_powered/size_matched_r2/summary.csv
+  s_a4d3a866a2ccfe::t_d644a30249eea9 1-28
+results/h4_powered/size_matched_r2/manifest.json
+  s_a4d3a866a2ccfe::t_24746e06580d7f 1-241
+results/h4_powered/size_matched_r2/observations_summary.csv
+  s_a4d3a866a2ccfe::t_f967794e2bdb1e 1-4
+results/h4_powered/size_matched_r1/environments.csv
+  s_a4d3a866a2ccfe::t_e7939cbddb5c64 1-401
+results/h4_powered/size_matched_r1/manifest.json
+  s_a4d3a866a2ccfe::t_fb89af5de177bf 1-241
+results/h4_powered/size_matched_r1/observations_summary.csv
+  s_a4d3a866a2ccfe::t_300d55e5badd25 1-4
+results/h4_powered/size_matched_r1/splits.json
+  s_a4d3a866a2ccfe::t_26f46286a778b1 1-8441
+results/h4_powered/size_matched_r1/summary.csv
+  s_a4d3a866a2ccfe::t_fd7ddc8490a59a 1-28
+results/h4_powered/size_matched_r2/config.yaml
+  s_a4d3a866a2ccfe::t_4df51a9a45b01f 1-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "068305dd90b292b05ffecbb65e1872549c743d9e",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
