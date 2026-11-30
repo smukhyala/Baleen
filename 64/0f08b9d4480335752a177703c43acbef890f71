@@ -1,0 +1,26 @@
+scripts/v2_exploratory.py
+  s_a4d3a866a2ccfe::t_3370e53d53b6ef 845
+  s_a4d3a866a2ccfe::t_2cb67e22d8c49c 112,114-119
+  s_a4d3a866a2ccfe::t_83fe0260e9a043 138-142
+  s_a4d3a866a2ccfe::t_46cd2c5d02fa61 1-111,113,120-137,143-844,846-904
+tests/evaluation/test_v2_exploratory.py
+  s_a4d3a866a2ccfe::t_7afec9167edf7c 1-117,120-206,208,210-567
+  s_a4d3a866a2ccfe::t_04a915ce87367a 207,209
+  s_a4d3a866a2ccfe::t_355499973c719a 118-119
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "640f08b9d4480335752a177703c43acbef890f71",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
