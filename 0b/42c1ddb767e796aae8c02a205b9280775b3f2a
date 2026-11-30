@@ -1,0 +1,31 @@
+configs/realgame_frozen_v1.yaml
+  s_a4d3a866a2ccfe::t_90edbf20ad3d22 1-27
+tests/data/test_realgame_frozen.py
+  s_a4d3a866a2ccfe::t_c7fff70e03631e 1-134
+scripts/realgame_frozen.py
+  s_a4d3a866a2ccfe::t_f83a5073c4a94e 1-412
+data/real/realgame_v1/pools.json
+  s_a4d3a866a2ccfe::t_90edbf20ad3d22 1-222
+data/burned_seeds.txt
+  s_a4d3a866a2ccfe::t_e0f6da459dec4b 79-81
+docs/realgame_frozen_v1.md
+  s_a4d3a866a2ccfe::t_90369300ac3102 1-81
+scripts/burned_seeds.py
+  s_a4d3a866a2ccfe::t_e0f6da459dec4b 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0b42c1ddb767e796aae8c02a205b9280775b3f2a",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
