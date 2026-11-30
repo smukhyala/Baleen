@@ -58,7 +58,10 @@ All of this ran on development or validation data only; the sealed confirmatory 
   - The pre-registered analysis code (`baleen.evaluation.confirmatory`) and unrunnable config templates are committed.
   - The independent review (`docs/review_postsession.md`) found 3 blockers and 7 majors. All were addressed: the seed rule, the run protocol, completeness checks, registration pins, pools verification, the power correction and the sealing disclosure.
   - A round-2 review (`docs/review_postsession_round2.md`, Agent E3) found 4 more majors: unpinned contexts, no output anchors, grindable seeds, and a non-executable step 7. All were fixed and re-verified by **protocol dry run v2**, which passed end to end.
-  - **Registered 2026-11-29 after user sign-off; no confirmatory run has been made yet.**
+  - **Registered 2026-11-29 after user sign-off. Completed 2026-11-30:**
+    - **Primary supported:** E_fs − random_freq = +0.132 per question, CI [+0.066, +0.199], p = 1e-4. The CI does not exclude effects below the smallest effect of interest (0.10).
+    - **Secondaries:** 4 of 5 are Holm-significant. The D = 2000 contrast is not.
+    - **Details:** `results/confirm_v2_f3/analysis/decision.md` and `docs/experiment_log.md`.
 - **Redesigned f4:** the planted dose lowers *acceptance*; it is not crowding (`results/pilot_v2/f4_dose_mechanism.csv`).
   - **Cause:** morphemes are sampled from unigram letter frequencies, so planted answers have un-English letter pairs. They score −3.05 vs −2.64 nats per transition (`results/pilot_v2/f4_english_likeness.csv`).
   - **f4 v3** (`74da441`, Agent A4): `morpheme_source: bigram` halves the English-likeness confound. The remainder comes from the splice junctions.
@@ -82,7 +85,7 @@ All of this ran on development or validation data only; the sealed confirmatory 
         - **Next:** position weighting by morpheme fit, a design change to the uniform position rule.
 
 ## Next session, in priority order
-1. **Confirmatory benchmark v2: built and registered (2026-11-29).** Remaining: the completion commit (beacon at least 24 h after the push), the single run, and the analysis.
+1. **Confirmatory benchmark v2: built, registered (2026-11-29) and run (2026-11-30).** Its sealed pool is now spent. Benchmark v3 (236 sealed categories) is the next confirmatory pool.
    - *Done in v2 (above):* the larger category bank, sealed pools and burned-seed handling. The items below are the session-1 plan, kept for the record.
    - **A new test seed.** Declare the session-1 test split burned (done in `docs/hypotheses.md`).
    - **Redesigned f4:**
@@ -96,7 +99,11 @@ All of this ran on development or validation data only; the sealed confirmatory 
      - use a frequency-matched reference;
      - add a minimum-threshold floor;
      - require ≤ 5% false claims on null worlds *before* using it.
-2. **The next confirmatory question: search beyond the prior.** Pre-register frequency-seeded evolution (with and without a surrogate) against frequency-weighted random search, using Exp-1b only to choose the budget. See the report's "Recommended next experiment". **Registered 2026-11-29** (user sign-off on all six decisions, as recommended): `docs/preregistration_v2.md`. Next: the completion commit once the drand beacon round exists, then one run.
+2. **The next confirmatory question: search beyond the prior.** Pre-register frequency-seeded evolution (with and without a surrogate) against frequency-weighted random search, using Exp-1b only to choose the budget. See the report's "Recommended next experiment". **Registered 2026-11-29** (user sign-off on all six decisions, as recommended): `docs/preregistration_v2.md`.
+   - **Done 2026-11-30: supported on f3_mixed at K = 5, D = 8000.**
+   - The f1_fuzzy replication is just significant (Holm p = 0.045).
+   - There is no advantage at D = 2000, and no detectable one at K = 20.
+   - **Open:** whether the gain survives at larger K, and on v3.
 3. **Adaptive deployment, done fairly.** Priors are tuned (`results/tuning/`). The validation-prior test has also run (`d741986`, Agent C3, dev only) and is **inconclusive**:
    - With the prior aligned to the deployed pool order (`empirical_mean: pool_rank`), tuned adaptive policies are +0.06 to +0.09 per question vs `fixed_ranking` at K = 5 on held-out replicates (best Holm p = 0.12).
    - The raw prior's losses at large K were an ordering artifact. Diversity reordering moves near-duplicates, so the raw prior and `fixed_ranking` disagree.
@@ -119,7 +126,7 @@ All of this ran on development or validation data only; the sealed confirmatory 
    - Freeze prediction manifests with `scripts/freeze_predictions.py`, and run frozen and prequential tracks.
    - **Never automate requests to the live game.**
 
-## Exploratory results of 2026-11-29 (branches; merge after the v2 run)
+## Exploratory results of 2026-11-29 (merged into `main` 2026-11-30, after the v2 run)
 - **H4: drop.**
   - Rank-prior adaptive policies are about 0 vs `fixed_ranking` at K = 5 with 16 seeds, and an effect ≥ 0.05 is ruled out (`explore/h4-powered`).
   - The only lead is greedy_rank at K = 20, at +0.057. Any future H4 study should target it, labelled as post-hoc.
@@ -127,7 +134,7 @@ All of this ran on development or validation data only; the sealed confirmatory 
   - The independent-corpus bigram is too strict, with detection 0.64–0.67. The unigram reference is too lax (nulls up to 0.115).
   - Keep C ≤ 40, or try a corpus of *unoptimised* accepted strings (`explore/universal-v5`).
 - **Benchmark v3 sealed pool built:** 236 confirmatory and 157 dev categories (`explore/v3-benchmark`). The sealed-pool guards now cover v3 (`83fdce7`).
-- **X1–X6 exploratory analysis code is ready:** `explore/v2-exploratory` (`640f08b`), fixed before any confirmatory data. Run it once, after `decision.md`.
+- **X1–X6** (code fixed at `640f08b` before any confirmatory data) ran once after `decision.md` (`fa2de61`, `results/v2_exploratory/`). Results are summarised in `docs/experiment_log.md`, 2026-11-30.
 
 ## Engineering debt (from the review; deferred deliberately)
 - **Salt `question_id`.** It currently equals the WordNet synset id. Agent code cannot use it, because WordNet imports are banned, but salting removes the channel. This changes RNG draws, so it waits for benchmark v2.

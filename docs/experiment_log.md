@@ -209,3 +209,56 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
   - `confirmatory.SEALED_POOLS_PATH` still pins v2 only, by design.
   - Tests: 1124 passed, 2 skipped (OEWN download). Ruff is clean.
 - **Cleanup.** 7 old worktrees and 10 redundant branches were removed after checking that every commit is on `main` or an explore branch. Only regenerable ignored data was lost: H4 raw output and an OEWN download.
+
+## 2026-11-30: v2 confirmatory study completed
+
+- **Beacon.** The user fetched drand quicknet round 34419844 by hand after it was published (18:21:36Z).
+  - Randomness `9256882afeadf44845ad9ab31be07e88a8b3e89f8d741486819741658fd35025`.
+  - sha256(signature) equals the randomness (checked offline). The BLS signature itself was not verified.
+- **Completion commit** `84d2885`, pushed 2026-11-30T18:30:39Z (repository activity API).
+  - **Seeds:** `complete_registration.py` and `scripts/registration_seeds.py` give identical seeds (attempt 0 for both). None is one of the 7 unlisted used seeds.
+  - **Burned list:** regenerated unchanged (55 seeds).
+  - **Checks:** 1110 tests passed; ruff is clean. The diff against `057b084` touches only the 3 completion paths.
+- **Single execution.** Each config ran once, with no crash, from its own clean detached worktree of `84d2885`, concurrently with thread caps.
+  - `confirm_v2_f3`: 18:31:41Z–18:58:10Z, 6,080 units.
+  - `confirm_v2_f1`: 18:31:44Z–18:44:15Z, 1,216 units.
+  - Both manifests show dirty = false, 0 validation errors and all queries within budget. The config hashes equal the registered ones, and the pools digest equals the sealed v2 digest.
+  - After copying into the main checkout, all 9 outputs per run match the manifest sha256 anchors.
+  - Manifests and tables were committed and pushed before any analysis (`e27df5f`).
+  - The four seeds were burned through the manifests, and relaunching is refused (`8dbb9c7`).
+- **Registered analysis** (`a8b26e5`), run once with `scripts/analyze_confirm_v2.py results/confirm_v2_f3 --extra f1_fuzzy=results/confirm_v2_f1`. It is labelled **CONFIRMATORY**.
+  - **Primary** (E_fs − random_freq, f3_mixed, K = 5, D = 8000):
+    - Δ = **+0.132** per question, 95% bootstrap CI [+0.066, +0.199], t p = 9.96e-05, sign-flip p = 0.00011, 28/38 partitions positive.
+    - **Decision: supported.** The point estimate exceeds the smallest effect of interest (0.10), but the CI does not exclude effects below it.
+  - **Guard** (K = 20): −0.009, p = 0.90. Not triggered. It is low-powered by design, with bootstrap CI [−0.158, +0.142].
+  - **Zero-answer test questions:** 0 of 2,280.
+  - **Holm family of 5:**
+
+    | Contrast | Δ | Holm p | Significant |
+    |---|---|---|---|
+    | init main effect | +0.197 | 1.4e-08 | yes |
+    | surrogate main effect | +0.137 | 5.2e-08 | yes |
+    | interaction | −0.153 | 0.0012 | yes |
+    | D = 2000 primary contrast | −0.039 | 0.125 | no |
+    | f1_fuzzy replication | +0.089 | 0.045 | yes |
+
+  - **Scope:** a synthetic benchmark (OEWN categories, simulated hidden matchers). It says nothing about the real game.
+- **Exploratory X1–X6** (`fa2de61` on `explore/v2-exploratory`, now merged). They ran once, after `decision.md`, from code identical to `640f08b`. Every row is EXPLORATORY.
+  - **X1:**
+    - Between-partition SD is 0.186, inside the predicted 0.185–0.210 (chi-square CI [0.152, 0.241]). The dev dry run's excess (0.514 at 4 seeds) did not recur.
+    - The mean matches `primary.csv`.
+  - **X2** (answer-aware deployment, offline): 0 baseline mismatches over 364,800 checks.
+    - E_fs: +0.038 (p = 0.020; dev +0.048).
+    - random_freq: +0.016 (p = 0.29).
+  - **X3** (score by arm, K = 5, D = 8000):
+    - E_fs 1.008, E_fu 0.948, E_us 0.888, random_freq 0.877, E_uu 0.674.
+    - At K = 20 the arms are close: E_fu 2.73, random_freq 2.70, E_fs 2.69.
+  - **X4** (by hidden matcher, descriptive): loose +0.23, medium +0.09, strict +0.07. By metric: osa +0.16, levenshtein +0.14, partial +0.10.
+  - **X5:**
+    - Deployed-order check: 0 mismatches.
+    - E_fs deploys longer strings (mean 5.72 vs 5.35), enriched for English-like endings (-ine, -in, -er, -ne) and CVCVCV.
+    - The string-level Fisher tests treat the 12,160 strings as independent, so their p-values are anti-conservative.
+  - **X6:** f1 − f3 per category is −0.043, CI [−0.124, +0.043]. The CI is optimistic because it ignores partition clustering. 228/228 categories joined.
+- **After the run:**
+  - `explore/{v2-exploratory, v3-benchmark, h4-powered, universal-v5}` were merged into `main`. They merged without conflicts, except `data/burned_seeds.txt`, which was regenerated: its 87 seeds are exactly the union of all branches.
+  - X4/X6 seeds were burned (89 seeds, `757367a`).
