@@ -3,16 +3,9 @@
   "config_hash": "864ca817161b910896a7f8c382b0839b6f33905266c81a1ac6b6dd20b2b976cd",
   "git": {
     "available": true,
-    "sha": "c1f9f04ede5fe12409cc1778750269d86ae644d0",
-    "dirty": true,
-    "dirty_paths": [
-      "?? configs/h4_powered/random_r0.yaml",
-      "?? configs/h4_powered/random_r1.yaml",
-      "?? configs/h4_powered/random_r2.yaml",
-      "?? configs/h4_powered/size_matched_r1.yaml",
-      "?? configs/h4_powered/size_matched_r2.yaml",
-      "?? scripts/h4_powered.py"
-    ]
+    "sha": "068305dd90b292b05ffecbb65e1872549c743d9e",
+    "dirty": false,
+    "dirty_paths": []
   },
   "packages": {
     "baleen": "0.1.0",
@@ -55,8 +48,8 @@
   "n_units": 256,
   "n_workers": 4,
   "n_observations": 6886400,
-  "started_at": "2026-11-29T19:32:39.769569+00:00",
-  "finished_at": "2026-11-29T19:54:54.577394+00:00",
+  "started_at": "2026-11-30T01:09:37.093175+00:00",
+  "finished_at": "2026-11-30T01:17:41.578225+00:00",
   "validation": {
     "errors": 0,
     "units_with_errors": 0,
@@ -235,7 +228,7 @@
     "environments.csv": "29e50fd08bcadb0bc68a3f5b6a21565f07f366509063c0ed2fae5012904840a6",
     "splits.json": "3b36e05e93220e492e89216290e2f047e24124cec2da738cf684f68d2e5ef8e1",
     "observations_summary.csv": "91573ed96b5d7a601eeee62847a51199fe29cbbfd28410cb610194646c995939",
-    "raw/observations.parquet": "1a52c3ca101f265e06c52178bf759f8f6c414023d970737ad11d7217e773f445",
+    "raw/observations.parquet": "df0e84e61b8218e94ca88d309a2bcd3121ed28fe19854b5a9238e7adb7da765d",
     "raw/truth.parquet": "fd4bcfb094f64fcb6e1b1f308331dd9b2d34bf72cf62b67e7984683c750c1e71"
   }
 }
