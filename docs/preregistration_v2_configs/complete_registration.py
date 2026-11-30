@@ -40,9 +40,15 @@ def main() -> None:
         raise SystemExit("--beacon must be the 64-hex-digit quicknet randomness field")
     text = subprocess.run(["git", "show", f"{REGISTRATION_COMMIT}:{PREREG_PATH}"], check=True, capture_output=True).stdout
     burned = load_burned_seeds()
+    # Seeds used by committed scripts but missing from data/burned_seeds.txt (clarification of
+    # 2026-11-29 in the pre-registration): every derived seed must avoid them too.
+    unlisted = frozenset({3316624, 3316625, 3605551, 3605552, 4123105, 880441, 880442})
     hashes = {}
     for role, family, name, suffix in ROLES:
         root, test, attempt = registration_seeds(text + suffix.encode(), burned, args.beacon)
+        if root in unlisted or test in unlisted:
+            raise SystemExit(f"{name}: a derived seed is one of the 7 unlisted used seeds; stop and report (see the pre-registration)")
+        print(f"{name}: derived seeds checked against the 7 unlisted used seeds: none match")
         template = (TEMPLATES / f"{name}.yaml.template").read_text()
         body_lines = []
         for line in template.splitlines():
