@@ -44,8 +44,8 @@ from baleen.evaluation.stats import cluster_bootstrap_test, cluster_level_test, 
 # - its name starts with "confirm_";
 # - it uses the sealed pools file, and that file's recorded digest equals SEALED_POOLS_SHA256;
 # - its manifest config hash equals the registered hash for its role.
-REGISTERED_ROLES: dict[str, str] = {}
-REGISTRATION_COMMIT = ""
+REGISTERED_ROLES: dict[str, str] = {"primary": "88a6f654eec29d488eafb9157bfdd2cbc2f48042249fbfb83e8335baa7e5b4dd", "f1_fuzzy": "b9b6b166d83290c7d4daf7ec3c1578c4722ce3e6368d46ac302231a33db6f2cf"}
+REGISTRATION_COMMIT = "057b084f6fa4a2407711c19421577012b516dd4c"
 SEALED_POOLS_PATH = "data/lexicons/v2_pools.json"
 SEALED_POOLS_SHA256 = "d12927578398b0f3e5ec0a677d9a5a3c0424e5ad06041c0662c349c5cf67430e"
 PRIMARY_ROLE = "primary"
