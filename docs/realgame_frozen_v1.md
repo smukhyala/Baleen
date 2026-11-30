@@ -92,3 +92,16 @@ Any deviation, such as a mis-typed string, a changed game rule, or a skipped div
 - **Strictness.** The parser refuses anything ambiguous: a missing question, an unknown string, a duplicate, or a line it cannot read. It never overwrites a logged dive.
 - **No invention.** Nothing is inferred or corrected. If the message is ambiguous, the user is asked, and the raw file records exactly what they wrote.
 - **Same strings.** Every dive uses the same 10 frozen strings in the play-sheet order. No new strings are issued per day; that would be the prequential track, which is a separate test.
+
+### 2026-11-30: venue is archived dives played by hand (added before any logged data)
+
+- **Why.** The first real result was the user's daily-dive summary screen (saved verbatim in `data/real/realgame_v1/excluded/received_2026-11-30_daily_summary.txt`). It shows one entry per question, so the daily dive appears to allow one guess per question. The paired 10-strings-per-question design cannot run there.
+- **New venue.** The user reports that **archived dives allow unlimited guesses**. The test's venue is therefore **archived dives, played by hand**, with all 10 strings per question as above. The lists never saw any question, so archived dives are as out-of-sample as new ones.
+- **Excluded data.** That daily screen is excluded from the test, for three reasons:
+  - it does not follow the protocol;
+  - it does not say which string produced each hit (Q4 Cone 30, Q6 Antenna 60, Q7 Cone of uncertainty 60);
+  - Q3's string was mistyped ("ikon\").
+
+  Nothing about it is inferred.
+- **Points.** The screen shows that points depend on how many other players chose the answer: 30 at about 45k players, 60 at about 3k and at 475. The scoring rule above (sum of shown points over distinct answers) is unchanged.
+- **Automation.** It stays forbidden (spec §2.10), including in the archive, unless the game's creator authorizes it.
