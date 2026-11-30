@@ -1,0 +1,61 @@
+reference,reference_role,component,setting,C,m,k,n_replicates,rate,wilson_lo,wilson_hi,rule,passes
+unigram,comparator,null_false_claim_rate,f4r_p0,40,5,4,96,0.041667,0.016321,0.102282,rate <= 0.05,true
+unigram,comparator,null_false_claim_rate,f4r_p0,40,20,2,96,0.020833,0.005732,0.072807,rate <= 0.05,true
+unigram,comparator,null_false_claim_rate,f4r_p0,80,5,10,96,0.104167,0.057572,0.181222,rate <= 0.05,false
+unigram,comparator,null_false_claim_rate,f4r_p0,80,20,6,96,0.062500,0.028957,0.129709,rate <= 0.05,false
+unigram,comparator,null_false_claim_rate,f4v1_p0,40,5,5,96,0.052083,0.022450,0.116185,rate <= 0.05,false
+unigram,comparator,null_false_claim_rate,f4v1_p0,40,20,1,96,0.010417,0.001841,0.056666,rate <= 0.05,true
+unigram,comparator,null_false_claim_rate,f4v1_p0,80,5,11,96,0.114583,0.065199,0.193626,rate <= 0.05,false
+unigram,comparator,null_false_claim_rate,f4v1_p0,80,20,6,96,0.062500,0.028957,0.129709,rate <= 0.05,false
+unigram,comparator,null_false_claim_rate,nat_f1_strict,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+unigram,comparator,null_false_claim_rate,nat_f1_strict,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+unigram,comparator,null_false_claim_rate,nat_f1_strict,80,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+unigram,comparator,null_false_claim_rate,nat_f1_strict,80,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+unigram,comparator,oracle_detection,f4r_p04,80,5,92,96,0.958333,0.897718,0.983679,rate >= 0.8,true
+unigram,comparator,oracle_detection,f4r_p04,80,20,95,96,0.989583,0.943334,0.998159,rate >= 0.8,true
+unigram,comparator,OVERALL (binding for the primary only),"",,,,,,,,every null component and both detection components pass,false
+corpus_bigram,primary,null_false_claim_rate,f4r_p0,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,f4r_p0,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,f4r_p0,80,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,f4r_p0,80,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,f4v1_p0,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,f4v1_p0,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,f4v1_p0,80,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,f4v1_p0,80,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,nat_f1_strict,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,nat_f1_strict,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,nat_f1_strict,80,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,null_false_claim_rate,nat_f1_strict,80,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_bigram,primary,oracle_detection,f4r_p04,80,5,61,96,0.635417,0.535652,0.724761,rate >= 0.8,false
+corpus_bigram,primary,oracle_detection,f4r_p04,80,20,64,96,0.666667,0.567565,0.752943,rate >= 0.8,false
+corpus_bigram,primary,OVERALL (binding for the primary only),"",,,,,,,,every null component and both detection components pass,false
+corpus_unigram,secondary,null_false_claim_rate,f4r_p0,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,f4r_p0,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,f4r_p0,80,5,1,96,0.010417,0.001841,0.056666,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,f4r_p0,80,20,1,96,0.010417,0.001841,0.056666,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,f4v1_p0,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,f4v1_p0,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,f4v1_p0,80,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,f4v1_p0,80,20,2,96,0.020833,0.005732,0.072807,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,nat_f1_strict,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,nat_f1_strict,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,nat_f1_strict,80,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_unigram,secondary,null_false_claim_rate,nat_f1_strict,80,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_unigram,secondary,oracle_detection,f4r_p04,80,5,77,96,0.802083,0.711448,0.869473,rate >= 0.8,true
+corpus_unigram,secondary,oracle_detection,f4r_p04,80,20,76,96,0.791667,0.699998,0.860892,rate >= 0.8,false
+corpus_unigram,secondary,OVERALL (binding for the primary only),"",,,,,,,,every null component and both detection components pass,false
+corpus_trigram,secondary,null_false_claim_rate,f4r_p0,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,f4r_p0,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,f4r_p0,80,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,f4r_p0,80,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,f4v1_p0,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,f4v1_p0,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,f4v1_p0,80,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,f4v1_p0,80,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,nat_f1_strict,40,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,nat_f1_strict,40,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,nat_f1_strict,80,5,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,null_false_claim_rate,nat_f1_strict,80,20,0,96,0.000000,0.000000,0.038476,rate <= 0.05,true
+corpus_trigram,secondary,oracle_detection,f4r_p04,80,5,65,96,0.677083,0.578298,0.762242,rate >= 0.8,false
+corpus_trigram,secondary,oracle_detection,f4r_p04,80,20,68,96,0.708333,0.610801,0.789834,rate >= 0.8,false
+corpus_trigram,secondary,OVERALL (binding for the primary only),"",,,,,,,,every null component and both detection components pass,false

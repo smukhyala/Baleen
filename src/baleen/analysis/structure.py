@@ -658,6 +658,7 @@ def _reference_items(
     per_string: int,
     pseudocount: float,
     reference_model: str = "unigram",
+    reference_corpus: Sequence[str] | None = None,
 ) -> list[tuple[str, CategoryOutcomes]]:
     """Reference observations as (string, outcomes) pairs; generated ones count per draw."""
     items: list[tuple[str, CategoryOutcomes]] = []
@@ -669,7 +670,12 @@ def _reference_items(
         return items
     if outcome_fn is None or rng is None:
         raise ValueError("without a caller-supplied reference, pass outcome_fn and rng to score a frequency-matched one")
-    strings = _REFERENCE_SAMPLERS[reference_model](sorted(found), rng, per_string, pseudocount)
+    if reference_model in CORPUS_REFERENCE_MODELS:
+        strings = corpus_ngram_reference(
+            sorted(found), rng, reference_corpus, per_string=per_string, order=CORPUS_ORDERS[reference_model], pseudocount=pseudocount
+        )
+    else:
+        strings = _REFERENCE_SAMPLERS[reference_model](sorted(found), rng, per_string, pseudocount)
     distinct = _unique(strings)
     scored = outcome_fn(distinct)
     for s in strings:
@@ -711,6 +717,7 @@ def universal_claim_table_v2(
     per_string: int = 20,
     pseudocount: float = 0.5,
     reference_model: str = "unigram",
+    reference_corpus: Sequence[str] | None = None,
 ) -> pl.DataFrame:
     """Per-string details of the v2 universal-string criterion (review M5).
 
@@ -736,6 +743,11 @@ def universal_claim_table_v2(
     found strings only (``bigram_loo_reference``), so a short string cannot be copied by its own
     model; ``"bigram_lofo"`` also leaves out found strings within ``LOFO_RADIUS`` edits of it;
     ``"bigram_lolo"`` also leaves out every found string of the same length (no same-length copies).
+    ``reference_model`` in ``CORPUS_REFERENCE_MODELS`` (opt-in, Agent B6: ``"corpus_unigram"``,
+    ``"corpus_bigram"``, ``"corpus_trigram"``) fits the model on ``reference_corpus`` instead, an
+    INDEPENDENT corpus the caller supplies (e.g. strings discovered in other worlds), never on the
+    found strings: they contribute only their lengths (``corpus_ngram_reference``). The corpus is
+    required for these models and rejected for every other model.
 
     **Threshold.** For a string of length L, ``ref_threshold`` is the ``ref_quantile`` quantile
     (``method="higher"``, an observed rate) of the per-category rates ``k/n`` of the reference
@@ -777,8 +789,12 @@ def universal_claim_table_v2(
         raise ValueError(f"ref_quantile must be in (0, 1], got {ref_quantile}")
     if min_threshold is not None and not 0.0 < min_threshold <= 1.0:
         raise ValueError(f"min_threshold must be in (0, 1] (a positive floor), got {min_threshold}")
-    if reference_model not in REFERENCE_MODELS:
-        raise ValueError(f"reference_model must be one of {REFERENCE_MODELS}, got {reference_model!r}")
+    if reference_model not in REFERENCE_MODELS and reference_model not in CORPUS_REFERENCE_MODELS:
+        raise ValueError(f"reference_model must be one of {REFERENCE_MODELS + CORPUS_REFERENCE_MODELS}, got {reference_model!r}")
+    if reference_model in CORPUS_REFERENCE_MODELS and reference_corpus is None:
+        raise ValueError(f"reference_model={reference_model!r} needs reference_corpus (an independent corpus of strings)")
+    if reference_model not in CORPUS_REFERENCE_MODELS and reference_corpus is not None:
+        raise ValueError(f"reference_corpus is used only by {CORPUS_REFERENCE_MODELS}, not by reference_model={reference_model!r}")
 
     n_categories = _observed_categories(found, share_cut)
     if min_threshold is not None:
@@ -789,7 +805,7 @@ def universal_claim_table_v2(
         floor = 1.0
 
     ref_rates: dict[int, list[float]] = {}
-    for s, per_category in _reference_items(found, reference, outcome_fn, rng, per_string, pseudocount, reference_model):
+    for s, per_category in _reference_items(found, reference, outcome_fn, rng, per_string, pseudocount, reference_model, reference_corpus):
         k, n, _share = _category_counts(per_category, share_cut)
         if n > 0:
             ref_rates.setdefault(len(s), []).append(k / n)
@@ -853,6 +869,7 @@ def universal_claim_test_v2(
     per_string: int = 20,
     pseudocount: float = 0.5,
     reference_model: str = "unigram",
+    reference_corpus: Sequence[str] | None = None,
 ) -> list[str]:
     """Strings meeting the v2 criterion (``universal_claim_table_v2``), best lower bound first.
 
@@ -871,6 +888,7 @@ def universal_claim_test_v2(
         per_string=per_string,
         pseudocount=pseudocount,
         reference_model=reference_model,
+        reference_corpus=reference_corpus,
     )
     out = []
     for s, universal in zip(table["string"].to_list(), table["universal"].to_list(), strict=True):
@@ -1150,3 +1168,158 @@ _REFERENCE_SAMPLERS: dict[str, Callable[..., list[str]]] = {
 }
 REFERENCE_MODELS: tuple[str, ...] = ("unigram", "bigram", "bigram_loo", "bigram_lofo", "bigram_lolo")
 """Generated-reference models of the v2 criterion; ``"unigram"`` is the default."""
+
+
+# --- independent-corpus n-gram reference (Agent B6; opt-in ``reference_model="corpus_*"``) --
+
+
+def trigram_transitions(strings: Sequence[str], pseudocount: float = 0.5, prior_strength: float = 1.0) -> np.ndarray:
+    """Smoothed letter-trigram Markov model of ``strings`` with start and end padding.
+
+    Shape ``(27, 27, 27)``: ``out[a, b, c] = P(next = c | the two previous symbols are a, b)``.
+    The axes ``a`` and ``b`` are the 26 letters of ``ALPHABET`` then START; ``c`` is the 26
+    letters then END. Each string is padded with two STARTs, so its first letter is drawn from
+    the context (START, START) and its second from (START, first letter).
+
+    Smoothing backs off to the strings' own bigram model, as the bigram backs off to unigrams:
+    ``P(c | a, b) = (n(a, b, c) + prior_strength * P2(c | b)) / (n(a, b) + prior_strength)``,
+    where ``P2 = bigram_transitions(strings, pseudocount, prior_strength)``. So an unseen
+    context falls back to the bigram row of its last symbol, and the context (START, START)
+    can never emit END (the empty string is impossible). ``prior_strength = 0`` gives the
+    maximum-likelihood chain; a context never visited then stays all zero (it is unreachable).
+    """
+    bigram = bigram_transitions(strings, pseudocount, prior_strength)
+    index: dict[str, int] = {}
+    for i, letter in enumerate(ALPHABET):
+        index[letter] = i
+    size = len(ALPHABET) + 1
+    counts = np.zeros((size, size, size))
+    for s in strings:
+        a = _BIGRAM_START
+        b = _BIGRAM_START
+        for ch in s:
+            c = index[ch]  # bigram_transitions has already rejected letters outside ALPHABET
+            counts[a, b, c] += 1.0
+            a = b
+            b = c
+        counts[a, b, _BIGRAM_END] += 1.0
+    out = np.zeros((size, size, size))
+    for a in range(size):
+        for b in range(size):
+            smoothed = counts[a, b] + prior_strength * bigram[b]
+            total = float(smoothed.sum())
+            if total > 0.0:
+                out[a, b] = smoothed / total
+    return out
+
+
+def _trigram_backward_weights(transitions: np.ndarray, length: int) -> list[np.ndarray]:
+    """``weights[i][a, b]`` is proportional to P(the walk ends exactly after ``length - 1`` | x_{i-1} = a, x_i = b).
+
+    ``a`` runs over the 26 letters then START (position ``i = 0`` has ``a = START``); ``b`` over the
+    26 letters. Each array is rescaled by a constant against underflow; only proportions within
+    a row matter to the sampler.
+    """
+    letters = len(ALPHABET)
+    weights: list[np.ndarray] = [np.zeros((letters + 1, letters))] * length
+    weights[length - 1] = transitions[:, :letters, _BIGRAM_END].copy()
+    for i in range(length - 2, -1, -1):
+        following = weights[i + 1][:letters, :]  # rows: x_i (a letter), columns: x_{i+1}
+        step = np.einsum("abc,bc->ab", transitions[:, :letters, :letters], following)
+        total = float(step.sum())
+        if total > 0.0:
+            step = step / total
+        weights[i] = step
+    return weights
+
+
+def _draw_trigram_string(transitions: np.ndarray, weights: list[np.ndarray], length: int, rng: np.random.Generator) -> str:
+    """One string of exactly ``length`` from the trigram chain ``transitions`` (backward-conditioned)."""
+    chars = []
+    before = _BIGRAM_START
+    previous = _BIGRAM_START
+    for position in range(length):
+        probs = transitions[before, previous, : len(ALPHABET)] * weights[position][previous]
+        total = float(probs.sum())
+        if total <= 0.0:
+            raise ValueError(f"the trigram model cannot produce a string of length {length}")
+        pick = int(rng.choice(len(ALPHABET), p=probs / total))
+        chars.append(ALPHABET[pick])
+        before = previous
+        previous = pick
+    return "".join(chars)
+
+
+def corpus_ngram_reference(
+    strings: Sequence[str],
+    rng: np.random.Generator,
+    corpus: Sequence[str] | None,
+    per_string: int = 20,
+    order: int = 2,
+    pseudocount: float = 0.5,
+    prior_strength: float = 1.0,
+) -> list[str]:
+    """Length-matched reference strings from an n-gram model fitted on an INDEPENDENT ``corpus``.
+
+    The model never sees ``strings`` (the tested set): they contribute only their lengths. For
+    each input string (in sorted order, as in ``frequency_matched_reference``), ``per_string``
+    strings of exactly its length are drawn from a model fitted on ``corpus`` alone:
+    - ``order=1``: letters i.i.d. from ``letter_distribution(corpus, pseudocount)``;
+    - ``order=2``: the chain ``bigram_transitions(corpus, pseudocount, prior_strength)``;
+    - ``order=3``: the chain ``trigram_transitions(corpus, pseudocount, prior_strength)``.
+    Chains are sampled conditioned on ending at exactly that length (exact backward
+    conditioning, as in ``bigram_matched_reference``). Duplicates are kept: each draw is one
+    reference observation.
+
+    So the draws are a function of the corpus, the sorted tested strings' lengths and ``rng``
+    only. Two tested sets whose sorted members have the same lengths get identical draws. The
+    caller is responsible for the corpus being independent of the tested set (e.g. strings
+    discovered in other worlds or other partitions). A tested string that also occurs in the
+    corpus can still be reproduced, as any common string can.
+    """
+    if rng is None:
+        raise ValueError("pass an explicit rng (all randomness must be seeded)")
+    if per_string < 1:
+        raise ValueError(f"per_string must be >= 1, got {per_string}")
+    if order not in (1, 2, 3):
+        raise ValueError(f"order must be 1, 2 or 3, got {order}")
+    if corpus is None or len(corpus) == 0:
+        raise ValueError("an empty corpus is not a reference; pass the independent corpus strings")
+    ordered = sorted(strings)
+    out: list[str] = []
+    if order == 1:
+        probs = letter_distribution(corpus, pseudocount)
+        for s in ordered:
+            for _ in range(per_string):
+                picks = rng.choice(len(ALPHABET), size=len(s), p=probs)
+                chars = []
+                for i in picks:
+                    chars.append(ALPHABET[int(i)])
+                out.append("".join(chars))
+        return out
+    if order == 2:
+        transitions = bigram_transitions(corpus, pseudocount, prior_strength)
+    else:
+        transitions = trigram_transitions(corpus, pseudocount, prior_strength)
+    weights_by_length: dict[int, list[np.ndarray]] = {}
+    for s in ordered:
+        length = len(s)
+        if length == 0:
+            raise ValueError("empty tested strings have no length-matched reference")
+        if length not in weights_by_length:
+            if order == 2:
+                weights_by_length[length] = _backward_weights(transitions, length)
+            else:
+                weights_by_length[length] = _trigram_backward_weights(transitions, length)
+        weights = weights_by_length[length]
+        for _ in range(per_string):
+            if order == 2:
+                out.append(_draw_bigram_string(transitions, weights, length, rng))
+            else:
+                out.append(_draw_trigram_string(transitions, weights, length, rng))
+    return out
+
+
+CORPUS_ORDERS: dict[str, int] = {"corpus_unigram": 1, "corpus_bigram": 2, "corpus_trigram": 3}
+CORPUS_REFERENCE_MODELS: tuple[str, ...] = ("corpus_unigram", "corpus_bigram", "corpus_trigram")
+"""Independent-corpus reference models of the v2 criterion (opt-in; need ``reference_corpus``)."""

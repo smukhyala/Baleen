@@ -39,6 +39,23 @@ SCRIPT_SEEDS = {
     1732051: "scripts/universal_v3_reference.py",
     880341: "scripts/f4_v3_check.py ROOT_SEED",
     880342: "scripts/f4_v3_check.py TEST_SEED",
+    880441: "scripts/f4_v4_check.py ROOT_SEED",
+    880442: "scripts/f4_v4_check.py TEST_SEED",
+    3316624: "scripts/universal_v4_reference.py F4_ROOT",
+    3316625: "scripts/universal_v4_reference.py F4_TEST",
+    3605551: "scripts/universal_v4_reference.py NAT_ROOT",
+    3605552: "scripts/universal_v4_reference.py NAT_TEST",
+    4123105: "scripts/universal_v4_reference.py SEED",
+    779101: "scripts/universal_v5_reference.py F4_ROOT",
+    779102: "scripts/universal_v5_reference.py F4_TEST",
+    779201: "scripts/universal_v5_reference.py NAT_ROOT",
+    779202: "scripts/universal_v5_reference.py NAT_TEST",
+    779301: "scripts/universal_v5_reference.py SEED",
+    779901: "scripts/universal_v5_reference.py smoke F4_ROOT",
+    779902: "scripts/universal_v5_reference.py smoke F4_TEST",
+    779911: "scripts/universal_v5_reference.py smoke NAT_ROOT",
+    779912: "scripts/universal_v5_reference.py smoke NAT_TEST",
+    779921: "scripts/universal_v5_reference.py smoke SEED",
 }
 
 
