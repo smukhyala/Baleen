@@ -149,6 +149,23 @@ All secondaries are reported regardless of outcome. The redesigned f4 is **explo
   remains. The seeds are still derived from the registration commit's blob of this file, so this
   note does not change them.
 
+## Clarification, 2026-11-29 (burned-seed list incomplete; found before the beacon exists)
+
+- **The gap.** An exploratory agent and a supervisor scan found **7 seeds used by committed
+  scripts but missing from `data/burned_seeds.txt`**:
+  - 3316624, 3316625, 3605551, 3605552 and 4123105, from `scripts/universal_v4_reference.py`;
+  - 880441 and 880442, from `scripts/f4_v4_check.py`.
+
+  `scripts/burned_seeds.py` did not pick them up, because those scripts store their seeds in
+  constants and manifests under other keys. So the registered statement that the list holds
+  "every seed used so far" was wrong by these 7.
+- **Effect on the seeds: none in practice.** Derived seeds are 63-bit values, so a collision with
+  these 7-digit seeds has negligible probability.
+- **Check at derivation.** At derivation the completion step will check that none of the four
+  derived seeds is one of the 7, and record that check in the completion commit message.
+- **Fixing the generator.** `scripts/burned_seeds.py` is frozen (a `scripts/` path), so its fix
+  lands only after the confirmatory run.
+
 ## Seeds (non-choosable; review E2 2.1, round-2 N3)
 
 - **Derivation.** In the final pre-registration text, the `root_seed` and `test_seed` fields read
