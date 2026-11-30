@@ -132,3 +132,48 @@ def test_e_process_detects_a_strong_consistent_effect(mod):
     path = mod.e_process(diffs)
     assert max(path) >= 1.0 / mod.ALPHA
     assert mod.e_process([0.0, 0.0, 0.0]) == [1.0, 1.0, 1.0]  # ties carry no evidence
+
+
+GOOD_PASTE = """
+2026-12-01
+Q1 (Name a sea creature): aaa = Krill 7, vvv = krill 7, ccc = Squid 3
+Q2: none
+Q3: skipped
+q4: zzz = sea urchin 2
+Q5: None
+Q6: bbb = Cod 1
+Q7: none
+"""
+
+
+def test_paste_builds_rows_in_frozen_order_with_unlisted_strings_rejected(mod):
+    dive, rows = mod.parse_paste(GOOD_PASTE, LISTS)
+    assert dive == "2026-12-01"
+    played = sorted({int(r["question_no"]) for r in rows})
+    assert played == [1, 2, 4, 5, 6, 7]  # Q3 skipped -> no rows
+    mod.validate_dive(rows, LISTS, "paste")
+    q1 = [r for r in rows if r["question_no"] == "1"]
+    assert q1[0]["question_text"] == "Name a sea creature"
+    by_string = {r["string"]: (r["answer_shown"], r["points_shown"]) for r in q1}
+    assert by_string["aaa"] == ("Krill", "7") and by_string["vvv"] == ("krill", "7")
+    assert by_string["bbb"] == ("", "")  # not listed -> rejected
+    q4 = {r["string"]: r["answer_shown"] for r in rows if r["question_no"] == "4"}
+    assert q4["zzz"] == "sea urchin"  # answers may contain spaces
+    scores = mod.score_question(q1, LISTS)
+    assert scores == {"A": 10.0, "B": 7.0}
+
+
+@pytest.mark.parametrize(
+    ("paste", "message"),
+    [
+        ("Q1: none", "dive date"),
+        ("2026-12-01\nQ1: none\nQ2: none", "missing"),
+        ("2026-12-01\n" + "\n".join(f"Q{i}: none" for i in range(1, 8)) + "\nQ2: none", "twice"),
+        ("2026-12-01\nQ1: qqq = Krill 7\n" + "\n".join(f"Q{i}: none" for i in range(2, 8)), "frozen"),
+        ("2026-12-01\nQ1: aaa = Krill\n" + "\n".join(f"Q{i}: none" for i in range(2, 8)), "cannot read"),
+        ("2026-12-01\nQ9: none", "outside"),
+    ],
+)
+def test_paste_rejects_ambiguous_input(mod, paste, message):
+    with pytest.raises(SystemExit, match=message):
+        mod.parse_paste(paste, LISTS)

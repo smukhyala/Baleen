@@ -24,6 +24,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -398,12 +399,114 @@ def cmd_analyze(_: argparse.Namespace) -> int:
     return 0
 
 
+# ----------------------------------------------------------------------------- chat paste -> log
+PASTE_HELP = """Paste format (one dive). Every question 1-7 must appear exactly once:
+
+    2026-12-01
+    Q1 (Name a fish): aerota = aria 6, icone = icon 2
+    Q2: none
+    Q3: skipped
+    ...
+
+- 'string = answer points' for every frozen string the game ACCEPTED: the answer as shown, then its points.
+- Every frozen string not listed under a question was rejected.
+- 'none' means all 10 were rejected. 'skipped' means the question was not played (no rows).
+- The question text in parentheses is optional.
+"""
+DATE_LINE = re.compile(r"^(?:dive\s+)?(\d{4}-\d{2}-\d{2})$", re.IGNORECASE)
+QUESTION_LINE = re.compile(r"^q\s*(\d+)\s*(?:\((.*)\))?\s*:\s*(.*)$", re.IGNORECASE)
+HIT_ITEM = re.compile(r"^([a-z]+)\s*=\s*(.+?)\s+(\d+(?:\.\d+)?)$", re.IGNORECASE)
+
+
+def parse_paste(text: str, lists: dict[str, list[str]]) -> tuple[str, list[dict]]:
+    """Turn one pasted dive into log rows in the frozen order. Raises SystemExit on anything ambiguous."""
+    frozen: set[str] = set()
+    for strings in lists.values():
+        for string in strings:
+            frozen.add(string)
+    lines: list[str] = []
+    for raw_line in text.splitlines():
+        if raw_line.strip() != "":
+            lines.append(raw_line.strip())
+    if not lines:
+        raise SystemExit("empty paste")
+    date_match = DATE_LINE.match(lines[0])
+    if date_match is None:
+        raise SystemExit(f"first line must be the dive date (YYYY-MM-DD), got {lines[0]!r}")
+    dive = date_match.group(1)
+    questions: dict[int, tuple[str, str]] = {}
+    for line in lines[1:]:
+        match = QUESTION_LINE.match(line)
+        if match is None:
+            raise SystemExit(f"cannot read line {line!r}; expected 'Qn: ...'")
+        number = int(match.group(1))
+        if number < 1 or number > QUESTIONS_PER_DIVE:
+            raise SystemExit(f"question number {number} is outside 1-{QUESTIONS_PER_DIVE}")
+        if number in questions:
+            raise SystemExit(f"question {number} appears twice")
+        questions[number] = ((match.group(2) or "").strip(), match.group(3).strip())
+    missing = []
+    for number in range(1, QUESTIONS_PER_DIVE + 1):
+        if number not in questions:
+            missing.append(number)
+    if missing:
+        raise SystemExit(f"questions {missing} are missing; write 'none' or 'skipped' for them")
+    rows: list[dict] = []
+    for number in range(1, QUESTIONS_PER_DIVE + 1):
+        question_text, body = questions[number]
+        if body.lower() == "skipped":
+            continue
+        hits: dict[str, tuple[str, str]] = {}
+        if body.lower() != "none":
+            for item in body.split(","):
+                hit = HIT_ITEM.match(item.strip())
+                if hit is None:
+                    raise SystemExit(f"Q{number}: cannot read {item.strip()!r}; expected 'string = answer points'")
+                string = hit.group(1).lower()
+                if string not in frozen:
+                    raise SystemExit(f"Q{number}: {string!r} is not one of the 10 frozen strings")
+                if string in hits:
+                    raise SystemExit(f"Q{number}: {string!r} is listed twice")
+                hits[string] = (hit.group(2).strip(), hit.group(3))
+        for guess_no, pair in enumerate(play_order(lists["A"], lists["B"], number), start=1):
+            answer, points = hits.get(pair[1], ("", ""))
+            rows.append({"dive": dive, "question_no": str(number), "question_text": question_text, "guess_no": str(guess_no),
+                         "string": pair[1], "answer_shown": answer, "points_shown": points})
+    return dive, rows
+
+
+def cmd_paste(args: argparse.Namespace) -> int:
+    lists = frozen_lists()
+    raw_path = Path(args.raw)
+    dive, rows = parse_paste(raw_path.read_text(), lists)
+    validate_dive(rows, lists, raw_path.name)
+    out = LOG_DIR / f"{dive}.csv"
+    if out.exists():
+        raise SystemExit(f"{out} already exists; logged dives are never overwritten (add a dated deviation note instead)")
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    with out.open("x", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(LOG_COLUMNS))
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+    played = len({row["question_no"] for row in rows})
+    accepted = 0
+    for row in rows:
+        if row["answer_shown"] != "":
+            accepted += 1
+    print(f"wrote {out}: {played} questions played, {accepted} accepted guesses")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("pools").set_defaults(func=cmd_pools)
     sub.add_parser("freeze").set_defaults(func=cmd_freeze)
     sub.add_parser("analyze").set_defaults(func=cmd_analyze)
+    paste = sub.add_parser("paste", description=PASTE_HELP, formatter_class=argparse.RawDescriptionHelpFormatter)
+    paste.add_argument("raw", help=f"the verbatim paste, saved as {ROOT}/raw/<date>.txt")
+    paste.set_defaults(func=cmd_paste)
     args = parser.parse_args(argv)
     return args.func(args)
 

@@ -79,3 +79,16 @@ The user can check at any time (`scripts/realgame_frozen.py analyze`), and check
 ## Deviations
 
 Any deviation, such as a mis-typed string, a changed game rule, or a skipped dive, is added below as a dated note, before the next analysis is read.
+
+### 2026-11-30: logging by chat paste (added before any real data)
+
+- **What changes.** The user may report each dive as a chat message in a fixed format, instead of filling the CSV by hand. The format is shown by `scripts/realgame_frozen.py paste --help`:
+  - the date on the first line;
+  - one line per question, `Qn (optional question text): string = answer points, ...`;
+  - `none` when all 10 strings were rejected;
+  - `skipped` when a question was not played.
+- **Rejections.** A frozen string not listed under a played question was rejected.
+- **Provenance.** The message is saved verbatim as `data/real/realgame_v1/raw/<date>.txt`. `scripts/realgame_frozen.py paste` turns it into the log CSV deterministically.
+- **Strictness.** The parser refuses anything ambiguous: a missing question, an unknown string, a duplicate, or a line it cannot read. It never overwrites a logged dive.
+- **No invention.** Nothing is inferred or corrected. If the message is ambiguous, the user is asked, and the raw file records exactly what they wrote.
+- **Same strings.** Every dive uses the same 10 frozen strings in the play-sheet order. No new strings are issued per day; that would be the prequential track, which is a separate test.
