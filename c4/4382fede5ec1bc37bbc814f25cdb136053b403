@@ -1,0 +1,20 @@
+docs/preregistration_v2_configs/complete_registration.py
+  s_a4d3a866a2ccfe::t_f2597a5cf90b9a 49-51
+  s_a4d3a866a2ccfe::t_534d0f3cd83f52 43-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c44382fede5ec1bc37bbc814f25cdb136053b403",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
