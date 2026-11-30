@@ -1,0 +1,3 @@
+label,analysis,method,K,D,contrast,baseline_level,effect,sd,t_p,clusters,clusters_positive,dev_reference,effect_minus_dev,baseline_questions_checked,baseline_mismatches,baseline_check,run
+EXPLORATORY,X2,E_fs,5,8000,aware - baseline,1.1546875,0.01640625,0.140711393215,0.647644616784,16,9,0.048,-0.03159375,38400,0,pass,confirm_dryrun2_f3
+EXPLORATORY,X2,random_freq,5,8000,aware - baseline,0.872916666667,0.0359375,0.18330097568,0.445114190872,16,9,0.01,0.0259375,38400,0,pass,confirm_dryrun2_f3

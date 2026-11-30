@@ -1,0 +1,12 @@
+label,analysis,quantity,value,reference_lo,reference_hi,comparison,note,run
+EXPLORATORY,X1,partitions,16.0,,,"",clusters of the registered analysis,confirm_dryrun2_f3
+EXPLORATORY,X1,partitions positive,9.0,,,"","",confirm_dryrun2_f3
+EXPLORATORY,X1,discovery seeds,4.0,,,"",from the run's config.yaml,confirm_dryrun2_f3
+EXPLORATORY,X1,overall mean (mean of partition means),0.281770833333,,,"",the registered estimator,confirm_dryrun2_f3
+EXPLORATORY,X1,registered code mean (cluster_level_test),0.281770833333,0.281770833333,0.281770833333,match,baleen.evaluation.stats.cluster_level_test on the same leaves,confirm_dryrun2_f3
+EXPLORATORY,X1,registered analysis mean (analysis/primary.csv),0.281770833333,0.281770833333,0.281770833333,match,primary.csv is rounded to 12 places; tolerance 1e-9,confirm_dryrun2_f3
+EXPLORATORY,X1,between-partition SD (ddof 1),0.514322358474,0.185,0.21,above band,registered prediction 0.185-0.210 for 38 x 6 at 16 seeds,confirm_dryrun2_f3
+EXPLORATORY,X1,between-partition SD vs prediction at this run's seeds,0.514322358474,0.370135110466,0.383405790254,above band,"sqrt(0.548 / 4) and sqrt(0.548 / 4 + 0.10^2), the prereg power model",confirm_dryrun2_f3
+EXPLORATORY,X1,between-partition SD 95% CI (chi-square),0.514322358474,0.379932424654,0.796012199856,"","reference_lo/hi hold the CI, which assumes normal partition means",confirm_dryrun2_f3
+EXPLORATORY,X1,overall mean vs planning effect,0.281770833333,0.15,0.15,+0.132,difference = mean - 0.15,confirm_dryrun2_f3
+EXPLORATORY,X1,overall mean vs dev rehearsal,0.281770833333,0.273,0.273,+0.009,"difference = mean - 0.273 (dev rehearsal, 16 seeds)",confirm_dryrun2_f3

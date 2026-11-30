@@ -1,0 +1,17 @@
+label,analysis,contrast_name,K,D,partition,n_envs,positive_arms,positive_mean,negative_arms,negative_mean,contrast_mean,run
+EXPLORATORY,X1,E_fs - random_freq,5,8000,0,10,E_fs,0.854166666667,random_freq,0.529166666667,0.325,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,1,10,E_fs,1.2375,random_freq,0.525,0.7125,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,2,10,E_fs,0.504166666667,random_freq,0.6625,-0.158333333333,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,3,10,E_fs,1.570833333333,random_freq,1.016666666667,0.554166666667,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,4,10,E_fs,1.383333333333,random_freq,1.291666666667,0.091666666667,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,5,10,E_fs,2.3875,random_freq,0.804166666667,1.583333333333,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,6,10,E_fs,2.308333333333,random_freq,1.175,1.133333333333,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,7,10,E_fs,0.416666666667,random_freq,0.595833333333,-0.179166666667,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,8,10,E_fs,1.8625,random_freq,1.4,0.4625,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,9,10,E_fs,1.220833333333,random_freq,1.245833333333,-0.025,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,10,10,E_fs,1.1375,random_freq,1.345833333333,-0.208333333333,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,11,10,E_fs,0.8125,random_freq,0.975,-0.1625,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,12,10,E_fs,1.575,random_freq,1.341666666667,0.233333333333,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,13,10,E_fs,0.625,random_freq,0.3,0.325,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,14,10,E_fs,0.366666666667,random_freq,0.441666666667,-0.075,confirm_dryrun2_f3
+EXPLORATORY,X1,E_fs - random_freq,5,8000,15,10,E_fs,0.2125,random_freq,0.316666666667,-0.104166666667,confirm_dryrun2_f3

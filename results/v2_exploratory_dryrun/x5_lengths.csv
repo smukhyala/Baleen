@@ -1,0 +1,13 @@
+label,analysis,method,length,n_deployed,share_deployed,n_representatives,share_representatives,run
+EXPLORATORY,X5,E_fs,3,1,0.00078125,1,0.00078125,confirm_dryrun2_f3
+EXPLORATORY,X5,E_fs,4,240,0.1875,240,0.1875,confirm_dryrun2_f3
+EXPLORATORY,X5,E_fs,5,400,0.3125,400,0.3125,confirm_dryrun2_f3
+EXPLORATORY,X5,E_fs,6,393,0.30703125,393,0.30703125,confirm_dryrun2_f3
+EXPLORATORY,X5,E_fs,7,143,0.11171875,143,0.11171875,confirm_dryrun2_f3
+EXPLORATORY,X5,E_fs,8,103,0.08046875,103,0.08046875,confirm_dryrun2_f3
+EXPLORATORY,X5,random_freq,3,29,0.02265625,29,0.02265625,confirm_dryrun2_f3
+EXPLORATORY,X5,random_freq,4,389,0.30390625,389,0.30390625,confirm_dryrun2_f3
+EXPLORATORY,X5,random_freq,5,317,0.24765625,317,0.24765625,confirm_dryrun2_f3
+EXPLORATORY,X5,random_freq,6,277,0.21640625,277,0.21640625,confirm_dryrun2_f3
+EXPLORATORY,X5,random_freq,7,168,0.13125,168,0.13125,confirm_dryrun2_f3
+EXPLORATORY,X5,random_freq,8,100,0.078125,100,0.078125,confirm_dryrun2_f3
