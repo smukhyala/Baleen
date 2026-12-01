@@ -335,3 +335,29 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
   - D = 1000 and 2 seeds, so **no claim** rests on it. It shows only that the pipeline runs at real size.
   - Test episode score at K = 5: random_freq 27.4 [23.8, 31.7] and E_f 26.6 [21.8, 29.5].
 - **Caveat for real-game tests.** These dives are also where hand-played archive tests happen. Any list built from this lexicon must be tested on dives after its training period, never on dives it trained on.
+
+## 2026-11-30: simulated backtest of the frozen real-game lists on the Krillion archive (EXPLORATORY)
+
+- **Setup.**
+  - `scripts/realgame_backtest_v1.py`, committed before running (`38456b6`).
+  - Frozen lists A (E_fs) and B (random_freq), read from the immutable prediction manifest.
+  - 966 archive prompts and 138 dives, all out of sample (the lists were built on OEWN v2 dev).
+  - Each of the 54 matcher hypotheses (H54). Scoring follows the frozen protocol: distinct answers per list, real tier points.
+  - **Simulation**: the answers are real, the matcher is hypothesized. It changes nothing in the hand-played frozen test.
+  - Outputs: `results/realgame_backtest_v1/`. The per-prompt raw file is gitignored, and nothing written holds answer text.
+- **Uniform over H54:** A 129.0 vs B 141.3 points per prompt. A − B per dive is −86.4 [−108.5, −64.3]. A is ahead under 24 of 54 hypotheses.
+- **Two real rejections rule out 30 hypotheses.** The user's 2026-11-30 daily screen shows "aerian" (bone or joint) and "aeritl" (cosmetic surgery) rejected. The question texts match the archive exactly.
+  - **Ruled out:** every `loose` and every `partial` hypothesis accepts at least one of the two (e.g. "aerian" → "Calvaria" under partial; "aeritl" → "Laser lipo" under loose levenshtein).
+  - **Robust to missing aliases:** the game has the archived answers plus aliases, so archive-only acceptances also happen in the game.
+  - **Robust to normalization:** the matches are plain answers.
+  - **Survivors:** the 24 levenshtein/osa hypotheses at strict or medium thresholds.
+- **POST-HOC** (restriction chosen after seeing results; `scripts/realgame_backtest_v1_consistent.py`):
+  - **On the 24 survivors:** A 91.8 vs B 84.2 points per prompt. A − B per dive is +53.1 [+32.4, +73.7], and A is ahead in 88 of 138 dives.
+  - **By threshold:** strict +67.3 [+44.6, +90.0]; medium +38.8 [+2.5, +75.1].
+  - **By prompt size:** under medium, A trails on 1k–10k prompts (−11.9 per prompt) and leads on small ones (+10.3).
+  - **Rejected hypotheses only:** −198.0 per dive, so the overall negative comes entirely from hypotheses the real game contradicts.
+- **Per string, under the survivors:** A's best is `aerian` (accepted on 63% of prompts under medium, 17% under strict), which is the string the game rejected on "bone or joint". B's best is `nerota`.
+- **Power for the hand-played test** (frozen e-process; 200 random dive orders per hypothesis; seed 2026113052, burned):
+  - Strict hypotheses: median 41–49 dives to reach e ≥ 20 (p90 66–79).
+  - Medium hypotheses: usually not within all 138 dives (50–96% of orders never cross).
+  - So the real test is informative only if the game is strict-like, and even then it needs about 45 hand-played dives.

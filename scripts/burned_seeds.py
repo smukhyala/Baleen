@@ -59,6 +59,7 @@ SCRIPT_SEEDS = {
     2026112941: "scripts/v2_exploratory.py X4_SEED (used on the confirmatory runs, 2026-11-30)",
     2026112946: "scripts/v2_exploratory.py X6_SEED (used on the confirmatory runs, 2026-11-30)",
     2026113023: "scripts/realgame_frozen.py POOLS_SEED (dev-only simulated test slice)",
+    2026113052: "scripts/realgame_backtest_v1_consistent.py ORDER_SEED (dive orders for the power estimate)",
 }
 
 
