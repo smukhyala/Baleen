@@ -1,0 +1,38 @@
+scripts/realgame_frozen_v2.py
+  s_a4d3a866a2ccfe::t_887d90a245bd65 1-172,174-195,197-199,204,206-286
+  s_a4d3a866a2ccfe::t_092fac66fbde55 173,196,200-203,205
+scripts/burned_seeds.py
+  s_a4d3a866a2ccfe::t_092fac66fbde55 22-25
+src/baleen/matching/tiered.py
+  s_a4d3a866a2ccfe::t_de6bb9645f7249 85-87
+data/burned_seeds.txt
+  s_a4d3a866a2ccfe::t_092fac66fbde55 85-90
+src/baleen/environments/base.py
+  s_a4d3a866a2ccfe::t_de6bb9645f7249 27,49,62,86,99
+src/baleen/matching/matcher.py
+  s_a4d3a866a2ccfe::t_de6bb9645f7249 66-69
+configs/realgame_frozen_v2.yaml
+  s_a4d3a866a2ccfe::t_a799a39171d384 1-30
+tests/environments/test_krillion_archive.py
+  s_a4d3a866a2ccfe::t_eb2b9ce2807309 285-314
+src/baleen/environments/krillion_archive.py
+  s_a4d3a866a2ccfe::t_de6bb9645f7249 81,90,531-550
+docs/realgame_frozen_v2.md
+  s_a4d3a866a2ccfe::t_a37250b2662b53 1-84
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "81df1741fdda18d51c5744af4431abb783e037c2",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
