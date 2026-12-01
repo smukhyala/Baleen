@@ -1,0 +1,47 @@
+results/realgame_backtest_v1_aliased_prompts/by_group.csv
+  s_a4d3a866a2ccfe::t_f9503627b20c9b 1-28
+results/realgame_backtest_v1_aliases/by_string.csv
+  s_a4d3a866a2ccfe::t_f9503627b20c9b 1-91
+results/realgame_backtest_v1_aliased_prompts/by_spec.csv
+  s_a4d3a866a2ccfe::t_f9503627b20c9b 1-55
+results/realgame_backtest_v1_aliased_prompts/overall.csv
+  s_a4d3a866a2ccfe::t_f9503627b20c9b 1-2
+results/realgame_backtest_v1_aliases/by_group.csv
+  s_a4d3a866a2ccfe::t_f9503627b20c9b 1-28
+results/realgame_backtest_v1_aliased_prompts/consistent_by_size.csv
+  s_a4d3a866a2ccfe::t_2044ff8a0bc1d4 1-7
+results/realgame_backtest_v1_aliased_prompts/consistent_overall.csv
+  s_a4d3a866a2ccfe::t_2044ff8a0bc1d4 1-6
+results/realgame_backtest_v1_aliases/consistent_by_size.csv
+  s_a4d3a866a2ccfe::t_2044ff8a0bc1d4 1-7
+results/realgame_backtest_v1_aliases/consistent_overall.csv
+  s_a4d3a866a2ccfe::t_2044ff8a0bc1d4 1-6
+results/realgame_backtest_v1_aliases/by_spec.csv
+  s_a4d3a866a2ccfe::t_f9503627b20c9b 1-55
+results/realgame_backtest_v1_aliased_prompts/consistent_by_string.csv
+  s_a4d3a866a2ccfe::t_2044ff8a0bc1d4 1-41
+results/realgame_backtest_v1_aliases/consistent_by_string.csv
+  s_a4d3a866a2ccfe::t_2044ff8a0bc1d4 1-41
+results/realgame_backtest_v1_aliases/overall.csv
+  s_a4d3a866a2ccfe::t_f9503627b20c9b 1-2
+results/realgame_backtest_v1_aliased_prompts/by_string.csv
+  s_a4d3a866a2ccfe::t_f9503627b20c9b 1-91
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_3534bc83d1bd82 364-383
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7061800d162a49112f6881735fd47290306e2cc1",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
