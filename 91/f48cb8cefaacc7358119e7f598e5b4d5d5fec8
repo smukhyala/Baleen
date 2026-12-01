@@ -1,0 +1,25 @@
+docs/authorizations/README.md
+  s_a4d3a866a2ccfe::t_5c6adbc617b5d8 6-8
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_485065ce04a38c 452-457
+docs/realgame_frozen_v1.md
+  s_a4d3a866a2ccfe::t_f38c4bde8ce843 140-145
+docs/realgame_frozen_v2.md
+  s_a4d3a866a2ccfe::t_3e1d7e83e39b34 85-95
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "91f48cb8cefaacc7358119e7f598e5b4d5d5fec8",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
