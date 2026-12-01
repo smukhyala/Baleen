@@ -1,0 +1,4 @@
+split,phase,kind,env_family,n,n_accepted_observed,n_reward_revealed,n_terminal,n_episodes
+test,test,submit,krillion_tiered,11200,2399,11200,2240,2240
+train,discovery,submit,krillion_tiered,223232,559,223232,223232,223232
+val,rerank,submit,krillion_tiered,32768,413,32768,32768,32768

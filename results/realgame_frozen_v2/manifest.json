@@ -1,0 +1,99 @@
+{
+  "experiment": "realgame_frozen_v2",
+  "config_hash": "024986f7a6dbc0e792e7a337c68d71e2f2f03bc27fadac41fbff302379d4daab",
+  "git": {
+    "available": true,
+    "sha": "81df1741fdda18d51c5744af4431abb783e037c2",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "packages": {
+    "baleen": "0.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "polars": "2.2.0",
+    "pydantic": "2.14.4",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "rapidfuzz": "3.14.6",
+    "jellyfish": "1.3.0",
+    "wordfreq": "3.1.1",
+    "wn": "1.1.1"
+  },
+  "python": "3.12.13",
+  "platform": "Darwin-arm64",
+  "seeds": {
+    "root_seed": 2026120111,
+    "test_seed": 2026120112,
+    "discovery_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  "n_units": 32,
+  "n_workers": 4,
+  "n_observations": 267200,
+  "started_at": "2026-12-01T19:24:35.843952+00:00",
+  "finished_at": "2026-12-01T19:25:49.256198+00:00",
+  "validation": {
+    "errors": 0,
+    "units_with_errors": 0,
+    "duplicate_observation_ids": 0,
+    "messages": []
+  },
+  "budget": {
+    "all_within_budget": true,
+    "all_reported_match_metered": true,
+    "max_queries_metered": 8000
+  },
+  "splits": [
+    {
+      "variant": "base",
+      "partition": 0,
+      "sha256": "06774d22ed6d3c54cc2ad3add948819a9a63011124dd904c9c8451c41e0da4cc",
+      "n_train": 756,
+      "n_val": 119,
+      "n_test": 91,
+      "n_dropped_test_members": 0
+    }
+  ],
+  "outputs": [
+    "config.yaml",
+    "manifest.json",
+    "episodes.csv",
+    "summary.csv",
+    "discovery.csv",
+    "environments.csv",
+    "splits.json",
+    "observations_summary.csv",
+    "raw/observations.parquet",
+    "raw/truth.parquet"
+  ],
+  "category_pools_sha256": null,
+  "output_sha256": {
+    "config.yaml": "83653e27a7245a5f4755c3fdca497c73b1520e860f627f56ffc3723de415dad2",
+    "episodes.csv": "59e469d4525592a28f057c3da75233c55013b14e2c6654d55c97946f55e61e9b",
+    "summary.csv": "f71b287249b2ce140b20504d42e266fd36e2da83746389cb1d67bf635e1dd96f",
+    "discovery.csv": "49a232c7e806bf43b55b425721543b1d8e1da0b75e0f445905d7493abdb5270c",
+    "environments.csv": "47d920921ebe60de8e30bde496300d42fe99ca954178699981a30b60f8b9bc12",
+    "splits.json": "ea4a3d371bdb3a17f063b52c2ab4c34251777e088edeb469fb5ecf00876fae27",
+    "observations_summary.csv": "be8a9fe663cf2a05877e9fb876ec66f6c063541a37a4502641b6776b13614acc",
+    "raw/observations.parquet": "2d3a65062ac75f72068cc12be4d44e3504b83c8d83fd356a5c598d3dc3032c27",
+    "raw/truth.parquet": "b8ed76b5047e452afbcde65340b17dfa94b81dfceb4d0e4020f4a94a2848bb79"
+  }
+}
