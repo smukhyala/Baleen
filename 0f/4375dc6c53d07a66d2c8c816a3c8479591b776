@@ -1,0 +1,56 @@
+src/baleen/core/interfaces.py
+  s_a4d3a866a2ccfe::t_d293b437820c97 104-110
+configs/krillion_smoke.yaml
+  s_a4d3a866a2ccfe::t_e00baf675debd8 1-30
+src/baleen/evaluation/runner.py
+  s_a4d3a866a2ccfe::t_1fb533fc8481de 244-257
+  s_a4d3a866a2ccfe::t_1325756fe02c2d 63-68
+src/baleen/environments/krillion_archive.py
+  s_a4d3a866a2ccfe::t_e31946f8f00295 1-390
+data/lexicons/krillion_archive_v1.manifest.json
+  s_a4d3a866a2ccfe::t_eb6ca225c19f04 1-1160
+data/burned_seeds.txt
+  s_a4d3a866a2ccfe::t_2f076e055ef21a 79-80,82-83
+tests/evaluation/test_temporal_runner.py
+  s_a4d3a866a2ccfe::t_316db9baac1570 1-124
+src/baleen/environments/base.py
+  s_a4d3a866a2ccfe::t_9cbe0f187f6ca1 35
+src/baleen/data/splits.py
+  s_a4d3a866a2ccfe::t_e96e479d34d85d 334-415
+src/baleen/plugins.py
+  s_a4d3a866a2ccfe::t_1fb533fc8481de 14
+src/baleen/evaluation/config.py
+  s_a4d3a866a2ccfe::t_1fb533fc8481de 70-82,127,146-148,182-187
+tests/environments/test_krillion_archive.py
+  s_a4d3a866a2ccfe::t_32edf097d095ff 116
+  s_a4d3a866a2ccfe::t_1834ed08831f9b 1-13,15-97,102-110,112-115,117-125,127-138,140-147,149-219
+  s_a4d3a866a2ccfe::t_3bf72d0367f090 14,98-101,111,126,139,148
+src/baleen/environments/families.py
+  s_a4d3a866a2ccfe::t_759cf5be9586e9 269
+  s_a4d3a866a2ccfe::t_c65e0abf46e5bc 166-173
+  s_a4d3a866a2ccfe::t_a6ffe37fe6fa1b 285
+scripts/fetch_krillion_archive.py
+  s_a4d3a866a2ccfe::t_474241467b9c17 1-157
+docs/roadmap.md
+  s_a4d3a866a2ccfe::t_bfe8affc798ddd 128-135
+tests/data/test_temporal_split.py
+  s_a4d3a866a2ccfe::t_d1198a10e20857 1-61
+scripts/build_krillion_lexicon.py
+  s_a4d3a866a2ccfe::t_966f3d520b0099 1-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "0f4375dc6c53d07a66d2c8c816a3c8479591b776",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
