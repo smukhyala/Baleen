@@ -2,7 +2,7 @@
 
 Black-box adversarial language optimization. Can an agent discover short, transferable, high-reward character strings for an **unknown** fuzzy-matching (autocorrect) system, using only black-box feedback?
 
-The motivating example is the daily word game Krillion. There, nonsense strings like `bonos` sometimes autocorrect to obscure, high-scoring answers across many categories. This repository studies that phenomenon **in simulation only**. It never automates requests to the live game, and synthetic results are not claims about the real game.
+The motivating example is the daily word game Krillion. There, nonsense strings like `bonos` sometimes autocorrect to obscure, high-scoring answers across many categories. This repository studies that phenomenon **in simulation only**. It automates requests to the live game only with the game operator's written permission (spec §2.10), and synthetic results are not claims about the real game.
 
 - **Results (session 1):** [`docs/results/session1.md`](docs/results/session1.md)
 - **Independent audit:** [`docs/review_session1.md`](docs/review_session1.md)

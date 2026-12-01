@@ -2,7 +2,7 @@
 
 Status: **written 2026-11-30, before the simulator run that builds the lists, and before any real question is seen.** Spec §11, frozen-model track.
 
-This test is an exploratory external-validity check, not a confirmatory study. Nothing here contacts the game. The user types every string by hand (spec §2.10), and no historical answer list is used (spec §2.2).
+This test is an exploratory external-validity check, not a confirmatory study. Nothing here contacts the game. The user types every string by hand (spec §2.10), and no historical answer list is used (spec §2.2). (Since 2026-12-01, a script may play instead of the user once the game's operator permits it; see the note of that date.)
 
 ## Question
 
@@ -114,3 +114,26 @@ Any deviation, such as a mis-typed string, a changed game rule, or a skipped div
 - **Correction to the note above.** That note said points depend on how many players chose an answer. This was an inference from the daily screen, and it is wrong. The official FAQ (krillion.io/faq) says rarity comes from a familiarity database, LLM assistance and a manual pass. The fan site lists six fixed tiers: 100, 85, 60, 30, 15 and 10. The 30 and 60 on the daily screen fit those tiers. The scoring rule (the sum of shown points over distinct answers) is unchanged.
 - **Autocorrect.** The official FAQ confirms that autocorrect exists and that it also checks aliases: "being a letter or two off one of them can turn your guess into something you weren't expecting." The exact rule is still unknown.
 - **Unknown.** The FAQ states no guess limit for the archive. The design still relies on the user's report that archived dives allow unlimited guesses.
+
+### 2026-12-01: scripted play once the operator permits it (added before any logged data)
+
+- **Why.** The user rewrote spec §2.10: automated play is allowed with the game operator's written permission, saved in `docs/authorizations/` first. A third-party project (github.com/imomadjid/krillion-bench, notes dated 2026-10-08) shows the game can be played through its HTTP API without a browser.
+- **What changes, once permission exists.** A script may play dives instead of the user, within the permission's scope and the defaults in spec §2.10. Everything else stays the same:
+  - the lists and their order (`dive_TEMPLATE.csv`);
+  - the scoring;
+  - the analysis and the e ≥ 20 rule.
+- **Correction suggestions.** krillion-bench's notes say the game can answer a near miss with a suggested correction instead of points (`{"accepted":false,"correction":"Porsche"}` after "Porshe"). The rule, for hand and scripted play alike:
+  - accept every suggestion;
+  - log the suggested answer with the points shown after accepting it.
+
+  Scripted play asks the server to apply its own correction rather than showing a suggestion. This matches a player who always accepts.
+- **Logging.**
+  - Each logged dive records whether it was played by hand or by script.
+  - One dive is never split between the two.
+  - Scripted dives save every raw response next to the log.
+- **Not allowed, even with permission:**
+  - the daily puzzle, unless the permission names it;
+  - retries;
+  - answer lists of any kind.
+- **Until permission arrives:** archived dives by hand only, as before.
+

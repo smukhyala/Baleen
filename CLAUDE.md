@@ -16,8 +16,9 @@ high-scoring answers) using only black-box feedback.
 4. Generation operates in input-string space. `bonos`/`sonos`/`ronos` exist only as the labeled
    `fixed_known` baseline and must never seed discovery.
 5. Strict train/val/test separation; deterministic seeds everywhere.
-6. **Never automate requests to the live Krillion game.** Local simulation plus manually collected
-   observations only. Never claim synthetic results transfer to the real game.
+6. **Automate the live Krillion game only with the operator's written permission**, saved in
+   `docs/authorizations/` first, and only within its scope (spec §2.10). Without it: local simulation
+   plus manually collected observations. Never claim synthetic results transfer to the real game.
 7. Never use character count as a proxy for tokenizer length.
 
 ## Architectural firewall (enforced by `tests/test_firewall.py` and `tests/test_taint.py`)

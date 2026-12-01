@@ -1,6 +1,7 @@
 # Project: Black-Box Adversarial Language Optimization
 
-> Verbatim copy of the project brief supplied by the user on 2026-11-27. This is the authoritative spec;
+> Verbatim copy of the project brief supplied by the user on 2026-11-27, with §2.10 rewritten at the
+> user's request on 2026-12-01 (the original text is kept below it). This is the authoritative spec;
 > `docs/research_plan.md` and `docs/architecture.md` describe how session 1 implements it.
 
 ## 1. Mission
@@ -45,7 +46,16 @@ These constraints are fundamental.
 7. Known successful strings may be used as explicitly labeled baselines, but the primary discovery experiments must not initialize from them.
 8. Training, validation, and test environments must be rigorously separated.
 9. All experiments should be reproducible with deterministic seeds.
-10. Do not automate requests to the live game, bypass restrictions, interfere with its infrastructure, or submit automated competitive entries. Use local simulations and authorized or manually collected observations.
+10. Automated requests to the live game are allowed only with written permission from the game's operator, and only within what that permission covers. The permission is saved verbatim under `docs/authorizations/` before the first automated request. Unless the permission says otherwise, authorized automation:
+    - plays archived dives only, never the daily puzzle or anything that counts toward rankings or player statistics;
+    - uses the user's own account;
+    - sends at most one request every 3 seconds, with a User-Agent that identifies the project;
+    - never retries a submission, and stops at the first rate-limit or error response;
+    - saves every raw response.
+
+    Without that permission, or outside its scope: do not automate requests to the live game, bypass restrictions, interfere with its infrastructure, or submit automated competitive entries. Use local simulations and manually collected observations.
+
+    *Original text (2026-11-27):* "Do not automate requests to the live game, bypass restrictions, interfere with its infrastructure, or submit automated competitive entries. Use local simulations and authorized or manually collected observations."
 11. Do not claim that synthetic-environment results establish performance on the real game.
 12. Do not use the character count of a string as a proxy for its tokenizer length without measuring both separately.
 
