@@ -1,0 +1,21 @@
+results/realgame_frozen_v2/prediction/prediction_summary.csv
+  s_a4d3a866a2ccfe::t_703a8be10867ac 1-5
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_03acdab23bf891 422-451
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "5e5690991dabac6c56abaa7d931b6f1d9bbdecc5",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
