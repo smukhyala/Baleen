@@ -1,0 +1,31 @@
+results/krillion_smoke/environments.csv
+  s_a4d3a866a2ccfe::t_16ac4d3141f446 1-21
+results/krillion_smoke/observations_summary.csv
+  s_a4d3a866a2ccfe::t_16ac4d3141f446 1-4
+results/krillion_smoke/manifest.json
+  s_a4d3a866a2ccfe::t_16ac4d3141f446 1-94
+results/krillion_smoke/config.yaml
+  s_a4d3a866a2ccfe::t_16ac4d3141f446 1-64
+results/krillion_smoke/splits.json
+  s_a4d3a866a2ccfe::t_16ac4d3141f446 1-6648
+results/krillion_smoke/summary.csv
+  s_a4d3a866a2ccfe::t_16ac4d3141f446 1-3
+docs/experiment_log.md
+  s_a4d3a866a2ccfe::t_1da966b6ce5548 303-337
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c2f06496171ccf85813d64a18f0f2124c9f2c357",
+  "prompts": {},
+  "sessions": {
+    "s_a4d3a866a2ccfe": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "13017fdc-b840-4d82-8b3c-d0e93593fce6",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "smukhyala <smukhyala@gmail.com>"
+    }
+  }
+}
