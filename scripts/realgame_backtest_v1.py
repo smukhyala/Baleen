@@ -34,7 +34,15 @@ Outputs in ``results/realgame_backtest_v1/``:
 
 No answer text is written.
 
-Usage: python scripts/realgame_backtest_v1.py [--workers 6]
+**Alias variants** (added after the first run; the defaults reproduce it):
+- ``--aliased-prompts``: only the 56 prompts that have official aliases (8 dives), with no
+  aliases. This is the baseline for the next option.
+- ``--aliases``: the same 56 prompts WITH the official aliases (``aliases: true``).
+
+Both write to their own output directory. The screen check needs the 2026-11-30 prompts, which
+have no alias records, so it is skipped there.
+
+Usage: python scripts/realgame_backtest_v1.py [--workers 6] [--aliased-prompts | --aliases]
 """
 
 from __future__ import annotations
@@ -81,13 +89,29 @@ def size_bin(n: int) -> str:
     raise ValueError(n)
 
 
-def run_spec(task: tuple[int, dict, dict[str, list[str]]]) -> dict:
+def aliased_category_ids() -> list[str]:
+    archive = ka.load_archive(alias_path=ka.DEFAULT_ALIAS_PATH)
+    out: list[str] = []
+    for cid, category in archive.lexicon.categories.items():
+        for member in category.members:
+            if member.aliases:
+                out.append(cid)
+                break
+    return sorted(out)
+
+
+def run_spec(task: tuple[int, dict, dict[str, list[str]], bool, list[str] | None]) -> dict:
     """All prompts under one hypothesis. Returns per-prompt rows, per-string rows, screen rows."""
-    index, spec, lists = task
+    index, spec, lists, aliases, only = task
     load_all()
-    archive = ka.load_archive()
-    family = FAMILIES.build(ComponentSpec(name=ka.FUZZY_NAME, params={"matcher": spec}))
-    category_ids = sorted(archive.lexicon.categories)
+    params: dict = {"matcher": spec}
+    if aliases:
+        params["aliases"] = True
+        archive = ka.load_archive(alias_path=ka.DEFAULT_ALIAS_PATH)
+    else:
+        archive = ka.load_archive()
+    family = FAMILIES.build(ComponentSpec(name=ka.FUZZY_NAME, params=params))
+    category_ids = sorted(archive.lexicon.categories) if only is None else list(only)
     env = family.make_environment(env_id=f"bt{index}", split="test", category_ids=category_ids, instance_seed=0, world_seed=0)
     label = env._matcher_spec.label()
     prompt_rows: list[dict] = []
@@ -117,6 +141,8 @@ def run_spec(task: tuple[int, dict, dict[str, list[str]]]) -> dict:
         if archive.dates[cid] == SCREEN_DATE:
             texts[archive.lexicon.categories[cid].question_text] = cid
     for question_text, string in SCREEN_REJECTIONS:
+        if question_text not in texts:
+            continue
         cid = texts[question_text]
         truth = env._resolve(cid, string)
         screen_rows.append({"spec": label, "cid": cid, "string": string, "accepted_by_hypothesis": int(truth is not None),
@@ -160,7 +186,18 @@ def r4(value: float) -> float:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=6)
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--aliased-prompts", action="store_true", help="only the 56 prompts with official aliases, no aliases")
+    variant.add_argument("--aliases", action="store_true", help="the 56 prompts with official aliases, WITH aliases")
     args = parser.parse_args()
+    out = OUT
+    only: list[str] | None = None
+    if args.aliased_prompts:
+        out = Path(str(OUT) + "_aliased_prompts")
+        only = aliased_category_ids()
+    if args.aliases:
+        out = Path(str(OUT) + "_aliases")
+        only = aliased_category_ids()
     lists = frozen_lists()
     screen_text = SCREEN.read_text()
     for question_text, string in SCREEN_REJECTIONS:
@@ -168,7 +205,7 @@ def main() -> None:
             raise SystemExit(f"the saved daily screen does not show {string!r} on {question_text!r}")
     tasks = []
     for i, spec in enumerate(hypothesis_grid()):
-        tasks.append((i, spec.model_dump(mode="json"), lists))
+        tasks.append((i, spec.model_dump(mode="json"), lists, bool(args.aliases), only))
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(run_spec, tasks))
 
@@ -280,13 +317,14 @@ def main() -> None:
             screen.append(row)
     screen.sort(key=lambda row: (row["string"], row["spec"]))
 
-    OUT.mkdir(parents=True, exist_ok=True)
-    write_csv(OUT / "by_spec.csv", by_spec)
-    write_csv(OUT / "by_group.csv", by_group)
-    write_csv(OUT / "by_string.csv", by_string)
-    write_csv(OUT / "overall.csv", overall)
-    write_csv(OUT / "screen_check.csv", screen)
-    write_csv(OUT / "raw" / "per_prompt.csv", all_prompts)
+    out.mkdir(parents=True, exist_ok=True)
+    write_csv(out / "by_spec.csv", by_spec)
+    write_csv(out / "by_group.csv", by_group)
+    write_csv(out / "by_string.csv", by_string)
+    write_csv(out / "overall.csv", overall)
+    if screen:
+        write_csv(out / "screen_check.csv", screen)
+    write_csv(out / "raw" / "per_prompt.csv", all_prompts)
     print(json.dumps(overall[0], indent=1))
 
 

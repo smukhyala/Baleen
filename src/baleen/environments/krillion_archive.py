@@ -42,6 +42,16 @@ real game.
 10.0 (One in a Krillion), 8.5 (Deep cut), 6.0 (Rare), 3.0 (Schooler), 1.5 (Too clever) and
 1.0 (Plankton), on the 1-10 scale of the other families. "High" (r >= 8) is Deep cut or better.
 
+**Aliases** (opt-in, ``aliases: true``). The archive has no aliases, but the game's
+autocorrect checks them (official FAQ). ``scripts/build_krillion_aliases.py`` builds an alias
+overlay from the official reveal records saved by the public repo xushuping42-pixel/getkrillion
+(pinned commit; the repo has no license, so the data is gitignored and not redistributed). That
+gives 8 dives (2026-11-18 .. 2026-11-29, 56 prompts). Aliases are normalized with
+``normalize_answer`` and attached to their answer's canonical, so an alias hit credits the
+canonical, as in the game. Aliases equal to the canonical, and repeated aliases, are dropped.
+Prompts outside those 8 dives keep canonical surfaces only. The overlay's sha256 is pinned in
+``data/lexicons/krillion_aliases_v1.manifest.json``.
+
 **Families.**
 
 - ``krillion_fuzzy``: fixed F1 matcher (levenshtein / medium / case+whitespace / nearest).
@@ -72,6 +82,8 @@ from baleen.matching.matcher import MatcherSpec
 ARCHIVE_DIR = REPO_ROOT / "data" / "external" / "krillion_archive"
 DEFAULT_LEXICON_PATH = ARCHIVE_DIR / "lexicon_v1.jsonl"
 DEFAULT_MANIFEST_PATH = REPO_ROOT / "data" / "lexicons" / "krillion_archive_v1.manifest.json"
+DEFAULT_ALIAS_PATH = REPO_ROOT / "data" / "external" / "getkrillion" / "aliases_v1.jsonl"
+DEFAULT_ALIAS_MANIFEST_PATH = REPO_ROOT / "data" / "lexicons" / "krillion_aliases_v1.manifest.json"
 FUZZY_NAME = "krillion_fuzzy"
 MIXED_NAME = "krillion_mixed"
 NORMALIZATION_RULE = "kr-norm-v1: drop (...); expand ß/æ/œ/ø/ł/đ/ð/þ/ı; NFKD minus marks; lower; drop apostrophes; non [a-z0-9] -> space; collapse"
@@ -220,14 +232,99 @@ def verify_lexicon(lexicon_path: Path, manifest_path: Path) -> None:
         )
 
 
+def build_alias_records(
+    reveals: Sequence[Mapping[str, Any]], archive: Archive
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """Alias overlay records, one per prompt with aliases, sorted by id, plus statistics.
+
+    Each record is ``{"cid", "aliases": [[canonical, [alias, ...]], ...]}``, in reveal order. A
+    reveal prompt must match its archive category's question text exactly. Reveal answers whose
+    normalized form is not an archive member are skipped and counted.
+    """
+    stats = {"n_prompts": 0, "n_answers": 0, "answers_not_in_archive": 0, "n_aliases": 0, "dropped_aliases": 0}
+    records: list[dict[str, Any]] = []
+    for reveal in reveals:
+        date = str(reveal["date"])
+        for prompt in reveal["prompts"]:
+            cid = category_id(date, str(prompt["id"]))
+            if cid not in archive.lexicon.categories:
+                raise ValueError(f"{cid} is not in the archive")
+            if archive.lexicon.categories[cid].question_text != prompt["text"]:
+                raise ValueError(f"{cid}: question text differs from the archive")
+            stats["n_prompts"] += 1
+            members = archive.scores[cid]
+            by_canonical: dict[str, list[str]] = {}
+            order: list[str] = []
+            for answer in prompt["answers"]:
+                stats["n_answers"] += 1
+                canonical = normalize_answer(str(answer["answer"]))
+                if canonical is None or canonical not in members:
+                    stats["answers_not_in_archive"] += 1
+                    continue
+                for raw in answer.get("aliases") or []:
+                    alias = normalize_answer(str(raw))
+                    if alias is None or alias == canonical:
+                        stats["dropped_aliases"] += 1
+                        continue
+                    if canonical not in by_canonical:
+                        by_canonical[canonical] = []
+                        order.append(canonical)
+                    if alias in by_canonical[canonical]:
+                        stats["dropped_aliases"] += 1
+                        continue
+                    by_canonical[canonical].append(alias)
+                    stats["n_aliases"] += 1
+            pairs: list[list[Any]] = []
+            for canonical in order:
+                pairs.append([canonical, by_canonical[canonical]])
+            if pairs:
+                records.append({"cid": cid, "aliases": pairs})
+    records.sort(key=lambda record: record["cid"])
+    return records, stats
+
+
 @dataclass(frozen=True)
 class Archive:
-    """A loaded archive lexicon: categories, hidden scores and dates."""
+    """A loaded archive lexicon: categories, hidden scores and dates (and the alias overlay, if any)."""
 
     lexicon: Lexicon
     scores: dict[str, dict[str, int]]  # category id -> surface -> archive score
     dates: dict[str, str]
     sha256: str
+    aliases_sha256: str | None = None
+
+
+def _read_aliases(path: Path) -> dict[str, dict[str, tuple[str, ...]]]:
+    out: dict[str, dict[str, tuple[str, ...]]] = {}
+    with open(path, encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            by_canonical: dict[str, tuple[str, ...]] = {}
+            for canonical, aliases in record["aliases"]:
+                by_canonical[canonical] = tuple(aliases)
+            out[record["cid"]] = by_canonical
+    return out
+
+
+def _with_aliases(base: Archive, alias_path: Path) -> Archive:
+    overlay = _read_aliases(alias_path)
+    categories: dict[str, Category] = {}
+    for cid, category in base.lexicon.categories.items():
+        extra = overlay.get(cid)
+        if extra is None:
+            categories[cid] = category
+            continue
+        members: list[Member] = []
+        for member in category.members:
+            members.append(Member(canonical=member.canonical, aliases=extra.get(member.canonical, ()), zipf=member.zipf))
+        categories[cid] = Category(cid=cid, question_text=category.question_text, members=tuple(members))
+    for cid in overlay:
+        if cid not in categories:
+            raise ValueError(f"alias overlay {alias_path} names {cid}, which is not in the archive")
+    lexicon = Lexicon(categories=categories, source=f"{base.lexicon.source}+{alias_path.name}", is_synthetic=False)
+    return Archive(lexicon=lexicon, scores=base.scores, dates=base.dates, sha256=base.sha256, aliases_sha256=file_sha256(alias_path))
 
 
 def _read_archive(path: Path) -> Archive:
@@ -259,8 +356,18 @@ def _load_cached(path: str, manifest: str | None) -> Archive:
     return _read_archive(Path(path))
 
 
-def load_archive(path: str | Path = DEFAULT_LEXICON_PATH) -> Archive:
-    """Load (and cache) an archive lexicon. The default lexicon is verified against its manifest."""
+@lru_cache(maxsize=4)
+def _load_aliased(path: str, manifest: str | None, alias_path: str, alias_manifest: str | None) -> Archive:
+    if alias_manifest is not None:
+        verify_lexicon(Path(alias_path), Path(alias_manifest))
+    return _with_aliases(_load_cached(path, manifest), Path(alias_path))
+
+
+def load_archive(path: str | Path = DEFAULT_LEXICON_PATH, alias_path: str | Path | None = None) -> Archive:
+    """Load (and cache) an archive lexicon, optionally with an alias overlay.
+
+    The default lexicon and the default overlay are verified against their committed manifests.
+    """
     resolved = Path(path).resolve()
     if not resolved.exists():
         raise FileNotFoundError(
@@ -270,7 +377,15 @@ def load_archive(path: str | Path = DEFAULT_LEXICON_PATH) -> Archive:
     manifest: str | None = None
     if resolved == DEFAULT_LEXICON_PATH.resolve():
         manifest = str(DEFAULT_MANIFEST_PATH)
-    return _load_cached(str(resolved), manifest)
+    if alias_path is None:
+        return _load_cached(str(resolved), manifest)
+    alias_resolved = Path(alias_path).resolve()
+    if not alias_resolved.exists():
+        raise FileNotFoundError(f"{alias_resolved} not found. Build it with: python scripts/build_krillion_aliases.py")
+    alias_manifest: str | None = None
+    if alias_resolved == DEFAULT_ALIAS_PATH.resolve():
+        alias_manifest = str(DEFAULT_ALIAS_MANIFEST_PATH)
+    return _load_aliased(str(resolved), manifest, str(alias_resolved), alias_manifest)
 
 
 # ---------------------------------------------------------------------------- raw archive
@@ -342,12 +457,31 @@ class _ArchiveFamily(_BaseFamily):
 
     reward_rule = TIER_REWARD_RULE
 
-    def __init__(self, *, lexicon_path: str | None = None, pool_fraction: Sequence[float] = (1.0, 1.0), **kwargs: Any) -> None:
+    def __init__(
+        self,
+        *,
+        lexicon_path: str | None = None,
+        aliases: bool = False,
+        alias_path: str | None = None,
+        pool_fraction: Sequence[float] = (1.0, 1.0),
+        **kwargs: Any,
+    ) -> None:
         super().__init__(pool_fraction=pool_fraction, **kwargs)
         self._path = Path(lexicon_path) if lexicon_path is not None else DEFAULT_LEXICON_PATH
+        if alias_path is not None and not aliases:
+            raise ValueError("alias_path needs aliases: true")
+        self._alias_path: Path | None = None
+        if aliases:
+            self._alias_path = Path(alias_path) if alias_path is not None else DEFAULT_ALIAS_PATH
 
     def _archive(self) -> Archive:
-        return load_archive(self._path)
+        return load_archive(self._path, self._alias_path)
+
+    def _surfaces(self, member: Member, rng: np.random.Generator, counts: dict[str, int]) -> tuple[str, ...]:
+        return member.surfaces()
+
+    def _candidate_surfaces(self, member: Member) -> tuple[str, ...]:
+        return member.surfaces()
 
     def _lexicon(self, world_seed: int) -> Lexicon:
         return self._archive().lexicon
@@ -363,7 +497,11 @@ class _ArchiveFamily(_BaseFamily):
         return dict(self._archive().dates)
 
     def _extra_meta(self, world_seed: int, lexicon: Lexicon, counts: dict[str, int]) -> dict[str, Any]:
-        return {"archive": {"lexicon_sha256": self._archive().sha256, "normalization_rule": NORMALIZATION_RULE}}
+        archive = self._archive()
+        meta: dict[str, Any] = {"lexicon_sha256": archive.sha256, "normalization_rule": NORMALIZATION_RULE}
+        if archive.aliases_sha256 is not None:
+            meta["aliases_sha256"] = archive.aliases_sha256
+        return {"archive": meta}
 
 
 @FAMILIES.register(FUZZY_NAME)

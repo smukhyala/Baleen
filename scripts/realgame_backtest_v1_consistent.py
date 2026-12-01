@@ -177,7 +177,15 @@ def summarize(label: str, specs: set[str], prompts: list[dict]) -> dict:
 
 
 def main() -> None:
-    screen = read(OUT / "screen_check.csv")
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", default=str(OUT), help="backtest output directory to summarize")
+    parser.add_argument("--screen", default=str(OUT / "screen_check.csv"), help="screen check that defines the rule-outs")
+    parser.add_argument("--no-power", action="store_true", help="skip the dives-to-cross estimate (few dives)")
+    args = parser.parse_args()
+    out = Path(args.out)
+    screen = read(Path(args.screen))
     contradicted: set[str] = set()
     every: set[str] = set()
     for row in screen:
@@ -185,7 +193,7 @@ def main() -> None:
         if row["accepted_by_hypothesis"] == "1":
             contradicted.add(row["spec"])
     consistent = every - contradicted
-    prompts = read(OUT / "raw" / "per_prompt.csv")
+    prompts = read(out / "raw" / "per_prompt.csv")
     strict: set[str] = set()
     medium: set[str] = set()
     for spec in consistent:
@@ -200,7 +208,7 @@ def main() -> None:
         summarize("consistent, medium", medium, prompts),
         summarize("contradicted by a rejection", contradicted, prompts),
     ]
-    write(OUT / "consistent_overall.csv", overall)
+    write(out / "consistent_overall.csv", overall)
 
     by_size: list[dict] = []
     for threshold_label, specs in (("strict", strict), ("medium", medium)):
@@ -218,14 +226,15 @@ def main() -> None:
             by_size.append({"threshold": threshold_label, "prompt_size": size_label, "n_prompts": len(n_prompts),
                             "A_points_per_prompt": round(mean(a_values), 2), "B_points_per_prompt": round(mean(b_values), 2),
                             "A_minus_B": round(mean(a_values) - mean(b_values), 2)})
-    write(OUT / "consistent_by_size.csv", by_size)
+    write(out / "consistent_by_size.csv", by_size)
 
     by_string: list[dict] = []
-    for row in read(OUT / "by_string.csv"):
+    for row in read(out / "by_string.csv"):
         if row["metric"] in ("levenshtein", "osa") and row["threshold"] in ("strict", "medium"):
             by_string.append(row)
-    write(OUT / "consistent_by_string.csv", by_string)
-    write(OUT / "consistent_dives_to_cross.csv", dives_to_cross(consistent, prompts))
+    write(out / "consistent_by_string.csv", by_string)
+    if not args.no_power:
+        write(out / "consistent_dives_to_cross.csv", dives_to_cross(consistent, prompts))
     for row in overall:
         print(row)
 

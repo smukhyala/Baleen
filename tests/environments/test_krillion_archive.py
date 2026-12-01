@@ -217,3 +217,68 @@ def test_assemble_dives_refuses_incomplete_chunks(tmp_path):
     (root / "v2" / "2026-07-17" / "p1-b.json").write_text(json.dumps([{"id": "p1", "answers": []}]))
     with pytest.raises(ValueError, match="count"):
         ka.assemble_dives(root)
+
+
+# ---------------------------------------------------------------------------- alias overlay
+
+TOY_REVEALS = [
+    {
+        "date": "2026-07-16",
+        "prompts": [
+            {
+                "id": "p1",
+                "text": "Name an animal whose name starts with K",
+                "answers": [
+                    {"answer": "Kagu", "aliases": ["Kagoo", "kagu", "Ka-gu!"]},
+                    {"answer": "Koala", "aliases": ["Koala bear", "King crab"]},
+                    {"answer": "Kiwi", "aliases": ["kiwi bird"]},
+                    {"answer": "Kouprey", "aliases": []},
+                ],
+            }
+        ],
+    }
+]
+
+
+def test_build_alias_records_normalizes_dedups_and_counts(tmp_path):
+    archive = ka.load_archive(_write_toy(tmp_path))
+    records, stats = ka.build_alias_records(TOY_REVEALS, archive)
+    assert [r["cid"] for r in records] == ["kr2026-07-16-p1"]
+    aliases = dict((canonical, list(values)) for canonical, values in records[0]["aliases"])
+    assert aliases["kagu"] == ["kagoo", "ka gu"]  # "kagu" equals the canonical and is dropped
+    assert aliases["koala"] == ["koala bear", "king crab"]  # an alias may equal another answer's canonical
+    assert "kouprey" not in aliases  # no aliases -> no entry
+    assert stats["answers_not_in_archive"] == 1  # Kiwi is not in the toy archive
+    assert stats["n_aliases"] == 4
+
+
+def test_build_alias_records_refuses_a_question_text_mismatch(tmp_path):
+    archive = ka.load_archive(_write_toy(tmp_path))
+    bad = json.loads(json.dumps(TOY_REVEALS))
+    bad[0]["prompts"][0]["text"] = "Name something else"
+    with pytest.raises(ValueError, match="question text"):
+        ka.build_alias_records(bad, archive)
+
+
+def test_family_with_aliases_resolves_alias_hits_to_the_canonical(tmp_path):
+    lexicon = _write_toy(tmp_path)
+    records, _ = ka.build_alias_records(TOY_REVEALS, ka.load_archive(lexicon))
+    alias_path = tmp_path / "aliases.jsonl"
+    ka.write_records(records, alias_path)
+    strict = {"metric": "levenshtein", "threshold": "strict", "normalizers": ["case", "whitespace"], "collision": "nearest_then_frequent"}
+    plain = FAMILIES.build(ComponentSpec(name=ka.FUZZY_NAME, params={"lexicon_path": str(lexicon), "matcher": strict}))
+    aliased = FAMILIES.build(
+        ComponentSpec(
+            name=ka.FUZZY_NAME,
+            params={"lexicon_path": str(lexicon), "aliases": True, "alias_path": str(alias_path), "matcher": strict},
+        )
+    )
+    cid = "kr2026-07-16-p1"
+    env_plain = plain.make_environment(env_id="a", split="train", category_ids=[cid], instance_seed=0, world_seed=0)
+    env_alias = aliased.make_environment(env_id="b", split="train", category_ids=[cid], instance_seed=0, world_seed=0)
+    assert env_plain._resolve(cid, "koala bear") is None
+    hit = env_alias._resolve(cid, "koala bear")
+    assert hit is not None and hit.canonical_text == "koala" and hit.surface == "koala bear" and hit.raw_reward == 3.0
+    assert "koala bear" in aliased.universe(0)[cid]
+    assert env_alias._hidden_spec()["archive"]["aliases_sha256"] == ka.file_sha256(alias_path)
+    assert "aliases_sha256" not in env_plain._hidden_spec()["archive"]
