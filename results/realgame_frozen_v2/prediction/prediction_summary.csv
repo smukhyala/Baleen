@@ -1,0 +1,5 @@
+mode,design,n_prompts,n_dives,A_points_per_question,B_points_per_question,share_never_within,sequence_dives,median_dives_to_e20,label
+archive,paired,91,13,131.15,95.66,0.0,150,25,EXPLORATORY SIMULATION (tiered rule; test-period prompts)
+archive,randomized,91,13,49.67,42.97,0.82,150,>150,EXPLORATORY SIMULATION (tiered rule; test-period prompts)
+aliases,paired,56,8,186.52,135.89,0.0,150,17,EXPLORATORY SIMULATION (tiered rule; test-period prompts)
+aliases,randomized,56,8,62.41,55.89,0.865,150,>150,EXPLORATORY SIMULATION (tiered rule; test-period prompts)

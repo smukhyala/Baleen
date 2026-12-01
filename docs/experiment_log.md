@@ -419,3 +419,33 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
 - **Caveats:**
   - Most observations come from one third-party source, and the targets of some rejections are assumed.
   - The creator says they patch weird matches. Per news summaries (around 2026-11-28), they have considered dropping autocorrect for Deep Cuts. So the real rule may change.
+
+## 2026-12-01: realgame v2 lists built under the length-tiered rule; frozen; exploratory prediction
+
+- **Pre-registered** in `81df174` (`docs/realgame_frozen_v2.md`, `configs/realgame_frozen_v2.yaml`).
+- **Run:**
+  - `results/realgame_frozen_v2/`, clean at `81df174`; 32 units, 267,200 observations, 0 validation errors; 74 s.
+  - Family `krillion_tiered` with aliases.
+  - Split: train < 2026-11-01, val 11-01..11-17, simulated test 11-18..11-30.
+- **Simulated test, all 16 seeds** (`summary.csv`; reward = points / 10):
+  - E_fs: episode score 9.06 [7.91, 10.17], string acceptance 24.8%.
+  - random_freq: 7.01 [5.73, 8.15], acceptance 18.1%.
+- **Frozen** in `1308dfa`, with each arm's seed picked by v1's validation rule:
+  - A (E_fs, seed 3): `malas, gamas, lilas, simas, smams`.
+  - B (random_freq, seed 7): `manis, taces, teate, taios, banut`.
+  - The method converged on 5-letter strings ending in "s". These get one typo, then the "s" is dropped, so each acts as a 4-letter core with one edit allowed.
+  - `malas` also appears in the hand-built list of the third-party blog post that the rule came from. The method never saw that list.
+- **Exploratory prediction** (`scripts/realgame_frozen_v2.py predict` → `results/realgame_frozen_v2/prediction/`):
+  - **Data:** the 13 simulated-test dives; aliases on 8 of them (56 prompts).
+  - **Power method:** dives resampled into 200 sequences of 150, run through the frozen e-process.
+
+  | design | prompts | A vs B points per question | dives to e ≥ 20 (median) | never within 150 |
+  |---|---|---|---|---|
+  | paired, archive | 91 | 131.2 vs 95.7 | 25 | 0% |
+  | paired, aliases | 56 | 186.5 vs 135.9 | 17 | 0% |
+  | randomized (first confirmed answer), archive | 91 | 49.7 vs 43.0 | >150 | 82% |
+  | randomized, aliases | 56 | 62.4 vs 55.9 | >150 | 86.5% |
+
+  - **The randomized design is badly underpowered.** Both lists land on most questions, so the first confirmed answer barely separates them.
+  - **The paired design is viable,** provided a question lets the player type all 10 strings.
+  - **The absolute numbers are probably optimistic.** In the blog author's live test, alias landings tended to be low tiers (Schooler or Plankton), whereas the archive's tiers skew high.
