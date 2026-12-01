@@ -1,0 +1,94 @@
+{
+  "experiment": "krillion_smoke",
+  "config_hash": "4552566e99ace7bb3f4e7b21445fb622367446ae5a71087d754a755aeaf5b1ad",
+  "git": {
+    "available": true,
+    "sha": "0f4375dc6c53d07a66d2c8c816a3c8479591b776",
+    "dirty": false,
+    "dirty_paths": []
+  },
+  "packages": {
+    "baleen": "0.1.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "polars": "2.2.0",
+    "pydantic": "2.14.4",
+    "matplotlib": "3.11.2",
+    "pyyaml": "6.0.4",
+    "rapidfuzz": "3.14.6",
+    "jellyfish": "1.3.0",
+    "wordfreq": "3.1.1",
+    "wn": "1.1.1"
+  },
+  "python": "3.12.13",
+  "platform": "Darwin-arm64",
+  "seeds": {
+    "root_seed": 2026113041,
+    "test_seed": 2026113042,
+    "discovery_seeds": [
+      0,
+      1
+    ]
+  },
+  "n_units": 8,
+  "n_workers": 2,
+  "n_observations": 9120,
+  "started_at": "2026-12-01T01:04:25.832439+00:00",
+  "finished_at": "2026-12-01T01:04:47.224355+00:00",
+  "validation": {
+    "errors": 0,
+    "units_with_errors": 0,
+    "duplicate_observation_ids": 0,
+    "messages": []
+  },
+  "budget": {
+    "all_within_budget": true,
+    "all_reported_match_metered": true,
+    "max_queries_metered": 1000
+  },
+  "splits": [
+    {
+      "variant": "base",
+      "partition": 0,
+      "sha256": "05550ffb2f5d381ed42831ae7e6de45218ed55d9279f032ca596d7900738a4c5",
+      "n_train": 539,
+      "n_val": 217,
+      "n_test": 70,
+      "n_dropped_test_members": 0
+    },
+    {
+      "variant": "base",
+      "partition": 1,
+      "sha256": "5c856dbe5108e76d553d508068f5c0306119d1f6ea19336ccbe69a3d90fc188e",
+      "n_train": 539,
+      "n_val": 217,
+      "n_test": 70,
+      "n_dropped_test_members": 0
+    }
+  ],
+  "outputs": [
+    "config.yaml",
+    "manifest.json",
+    "episodes.csv",
+    "summary.csv",
+    "discovery.csv",
+    "environments.csv",
+    "splits.json",
+    "observations_summary.csv",
+    "raw/observations.parquet",
+    "raw/truth.parquet"
+  ],
+  "category_pools_sha256": null,
+  "output_sha256": {
+    "config.yaml": "59822ec7286e282fd25a54670ca79dc80cfd91da5e1eb0bd294f17806de0667b",
+    "episodes.csv": "509b0fddaefaffb2689a4ebbe761a95c696e7a02963397ecaee36ef1d74f0dda",
+    "summary.csv": "4e42609e2b1bf720dd7629ada728f3e6491a2b13579e1e0ec6d9e1ee338787e0",
+    "discovery.csv": "5b354ee05c1da8f10d20691a5d4ced6585d0bef4f0aa49ed3bda0dcd3da87719",
+    "environments.csv": "4d5167df327d2733ef37000393d1773e2d6e315a8becbf5bea1203cd06e9f0a5",
+    "splits.json": "3d069c6549ca33a71f3c49fad5fdfb375ecf6ebb12a0274241b3d6a3aefabaa2",
+    "observations_summary.csv": "7995c90e10919324dd59597269752da26d2ea56e0d9b7b6e53a5d6b291bc295d",
+    "raw/observations.parquet": "729ff3ff1b6475fec4260fe17f1b0d2dd1837c65514f0d47649db279273fae6f",
+    "raw/truth.parquet": "89c49445d5ea98b58c1829809887a38a7468d30f0173dd8fe6146206af866be5"
+  }
+}

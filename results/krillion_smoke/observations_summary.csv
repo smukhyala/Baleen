@@ -1,0 +1,4 @@
+split,phase,kind,env_family,n,n_accepted_observed,n_reward_revealed,n_terminal,n_episodes
+test,test,submit,krillion_fuzzy,1120,846,1120,224,224
+train,discovery,submit,krillion_fuzzy,6400,937,6400,6400,6400
+val,rerank,submit,krillion_fuzzy,1600,476,1600,1600,1600

@@ -300,3 +300,38 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
 - **Next:**
   1. The user plays dives by hand and logs them to `data/real/realgame_v1/log/<date>.csv`.
   2. `scripts/realgame_frozen.py analyze` gives an anytime-valid result: reject "no difference" at e ≥ 20.
+
+## 2026-11-30: Krillion archive environments (real prompts, hypothesized matcher)
+
+- **Source.**
+  - The third-party archive krilliongame.com stores krillion.io's public daily reveal data. The user pointed to it and asked for environments built from it.
+  - robots.txt allows crawling (`Allow: /`) with content signals `search=yes, ai-train=no, use=reference`. The terms ask users to respect krillion.io's rules.
+  - Use here: hidden simulator truth only. No model is trained on answer text (the firewall keeps it from every agent component). The data is gitignored and not redistributed.
+  - `scripts/fetch_krillion_archive.py` made about 160 requests, at least 1.5 s apart, and never contacted krillion.io (spec §2.10).
+- **Lexicon** (`scripts/build_krillion_lexicon.py`; manifest `data/lexicons/krillion_archive_v1.manifest.json` pins the sha256):
+  - 138 dives (2026-07-16 .. 2026-11-30), 966 prompts. The 2,773,256 raw answers equal the archive index total.
+  - After normalization, 2,730,816 members remain: 42,276 merges and 164 unnormalizable answers dropped. No score/tier mismatches.
+  - Prompt size: min 8, median 222, max 170,188. 60 prompts have ≥ 10k answers, all from Oct–Nov.
+  - Members by score:
+    - 85 (Deep cut): 2,590,434
+    - 60: 112,644
+    - 30: 21,072
+    - 10: 4,980
+    - 100: 1,163
+    - 15: 523
+  - Rewards are score / 10.
+- **Families.** `krillion_fuzzy` (F1 matcher) and `krillion_mixed` (H54 per environment), with `split_mode: temporal`.
+  - Real: prompts, answer lists, tiers.
+  - Hypothesis: the matcher, the answer normalization, and the collision prior.
+  - Missing: the game's aliases.
+- **Benchmark** (one process):
+  - Load takes 3.3 s at about 1 GB.
+  - A query on the 170k-answer prompt takes about 16 ms (levenshtein/osa), or about 43 ms with `partial`. Typical prompts take under 0.1 ms.
+  - Under the F1 medium threshold, 98% of random 3–8 letter strings are accepted on the 170k prompt (mean reward 8.4). On a median prompt, 5% are.
+  - If the real threshold were this loose, the giant prompts would dominate every score.
+- **Smoke run** `results/krillion_smoke` (`configs/krillion_smoke.yaml`):
+  - Clean at `0f4375d`; 8 units, 9,120 observations, 0 validation errors, 22 s.
+  - Train: Jul–Sep. Val: Oct. Test: November, as two disjoint 70-prompt slices.
+  - D = 1000 and 2 seeds, so **no claim** rests on it. It shows only that the pipeline runs at real size.
+  - Test episode score at K = 5: random_freq 27.4 [23.8, 31.7] and E_f 26.6 [21.8, 29.5].
+- **Caveat for real-game tests.** These dives are also where hand-played archive tests happen. Any list built from this lexicon must be tested on dives after its training period, never on dives it trained on.
