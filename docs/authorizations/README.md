@@ -3,8 +3,9 @@
 Automated requests to the live game need the game operator's written permission. This folder
 holds that permission, and nothing automated runs until a file for it exists here.
 
-**Status (2026-12-01):** no permission yet. The request goes to `support@krillion.io`, the contact
-listed in krillion.io's FAQ and privacy policy.
+**Status (2026-12-01):** no permission yet, and no request sent. A draft request is in
+`request_draft.md`, addressed to `business@krillion.io` (partnerships, per the FAQ). The user will decide later
+whether to send it. Both real-game tests are paused until then.
 
 ## What a permission file holds
 

@@ -137,3 +137,9 @@ Any deviation, such as a mis-typed string, a changed game rule, or a skipped div
   - answer lists of any kind.
 - **Until permission arrives:** archived dives by hand only, as before.
 
+
+### 2026-12-01: paused before any logged data
+
+- **Why.** The user will not play by hand, and no operator permission exists. No v1 dive has been logged; the only result received is the excluded daily screen.
+- **Resuming.** v1 resumes under the same conditions as v2 (`docs/realgame_frozen_v2.md`, note of the same date).
+- **Priority.** Under the length-tiered rule, v1's method list is predicted to lose to its control (`results/realgame_backtest_tiered/`). If play resumes, v2 comes first. The two tests never share a question.

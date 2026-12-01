@@ -82,3 +82,14 @@ The analysis is the same as v1's, applied to S_t:
 At freeze, `scripts/realgame_frozen_v2.py` also writes a simulated prediction for each design on the simulated test period, with and without aliases. It is exploratory. The game may change during the test: the creator says they patch weird matches. Any announced rule change is recorded below with its date.
 
 ## Notes (dated; added before the data they affect)
+
+### 2026-12-01: paused before any data
+
+- **Why.** The user will not play by hand, and no operator permission exists. No v2 dive has been logged, and the design (paired or randomized) is still open.
+- **Resumes only with one of:**
+  - the operator scoring the 10 strings (the draft request in `docs/authorizations/request_draft.md` is unsent);
+  - operator permission for scripted play (spec §2.10);
+  - another person playing by hand.
+
+  Each needs its own dated note here before its first data.
+- **Nothing expires.** The lists stay frozen, and any dive dated 2026-12-01 or later still counts when it is played.

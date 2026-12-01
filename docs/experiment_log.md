@@ -449,3 +449,9 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
   - **The randomized design is badly underpowered.** Both lists land on most questions, so the first confirmed answer barely separates them.
   - **The paired design is viable,** provided a question lets the player type all 10 strings.
   - **The absolute numbers are probably optimistic.** In the blog author's live test, alias landings tended to be low tiers (Schooler or Plankton), whereas the archive's tiers skew high.
+
+## 2026-12-01: real-game tests paused
+
+- **Status.** Both frozen real-game tests (v1 and v2) are paused before any logged data. The user will not play by hand, and there is no operator permission.
+- **Draft request.** A request to the operator, asking either for operator-run scoring of the 10 v2 strings or for permission for slow scripted play, is drafted in `docs/authorizations/request_draft.md`. It is unsent; the user will decide later.
+- **What remains.** Until then, the only real-game evidence is the third-party consistency check. The length-tiered rule fits every testable observation, but whether the lists win is untested.
