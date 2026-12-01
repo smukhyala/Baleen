@@ -1,0 +1,61 @@
+family,hypothesis,strong_rejection_tests,strong_contradictions,all_rejection_tests,all_contradictions,acceptance_checks,acceptances_not_reproduced,contradicted_by,not_reproduced
+H54,levenshtein/none/strict/nearest_then_frequent,4,1,12,5,9,2,P01 P04 P05 P06 P09,P03 P21
+H54,levenshtein/none/strict/frequency_weighted,4,1,12,5,9,2,P01 P04 P05 P06 P09,P03 P21
+H54,levenshtein/none/medium/nearest_then_frequent,4,2,12,8,9,1,P01 P04 P05 P06 P09 P10 P18 P23,P21
+H54,levenshtein/none/medium/frequency_weighted,4,2,12,8,9,1,P01 P04 P05 P06 P09 P10 P18 P23,P21
+H54,levenshtein/none/loose/nearest_then_frequent,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,levenshtein/none/loose/frequency_weighted,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,levenshtein/case+whitespace/strict/nearest_then_frequent,4,1,12,5,9,2,P01 P04 P05 P06 P09,P03 P21
+H54,levenshtein/case+whitespace/strict/frequency_weighted,4,1,12,5,9,2,P01 P04 P05 P06 P09,P03 P21
+H54,levenshtein/case+whitespace/medium/nearest_then_frequent,4,2,12,8,9,1,P01 P04 P05 P06 P09 P10 P18 P23,P21
+H54,levenshtein/case+whitespace/medium/frequency_weighted,4,2,12,8,9,1,P01 P04 P05 P06 P09 P10 P18 P23,P21
+H54,levenshtein/case+whitespace/loose/nearest_then_frequent,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,levenshtein/case+whitespace/loose/frequency_weighted,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,levenshtein/case+whitespace+article+plural/strict/nearest_then_frequent,4,1,12,5,9,0,P01 P04 P05 P06 P09,
+H54,levenshtein/case+whitespace+article+plural/strict/frequency_weighted,4,1,12,5,9,0,P01 P04 P05 P06 P09,
+H54,levenshtein/case+whitespace+article+plural/medium/nearest_then_frequent,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+H54,levenshtein/case+whitespace+article+plural/medium/frequency_weighted,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+H54,levenshtein/case+whitespace+article+plural/loose/nearest_then_frequent,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,levenshtein/case+whitespace+article+plural/loose/frequency_weighted,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,osa/none/strict/nearest_then_frequent,4,1,12,6,9,2,P01 P04 P05 P06 P09 P10,P03 P21
+H54,osa/none/strict/frequency_weighted,4,1,12,6,9,2,P01 P04 P05 P06 P09 P10,P03 P21
+H54,osa/none/medium/nearest_then_frequent,4,2,12,8,9,1,P01 P04 P05 P06 P09 P10 P18 P23,P21
+H54,osa/none/medium/frequency_weighted,4,2,12,8,9,1,P01 P04 P05 P06 P09 P10 P18 P23,P21
+H54,osa/none/loose/nearest_then_frequent,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,osa/none/loose/frequency_weighted,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,osa/case+whitespace/strict/nearest_then_frequent,4,1,12,6,9,2,P01 P04 P05 P06 P09 P10,P03 P21
+H54,osa/case+whitespace/strict/frequency_weighted,4,1,12,6,9,2,P01 P04 P05 P06 P09 P10,P03 P21
+H54,osa/case+whitespace/medium/nearest_then_frequent,4,2,12,8,9,1,P01 P04 P05 P06 P09 P10 P18 P23,P21
+H54,osa/case+whitespace/medium/frequency_weighted,4,2,12,8,9,1,P01 P04 P05 P06 P09 P10 P18 P23,P21
+H54,osa/case+whitespace/loose/nearest_then_frequent,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,osa/case+whitespace/loose/frequency_weighted,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,osa/case+whitespace+article+plural/strict/nearest_then_frequent,4,1,12,6,9,0,P01 P04 P05 P06 P09 P10,
+H54,osa/case+whitespace+article+plural/strict/frequency_weighted,4,1,12,6,9,0,P01 P04 P05 P06 P09 P10,
+H54,osa/case+whitespace+article+plural/medium/nearest_then_frequent,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+H54,osa/case+whitespace+article+plural/medium/frequency_weighted,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+H54,osa/case+whitespace+article+plural/loose/nearest_then_frequent,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,osa/case+whitespace+article+plural/loose/frequency_weighted,4,4,12,11,9,0,P01 P04 P05 P06 P09 P10 P15 P18 P19 P23 P25,
+H54,partial/none/strict/nearest_then_frequent,4,2,12,5,9,1,P01 P04 P10 P18 P23,P07
+H54,partial/none/strict/frequency_weighted,4,2,12,5,9,1,P01 P04 P10 P18 P23,P07
+H54,partial/none/medium/nearest_then_frequent,4,2,12,5,9,0,P01 P04 P10 P18 P23,
+H54,partial/none/medium/frequency_weighted,4,2,12,5,9,0,P01 P04 P10 P18 P23,
+H54,partial/none/loose/nearest_then_frequent,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+H54,partial/none/loose/frequency_weighted,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+H54,partial/case+whitespace/strict/nearest_then_frequent,4,2,12,5,9,1,P01 P04 P10 P18 P23,P07
+H54,partial/case+whitespace/strict/frequency_weighted,4,2,12,5,9,1,P01 P04 P10 P18 P23,P07
+H54,partial/case+whitespace/medium/nearest_then_frequent,4,2,12,5,9,0,P01 P04 P10 P18 P23,
+H54,partial/case+whitespace/medium/frequency_weighted,4,2,12,5,9,0,P01 P04 P10 P18 P23,
+H54,partial/case+whitespace/loose/nearest_then_frequent,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+H54,partial/case+whitespace/loose/frequency_weighted,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+H54,partial/case+whitespace+article+plural/strict/nearest_then_frequent,4,2,12,5,9,1,P01 P04 P10 P18 P23,P07
+H54,partial/case+whitespace+article+plural/strict/frequency_weighted,4,2,12,5,9,1,P01 P04 P10 P18 P23,P07
+H54,partial/case+whitespace+article+plural/medium/nearest_then_frequent,4,2,12,5,9,0,P01 P04 P10 P18 P23,
+H54,partial/case+whitespace+article+plural/medium/frequency_weighted,4,2,12,5,9,0,P01 P04 P10 P18 P23,
+H54,partial/case+whitespace+article+plural/loose/nearest_then_frequent,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+H54,partial/case+whitespace+article+plural/loose/frequency_weighted,4,2,12,8,9,0,P01 P04 P05 P06 P09 P10 P18 P23,
+tiered,tiered/levenshtein/drop_s=both/nearest_then_frequent,4,0,12,0,9,0,,
+tiered,tiered/levenshtein/drop_s=input/nearest_then_frequent,4,0,12,0,9,0,,
+tiered,tiered/levenshtein/drop_s=none/nearest_then_frequent,4,0,12,0,9,1,,P03
+tiered,tiered/osa/drop_s=both/nearest_then_frequent,4,0,12,1,9,0,P10,
+tiered,tiered/osa/drop_s=input/nearest_then_frequent,4,0,12,1,9,0,P10,
+tiered,tiered/osa/drop_s=none/nearest_then_frequent,4,0,12,1,9,1,P10,P03

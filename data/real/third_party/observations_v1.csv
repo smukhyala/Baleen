@@ -1,0 +1,38 @@
+obs_id,source,source_url,source_date,venue,prompt_as_reported,typed,result_shown,target_surface,target_basis,use
+P01,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,daily dive,a fruit that's fuzzy or spiky on the outside,back,,jack,alias_inferred,rejection_test
+P02,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,daily dive,a fruit that's fuzzy or spiky on the outside,backs,Jackfruit,jack,alias_inferred,context
+P03,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,daily dive,land division,marls,Mark,mark,shown,acceptance_check
+P04,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,daily dive,land division,marl,,mark,observed_same_prompt,rejection_test
+P05,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),capital city,oxtxwa,,ottawa,assumed,rejection_test
+P06,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),desert,axacxma,,atacama,assumed,rejection_test
+P07,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),desert,kxlahxri,Kalahari,kalahari,shown,acceptance_check
+P08,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),African country,medagescar,Madagascar,madagascar,shown,acceptance_check
+P09,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),capital city,wxllxngtxn,,wellington,assumed,rejection_test
+P10,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),capital city,abjua,,abuja,assumed,rejection_test
+P11,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),country with a star on its flag,newzealand,New Zealand,new zealand,shown,acceptance_check
+P12,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,daily dive,job involving drawing,tattoos,Tattoo artist,,,context
+P13,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),island country,trinidad,Trinidad and Tobago,trinidad,alias_inferred,context
+P14,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),island country,solomon,Solomon Islands,solomons,alias_inferred,context
+P15,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),a country prompt where North Korea was the only North,north,,north korea,stated,rejection_test
+P16,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),various countries,south,,,,context
+P17,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),various countries,news,,,,context
+P18,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),island country,marshall,,marshall islands,stated,rejection_test
+P19,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,unlimited preview,great ape,tapanuli,,tapanuli orangutan,observed_same_prompt,rejection_test
+P20,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,unlimited preview,great ape,tapanuli orangutan,Tapanuli orangutan,tapanuli orangutan,shown,acceptance_check
+P21,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,unknown,western movie,alams,The Alamo,the alamo,shown,acceptance_check
+P22,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,sports pack (free round),world No. 1 tennis player,baris,Boris Becker,boris,alias_inferred,context
+P23,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),various countries,zealand,,new zealand,assumed,rejection_test
+P24,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),various countries,tobago,,trinidad and tobago,assumed,rejection_test
+P25,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,geography pack (free round),various countries,lucia,,saint lucia,assumed,rejection_test
+P26,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,unknown,2010s movie,black,Black,black,shown,acceptance_check
+P27,parv bhadra blog,https://parv.bearblog.dev/krillion/,2026-11-27,unknown,not stated,malas,Maya the Mystic,maya,alias_inferred,context
+K01,imomadjid/krillion-bench docs,https://github.com/imomadjid/krillion-bench/blob/main/docs/research/krillion-api.md,2026-10-08,daily API (previewCorrection),2026-10-08 first question,Porshe,Porsche (suggested),porsche,shown,acceptance_check
+K02,imomadjid/krillion-bench docs,https://github.com/imomadjid/krillion-bench/blob/main/docs/research/correction-continuation.md,2026-10-08,daily API (previewCorrection),equipment question,A sandblasting cabinet,Sandblaster (suggested),,,context
+K03,imomadjid/krillion-bench docs,https://github.com/imomadjid/krillion-bench/blob/main/docs/research/correction-continuation.md,2026-10-08,daily API (previewCorrection),equipment question,vacuum belt filter,Dewatering plant (suggested),,,context
+K04,imomadjid/krillion-bench docs,https://github.com/imomadjid/krillion-bench/blob/main/docs/research/correction-continuation.md,2026-10-08,daily API (previewCorrection),shirt part question,Gauntlet placket,Sleeve placket (suggested),,,context
+K05,imomadjid/krillion-bench docs,https://github.com/imomadjid/krillion-bench/blob/main/docs/research/correction-continuation.md,2026-10-08,daily API (previewCorrection),shirt part question,armscye,Armhole (suggested),,,context
+K06,imomadjid/krillion-bench docs,https://github.com/imomadjid/krillion-bench/blob/main/docs/research/correction-continuation.md,2026-10-08,daily API (previewCorrection),shirt part question,gauntlet,Sleeve placket (suggested),,,context
+K07,imomadjid/krillion-bench docs,https://github.com/imomadjid/krillion-bench/blob/main/docs/research/correction-continuation.md,2026-10-08,daily API (previewCorrection),equipment question,industrial dust collector,Dust collector (suggested),,,context
+K08,imomadjid/krillion-bench docs,https://github.com/imomadjid/krillion-bench/blob/main/docs/research/correction-continuation.md,2026-10-08,daily API (previewCorrection),equipment question,under-sink reverse osmosis system,,,,context
+L01,news summary of a Ludwig stream,https://wisevoter.com/world/2026/11/28/ludwig-krillion-autocorrect-flaw-blindfolded,2026-11-28,daily dive,not stated,sonos,sailing dinghy,,,context
+F01,krillion.io FAQ,https://krillion.io/faq,2026-12-01,not stated,not stated,sea monkey,Threebanded Sheephead,sea donkey,stated,acceptance_check

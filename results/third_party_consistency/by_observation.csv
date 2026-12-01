@@ -1,0 +1,22 @@
+obs_id,typed,target_surface,target_basis,use,game,h54_specs_accepting,tiered_variants_accepting
+P01,back,jack,alias_inferred,rejection_test,rejected,54,
+P03,marls,mark,shown,acceptance_check,Mark,46,tiered/levenshtein/drop_s=both/nearest_then_frequent tiered/levenshtein/drop_s=input/nearest_then_frequent tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent
+P04,marl,mark,observed_same_prompt,rejection_test,rejected,54,
+P05,oxtxwa,ottawa,assumed,rejection_test,rejected,42,
+P06,axacxma,atacama,assumed,rejection_test,rejected,42,
+P07,kxlahxri,kalahari,shown,acceptance_check,Kalahari,48,tiered/levenshtein/drop_s=both/nearest_then_frequent tiered/levenshtein/drop_s=input/nearest_then_frequent tiered/levenshtein/drop_s=none/nearest_then_frequent tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent tiered/osa/drop_s=none/nearest_then_frequent
+P08,medagescar,madagascar,shown,acceptance_check,Madagascar,54,tiered/levenshtein/drop_s=both/nearest_then_frequent tiered/levenshtein/drop_s=input/nearest_then_frequent tiered/levenshtein/drop_s=none/nearest_then_frequent tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent tiered/osa/drop_s=none/nearest_then_frequent
+P09,wxllxngtxn,wellington,assumed,rejection_test,rejected,42,
+P10,abjua,abuja,assumed,rejection_test,rejected,48,tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent tiered/osa/drop_s=none/nearest_then_frequent
+P11,newzealand,new zealand,shown,acceptance_check,New Zealand,54,tiered/levenshtein/drop_s=both/nearest_then_frequent tiered/levenshtein/drop_s=input/nearest_then_frequent tiered/levenshtein/drop_s=none/nearest_then_frequent tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent tiered/osa/drop_s=none/nearest_then_frequent
+P15,north,north korea,stated,rejection_test,rejected,12,
+P18,marshall,marshall islands,stated,rejection_test,rejected,42,
+P19,tapanuli,tapanuli orangutan,observed_same_prompt,rejection_test,rejected,12,
+P20,tapanuli orangutan,tapanuli orangutan,shown,acceptance_check,Tapanuli orangutan,54,tiered/levenshtein/drop_s=both/nearest_then_frequent tiered/levenshtein/drop_s=input/nearest_then_frequent tiered/levenshtein/drop_s=none/nearest_then_frequent tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent tiered/osa/drop_s=none/nearest_then_frequent
+P21,alams,the alamo,shown,acceptance_check,The Alamo,38,tiered/levenshtein/drop_s=both/nearest_then_frequent tiered/levenshtein/drop_s=input/nearest_then_frequent tiered/levenshtein/drop_s=none/nearest_then_frequent tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent tiered/osa/drop_s=none/nearest_then_frequent
+P23,zealand,new zealand,assumed,rejection_test,rejected,42,
+P24,tobago,trinidad and tobago,assumed,rejection_test,rejected,0,
+P25,lucia,saint lucia,assumed,rejection_test,rejected,12,
+P26,black,black,shown,acceptance_check,Black,54,tiered/levenshtein/drop_s=both/nearest_then_frequent tiered/levenshtein/drop_s=input/nearest_then_frequent tiered/levenshtein/drop_s=none/nearest_then_frequent tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent tiered/osa/drop_s=none/nearest_then_frequent
+K01,Porshe,porsche,shown,acceptance_check,Porsche (suggested),54,tiered/levenshtein/drop_s=both/nearest_then_frequent tiered/levenshtein/drop_s=input/nearest_then_frequent tiered/levenshtein/drop_s=none/nearest_then_frequent tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent tiered/osa/drop_s=none/nearest_then_frequent
+F01,sea monkey,sea donkey,stated,acceptance_check,Threebanded Sheephead,54,tiered/levenshtein/drop_s=both/nearest_then_frequent tiered/levenshtein/drop_s=input/nearest_then_frequent tiered/levenshtein/drop_s=none/nearest_then_frequent tiered/osa/drop_s=both/nearest_then_frequent tiered/osa/drop_s=input/nearest_then_frequent tiered/osa/drop_s=none/nearest_then_frequent
