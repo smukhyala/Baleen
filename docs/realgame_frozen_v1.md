@@ -105,3 +105,12 @@ Any deviation, such as a mis-typed string, a changed game rule, or a skipped div
   Nothing about it is inferred.
 - **Points.** The screen shows that points depend on how many other players chose the answer: 30 at about 45k players, 60 at about 3k and at 475. The scoring rule above (sum of shown points over distinct answers) is unchanged.
 - **Automation.** It stays forbidden (spec §2.10), including in the archive, unless the game's creator authorizes it.
+
+### 2026-11-30: only the official game counts; correction on points (added before any logged data)
+
+- **Why.** The user pointed to krilliongame.com/krillion-answers/. It is an independent fan site, not the game; its footer says it is "not the official Krillion publisher". Its practice mode (/krillion-unlimited/) replays past dives with its own local matching. The site itself warns that "a successful local match does not establish how the live game will handle a new spelling".
+- **Rule.** Only dives played by hand in the official game at krillion.io count, for example its Archive. Results from any replica, practice tool or answer list are excluded.
+- **Answer lists.** The fan site's archive of past answers (138 dives, 2026-07-16 to 2026-11-30) is a historical answer database. It is never used to fill or check the log (spec §2.2).
+- **Correction to the note above.** That note said points depend on how many players chose an answer. This was an inference from the daily screen, and it is wrong. The official FAQ (krillion.io/faq) says rarity comes from a familiarity database, LLM assistance and a manual pass. The fan site lists six fixed tiers: 100, 85, 60, 30, 15 and 10. The 30 and 60 on the daily screen fit those tiers. The scoring rule (the sum of shown points over distinct answers) is unchanged.
+- **Autocorrect.** The official FAQ confirms that autocorrect exists and that it also checks aliases: "being a letter or two off one of them can turn your guess into something you weren't expecting." The exact rule is still unknown.
+- **Unknown.** The FAQ states no guess limit for the archive. The design still relies on the user's report that archived dives allow unlimited guesses.
