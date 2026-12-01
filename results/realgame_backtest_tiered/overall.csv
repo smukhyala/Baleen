@@ -1,0 +1,13 @@
+mode,spec,n_prompts,n_dives,A_accept_rate,B_accept_rate,A_points_per_prompt,B_points_per_prompt,A_minus_B_per_dive,per_dive_lo95,per_dive_hi95,dives_A_ahead,dives_B_ahead,label
+archive,tiered/levenshtein/drop_s=both/nearest_then_frequent,966,138,0.0085,0.0139,2.56,5.32,-19.28,-30.63,-7.92,11,32,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+archive,tiered/levenshtein/drop_s=both/nearest_then_infrequent,966,138,0.0085,0.0139,2.56,5.45,-20.22,-32.81,-7.62,11,31,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+archive,tiered/levenshtein/drop_s=input/nearest_then_frequent,966,138,0.006,0.0126,2.06,4.79,-19.09,-29.0,-9.19,7,30,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+archive,tiered/levenshtein/drop_s=input/nearest_then_infrequent,966,138,0.006,0.0126,2.06,4.92,-20.04,-31.01,-9.06,7,29,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+archive_56,tiered/levenshtein/drop_s=both/nearest_then_frequent,56,8,0.0179,0.0321,4.11,13.66,-66.88,-106.29,-27.46,0,6,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+archive_56,tiered/levenshtein/drop_s=both/nearest_then_infrequent,56,8,0.0179,0.0321,4.11,13.66,-66.88,-106.29,-27.46,0,6,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+archive_56,tiered/levenshtein/drop_s=input/nearest_then_frequent,56,8,0.0107,0.0286,3.04,12.14,-63.75,-105.4,-22.1,0,5,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+archive_56,tiered/levenshtein/drop_s=input/nearest_then_infrequent,56,8,0.0107,0.0286,3.04,12.14,-63.75,-105.4,-22.1,0,5,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+aliases_56,tiered/levenshtein/drop_s=both/nearest_then_frequent,56,8,0.0321,0.0643,7.77,25.54,-124.38,-177.58,-71.17,0,8,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+aliases_56,tiered/levenshtein/drop_s=both/nearest_then_infrequent,56,8,0.0321,0.0643,7.77,25.54,-124.38,-177.58,-71.17,0,8,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+aliases_56,tiered/levenshtein/drop_s=input/nearest_then_frequent,56,8,0.025,0.0571,6.7,22.5,-110.62,-169.64,-51.61,0,7,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)
+aliases_56,tiered/levenshtein/drop_s=input/nearest_then_infrequent,56,8,0.025,0.0571,6.7,22.5,-110.62,-169.64,-51.61,0,7,EXPLORATORY SIMULATION (tiered rule inferred from third-party observations)

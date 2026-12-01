@@ -381,3 +381,41 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
 - **Why medium flips.** With aliases at medium, both lists are accepted about 4.8 of 5 times per prompt. Scoring counts distinct answers, and A's single-lineage strings (`aer…`) collapse onto fewer of them (3.95 vs 4.38 for B). Under strict, A keeps a smaller, uncertain lead (1.94 vs 1.79 distinct answers).
 - **Acceptance with aliases at medium** is 96–97% for every string. On the 56 aliased prompts, nearly any 4–7 letter string autocorrects to something. The real game rejected 2 of the user's typed strings on 2026-11-30. That is more plausible under strict (about 40% acceptance here) than under medium. This is suggestive only: those two prompts have no alias records.
 - **Takeaways.** Aliases matter a lot, and the earlier archive-only result (A ahead under every consistent hypothesis) does not survive them under medium. The frozen test's outcome hinges on strict vs medium. A's lack of diversity is its main weakness once acceptance saturates.
+
+## 2026-12-01: third-party real observations rule out all of H54; backtest under the length-tiered rule (EXPLORATORY)
+
+- **Data** (`data/real/third_party/observations_v1.csv`; see its README). These are 38 real observations reported by other people, never test data:
+  - parv bhadra's blog post of about 60 hand-typed probes (2026-11-27);
+  - krillion-bench's API notes (2026-10-08);
+  - a news summary of a Ludwig stream;
+  - the official FAQ.
+
+  21 of the observations have a usable target.
+- **Consistency** (`scripts/third_party_consistency.py`, `baccaf0` → `results/third_party_consistency/`):
+  - **All 54 H54 specs are contradicted.** Every one accepts "marl" for "Mark", and the game rejected it on the same prompt where it showed "Mark" for "marls".
+  - **Why.** H54's thresholds are fractions of length: strict allows ⌊n/3⌋ edits, so 1 edit already at 4 letters.
+  - **The length-tiered rule** (`baleen.matching.tiered`) has zero contradictions and reproduces every acceptance:
+    - 0 / 1 / 2 edits allowed for typed length ≤4 / 5–7 / ≥8;
+    - Levenshtein, where a swap costs 2;
+    - lowercase, with a leading "the" and spaces removed;
+    - one trailing "s" dropped, either from both sides or from the input only.
+  - **OSA** is contradicted by "abjua" (an assumed target).
+- **Backtest of the frozen lists under the tiered rule** (`scripts/realgame_backtest_tiered.py`, committed before running in `baccaf0`; 4 variants: drop_s {both, input} × tie-break {frequent, infrequent}):
+
+  | mode | A accept | B accept | A − B per dive [95% CI] | dives A / B ahead |
+  |---|---|---|---|---|
+  | archive, 966 prompts, 138 dives | 0.6–0.9% | 1.3–1.4% | −19.1 to −20.2 (CIs within [−32.8, −7.6]) | 7–11 / 29–32 |
+  | 56 prompts, no aliases | 1.1–1.8% | 2.9–3.2% | −63.8 to −66.9 | 0 / 5–6 of 8 |
+  | 56 prompts, official aliases | 2.5–3.2% | 5.7–6.4% | −110.6 to −124.4 (CIs within [−177.6, −51.6]) | 0 / 7–8 of 8 |
+
+  - **Strings.** B's lead comes from `icone` (4.6% archive, 16% with aliases) and `afise` (11% with aliases). The 4-letter `nahi` and `ikon` must match exactly. A's best is `aerian` (2.7%; 9% with aliases). `aeritsa` and `aearina` never land.
+  - **Screen check.** The tiered rule rejects both strings the game rejected on the user's 2026-11-30 screen, so it is consistent with our own observations too.
+  - **Power.** If the game behaves like this, the frozen e-process reaches e ≥ 20 **in B's favor** after a median of 72–116 dives (p90 108–137).
+- **Takeaways:**
+  - The simulator's hypothesis space was misspecified for the real game: too generous at short lengths. The v2 method's `aer…` strings exploit generosity the real game doesn't have.
+  - Under the only rule consistent with all real observations, the frozen list A is predicted to lose to random list B.
+  - The real-game test is still valid and two-sided, but its expected result is now negative for the method.
+  - A v3 would add the tiered family to the hypothesis space, use aliases, and rerun discovery on the temporal archive split. New lists would be tested only on dives after their training period.
+- **Caveats:**
+  - Most observations come from one third-party source, and the targets of some rejections are assumed.
+  - The creator says they patch weird matches. Per news summaries (around 2026-11-28), they have considered dropping autocorrect for Deep Cuts. So the real rule may change.

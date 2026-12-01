@@ -1,0 +1,5 @@
+spec,mean_A_minus_B_per_dive,dives_to_e20_median,dives_to_e20_p90,share_never_within_138,n_orders
+tiered/levenshtein/drop_s=both/nearest_then_frequent,-19.28,98.0,134.1,0.0,200
+tiered/levenshtein/drop_s=both/nearest_then_infrequent,-20.22,116.0,137.0,0.005,200
+tiered/levenshtein/drop_s=input/nearest_then_frequent,-19.09,74.5,108.0,0.0,200
+tiered/levenshtein/drop_s=input/nearest_then_infrequent,-20.04,72.0,111.0,0.0,200

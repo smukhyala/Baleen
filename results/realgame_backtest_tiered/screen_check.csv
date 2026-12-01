@@ -1,0 +1,9 @@
+spec,cid,string,accepted_by_hypothesis,observed_in_game
+tiered/levenshtein/drop_s=both/nearest_then_frequent,kr2026-11-30-p2,aerian,0,rejected
+tiered/levenshtein/drop_s=both/nearest_then_infrequent,kr2026-11-30-p2,aerian,0,rejected
+tiered/levenshtein/drop_s=input/nearest_then_frequent,kr2026-11-30-p2,aerian,0,rejected
+tiered/levenshtein/drop_s=input/nearest_then_infrequent,kr2026-11-30-p2,aerian,0,rejected
+tiered/levenshtein/drop_s=both/nearest_then_frequent,kr2026-11-30-p5,aeritl,0,rejected
+tiered/levenshtein/drop_s=both/nearest_then_infrequent,kr2026-11-30-p5,aeritl,0,rejected
+tiered/levenshtein/drop_s=input/nearest_then_frequent,kr2026-11-30-p5,aeritl,0,rejected
+tiered/levenshtein/drop_s=input/nearest_then_infrequent,kr2026-11-30-p5,aeritl,0,rejected
