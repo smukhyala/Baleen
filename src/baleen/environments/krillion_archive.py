@@ -78,6 +78,7 @@ from baleen.environments.families import F1_MATCHER, _BaseFamily, _draw_from_gri
 from baleen.environments.lexicon import REPO_ROOT, Category, Lexicon, Member
 from baleen.matching.frequency import phrase_zipf
 from baleen.matching.matcher import MatcherSpec
+from baleen.matching.tiered import TieredSpec
 
 ARCHIVE_DIR = REPO_ROOT / "data" / "external" / "krillion_archive"
 DEFAULT_LEXICON_PATH = ARCHIVE_DIR / "lexicon_v1.jsonl"
@@ -86,6 +87,7 @@ DEFAULT_ALIAS_PATH = REPO_ROOT / "data" / "external" / "getkrillion" / "aliases_
 DEFAULT_ALIAS_MANIFEST_PATH = REPO_ROOT / "data" / "lexicons" / "krillion_aliases_v1.manifest.json"
 FUZZY_NAME = "krillion_fuzzy"
 MIXED_NAME = "krillion_mixed"
+TIERED_NAME = "krillion_tiered"
 NORMALIZATION_RULE = "kr-norm-v1: drop (...); expand ß/æ/œ/ø/ł/đ/ð/þ/ı; NFKD minus marks; lower; drop apostrophes; non [a-z0-9] -> space; collapse"
 TIER_REWARD_RULE = "krillion_tier: r = archive score / 10 (100 -> 10, 85 -> 8.5, 60 -> 6, 30 -> 3, 15 -> 1.5, 10 -> 1)"
 TIER_SCORES: dict[str, int] = {
@@ -526,3 +528,23 @@ class KrillionMixed(_ArchiveFamily):
 
     def _draw_matcher(self, rng: np.random.Generator) -> MatcherSpec:
         return _draw_from_grid(rng)
+
+
+@FAMILIES.register(TIERED_NAME)
+class KrillionTiered(_ArchiveFamily):
+    """Real archive prompts and answers under the length-tiered rule (``baleen.matching.tiered``).
+
+    The rule comes from third-party hand probes of the real game, and it is the only one
+    consistent with all of them (``scripts/third_party_consistency.py``). ``tiered`` overrides
+    the ``TieredSpec`` fields (metric, drop_s, collision).
+    """
+
+    name = TIERED_NAME
+
+    def __init__(self, *, tiered: dict[str, Any] | None = None, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self._spec = TieredSpec(**(tiered if tiered is not None else {}))
+
+    def _draw_matcher(self, rng: np.random.Generator) -> TieredSpec:
+        return self._spec
+

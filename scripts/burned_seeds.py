@@ -19,6 +19,10 @@ import yaml
 
 OUT = Path("data/burned_seeds.txt")
 SCRIPT_SEEDS = {
+    2026120113: "scripts/realgame_frozen_v2.py COIN_SEED (randomized-design assignments)",
+    2026120114: "scripts/realgame_frozen_v2.py PREDICT_SEED (exploratory prediction)",
+    2026120121: "realgame v2 timing pilot (scratch config, root_seed; 2026-12-01)",
+    2026120122: "realgame v2 timing pilot (scratch config, test_seed; 2026-12-01)",
     20261127: "session-1 root seed (and analysis seed of the session-1 scripts)",
     31415926: "session-1 test seed (burned for confirmatory use)",
     555: "scripts/pilot.py PILOT_TEST_SEED",

@@ -24,6 +24,7 @@ from baleen.core.interfaces import Environment
 from baleen.core.truth import AnswerRecord, MatchTruth
 from baleen.core.types import Context, FeedbackPolicy, Split
 from baleen.matching.matcher import Matcher, MatcherSpec, SurfaceIndex
+from baleen.matching.tiered import TieredIndex, TieredMatcher, TieredSpec
 
 
 @dataclass(frozen=True)
@@ -45,7 +46,7 @@ class HiddenQuestion:
 class _QuestionState:
     __slots__ = ("context", "answers", "index", "owner", "surface_text", "records", "by_id")
 
-    def __init__(self, context: Context, question: HiddenQuestion, matcher: Matcher) -> None:
+    def __init__(self, context: Context, question: HiddenQuestion, matcher: Matcher | TieredMatcher) -> None:
         self.context = context
         self.answers = question.answers
         surfaces: list[str] = []
@@ -58,7 +59,7 @@ class _QuestionState:
                 keys.append(answer.canonical_id)
                 priors.append(answer.zipf)
                 owner.append(answer_index)
-        self.index: SurfaceIndex = matcher.build_index(surfaces, keys, priors)
+        self.index: SurfaceIndex | TieredIndex = matcher.build_index(surfaces, keys, priors)
         self.owner = owner
         self.surface_text = surfaces
         records: list[AnswerRecord] = []
@@ -82,7 +83,7 @@ class SimEnvironment(Environment):
         feedback_policy: FeedbackPolicy,
         salt: str,
         questions: Sequence[HiddenQuestion],
-        matcher_spec: MatcherSpec,
+        matcher_spec: MatcherSpec | TieredSpec,
         hidden_meta: dict[str, Any],
         is_synthetic: bool = True,
     ) -> None:
@@ -95,7 +96,7 @@ class SimEnvironment(Environment):
             is_synthetic=is_synthetic,
         )
         self._matcher_spec = matcher_spec
-        self._matcher = Matcher(matcher_spec)
+        self._matcher = matcher_spec.build()
         self._hidden_meta = hidden_meta
         self._order: list[str] = []
         self._questions: dict[str, _QuestionState] = {}

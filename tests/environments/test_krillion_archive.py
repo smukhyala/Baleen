@@ -282,3 +282,33 @@ def test_family_with_aliases_resolves_alias_hits_to_the_canonical(tmp_path):
     assert "koala bear" in aliased.universe(0)[cid]
     assert env_alias._hidden_spec()["archive"]["aliases_sha256"] == ka.file_sha256(alias_path)
     assert "aliases_sha256" not in env_plain._hidden_spec()["archive"]
+
+
+def test_tiered_family_uses_the_length_tiered_rule(tmp_path):
+    path = _write_toy(tmp_path)
+    family = FAMILIES.build(ComponentSpec(name=ka.TIERED_NAME, params={"lexicon_path": str(path)}))
+    cid = "kr2026-07-16-p1"
+    env = family.make_environment(env_id="t0", split="train", category_ids=[cid], instance_seed=0, world_seed=0)
+    # 4 typed letters: no typo allowed, so "kagx" misses "kagu" (the F1 matcher would accept it)
+    assert env._resolve(cid, "kagx") is None
+    assert env._resolve(cid, "kagu").canonical_text == "kagu"
+    # 5 letters: one typo, and a trailing "s" is dropped
+    hit = env._resolve(cid, "kagus")
+    assert hit is not None and hit.canonical_text == "kagu" and hit.raw_reward == 8.5 and hit.distance == 0.0
+    assert env._resolve(cid, "koalx").canonical_text == "koala"
+    # 8+ letters: two typos; spaces are ignored
+    assert env._resolve(cid, "kangarooxat").canonical_text == "kangaroo rat"
+    spec = env._hidden_spec()["matcher"]
+    assert spec == {"metric": "levenshtein", "drop_s": "both", "collision": "nearest_then_frequent"}
+    assert env._matcher_spec.label() == "tiered/levenshtein/drop_s=both/nearest_then_frequent"
+
+
+def test_tiered_family_accepts_variant_params(tmp_path):
+    path = _write_toy(tmp_path)
+    family = FAMILIES.build(
+        ComponentSpec(name=ka.TIERED_NAME, params={"lexicon_path": str(path), "tiered": {"drop_s": "input", "metric": "osa"}})
+    )
+    env = family.make_environment(env_id="t1", split="train", category_ids=["kr2026-07-16-p1"], instance_seed=0, world_seed=0)
+    assert env._matcher_spec.label() == "tiered/osa/drop_s=input/nearest_then_frequent"
+    with pytest.raises(ValueError):
+        FAMILIES.build(ComponentSpec(name=ka.TIERED_NAME, params={"lexicon_path": str(path), "tiered": {"bogus": 1}}))

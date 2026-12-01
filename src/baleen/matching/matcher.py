@@ -63,6 +63,10 @@ class MatcherSpec(BaseModel):
         norm = "+".join(self.normalizers) if self.normalizers else "none"
         return f"{self.metric}/{norm}/{self.threshold}/{self.collision}"
 
+    def build(self) -> Matcher:
+        """The matcher this spec describes (``TieredSpec.build`` is the other implementation)."""
+        return Matcher(self)
+
 
 @dataclass(frozen=True, slots=True)
 class MatchResult:

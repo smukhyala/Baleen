@@ -82,6 +82,12 @@
 2026113041  # configs/krillion_smoke.yaml (+1 more)
 2026113042  # configs/krillion_smoke.yaml (+1 more)
 2026113052  # scripts/realgame_backtest_v1_consistent.py ORDER_SEED (dive orders for the power estimate)
+2026120111  # configs/realgame_frozen_v2.yaml
+2026120112  # configs/realgame_frozen_v2.yaml
+2026120113  # scripts/realgame_frozen_v2.py COIN_SEED (randomized-design assignments)
+2026120114  # scripts/realgame_frozen_v2.py PREDICT_SEED (exploratory prediction)
+2026120121  # realgame v2 timing pilot (scratch config, root_seed; 2026-12-01)
+2026120122  # realgame v2 timing pilot (scratch config, test_seed; 2026-12-01)
 872097536786500358  # results/confirm_v2_f3
 2017445346012512033  # results/dryrun_v2/confirm_dryrun_f3
 2059678993300888930  # results/dryrun_v2/confirm_dryrun2_f3

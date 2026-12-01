@@ -1,0 +1,30 @@
+# Frozen real-game test v2 (docs/realgame_frozen_v2.md). Simulator discovery on the real archive
+# prompts under the length-tiered rule, the only matcher hypothesis consistent with every
+# third-party observation of the real game (results/third_party_consistency/). Official aliases
+# are on where they exist (56 prompts, all in the simulated test period).
+# Time split: train = dives before 2026-11-01; val = 2026-11-01 .. 11-17; simulated test =
+# 2026-11-18 .. 11-30. The real test is hand-played dives dated 2026-12-01 or later.
+# Same arms and settings as v1 (E_fs: method; random_freq: control).
+# Committed and pushed BEFORE the run, so the lists cannot be chosen by rerunning with other seeds.
+name: realgame_frozen_v2
+root_seed: 2026120111
+test_seed: 2026120112
+family:
+  name: krillion_tiered
+  params: {aliases: true}
+partitions: 1
+n_envs: {train: 20, val: 5, test: 10}
+questions_per_env: 7
+split_mode: temporal
+temporal_split: {val_from: "2026-11-01", test_from: "2026-11-18"}
+discovery:
+  methods:
+    - {name: random_search, params: {generator: {name: freq_weighted, params: {}}}, label: random_freq}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, init_generator: {name: freq_weighted, params: {}}, surrogate: {name: logreg, params: {}}}, label: E_fs}
+  budgets: [8000]
+  seeds: 16
+reward_model: null
+regime: static
+K: [5]
+pool_diversity_radius: 1
+n_workers: 4

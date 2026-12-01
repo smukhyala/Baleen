@@ -82,6 +82,9 @@ class TieredSpec(BaseModel):
     def label(self) -> str:
         return f"tiered/{self.metric}/drop_s={self.drop_s}/{self.collision}"
 
+    def build(self) -> TieredMatcher:
+        return TieredMatcher(self)
+
 
 @dataclass(frozen=True, slots=True)
 class TieredMatch:
