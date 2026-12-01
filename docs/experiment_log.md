@@ -361,3 +361,23 @@ These are dev and synthetic only. Nothing touched the v2 sealed categories, and 
   - Strict hypotheses: median 41–49 dives to reach e ≥ 20 (p90 66–79).
   - Medium hypotheses: usually not within all 138 dives (50–96% of orders never cross).
   - So the real test is informative only if the game is strict-like, and even then it needs about 45 hand-played dives.
+
+## 2026-11-30: official aliases added; backtest rerun on the aliased prompts (EXPLORATORY)
+
+- **Alias overlay** (`scripts/build_krillion_aliases.py`; manifest `data/lexicons/krillion_aliases_v1.manifest.json`; opt-in family param `aliases: true`):
+  - Source: the public repo xushuping42-pixel/getkrillion @ `92b9beee`, which saves official reveal records with aliases. There are 8 dives (2026-11-18..23, 27, 29) and 56 prompts.
+  - The repo has no license, so the data is gitignored and not redistributed. We never contacted krillion.io.
+  - 408,575 reveal answers, 99.97% matched to archive members (138 not). After normalization and dedup there are 811,891 aliases.
+  - Question texts all match the archive. Some prompts have about 30× more aliases than answers.
+- **Backtest on the same 56 prompts** (`--aliased-prompts` without aliases, `--aliases` with them; both committed before running, `c7be1a3`). The rule-outs come from the 2026-11-30 screen check (valid with or without aliases, since aliases only add acceptances).
+
+  | A − B per dive [95% CI], 8 dives | no aliases | with aliases |
+  |---|---|---|
+  | all 54 hypotheses | −177.6 [−233.6, −121.6] | −229.2 [−326.2, −132.1] |
+  | 24 consistent with the rejections | +122.2 [+9.0, +235.4] | −69.6 [−189.5, +50.3] |
+  | consistent, strict | +185.1 [−8.1, +378.3] | +68.7 [−107.1, +244.4] |
+  | consistent, medium | +59.2 [−55.8, +174.2] | −207.8 [−300.3, −115.3] |
+
+- **Why medium flips.** With aliases at medium, both lists are accepted about 4.8 of 5 times per prompt. Scoring counts distinct answers, and A's single-lineage strings (`aer…`) collapse onto fewer of them (3.95 vs 4.38 for B). Under strict, A keeps a smaller, uncertain lead (1.94 vs 1.79 distinct answers).
+- **Acceptance with aliases at medium** is 96–97% for every string. On the 56 aliased prompts, nearly any 4–7 letter string autocorrects to something. The real game rejected 2 of the user's typed strings on 2026-11-30. That is more plausible under strict (about 40% acceptance here) than under medium. This is suggestive only: those two prompts have no alias records.
+- **Takeaways.** Aliases matter a lot, and the earlier archive-only result (A ahead under every consistent hypothesis) does not survive them under medium. The frozen test's outcome hinges on strict vs medium. A's lack of diversity is its main weakness once acceptance saturates.

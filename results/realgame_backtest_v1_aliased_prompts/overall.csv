@@ -1,0 +1,2 @@
+label,n_specs,n_prompts,n_dives,A_points_per_prompt,B_points_per_prompt,A_minus_B_per_dive,per_dive_lo95,per_dive_hi95,specs_with_A_ahead
+"EXPLORATORY SIMULATION (real archive answers, hypothesized matcher; uniform over H54)",54,56,8,209.1369,234.5089,-177.6042,-233.5928,-121.6155,24

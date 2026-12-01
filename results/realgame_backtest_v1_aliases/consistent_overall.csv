@@ -1,0 +1,6 @@
+subset,n_specs,n_dives,A_points_per_prompt,B_points_per_prompt,A_minus_B_per_dive,per_dive_lo95,per_dive_hi95,dives_A_ahead,prompt_specs_A_wins,prompt_specs_B_wins,label
+all 54 (uniform over H54),54,8,209.13,241.87,-229.18,-326.22,-132.14,0,969,1689,POST-HOC EXPLORATORY SIMULATION
+consistent with both rejections,24,8,190.11,200.05,-69.58,-189.49,50.33,3,514,606,POST-HOC EXPLORATORY SIMULATION
+"consistent, strict",12,8,131.07,121.26,68.65,-107.13,244.42,5,288,248,POST-HOC EXPLORATORY SIMULATION
+"consistent, medium",12,8,249.14,278.83,-207.81,-300.32,-115.31,0,226,358,POST-HOC EXPLORATORY SIMULATION
+contradicted by a rejection,30,8,224.35,275.33,-356.85,-457.99,-255.72,0,455,1083,POST-HOC EXPLORATORY SIMULATION

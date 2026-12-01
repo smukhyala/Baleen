@@ -1,0 +1,7 @@
+threshold,prompt_size,n_prompts,A_points_per_prompt,B_points_per_prompt,A_minus_B
+strict,<1k,17,42.06,31.37,10.69
+strict,1k-10k,22,126.74,129.96,-3.22
+strict,>=10k,17,225.69,199.9,25.78
+medium,<1k,17,168.28,212.45,-44.17
+medium,1k-10k,22,244.03,283.07,-39.03
+medium,>=10k,17,336.62,339.73,-3.11
