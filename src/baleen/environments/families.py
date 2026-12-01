@@ -163,6 +163,14 @@ class _BaseFamily(EnvironmentFamily):
     """Shared pool sampling, reward assignment and environment assembly."""
 
     name = "base"
+    reward_rule: str = REWARD_RULE
+
+    def _rewards(self, category_id: str, members: Sequence[tuple[str, Member]]) -> dict[str, float]:
+        """Hidden reward per canonical id. Default: obscurity rank of the pool's Zipf values."""
+        zipfs: dict[str, float] = {}
+        for canonical_id, member in members:
+            zipfs[canonical_id] = member.zipf
+        return obscurity_reward(zipfs)
 
     def __init__(self, *, pool_fraction: Sequence[float] = (0.4, 0.8), feedback: dict[str, Any] | None = None) -> None:
         lo = float(pool_fraction[0])
@@ -253,14 +261,12 @@ class _BaseFamily(EnvironmentFamily):
                 k = max(1, int(math.floor(fraction * n_members + 0.5)))
                 chosen = sorted(rng.choice(n_members, size=k, replace=False).tolist())
             question_id = self._question_id(cid)
-            zipfs: dict[str, float] = {}
             members: list[tuple[str, Member]] = []
             for i in chosen:
                 member = eligible[int(i)]
                 canonical_id = f"{question_id}/{member.canonical}"
-                zipfs[canonical_id] = member.zipf
                 members.append((canonical_id, member))
-            rewards = obscurity_reward(zipfs)
+            rewards = self._rewards(cid, members)
             alias_rng = make_rng(instance_seed, self.name, "aliases", cid)
             answers: list[HiddenAnswer] = []
             for canonical_id, member in members:
@@ -276,7 +282,7 @@ class _BaseFamily(EnvironmentFamily):
             questions.append(HiddenQuestion(question_id, category.question_text, tuple(answers)))
             fractions[cid] = fraction
         meta: dict[str, Any] = {
-            "reward_rule": REWARD_RULE,
+            "reward_rule": self.reward_rule,
             "pool_fraction": fractions,
             "lexicon": lexicon.source,
             "lexicon_is_synthetic": lexicon.is_synthetic,

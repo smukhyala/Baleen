@@ -125,6 +125,14 @@ All of this ran on development or validation data only; the sealed confirmatory 
    - Use only manual or authorized observations, through `scripts/ingest_manual.py`.
    - Freeze prediction manifests with `scripts/freeze_predictions.py`, and run frozen and prequential tracks.
    - **Never automate requests to the live game.**
+8. **Real-category simulation: the Krillion archive** (built 2026-11-30, `environments/krillion_archive.py`).
+   - **What it is.** Real prompts, answer lists and tier rewards from 138 archived dives, under a *hypothesized* matcher. Families: `krillion_fuzzy` and `krillion_mixed`. Split with `split_mode: temporal` (earlier dives for train, later dives for test).
+   - **Why it matters.** It closes the largest known realism gap: real prompts can have tens of thousands of answers, while the OEWN categories have 10–400.
+   - **What it cannot do.** It still guesses the matcher, has no game aliases, and cannot replace hand-played dives.
+   - **Next.**
+     - Re-run the confirmed v2 procedure (E_fs vs random_freq) on it, under a pre-registered time split.
+     - Ask which matcher hypotheses make the real answer lists look like the hand-played observations, once those exist.
+     - Keep any archive dives used for hand-played real tests out of the training period. For example, build lists on dives before `test_from` and play dives from on or after it.
 
 ## Exploratory results of 2026-11-29 (merged into `main` 2026-11-30, after the v2 run)
 - **H4: drop.**

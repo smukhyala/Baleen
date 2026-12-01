@@ -1,0 +1,30 @@
+# Smoke run on the Krillion archive environments (environments/krillion_archive.py): the real
+# prompts and answer lists of 138 dives (2026-07-16 .. 2026-11-30), real tier rewards, and a
+# HYPOTHESIZED matcher (f1, fixed). It checks that the pipeline runs end to end at real
+# category sizes. Small budgets; no claim rests on it.
+# Needs the gitignored lexicon:
+#   python scripts/fetch_krillion_archive.py && python scripts/build_krillion_lexicon.py
+# Time split: train = July-September dives, val = October, test = November.
+name: krillion_smoke
+root_seed: 2026113041
+test_seed: 2026113042
+family:
+  name: krillion_fuzzy
+  params: {}
+partitions: 2
+n_envs: {train: 4, val: 2, test: 4}
+questions_per_env: 7
+split_mode: temporal
+temporal_split: {val_from: "2026-10-01", test_from: "2026-11-01"}
+test_categories_per_partition: 70
+discovery:
+  methods:
+    - {name: random_search, params: {generator: {name: freq_weighted, params: {}}}, label: random_freq}
+    - {name: evolution, params: {pop: 16, offspring: 32, immigrants: 0.25, init_generator: {name: freq_weighted, params: {}}}, label: E_f}
+  budgets: [1000]
+  seeds: 2
+reward_model: null
+regime: static
+K: [5]
+pool_diversity_radius: 1
+n_workers: 2

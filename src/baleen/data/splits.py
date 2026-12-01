@@ -331,3 +331,85 @@ def pooled_category_split(
         dropped_test_members=body["dropped_test_members"],
         sha256=_sha256(body),
     )
+
+
+def temporal_category_split(
+    dates: Mapping[str, str],
+    *,
+    val_from: str,
+    test_from: str,
+    partition: int,
+    test_per_partition: int | None,
+    slice_seed: int,
+) -> SplitAssignment:
+    """Split dated categories by time: train before ``val_from``, val before ``test_from``, then test.
+
+    Dates are ISO ``YYYY-MM-DD`` strings, so string order is time order. For a real archive
+    (the Krillion archive), this asks the deployment question directly: do strings found on
+    earlier prompts score on later ones?
+
+    There are no components and no near-duplicate drops. Later prompts in the real game share
+    answers with earlier ones, so removing shared answers would test a world the game is not.
+
+    With ``test_per_partition``, the test categories are shuffled once with ``slice_seed``, and
+    partition ``p`` takes items ``[p * k, (p + 1) * k)``. These are disjoint slices, as in
+    ``pooled_category_split``. Without it, every partition gets every test category.
+    """
+    for boundary in (val_from, test_from):
+        if len(boundary) != 10 or boundary[4] != "-" or boundary[7] != "-" or not boundary.replace("-", "").isdigit():
+            raise ValueError(f"temporal boundary {boundary!r} must be YYYY-MM-DD")
+    if not val_from < test_from:
+        raise ValueError(f"val_from {val_from} must be before test_from {test_from}")
+    assignment: dict[str, Split] = {}
+    test_pool: list[str] = []
+    for cid in sorted(dates):
+        date = dates[cid]
+        if date < val_from:
+            assignment[cid] = "train"
+        elif date < test_from:
+            assignment[cid] = "val"
+        else:
+            test_pool.append(cid)
+    counts = {"train": 0, "val": 0}
+    for split in assignment.values():
+        counts[split] += 1
+    for split_name in ("train", "val"):
+        if counts[split_name] == 0:
+            raise ValueError(f"temporal split leaves the {split_name} split empty")
+    if not test_pool:
+        raise ValueError("temporal split leaves the test split empty")
+    if test_per_partition is None:
+        test_ids = list(test_pool)
+    else:
+        rng = make_rng(slice_seed, "temporal_category_split")
+        order = rng.permutation(len(test_pool))
+        start = partition * test_per_partition
+        stop = start + test_per_partition
+        if test_per_partition < 1 or stop > len(test_pool):
+            raise ValueError(f"test period of {len(test_pool)} categories cannot supply partition {partition} with {test_per_partition} categories")
+        test_ids = []
+        for index in order[start:stop]:
+            test_ids.append(test_pool[int(index)])
+    for cid in test_ids:
+        assignment[cid] = "test"
+    components: list[list[str]] = []
+    for cid in sorted(assignment):
+        components.append([cid])
+    total = len(assignment)
+    fractions = (counts["train"] / total, counts["val"] / total, len(test_ids) / total)
+    body = _manifest_body(slice_seed, fractions, assignment, components, {})
+    body["temporal"] = {
+        "val_from": val_from,
+        "test_from": test_from,
+        "partition": partition,
+        "test_per_partition": test_per_partition,
+        "slice_seed": slice_seed,
+    }
+    return SplitAssignment(
+        seed=slice_seed,
+        fractions=fractions,
+        assignment=body["assignment"],
+        components=components,
+        dropped_test_members={},
+        sha256=_sha256(body),
+    )

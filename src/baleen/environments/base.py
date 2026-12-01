@@ -32,7 +32,7 @@ class HiddenAnswer:
     canonical_text: str
     surfaces: tuple[str, ...]  # canonical first, then aliases
     zipf: float
-    reward: int
+    reward: float  # integers 1..10 for the obscurity rule; tier score / 10 for the Krillion archive
 
 
 @dataclass(frozen=True)

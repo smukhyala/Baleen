@@ -67,6 +67,19 @@ class EnvCounts(_Strict):
     test: int = Field(ge=1)
 
 
+class TemporalSplit(_Strict):
+    """``split_mode: temporal`` boundaries (ISO dates): train < val_from <= val < test_from <= test."""
+
+    val_from: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    test_from: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+
+    @model_validator(mode="after")
+    def _check(self) -> TemporalSplit:
+        if not self.val_from < self.test_from:
+            raise ValueError("temporal_split.val_from must be before test_from")
+        return self
+
+
 class DiscoveryConfig(_Strict):
     methods: list[LabeledSpec] = Field(min_length=1)
     budgets: list[int] = Field(min_length=1)
@@ -111,6 +124,7 @@ _HASH_NEUTRAL_DEFAULTS: dict[str, Any] = {
     "seed_scope": "variant",
     "pool_diversity_ngram": None,
     "deployment_rule": "order",
+    "temporal_split": None,
 }
 
 
@@ -129,7 +143,9 @@ class ExperimentConfig(_Strict):
     reward_model_phases: list[Literal["discovery", "rerank"]] = Field(default_factory=lambda: ["discovery"], min_length=1)
     near_duplicate_against: list[Literal["train", "val"]] = Field(default_factory=lambda: ["train"], min_length=1)
     # "pooled": train/val from the dev pool, test = disjoint per-partition slices of a sealed pool
-    split_mode: Literal["components", "pooled"] = "components"
+    # "temporal": dated families only; train/val/test by date (temporal_split), test optionally sliced
+    split_mode: Literal["components", "pooled", "temporal"] = "components"
+    temporal_split: TemporalSplit | None = None
     seed_scope: Literal["variant", "partition"] = "variant"
     category_pools: str | None = None  # JSON with "dev" and "confirmatory" category-id lists
     test_categories_per_partition: int | None = Field(default=None, ge=1)
@@ -163,6 +179,12 @@ class ExperimentConfig(_Strict):
         _require_unique(policy_labels, "policy label")
         if self.split_mode == "pooled" and (self.category_pools is None or self.test_categories_per_partition is None):
             raise ValueError("split_mode 'pooled' needs category_pools and test_categories_per_partition")
+        if (self.split_mode == "temporal") != (self.temporal_split is not None):
+            raise ValueError("split_mode 'temporal' and temporal_split go together")
+        if self.split_mode == "temporal" and self.partitions > 1 and self.test_categories_per_partition is None:
+            raise ValueError("split_mode 'temporal' with several partitions needs test_categories_per_partition")
+        if self.split_mode == "temporal" and self.category_pools is not None:
+            raise ValueError("split_mode 'temporal' does not use category_pools")
         if self.regime == "adaptive" and not self.policies:
             raise ValueError("the adaptive regime needs at least one policy")
         _require_unique(self.variant_labels(), "family_grid variant")

@@ -60,7 +60,12 @@ from baleen.core.types import (
     Split,
 )
 from baleen.data.recorder import RunRecorder
-from baleen.data.splits import SplitAssignment, component_category_split, pooled_category_split
+from baleen.data.splits import (
+    SplitAssignment,
+    component_category_split,
+    pooled_category_split,
+    temporal_category_split,
+)
 from baleen.data.store import (
     OBSERVATION_SCHEMA,
     TRUTH_SCHEMA,
@@ -236,6 +241,20 @@ def build_split_environments(cfg: ExperimentConfig, variant_index: int, partitio
     universe = family.universe(world_seed)
     if cfg.split_mode == "pooled":
         split = _pooled_split(cfg, universe, label, partition)
+    elif cfg.split_mode == "temporal":
+        assert cfg.temporal_split is not None
+        all_dates = family.category_dates(world_seed)
+        dates: dict[str, str] = {}
+        for cid in universe:
+            dates[cid] = all_dates[cid]
+        split = temporal_category_split(
+            dates,
+            val_from=cfg.temporal_split.val_from,
+            test_from=cfg.temporal_split.test_from,
+            partition=partition,
+            test_per_partition=cfg.test_categories_per_partition,
+            slice_seed=derive_seed(cfg.test_seed, "test_slices", seed_key(cfg, label)),
+        )
     else:
         split = component_category_split(
             universe,

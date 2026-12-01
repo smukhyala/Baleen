@@ -11,6 +11,7 @@ import importlib
 COMPONENT_MODULES: tuple[str, ...] = (
     # Agent A: environments and system identification
     "baleen.environments.families",
+    "baleen.environments.krillion_archive",
     "baleen.identification.probes",
     # Agent B: generators and discovery
     "baleen.generators.random",

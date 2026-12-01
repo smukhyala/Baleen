@@ -101,6 +101,13 @@ class EnvironmentFamily(ABC):
         members within edit distance 1 of any training member (a leakage defense).
         """
 
+    def category_dates(self, world_seed: int) -> dict[str, str]:
+        """Category id -> ISO date (``YYYY-MM-DD``), for ``split_mode: temporal``.
+
+        Only dated families (the Krillion archive) implement this.
+        """
+        raise NotImplementedError(f"family {self.name!r} has no category dates; split_mode 'temporal' needs a dated family")
+
 
 class Generator(ABC):
     """Proposes candidate strings in input space. Sees only answer-free ``Evaluation``s."""
